@@ -27,7 +27,7 @@ help:
 SHELL=/bin/bash
 
 PROJECT=$(notdir $(CURDIR))
-SANDBOX_IMAGE=ghcr.io/tez-capital/tezbox:tezos-v25.2
+SANDBOX_IMAGE=ghcr.io/tez-capital/tezbox:tezos-v26.0
 SANDBOX_NAME=sandbox-$(PROJECT)
 SANDBOX_RPC_PORT=8732
 SANDBOX_SCRIPT=T
@@ -62,6 +62,13 @@ jane: ##@Tools generate a client (make jane CONFIG=config/jane-shell-openapi.php
 	vendor/bin/jane-openapi generate --config-file=$(CONFIG)
 	composer dumpautoload
 
+update-specs: ##@Tools download the latest OpenAPI specs
+	curl -fsSL -o config/specs/ushuaia2-openapi.json https://gitlab.com/tezos/tezos/-/raw/master/docs/api/ushuaia2-openapi.json
+	curl -fsSL -o config/specs/ushuaia2-mempool-openapi.json https://gitlab.com/tezos/tezos/-/raw/master/docs/api/ushuaia2-mempool-openapi.json
+	curl -fsSL -o config/specs/ushuaia2-smart-rollup-node-openapi.json https://gitlab.com/tezos/tezos/-/raw/master/docs/api/ushuaia2-smart-rollup-node-openapi.json
+	curl -fsSL -o config/specs/rpc-openapi.json https://gitlab.com/tezos/tezos/-/raw/master/docs/api/rpc-openapi.json
+	curl -fsSL -o config/specs/dal-node-openapi.json https://gitlab.com/tezos/tezos/-/raw/master/docs/api/dal-node-openapi.json
+
 ########################################
 #                 QA                   #
 ########################################
@@ -70,6 +77,9 @@ cs-check: ##@QA run fixer (check)
 
 cs-fix: ##@QA run fixer
 	vendor/bin/php-cs-fixer fix
+
+stan: ##@QA run static analysis
+	vendor/bin/phpstan analyse
 
 test: ##@QA run tests
 	vendor/bin/phpunit --testdox

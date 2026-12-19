@@ -4,54 +4,52 @@ declare(strict_types=1);
 
 namespace Pezos\Keys;
 
-use Pezos\Prefix;
+use Pezos\Crypto;
 
-use function Pezos\b58cdecode;
-use function Pezos\b58cencode;
-use function Pezos\blake2b;
-
-class PubKey
+final readonly class PubKey
 {
-    private string $pubKey;
-    private Curve $curve;
+    /**
+     * @param string $publicKey hex-encoded public key
+     */
+    private function __construct(
+        private string $publicKey,
+        private KeyType $type,
+    ) {
+    }
 
-    private function __construct(string $pubKey, Curve $curve)
+    public static function fromHex(string $hex, KeyType $type): self
     {
-        $this->pubKey = $pubKey;
-        $this->curve  = $curve;
+        return new self($hex, $type);
+    }
+
+    /**
+     * @throws \InvalidArgumentException when the value carries no known key prefix
+     */
+    public static function fromBase58(string $publicKey): self
+    {
+        $type = KeyType::fromBase58($publicKey);
+
+        return new self(
+            Crypto::base58Decode($publicKey, $type->publicKeyPrefix()),
+            $type,
+        );
     }
 
     public function getPublicKey(): string
     {
-        return b58cencode($this->pubKey, $this->curve->publicKeyPrefix());
+        return Crypto::base58Encode($this->publicKey, $this->type->publicKeyPrefix());
     }
 
     public function getAddress(): string
     {
-        return b58cencode(
-            bin2hex(blake2b(hex2bin($this->pubKey), 20)),
-            $this->curve->addressPrefix(),
+        return Crypto::base58Encode(
+            bin2hex(Crypto::blake2b(Crypto::hexToBin($this->publicKey), 20)),
+            $this->type->addressPrefix(),
         );
     }
 
-    public static function fromHex(string $hex, Curve $curve): self
+    public function verifySignature(string $signature, string $message): bool
     {
-        return new self($hex, $curve);
-    }
-
-    public static function fromBase58(string $pubKey): self
-    {
-        if (0 === strpos($pubKey, Prefix::EDPK)) {
-            $curve = new Ed25519();
-        } elseif (0 === strpos($pubKey, Prefix::SPPK)) {
-            $curve = new Secp256K1();
-        }
-
-        return new self(b58cdecode($pubKey, $curve->publicKeyPrefix()), $curve);
-    }
-
-    public function verifySignature(string $signature, string $hash): bool
-    {
-        return $this->curve->verifySignature($signature, $hash, $this->pubKey);
+        return $this->type->curve()->verifySignature($signature, $message, $this->publicKey);
     }
 }

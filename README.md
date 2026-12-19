@@ -8,7 +8,7 @@
 [![License](https://poser.pugx.org/ziwot/pezos/license)](https://packagist.org/packages/ziwot/pezos)
 [![PHP Version Require](https://poser.pugx.org/ziwot/pezos/require/php)](https://packagist.org/packages/ziwot/pezos)
 
-PHP lib for Tezos
+PHP lib for Tezos: keys, signatures, addresses and generated RPC clients.
 
 `composer require ziwot/pezos`
 
@@ -55,6 +55,18 @@ $pubKey->verifySignature(
 // true
 ```
 
+### Validate addresses and public keys
+
+```php
+$validator = new Pezos\Validator();
+
+$validator->validateAddress('tz1cXuba7T3qkxLVMuuYMsPpWtHeuQ6eqTck')->isValid();
+// true
+
+$validator->validatePubKey('xx')->error;
+// Pezos\ValidationError::NoPrefixMatched
+```
+
 ### RPC
 
 RPC clients generated with [jane](https://jane.readthedocs.io/en/latest/documentation/OpenAPI.html) are available for Shell, Proto, Mempool, Smart Rollup Node and DAL Node.
@@ -79,6 +91,7 @@ The open api files are taken from [the official Tezos repo](https://gitlab.com/t
 
 1. Launch services with `make up`
 2. If possible do TDD, `make test`
+3. Before finishing: `make cs-check` and `make stan`
 
 ## Resources
 

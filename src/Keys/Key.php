@@ -4,37 +4,47 @@ declare(strict_types=1);
 
 namespace Pezos\Keys;
 
-use Pezos\Prefix;
+use Pezos\Crypto;
 
-use function Pezos\b58cdecode;
-
-class Key
+final readonly class Key
 {
-    private Curve $curve;
-    private string $privKey;
-
-    public function __construct(string $privKey, Curve $curve)
-    {
-        $this->privKey = $privKey;
-        $this->curve   = $curve;
+    /**
+     * @param string $privateKey hex-encoded private key
+     */
+    public function __construct(
+        private string $privateKey,
+        private KeyType $type,
+    ) {
     }
 
-    public function sign(string $hash): Signature
+    /**
+     * @throws \InvalidArgumentException when the value carries no known key prefix
+     */
+    public static function fromBase58(string $privateKey): self
     {
-        return $this->curve->sign($hash, $this->privKey);
-    }
-
-    public static function fromBase58(string $privKey): self
-    {
-        if (0 === strpos($privKey, Prefix::EDSK)) {
-            $curve = new Ed25519();
-        } elseif (0 === strpos($privKey, Prefix::SPSK)) {
-            $curve = new Secp256K1();
-        }
+        $type = KeyType::fromBase58($privateKey);
 
         return new self(
-            b58cdecode($privKey, $curve->privateKeyPrefix()),
-            $curve,
+            Crypto::base58Decode($privateKey, $type->privateKeyPrefix()),
+            $type,
         );
+    }
+
+    public function sign(string $message): Signature
+    {
+        return $this->type->curve()->sign($message, $this->privateKey);
+    }
+
+    public function getPublicKey(): PubKey
+    {
+        return PubKey::fromHex(
+            $this->type->curve()->getPublicKey($this->privateKey),
+            $this->type,
+        );
+    }
+
+    public function getAddress(): string
+    {
+        return $this->getPublicKey()->getAddress();
     }
 }

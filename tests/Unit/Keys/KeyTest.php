@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Keys;
+namespace Pezos\Tests\Unit\Keys;
 
 use Pezos\Keys\Key;
+use Pezos\Prefix;
 use Pezos\Tests\Unit\DataProvider\Ed25519;
 use Pezos\Tests\Unit\DataProvider\Models\Account;
 use Pezos\Tests\Unit\DataProvider\Models\Signature;
@@ -23,6 +24,15 @@ class KeyTest extends TestCase
                 '05010000000548656c6c6f',
                 // tezos-client sign bytes '0x05010000000548656c6c6f' for alice
                 'edsigtxHb4HCsgf3zLLcTx4Rj23Y3CSJf8jaRXwoVHZJgSsMhzFoxKtinx2TT5FgYKprLVQ9nq8o93MCpmxaTuRB7igT9b6nZyf',
+            ),
+        ];
+
+        yield 'alice signature, other message' => [
+            new Signature(
+                new Account(...Ed25519::ALICE),
+                '050100000003706f6f',
+                'edsigtxHb4HCsgf3zLLcTx4Rj23Y3CSJf8jaRXwoVHZJgSsMhzFoxKtinx2TT5FgYKprLVQ9nq8o93MCpmxaTuRB7igT9b6nZyf',
+                false,
             ),
         ];
     }
@@ -45,12 +55,13 @@ class KeyTest extends TestCase
     {
         $key = Key::fromBase58($signature->account->privateKey);
 
-        $test = $signature->valid ? 'assertSame' : 'assertNotSame';
+        $actual = $key->sign($signature->message)->toBase58();
 
-        $this->$test(
-            $signature->signature,
-            $key->sign($signature->message)->toBase58(),
-        );
+        if ($signature->valid) {
+            self::assertSame($signature->signature, $actual);
+        } else {
+            self::assertNotSame($signature->signature, $actual);
+        }
     }
 
     #[DataProvider('signaturesProviderSecp256K1')]
@@ -58,11 +69,25 @@ class KeyTest extends TestCase
     {
         $key = Key::fromBase58($signature->account->privateKey);
 
-        $test = $signature->valid ? 'assertSame' : 'assertNotSame';
-
-        $this->$test(
+        self::assertSame(
             $signature->signature,
             $key->sign($signature->message)->toBase58(),
         );
+    }
+
+    public function testAddressFromBase58Key(): void
+    {
+        $key = Key::fromBase58(Ed25519::ALICE[0]);
+
+        self::assertSame(Ed25519::ALICE[1], $key->getPublicKey()->getPublicKey());
+        self::assertSame(Ed25519::ALICE[2], $key->getAddress());
+    }
+
+    public function testUnsupportedPrefixIsRejected(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage(\sprintf('Unsupported key prefix in "%s".', Prefix::TZ1->value.'cXuba7T3qkxLVMuuYMsPpWtHeuQ6eqTck'));
+
+        Key::fromBase58('tz1cXuba7T3qkxLVMuuYMsPpWtHeuQ6eqTck');
     }
 }

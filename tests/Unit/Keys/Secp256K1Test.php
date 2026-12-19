@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pezos\Tests\Unit\Pezos\Keys;
+namespace Pezos\Tests\Unit\Keys;
 
+use Pezos\Crypto;
 use Pezos\Keys\Secp256K1;
+use Pezos\Prefix;
 use Pezos\Tests\Unit\DataProvider\Models\Account;
 use Pezos\Tests\Unit\DataProvider\Secp256K1 as DataProviderSecp256K1;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -28,11 +30,11 @@ class Secp256K1Test extends TestCase
     #[DataProvider('accounts')]
     public function testPublicKeyFromSecretKey(Account $account): void
     {
-        $this->markTestSkipped('Not implemented yet');
-        // TODO
-        // self::assertSame(
-        //   $account->publicKey,
-        //   $this->curve->getPublicKey($account->privateKey),
-        // );
+        $privateKey = Crypto::base58Decode($account->privateKey, Prefix::SPSK);
+
+        self::assertSame(
+            Crypto::base58Decode($account->publicKey, Prefix::SPPK),
+            $this->curve->getPublicKey($privateKey),
+        );
     }
 }

@@ -18,9 +18,14 @@ class ClientFactoryTest extends TestCase
 
     public function setUp(): void
     {
-        $this->shellClient = ClientFactory::createShell($_ENV['NODE_URL']);
+        $nodeUrl = $_ENV['NODE_URL'] ?? '';
+        if (!\is_string($nodeUrl) || '' === $nodeUrl) {
+            self::markTestSkipped('NODE_URL is not set.');
+        }
+
+        $this->shellClient = ClientFactory::createShell($nodeUrl);
         $this->protoClient = ClientFactory::createProto(
-            $_ENV['NODE_URL'],
+            $nodeUrl,
             '/chains/main/blocks/head',
         );
     }
@@ -49,10 +54,11 @@ class ClientFactoryTest extends TestCase
         );
     }
 
-    public function testGetChainsByChainIdBlocks()
+    public function testContractBalance(): void
     {
         $response = $this->protoClient->getContextContractsByContractIdBalance('tz1VSUr8wwNhLAzempoch5d6hLRiTh8Cjcjb');
 
-        self::assertIsInt((int) $response);
+        self::assertIsNumeric($response);
+        self::assertGreaterThanOrEqual(0, (int) $response);
     }
 }

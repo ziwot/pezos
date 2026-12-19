@@ -1,6 +1,7 @@
 phpunit.xml
 vendor
 .phpunit.cache
+.phpstan.cache
 .php-cs-fixer.cache
 composer.lock
 php_errors.log

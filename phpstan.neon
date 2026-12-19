@@ -1,0 +1,9 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+    tmpDir: .phpstan.cache
+    # The crypto vendor libraries (simplito/elliptic-php, simplito/bn-php) are
+    # untyped: do not report the implicit "mixed" values they return.
+    checkImplicitMixed: false

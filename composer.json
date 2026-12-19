@@ -1,6 +1,6 @@
 {
     "name": "ziwot/pezos",
-    "description": "Tezos library",
+    "description": "Tezos library: keys, signatures, addresses and generated RPC clients",
     "type": "library",
     "license": "MIT",
     "keywords": ["tezos"],
@@ -12,8 +12,7 @@
             "Pezos\\Generated\\Proto\\": "generated/proto",
             "Pezos\\Generated\\Shell\\": "generated/shell",
             "Pezos\\Generated\\Rollup\\": "generated/smart-rollup-node"
-        },
-        "files": ["src/_bootstrap.php"]
+        }
     },
     "autoload-dev": {
         "psr-4": {
@@ -31,7 +30,8 @@
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.0",
         "phpunit/phpunit": "^12",
-        "jane-php/open-api-3": "^8.2"
+        "jane-php/open-api-3": "^8.2",
+        "phpstan/phpstan": "^2.4"
     },
     "archive": {
         "exclude": [
@@ -41,7 +41,8 @@
             "!/src/*",
             "!/generated/*",
             "!/composer.json",
-            "!/README.md"
+            "!/README.md",
+            "!/LICENSE"
         ]
     },
     "config": {
@@ -50,5 +51,11 @@
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "scripts": {
+        "test": "phpunit",
+        "cs-check": "php-cs-fixer fix --dry-run",
+        "cs-fix": "php-cs-fixer fix",
+        "stan": "phpstan analyse"
+    }
 }

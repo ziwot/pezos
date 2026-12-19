@@ -4,55 +4,55 @@ declare(strict_types=1);
 
 namespace Pezos;
 
-class Validator
+final class Validator
 {
-    public const NO_PREFIX_MATCHED = 'No Prefix Matched';
-    public const INVALID_CHECKSUM  = 'Invalid Checksum';
-    public const INVALID_LENGTH    = 'Invalid Length';
-
-    private ?string $error = null;
-
-    public function getError(): ?string
+    public function validateAddress(string $value): ValidationResult
     {
-        return $this->error;
+        return $this->validate($value, [Prefix::TZ1, Prefix::TZ2, Prefix::TZ3]);
     }
 
-    public function validateAddress(string $value): bool
+    public function validatePubKey(string $value): ValidationResult
     {
-        return $this->validatePrefixedValue($value, [Prefix::TZ1]);
+        return $this->validate($value, [Prefix::EDPK, Prefix::SPPK, Prefix::P2PK]);
     }
 
-    public function validatePubKey(string $value): bool
+    /**
+     * @param list<Prefix> $prefixes
+     */
+    private function validate(string $value, array $prefixes): ValidationResult
     {
-        return $this->validatePrefixedValue($value, [Prefix::EDPK]);
-    }
+        $prefix = $this->matchPrefix($value, $prefixes);
 
-    private function validatePrefixedValue(string $value, array $prefixes): bool
-    {
-        $pattern = \sprintf('/^(%s)/', implode('|', $prefixes));
-
-        if (0 === preg_match($pattern, $value, $matches)) {
-            $this->error = static::NO_PREFIX_MATCHED;
-
-            return false;
+        if (null === $prefix) {
+            return ValidationResult::invalid(ValidationError::NoPrefixMatched);
         }
-
-        $prefixKey = $matches[0];
 
         try {
-            $decoded = b58cdecode($value, Prefix::BYTES[$prefixKey]);
-        } catch (\Throwable $t) {
-            $this->error = static::INVALID_CHECKSUM;
-
-            return false;
+            $decoded = Crypto::base58Decode($value, $prefix);
+        } catch (\Exception) {
+            return ValidationResult::invalid(ValidationError::InvalidChecksum);
         }
 
-        if (Prefix::LENGTH[$prefixKey] !== \strlen(hex2bin($decoded))) {
-            $this->error = static::INVALID_LENGTH;
+        $length = \strlen(Crypto::hexToBin($decoded));
 
-            return false;
+        if (!\in_array($length, $prefix->payloadLengths(), true)) {
+            return ValidationResult::invalid(ValidationError::InvalidLength);
         }
 
-        return true;
+        return ValidationResult::valid();
+    }
+
+    /**
+     * @param list<Prefix> $prefixes
+     */
+    private function matchPrefix(string $value, array $prefixes): ?Prefix
+    {
+        foreach ($prefixes as $prefix) {
+            if (str_starts_with($value, $prefix->value)) {
+                return $prefix;
+            }
+        }
+
+        return null;
     }
 }

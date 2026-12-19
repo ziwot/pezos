@@ -5,69 +5,64 @@ declare(strict_types=1);
 namespace Pezos\Keys;
 
 use Elliptic\EC;
+use Pezos\Crypto;
 use Pezos\Prefix;
 
-use function Pezos\b58cdecode;
-
-class Secp256K1 implements Curve
+final class Secp256K1 implements Curve
 {
-    public function addressPrefix(): array
-    {
-        return Prefix::BYTES[Prefix::TZ2];
-    }
-
-    public function publicKeyPrefix(): array
-    {
-        return Prefix::BYTES[Prefix::SPPK];
-    }
-
-    public function privateKeyPrefix(): array
-    {
-        return Prefix::BYTES[Prefix::SPSK];
-    }
-
-    public function signaturePrefix(): array
-    {
-        return Prefix::BYTES[Prefix::SPSIG];
-    }
-
     public function getPublicKey(string $privateKey): string
     {
-        return 'Not implemented';
+        $publicKey = (new EC('secp256k1'))
+            ->keyFromPrivate($privateKey, 'hex')
+            ->getPublic(true, 'hex');
+
+        if (!\is_string($publicKey)) {
+            throw new \LogicException('The Secp256k1 public key could not be encoded.');
+        }
+
+        return $publicKey;
     }
 
-    public function sign(string $message, string $privKey): Signature
+    public function sign(string $message, string $privateKey): Signature
     {
-        $hash      = sodium_crypto_generichash(hex2bin($message));
+        $hash      = Crypto::blake2b(Crypto::hexToBin($message));
         $ec        = new EC('secp256k1');
-        $key       = $ec->keyFromPrivate($privKey, 'hex');
-        $signature = $key->sign(bin2hex($hash));
+        $signature = $ec->keyFromPrivate($privateKey, 'hex')->sign(bin2hex($hash));
 
-        \assert($signature instanceof EC\Signature);
+        // Tezos only accepts the canonical (low-S) form.
+        $s = $signature->s;
+        if ($s->cmp($ec->nh) > 0) {
+            $s = $ec->n->sub($s);
+        }
 
+        // r and s must be exactly 32 bytes each: toArray() drops leading zeroes.
         $hex = bin2hex(
-            pack('C*', ...$signature->r->toArray()).
-                pack('C*', ...$signature->s->toArray()),
+            pack('C*', ...$signature->r->toArray('be', 32)).
+                pack('C*', ...$s->toArray('be', 32)),
         );
 
-        return new Signature($hex, $this->signaturePrefix());
+        return new Signature($hex, Prefix::SPSIG);
     }
 
     public function verifySignature(
         string $signature,
         string $message,
-        string $pubKey,
+        string $publicKey,
     ): bool {
-        $hash      = bin2hex(sodium_crypto_generichash(hex2bin($message)));
-        $signature = b58cdecode($signature, $this->signaturePrefix());
+        $hash      = bin2hex(Crypto::blake2b(Crypto::hexToBin($message)));
+        $signature = Crypto::base58Decode($signature, Prefix::SPSIG);
         $sign      = [
             'r' => substr($signature, 0, 64),
             's' => substr($signature, 64, 64),
         ];
 
-        $ec  = new EC('secp256k1');
-        $key = $ec->keyFromPublic($pubKey, 'hex');
+        try {
+            $ec  = new EC('secp256k1');
+            $key = $ec->keyFromPublic($publicKey, 'hex');
 
-        return $ec->verify($hash, $sign, $key);
+            return $ec->verify($hash, $sign, $key);
+        } catch (\Throwable) {
+            return false;
+        }
     }
 }

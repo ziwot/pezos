@@ -4,80 +4,71 @@ declare(strict_types=1);
 
 namespace Pezos\Keys;
 
+use Pezos\Crypto;
 use Pezos\Prefix;
 
-use function Pezos\b58cdecode;
-use function Pezos\b58cencode;
-use function Pezos\blake2b;
-
-class Ed25519 implements Curve
+final class Ed25519 implements Curve
 {
-    public function addressPrefix(): array
-    {
-        return Prefix::BYTES[Prefix::TZ1];
-    }
-
-    public function publicKeyPrefix(): array
-    {
-        return Prefix::BYTES[Prefix::EDPK];
-    }
-
-    public function privateKeyPrefix(): array
-    {
-        return Prefix::BYTES[Prefix::EDSK];
-    }
-
-    public function signaturePrefix(): array
-    {
-        return Prefix::BYTES[Prefix::EDSIG];
-    }
-
     public function getPublicKey(string $privateKey): string
     {
-        return b58cencode(
-            bin2hex(
-                pack(
-                    'C*',
-                    ...\array_slice(
-                        unpack(
-                            'C*',
-                            hex2bin(
-                                b58cdecode(
-                                    $privateKey,
-                                    $this->privateKeyPrefix(),
-                                ),
-                            ),
-                        ),
-                        SODIUM_CRYPTO_BOX_PUBLICKEYBYTES,
-                    ),
-                ),
-            ),
-            $this->publicKeyPrefix(),
+        return bin2hex(
+            sodium_crypto_sign_publickey_from_secretkey($this->secretKey($privateKey)),
         );
     }
 
-    public function sign(string $message, string $privKey): Signature
+    public function sign(string $message, string $privateKey): Signature
     {
-        $hex = sodium_crypto_sign_detached(
-            sodium_crypto_generichash(hex2bin($message)),
-            hex2bin($privKey),
+        return new Signature(
+            bin2hex(sodium_crypto_sign_detached(
+                Crypto::blake2b(Crypto::hexToBin($message)),
+                $this->secretKey($privateKey),
+            )),
+            Prefix::EDSIG,
         );
-
-        return new Signature(bin2hex($hex), $this->signaturePrefix());
     }
 
     public function verifySignature(
         string $signature,
         string $message,
-        string $pubKey,
+        string $publicKey,
     ): bool {
-        $signature = b58cdecode($signature, $this->signaturePrefix());
-        $message   = blake2b(hex2bin($message));
+        try {
+            $signature = Crypto::hexToBin(Crypto::base58Decode($signature, Prefix::EDSIG));
+            $hash      = Crypto::blake2b(Crypto::hexToBin($message));
+            $publicKey = Crypto::hexToBin($publicKey);
 
-        return sodium_crypto_sign_verify_detached(
-            hex2bin($signature),
-            $message,
-            hex2bin($pubKey),
-        );
+            if ('' === $signature || '' === $publicKey) {
+                return false;
+            }
+
+            return sodium_crypto_sign_verify_detached(
+                $signature,
+                $hash,
+                $publicKey,
+            );
+        } catch (\Exception) {
+            return false;
+        }
+    }
+
+    /**
+     * Accepts both the 32-byte seed and the 64-byte secret key forms.
+     *
+     * @return non-empty-string
+     */
+    private function secretKey(string $privateKey): string
+    {
+        $secretKey = Crypto::hexToBin($privateKey);
+
+        if (SODIUM_CRYPTO_SIGN_SEEDBYTES === \strlen($secretKey)) {
+            $keyPair   = sodium_crypto_sign_seed_keypair($secretKey);
+            $secretKey = $keyPair[1];
+        }
+
+        if (SODIUM_CRYPTO_SIGN_SECRETKEYBYTES !== \strlen($secretKey)) {
+            throw new \InvalidArgumentException('The private key must be a 32-byte seed or a 64-byte Ed25519 secret key.');
+        }
+
+        return $secretKey;
     }
 }

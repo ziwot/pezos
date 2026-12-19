@@ -4,21 +4,23 @@ declare(strict_types=1);
 
 namespace Pezos\Keys;
 
-use function Pezos\b58cencode;
+use Pezos\Crypto;
+use Pezos\Prefix;
 
-class Signature
+final readonly class Signature
 {
-    private string $hex;
-    private array $prefix;
-
-    public function __construct(string $hex, array $prefix)
-    {
-        $this->hex    = $hex;
-        $this->prefix = $prefix;
+    /**
+     * @param string $hex    hex-encoded signature bytes
+     * @param Prefix $prefix Tezos signature prefix
+     */
+    public function __construct(
+        public string $hex,
+        public Prefix $prefix,
+    ) {
     }
 
     public function toBase58(): string
     {
-        return b58cencode($this->hex, $this->prefix);
+        return Crypto::base58Encode($this->hex, $this->prefix);
     }
 }

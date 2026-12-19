@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pezos\Tests\Unit\Pezos\Keys;
+namespace Pezos\Tests\Unit\Keys;
 
 use Pezos\Keys\Ed25519;
 use Pezos\Tests\Unit\DataProvider\Ed25519 as DataProviderEd25519;
@@ -28,9 +28,11 @@ class Ed25519Test extends TestCase
     #[DataProvider('accountsProvider')]
     public function testPublicKeyFromSecretKey(Account $account): void
     {
-        $this->assertSame(
-            $account->publicKey,
-            $this->curve->getPublicKey($account->privateKey),
+        $privateKey = \Pezos\Crypto::base58Decode($account->privateKey, \Pezos\Prefix::EDSK);
+
+        self::assertSame(
+            \Pezos\Crypto::base58Decode($account->publicKey, \Pezos\Prefix::EDPK),
+            $this->curve->getPublicKey($privateKey),
         );
     }
 }

@@ -37,6 +37,15 @@ class PubKeyTest extends TestCase
                 'edsigtxHb4HCsgf3zLLcTx4Rj23Y3CSJf8jaRXwoVHZJgSsMhzFoxKtinx2TT5FgYKprLVQ9nq8o93MCpmxaTuRB7igT9b6nZyf',
             ),
         ];
+
+        yield 'alice signature, other message' => [
+            new Signature(
+                new Account(...Ed25519::ALICE),
+                '050100000003706f6f',
+                'edsigtxHb4HCsgf3zLLcTx4Rj23Y3CSJf8jaRXwoVHZJgSsMhzFoxKtinx2TT5FgYKprLVQ9nq8o93MCpmxaTuRB7igT9b6nZyf',
+                false,
+            ),
+        ];
     }
 
     public static function signaturesProviderSecp256K1(): \Generator
@@ -57,8 +66,8 @@ class PubKeyTest extends TestCase
     {
         $pubKey = PubKey::fromBase58($account->publicKey);
 
-        $this->assertSame($account->publicKey, $pubKey->getPublicKey());
-        $this->assertSame($account->publicKeyHash, $pubKey->getAddress());
+        self::assertSame($account->publicKey, $pubKey->getPublicKey());
+        self::assertSame($account->publicKeyHash, $pubKey->getAddress());
     }
 
     #[DataProvider('accountsProviderSecp256K1')]
@@ -66,8 +75,8 @@ class PubKeyTest extends TestCase
     {
         $pubKey = PubKey::fromBase58($account->publicKey);
 
-        $this->assertSame($account->publicKey, $pubKey->getPublicKey());
-        $this->assertSame($account->publicKeyHash, $pubKey->getAddress());
+        self::assertSame($account->publicKey, $pubKey->getPublicKey());
+        self::assertSame($account->publicKeyHash, $pubKey->getAddress());
     }
 
     #[DataProvider('signaturesProviderEd25519')]
@@ -75,9 +84,7 @@ class PubKeyTest extends TestCase
     {
         $key = PubKey::fromBase58($signature->account->publicKey);
 
-        $test = $signature->valid ? 'assertSame' : 'assertNotSame';
-
-        $this->$test(
+        self::assertSame(
             $signature->valid,
             $key->verifySignature($signature->signature, $signature->message),
         );
@@ -88,11 +95,16 @@ class PubKeyTest extends TestCase
     {
         $key = PubKey::fromBase58($signature->account->publicKey);
 
-        $test = $signature->valid ? 'assertSame' : 'assertNotSame';
-
-        $this->$test(
+        self::assertSame(
             $signature->valid,
             $key->verifySignature($signature->signature, $signature->message),
         );
+    }
+
+    public function testUnsupportedPrefixIsRejected(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        PubKey::fromBase58(Ed25519::ALICE[2]);
     }
 }
