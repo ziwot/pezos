@@ -41,29 +41,44 @@ class ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse2
     {
         $object = new \Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('game', $data)) {
-            $object->setGame($this->denormalizer->denormalize($data['game'], \Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGame::class, 'json', $context));
+            $object->game = $this->denormalizer->denormalize($data['game'], \Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGame::class, 'json', $context);
             unset($data['game']);
         }
         if (\array_key_exists('alice', $data)) {
-            $object->setAlice($data['alice']);
+            $value = $data['alice'];
+            if (is_string($data['alice'])) {
+                $value = $data['alice'];
+            } elseif (is_array($data['alice']) and \array_key_exists('invalid_utf8_string', $data['alice'])) {
+                $value = $this->denormalizer->denormalize($data['alice'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->alice = $value;
             unset($data['alice']);
         }
         if (\array_key_exists('bob', $data)) {
-            $object->setBob($data['bob']);
+            $value_1 = $data['bob'];
+            if (is_string($data['bob'])) {
+                $value_1 = $data['bob'];
+            } elseif (is_array($data['bob']) and \array_key_exists('invalid_utf8_string', $data['bob'])) {
+                $value_1 = $this->denormalizer->denormalize($data['bob'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->bob = $value_1;
             unset($data['bob']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -73,12 +88,30 @@ class ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse2
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['game'] = $this->normalizer->normalize($data->getGame(), 'json', $context);
-        $dataArray['alice'] = $data->getAlice();
-        $dataArray['bob'] = $data->getBob();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('game', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200Item::class, 'game');
+        }
+        $normalized = $data->game === null ? null : $this->normalizer->normalize($data->game, 'json', $context);
+        $dataArray['game'] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        $value = $data->alice;
+        if (is_string($data->alice)) {
+            $value = $data->alice;
+        } elseif (is_object($data->alice)) {
+            $normalized_1 = $this->normalizer->normalize($data->alice, 'json', $context);
+            $value = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['alice'] = $value;
+        $value_1 = $data->bob;
+        if (is_string($data->bob)) {
+            $value_1 = $data->bob;
+        } elseif (is_object($data->bob)) {
+            $normalized_2 = $this->normalizer->normalize($data->bob, 'json', $context);
+            $value_1 = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        $dataArray['bob'] = $value_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

@@ -41,80 +41,177 @@ class NetworkPointsPointGetResponse200Normalizer implements DenormalizerInterfac
     {
         $object = new \Pezos\Generated\Shell\Model\NetworkPointsPointGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\NetworkPointsPointGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('trusted', $data) && \is_int($data['trusted'])) {
             $data['trusted'] = (bool) $data['trusted'];
         }
         if (\array_key_exists('trusted', $data)) {
-            $object->setTrusted($data['trusted']);
+            $object->trusted = $data['trusted'];
             unset($data['trusted']);
         }
         if (\array_key_exists('greylisted_until', $data)) {
-            $object->setGreylistedUntil($data['greylisted_until']);
+            $value = $data['greylisted_until'];
+            if (is_string($data['greylisted_until'])) {
+                $value = $data['greylisted_until'];
+            } elseif (is_array($data['greylisted_until']) and \array_key_exists('invalid_utf8_string', $data['greylisted_until'])) {
+                $value = $this->denormalizer->denormalize($data['greylisted_until'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            } elseif (is_string($data['greylisted_until'])) {
+                $value = $data['greylisted_until'];
+            }
+            $object->greylistedUntil = $value;
             unset($data['greylisted_until']);
         }
         if (\array_key_exists('state', $data)) {
-            $object->setState($data['state']);
+            $value_1 = $data['state'];
+            if ((is_array($data['state']) and (\array_key_exists('event_kind', $data['state']) and $data['state']['event_kind'] == 'requested')) && ($data['state']['event_kind'] ?? null) === 'requested') {
+                $value_1 = $this->denormalizer->denormalize($data['state'], \Pezos\Generated\Shell\Model\P2pPointStateOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['state']) and (\array_key_exists('event_kind', $data['state']) and $data['state']['event_kind'] == 'accepted') and \array_key_exists('p2p_peer_id', $data['state'])) && ($data['state']['event_kind'] ?? null) === 'accepted') {
+                $value_1 = $this->denormalizer->denormalize($data['state'], \Pezos\Generated\Shell\Model\P2pPointStateOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['state']) and (\array_key_exists('event_kind', $data['state']) and $data['state']['event_kind'] == 'running') and \array_key_exists('p2p_peer_id', $data['state'])) && ($data['state']['event_kind'] ?? null) === 'running') {
+                $value_1 = $this->denormalizer->denormalize($data['state'], \Pezos\Generated\Shell\Model\P2pPointStateOneOf2::class, 'json', $context);
+            } elseif ((is_array($data['state']) and (\array_key_exists('event_kind', $data['state']) and $data['state']['event_kind'] == 'disconnected')) && ($data['state']['event_kind'] ?? null) === 'disconnected') {
+                $value_1 = $this->denormalizer->denormalize($data['state'], \Pezos\Generated\Shell\Model\P2pPointStateOneOf3::class, 'json', $context);
+            }
+            $object->state = $value_1;
             unset($data['state']);
         }
         if (\array_key_exists('p2p_peer_id', $data)) {
-            $object->setP2pPeerId($data['p2p_peer_id']);
+            $value_2 = $data['p2p_peer_id'];
+            if (is_string($data['p2p_peer_id'])) {
+                $value_2 = $data['p2p_peer_id'];
+            } elseif (is_array($data['p2p_peer_id']) and \array_key_exists('invalid_utf8_string', $data['p2p_peer_id'])) {
+                $value_2 = $this->denormalizer->denormalize($data['p2p_peer_id'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->p2pPeerId = $value_2;
             unset($data['p2p_peer_id']);
         }
         if (\array_key_exists('last_failed_connection', $data)) {
-            $object->setLastFailedConnection($data['last_failed_connection']);
+            $value_3 = $data['last_failed_connection'];
+            if (is_string($data['last_failed_connection'])) {
+                $value_3 = $data['last_failed_connection'];
+            } elseif (is_array($data['last_failed_connection']) and \array_key_exists('invalid_utf8_string', $data['last_failed_connection'])) {
+                $value_3 = $this->denormalizer->denormalize($data['last_failed_connection'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            } elseif (is_string($data['last_failed_connection'])) {
+                $value_3 = $data['last_failed_connection'];
+            }
+            $object->lastFailedConnection = $value_3;
             unset($data['last_failed_connection']);
         }
         if (\array_key_exists('last_rejected_connection', $data)) {
             $values = [];
-            foreach ($data['last_rejected_connection'] as $value) {
-                $values[] = $value;
+            foreach ($data['last_rejected_connection'] as $value_4) {
+                $value_5 = $value_4;
+                if (is_string($value_4)) {
+                    $value_5 = $value_4;
+                } elseif (is_array($value_4) and \array_key_exists('invalid_utf8_string', $value_4)) {
+                    $value_5 = $this->denormalizer->denormalize($value_4, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                } elseif (is_string($value_4)) {
+                    $value_5 = $value_4;
+                } elseif (is_array($value_4) and \array_key_exists('invalid_utf8_string', $value_4)) {
+                    $value_5 = $this->denormalizer->denormalize($value_4, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                } elseif (is_string($value_4)) {
+                    $value_5 = $value_4;
+                }
+                $values[] = $value_5;
             }
-            $object->setLastRejectedConnection($values);
+            $object->lastRejectedConnection = $values;
             unset($data['last_rejected_connection']);
         }
         if (\array_key_exists('last_established_connection', $data)) {
             $values_1 = [];
-            foreach ($data['last_established_connection'] as $value_1) {
-                $values_1[] = $value_1;
+            foreach ($data['last_established_connection'] as $value_6) {
+                $value_7 = $value_6;
+                if (is_string($value_6)) {
+                    $value_7 = $value_6;
+                } elseif (is_array($value_6) and \array_key_exists('invalid_utf8_string', $value_6)) {
+                    $value_7 = $this->denormalizer->denormalize($value_6, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                } elseif (is_string($value_6)) {
+                    $value_7 = $value_6;
+                } elseif (is_array($value_6) and \array_key_exists('invalid_utf8_string', $value_6)) {
+                    $value_7 = $this->denormalizer->denormalize($value_6, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                } elseif (is_string($value_6)) {
+                    $value_7 = $value_6;
+                }
+                $values_1[] = $value_7;
             }
-            $object->setLastEstablishedConnection($values_1);
+            $object->lastEstablishedConnection = $values_1;
             unset($data['last_established_connection']);
         }
         if (\array_key_exists('last_disconnection', $data)) {
             $values_2 = [];
-            foreach ($data['last_disconnection'] as $value_2) {
-                $values_2[] = $value_2;
+            foreach ($data['last_disconnection'] as $value_8) {
+                $value_9 = $value_8;
+                if (is_string($value_8)) {
+                    $value_9 = $value_8;
+                } elseif (is_array($value_8) and \array_key_exists('invalid_utf8_string', $value_8)) {
+                    $value_9 = $this->denormalizer->denormalize($value_8, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                } elseif (is_string($value_8)) {
+                    $value_9 = $value_8;
+                } elseif (is_array($value_8) and \array_key_exists('invalid_utf8_string', $value_8)) {
+                    $value_9 = $this->denormalizer->denormalize($value_8, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                } elseif (is_string($value_8)) {
+                    $value_9 = $value_8;
+                }
+                $values_2[] = $value_9;
             }
-            $object->setLastDisconnection($values_2);
+            $object->lastDisconnection = $values_2;
             unset($data['last_disconnection']);
         }
         if (\array_key_exists('last_seen', $data)) {
             $values_3 = [];
-            foreach ($data['last_seen'] as $value_3) {
-                $values_3[] = $value_3;
+            foreach ($data['last_seen'] as $value_10) {
+                $value_11 = $value_10;
+                if (is_string($value_10)) {
+                    $value_11 = $value_10;
+                } elseif (is_array($value_10) and \array_key_exists('invalid_utf8_string', $value_10)) {
+                    $value_11 = $this->denormalizer->denormalize($value_10, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                } elseif (is_string($value_10)) {
+                    $value_11 = $value_10;
+                } elseif (is_array($value_10) and \array_key_exists('invalid_utf8_string', $value_10)) {
+                    $value_11 = $this->denormalizer->denormalize($value_10, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                } elseif (is_string($value_10)) {
+                    $value_11 = $value_10;
+                }
+                $values_3[] = $value_11;
             }
-            $object->setLastSeen($values_3);
+            $object->lastSeen = $values_3;
             unset($data['last_seen']);
         }
         if (\array_key_exists('last_miss', $data)) {
-            $object->setLastMiss($data['last_miss']);
+            $value_12 = $data['last_miss'];
+            if (is_string($data['last_miss'])) {
+                $value_12 = $data['last_miss'];
+            } elseif (is_array($data['last_miss']) and \array_key_exists('invalid_utf8_string', $data['last_miss'])) {
+                $value_12 = $this->denormalizer->denormalize($data['last_miss'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            } elseif (is_string($data['last_miss'])) {
+                $value_12 = $data['last_miss'];
+            }
+            $object->lastMiss = $value_12;
             unset($data['last_miss']);
         }
         if (\array_key_exists('expected_peer_id', $data)) {
-            $object->setExpectedPeerId($data['expected_peer_id']);
+            $value_13 = $data['expected_peer_id'];
+            if (is_string($data['expected_peer_id'])) {
+                $value_13 = $data['expected_peer_id'];
+            } elseif (is_array($data['expected_peer_id']) and \array_key_exists('invalid_utf8_string', $data['expected_peer_id'])) {
+                $value_13 = $this->denormalizer->denormalize($data['expected_peer_id'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->expectedPeerId = $value_13;
             unset($data['expected_peer_id']);
         }
-        foreach ($data as $key => $value_4) {
+        foreach ($data as $key => $value_14) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_4;
+                $object[$key] = $value_14;
             }
         }
 
@@ -124,54 +221,168 @@ class NetworkPointsPointGetResponse200Normalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['trusted'] = $data->getTrusted();
-        if ($data->isInitialized('greylistedUntil') && null !== $data->getGreylistedUntil()) {
-            $dataArray['greylisted_until'] = $data->getGreylistedUntil();
+        if (!array_key_exists('trusted', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPointsPointGetResponse200::class, 'trusted');
         }
-        $dataArray['state'] = $data->getState();
-        if ($data->isInitialized('p2pPeerId') && null !== $data->getP2pPeerId()) {
-            $dataArray['p2p_peer_id'] = $data->getP2pPeerId();
+        $dataArray['trusted'] = $data->trusted;
+        if (array_key_exists('greylistedUntil', get_object_vars($data)) && null !== ($data->greylistedUntil ?? null)) {
+            $value = $data->greylistedUntil;
+            if (is_string($data->greylistedUntil)) {
+                $value = $data->greylistedUntil;
+            } elseif (is_object($data->greylistedUntil)) {
+                $normalized = $this->normalizer->normalize($data->greylistedUntil, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+            } elseif (is_string($data->greylistedUntil)) {
+                $value = $data->greylistedUntil;
+            }
+            $dataArray['greylisted_until'] = $value;
         }
-        if ($data->isInitialized('lastFailedConnection') && null !== $data->getLastFailedConnection()) {
-            $dataArray['last_failed_connection'] = $data->getLastFailedConnection();
+        $value_1 = $data->state;
+        if (is_object($data->state)) {
+            $normalized_1 = $this->normalizer->normalize($data->state, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        } elseif (is_object($data->state)) {
+            $normalized_2 = $this->normalizer->normalize($data->state, 'json', $context);
+            $value_1 = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+        } elseif (is_object($data->state)) {
+            $normalized_3 = $this->normalizer->normalize($data->state, 'json', $context);
+            $value_1 = \is_iterable($normalized_3) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_3) : $normalized_3;
+        } elseif (is_object($data->state)) {
+            $normalized_4 = $this->normalizer->normalize($data->state, 'json', $context);
+            $value_1 = \is_iterable($normalized_4) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('lastRejectedConnection') && null !== $data->getLastRejectedConnection()) {
+        $dataArray['state'] = $value_1;
+        if (array_key_exists('p2pPeerId', get_object_vars($data)) && null !== ($data->p2pPeerId ?? null)) {
+            $value_2 = $data->p2pPeerId;
+            if (is_string($data->p2pPeerId)) {
+                $value_2 = $data->p2pPeerId;
+            } elseif (is_object($data->p2pPeerId)) {
+                $normalized_5 = $this->normalizer->normalize($data->p2pPeerId, 'json', $context);
+                $value_2 = \is_iterable($normalized_5) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_5) : $normalized_5;
+            }
+            $dataArray['p2p_peer_id'] = $value_2;
+        }
+        if (array_key_exists('lastFailedConnection', get_object_vars($data)) && null !== ($data->lastFailedConnection ?? null)) {
+            $value_3 = $data->lastFailedConnection;
+            if (is_string($data->lastFailedConnection)) {
+                $value_3 = $data->lastFailedConnection;
+            } elseif (is_object($data->lastFailedConnection)) {
+                $normalized_6 = $this->normalizer->normalize($data->lastFailedConnection, 'json', $context);
+                $value_3 = \is_iterable($normalized_6) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_6) : $normalized_6;
+            } elseif (is_string($data->lastFailedConnection)) {
+                $value_3 = $data->lastFailedConnection;
+            }
+            $dataArray['last_failed_connection'] = $value_3;
+        }
+        if (array_key_exists('lastRejectedConnection', get_object_vars($data)) && null !== ($data->lastRejectedConnection ?? null)) {
             $values = [];
-            foreach ($data->getLastRejectedConnection() as $value) {
-                $values[] = $value;
+            foreach ($data->lastRejectedConnection as $value_4) {
+                $value_5 = $value_4;
+                if (is_string($value_4)) {
+                    $value_5 = $value_4;
+                } elseif (is_object($value_4)) {
+                    $normalized_7 = $this->normalizer->normalize($value_4, 'json', $context);
+                    $value_5 = \is_iterable($normalized_7) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_7) : $normalized_7;
+                } elseif (is_string($value_4)) {
+                    $value_5 = $value_4;
+                } elseif (is_object($value_4)) {
+                    $normalized_8 = $this->normalizer->normalize($value_4, 'json', $context);
+                    $value_5 = \is_iterable($normalized_8) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_8) : $normalized_8;
+                } elseif (is_string($value_4)) {
+                    $value_5 = $value_4;
+                }
+                $values[] = $value_5;
             }
             $dataArray['last_rejected_connection'] = $values;
         }
-        if ($data->isInitialized('lastEstablishedConnection') && null !== $data->getLastEstablishedConnection()) {
+        if (array_key_exists('lastEstablishedConnection', get_object_vars($data)) && null !== ($data->lastEstablishedConnection ?? null)) {
             $values_1 = [];
-            foreach ($data->getLastEstablishedConnection() as $value_1) {
-                $values_1[] = $value_1;
+            foreach ($data->lastEstablishedConnection as $value_6) {
+                $value_7 = $value_6;
+                if (is_string($value_6)) {
+                    $value_7 = $value_6;
+                } elseif (is_object($value_6)) {
+                    $normalized_9 = $this->normalizer->normalize($value_6, 'json', $context);
+                    $value_7 = \is_iterable($normalized_9) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_9) : $normalized_9;
+                } elseif (is_string($value_6)) {
+                    $value_7 = $value_6;
+                } elseif (is_object($value_6)) {
+                    $normalized_10 = $this->normalizer->normalize($value_6, 'json', $context);
+                    $value_7 = \is_iterable($normalized_10) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_10) : $normalized_10;
+                } elseif (is_string($value_6)) {
+                    $value_7 = $value_6;
+                }
+                $values_1[] = $value_7;
             }
             $dataArray['last_established_connection'] = $values_1;
         }
-        if ($data->isInitialized('lastDisconnection') && null !== $data->getLastDisconnection()) {
+        if (array_key_exists('lastDisconnection', get_object_vars($data)) && null !== ($data->lastDisconnection ?? null)) {
             $values_2 = [];
-            foreach ($data->getLastDisconnection() as $value_2) {
-                $values_2[] = $value_2;
+            foreach ($data->lastDisconnection as $value_8) {
+                $value_9 = $value_8;
+                if (is_string($value_8)) {
+                    $value_9 = $value_8;
+                } elseif (is_object($value_8)) {
+                    $normalized_11 = $this->normalizer->normalize($value_8, 'json', $context);
+                    $value_9 = \is_iterable($normalized_11) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_11) : $normalized_11;
+                } elseif (is_string($value_8)) {
+                    $value_9 = $value_8;
+                } elseif (is_object($value_8)) {
+                    $normalized_12 = $this->normalizer->normalize($value_8, 'json', $context);
+                    $value_9 = \is_iterable($normalized_12) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_12) : $normalized_12;
+                } elseif (is_string($value_8)) {
+                    $value_9 = $value_8;
+                }
+                $values_2[] = $value_9;
             }
             $dataArray['last_disconnection'] = $values_2;
         }
-        if ($data->isInitialized('lastSeen') && null !== $data->getLastSeen()) {
+        if (array_key_exists('lastSeen', get_object_vars($data)) && null !== ($data->lastSeen ?? null)) {
             $values_3 = [];
-            foreach ($data->getLastSeen() as $value_3) {
-                $values_3[] = $value_3;
+            foreach ($data->lastSeen as $value_10) {
+                $value_11 = $value_10;
+                if (is_string($value_10)) {
+                    $value_11 = $value_10;
+                } elseif (is_object($value_10)) {
+                    $normalized_13 = $this->normalizer->normalize($value_10, 'json', $context);
+                    $value_11 = \is_iterable($normalized_13) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_13) : $normalized_13;
+                } elseif (is_string($value_10)) {
+                    $value_11 = $value_10;
+                } elseif (is_object($value_10)) {
+                    $normalized_14 = $this->normalizer->normalize($value_10, 'json', $context);
+                    $value_11 = \is_iterable($normalized_14) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_14) : $normalized_14;
+                } elseif (is_string($value_10)) {
+                    $value_11 = $value_10;
+                }
+                $values_3[] = $value_11;
             }
             $dataArray['last_seen'] = $values_3;
         }
-        if ($data->isInitialized('lastMiss') && null !== $data->getLastMiss()) {
-            $dataArray['last_miss'] = $data->getLastMiss();
+        if (array_key_exists('lastMiss', get_object_vars($data)) && null !== ($data->lastMiss ?? null)) {
+            $value_12 = $data->lastMiss;
+            if (is_string($data->lastMiss)) {
+                $value_12 = $data->lastMiss;
+            } elseif (is_object($data->lastMiss)) {
+                $normalized_15 = $this->normalizer->normalize($data->lastMiss, 'json', $context);
+                $value_12 = \is_iterable($normalized_15) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_15) : $normalized_15;
+            } elseif (is_string($data->lastMiss)) {
+                $value_12 = $data->lastMiss;
+            }
+            $dataArray['last_miss'] = $value_12;
         }
-        if ($data->isInitialized('expectedPeerId') && null !== $data->getExpectedPeerId()) {
-            $dataArray['expected_peer_id'] = $data->getExpectedPeerId();
+        if (array_key_exists('expectedPeerId', get_object_vars($data)) && null !== ($data->expectedPeerId ?? null)) {
+            $value_13 = $data->expectedPeerId;
+            if (is_string($data->expectedPeerId)) {
+                $value_13 = $data->expectedPeerId;
+            } elseif (is_object($data->expectedPeerId)) {
+                $normalized_16 = $this->normalizer->normalize($data->expectedPeerId, 'json', $context);
+                $value_13 = \is_iterable($normalized_16) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_16) : $normalized_16;
+            }
+            $dataArray['expected_peer_id'] = $value_13;
         }
-        foreach ($data as $key => $value_4) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_14) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_4;
+                $dataArray[$key] = $value_14;
             }
         }
 

@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class GlobalBlockBlockIdInboxGetResponse200 extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class GlobalBlockBlockIdInboxGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $level;
+    public GlobalBlockBlockIdInboxGetResponse200OldLevelsMessages $oldLevelsMessages;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $level;
-    /**
-     * @var GlobalBlockBlockIdInboxGetResponse200OldLevelsMessages
-     */
-    protected $oldLevelsMessages;
-
-    public function getLevel(): int
-    {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    public function getOldLevelsMessages(): GlobalBlockBlockIdInboxGetResponse200OldLevelsMessages
-    {
-        return $this->oldLevelsMessages;
-    }
-
-    public function setOldLevelsMessages(GlobalBlockBlockIdInboxGetResponse200OldLevelsMessages $oldLevelsMessages): self
-    {
-        $this->initialized['oldLevelsMessages'] = true;
-        $this->oldLevelsMessages = $oldLevelsMessages;
-
-        return $this;
+        return ['level' => 'level', 'oldLevelsMessages' => 'old_levels_messages'];
     }
 }

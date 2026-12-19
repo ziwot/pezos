@@ -10,55 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkGreylistIpsGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkGreylistIpsGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var list<string|UnistringOneOf1>
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    public array $ips;
     /**
-     * @var list<mixed>
+     * @var string|UnistringOneOf1|null
      */
-    protected $ips;
-    /**
-     * @var mixed|null
-     */
-    protected $notReliableSince;
+    public $notReliableSince;
 
-    /**
-     * @return list<mixed>
-     */
-    public function getIps(): array
+    public function definedProperties(): array
     {
-        return $this->ips;
-    }
-
-    /**
-     * @param list<mixed> $ips
-     */
-    public function setIps(array $ips): self
-    {
-        $this->initialized['ips'] = true;
-        $this->ips = $ips;
-
-        return $this;
-    }
-
-    public function getNotReliableSince()
-    {
-        return $this->notReliableSince;
-    }
-
-    public function setNotReliableSince($notReliableSince): self
-    {
-        $this->initialized['notReliableSince'] = true;
-        $this->notReliableSince = $notReliableSince;
-
-        return $this;
+        return ['ips' => 'ips', 'notReliableSince' => 'not_reliable_since'];
     }
 }

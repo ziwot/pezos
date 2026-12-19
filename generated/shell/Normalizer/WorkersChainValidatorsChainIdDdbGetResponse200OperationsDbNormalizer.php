@@ -41,20 +41,23 @@ class WorkersChainValidatorsChainIdDdbGetResponse200OperationsDbNormalizer imple
     {
         $object = new \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200OperationsDb();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200OperationsDb::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('table_length', $data)) {
-            $object->setTableLength($data['table_length']);
+            $object->tableLength = $data['table_length'];
             unset($data['table_length']);
         }
         if (\array_key_exists('scheduler_length', $data)) {
-            $object->setSchedulerLength($data['scheduler_length']);
+            $object->schedulerLength = $data['scheduler_length'];
             unset($data['scheduler_length']);
         }
         foreach ($data as $key => $value) {
@@ -69,9 +72,15 @@ class WorkersChainValidatorsChainIdDdbGetResponse200OperationsDbNormalizer imple
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['table_length'] = $data->getTableLength();
-        $dataArray['scheduler_length'] = $data->getSchedulerLength();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('tableLength', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200OperationsDb::class, 'tableLength');
+        }
+        $dataArray['table_length'] = $data->tableLength;
+        if (!array_key_exists('schedulerLength', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200OperationsDb::class, 'schedulerLength');
+        }
+        $dataArray['scheduler_length'] = $data->schedulerLength;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

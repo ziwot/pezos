@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pGossipsubFanoutGetResponse200ItemTopic extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class P2pGossipsubFanoutGetResponse200ItemTopic implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public int $slotIndex;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $pkh;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $slotIndex;
-    protected $pkh;
-
-    public function getSlotIndex(): int
-    {
-        return $this->slotIndex;
-    }
-
-    public function setSlotIndex(int $slotIndex): self
-    {
-        $this->initialized['slotIndex'] = true;
-        $this->slotIndex = $slotIndex;
-
-        return $this;
-    }
-
-    public function getPkh()
-    {
-        return $this->pkh;
-    }
-
-    public function setPkh($pkh): self
-    {
-        $this->initialized['pkh'] = true;
-        $this->pkh = $pkh;
-
-        return $this;
+        return ['slotIndex' => 'slot_index', 'pkh' => 'pkh'];
     }
 }

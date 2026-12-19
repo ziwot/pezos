@@ -10,63 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ConfigGetResponse200ShellBlockValidator extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200ShellBlockValidator implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * A span of time, as seen by the local computer.
+     */
+    public float $protocolRequestTimeout;
+    /**
+     * The operation metadata size limit.
      *
-     * @var float
+     * @var string|int
      */
-    protected $protocolRequestTimeout;
-    /**
-     * The operation metadata size limit.
-     */
-    protected $operationMetadataSizeLimit;
+    public $operationMetadataSizeLimit;
 
-    /**
-     * A span of time, as seen by the local computer.
-     */
-    public function getProtocolRequestTimeout(): float
+    public function definedProperties(): array
     {
-        return $this->protocolRequestTimeout;
-    }
-
-    /**
-     * A span of time, as seen by the local computer.
-     */
-    public function setProtocolRequestTimeout(float $protocolRequestTimeout): self
-    {
-        $this->initialized['protocolRequestTimeout'] = true;
-        $this->protocolRequestTimeout = $protocolRequestTimeout;
-
-        return $this;
-    }
-
-    /**
-     * The operation metadata size limit.
-     */
-    public function getOperationMetadataSizeLimit()
-    {
-        return $this->operationMetadataSizeLimit;
-    }
-
-    /**
-     * The operation metadata size limit.
-     */
-    public function setOperationMetadataSizeLimit($operationMetadataSizeLimit): self
-    {
-        $this->initialized['operationMetadataSizeLimit'] = true;
-        $this->operationMetadataSizeLimit = $operationMetadataSizeLimit;
-
-        return $this;
+        return ['protocolRequestTimeout' => 'protocol_request_timeout', 'operationMetadataSizeLimit' => 'operation_metadata_size_limit'];
     }
 }

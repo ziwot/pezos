@@ -32,10 +32,10 @@ class GetProfilesByPkhMonitorAttestableSlot extends \Pezos\Generated\Dal\Runtime
 
     public function getUri(): string
     {
-        return str_replace(['{pkh}'], [$this->pkh], '/profiles/{pkh}/monitor/attestable_slots');
+        return str_replace(['{pkh}'], [rawurlencode($this->pkh)], '/profiles/{pkh}/monitor/attestable_slots');
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -45,23 +45,60 @@ class GetProfilesByPkhMonitorAttestableSlot extends \Pezos\Generated\Dal\Runtime
         return ['Accept' => ['application/json']];
     }
 
-    /**
-     * @return null
-     */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
-            return json_decode($body);
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->kind ?? null) {
+                        case 'attestable_slot':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf0', 'json');
+                        case 'no_shards_assigned':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf1', 'json');
+                        case 'slot_has_trap':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf2', 'json');
+                        case 'backfill':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3', 'json');
+                        case 'heartbeat':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf4', 'json');
+                    }
+                }
+
+                return $decodedBody;
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (mb_strpos(strtolower($contentType), 'application/json') !== false) {
-            return json_decode($body);
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                try {
+                    $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+
+                    return $decodedBody;
+                } catch (\JsonException $jsonException) {
+                    throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+                }
+            }
         }
+
+        return null;
     }
 
     public function getAuthenticationScopes(): array
     {
         return [];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

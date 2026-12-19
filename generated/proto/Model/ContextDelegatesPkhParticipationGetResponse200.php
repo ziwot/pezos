@@ -10,125 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhParticipationGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDelegatesPkhParticipationGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $expectedCycleActivity;
-    /**
-     * @var int
-     */
-    protected $minimalCycleActivity;
-    /**
-     * @var int
-     */
-    protected $missedSlots;
-    /**
-     * @var int
-     */
-    protected $missedLevels;
-    /**
-     * @var int
-     */
-    protected $remainingAllowedMissedSlots;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $expectedAttestingRewards;
-
-    public function getExpectedCycleActivity(): int
-    {
-        return $this->expectedCycleActivity;
-    }
-
-    public function setExpectedCycleActivity(int $expectedCycleActivity): self
-    {
-        $this->initialized['expectedCycleActivity'] = true;
-        $this->expectedCycleActivity = $expectedCycleActivity;
-
-        return $this;
-    }
-
-    public function getMinimalCycleActivity(): int
-    {
-        return $this->minimalCycleActivity;
-    }
-
-    public function setMinimalCycleActivity(int $minimalCycleActivity): self
-    {
-        $this->initialized['minimalCycleActivity'] = true;
-        $this->minimalCycleActivity = $minimalCycleActivity;
-
-        return $this;
-    }
-
-    public function getMissedSlots(): int
-    {
-        return $this->missedSlots;
-    }
-
-    public function setMissedSlots(int $missedSlots): self
-    {
-        $this->initialized['missedSlots'] = true;
-        $this->missedSlots = $missedSlots;
-
-        return $this;
-    }
-
-    public function getMissedLevels(): int
-    {
-        return $this->missedLevels;
-    }
-
-    public function setMissedLevels(int $missedLevels): self
-    {
-        $this->initialized['missedLevels'] = true;
-        $this->missedLevels = $missedLevels;
-
-        return $this;
-    }
-
-    public function getRemainingAllowedMissedSlots(): int
-    {
-        return $this->remainingAllowedMissedSlots;
-    }
-
-    public function setRemainingAllowedMissedSlots(int $remainingAllowedMissedSlots): self
-    {
-        $this->initialized['remainingAllowedMissedSlots'] = true;
-        $this->remainingAllowedMissedSlots = $remainingAllowedMissedSlots;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public int $expectedCycleActivity;
+    public int $minimalCycleActivity;
+    public int $missedSlots;
+    public int $missedLevels;
+    public int $remainingAllowedMissedSlots;
     /**
      * Decimal representation of a positive big number.
      */
-    public function getExpectedAttestingRewards(): string
-    {
-        return $this->expectedAttestingRewards;
-    }
+    public string $expectedAttestingRewards;
 
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setExpectedAttestingRewards(string $expectedAttestingRewards): self
+    public function definedProperties(): array
     {
-        $this->initialized['expectedAttestingRewards'] = true;
-        $this->expectedAttestingRewards = $expectedAttestingRewards;
-
-        return $this;
+        return ['expectedCycleActivity' => 'expected_cycle_activity', 'minimalCycleActivity' => 'minimal_cycle_activity', 'missedSlots' => 'missed_slots', 'missedLevels' => 'missed_levels', 'remainingAllowedMissedSlots' => 'remaining_allowed_missed_slots', 'expectedAttestingRewards' => 'expected_attesting_rewards'];
     }
 }

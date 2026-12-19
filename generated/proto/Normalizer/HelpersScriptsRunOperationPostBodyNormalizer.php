@@ -41,25 +41,34 @@ class HelpersScriptsRunOperationPostBodyNormalizer implements DenormalizerInterf
     {
         $object = new \Pezos\Generated\Proto\Model\HelpersScriptsRunOperationPostBody();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HelpersScriptsRunOperationPostBody::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('operation', $data)) {
-            $object->setOperation($this->denormalizer->denormalize($data['operation'], \Pezos\Generated\Proto\Model\HelpersScriptsRunOperationPostBodyOperation::class, 'json', $context));
+            $object->operation = $this->denormalizer->denormalize($data['operation'], \Pezos\Generated\Proto\Model\HelpersScriptsRunOperationPostBodyOperation::class, 'json', $context);
             unset($data['operation']);
         }
         if (\array_key_exists('chain_id', $data)) {
-            $object->setChainId($data['chain_id']);
+            $value = $data['chain_id'];
+            if (is_string($data['chain_id'])) {
+                $value = $data['chain_id'];
+            } elseif (is_array($data['chain_id']) and \array_key_exists('invalid_utf8_string', $data['chain_id'])) {
+                $value = $this->denormalizer->denormalize($data['chain_id'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->chainId = $value;
             unset($data['chain_id']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -69,11 +78,22 @@ class HelpersScriptsRunOperationPostBodyNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['operation'] = $this->normalizer->normalize($data->getOperation(), 'json', $context);
-        $dataArray['chain_id'] = $data->getChainId();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('operation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersScriptsRunOperationPostBody::class, 'operation');
+        }
+        $normalized = $data->operation === null ? null : $this->normalizer->normalize($data->operation, 'json', $context);
+        $dataArray['operation'] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        $value = $data->chainId;
+        if (is_string($data->chainId)) {
+            $value = $data->chainId;
+        } elseif (is_object($data->chainId)) {
+            $normalized_1 = $this->normalizer->normalize($data->chainId, 'json', $context);
+            $value = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['chain_id'] = $value;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

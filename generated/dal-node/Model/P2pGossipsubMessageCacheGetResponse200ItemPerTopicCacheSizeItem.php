@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItem extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItem implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItemTopic $topic;
+    public int $numIds;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItemTopic
-     */
-    protected $topic;
-    /**
-     * @var int
-     */
-    protected $numIds;
-
-    public function getTopic(): P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItemTopic
-    {
-        return $this->topic;
-    }
-
-    public function setTopic(P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItemTopic $topic): self
-    {
-        $this->initialized['topic'] = true;
-        $this->topic = $topic;
-
-        return $this;
-    }
-
-    public function getNumIds(): int
-    {
-        return $this->numIds;
-    }
-
-    public function setNumIds(int $numIds): self
-    {
-        $this->initialized['numIds'] = true;
-        $this->numIds = $numIds;
-
-        return $this;
+        return ['topic' => 'topic', 'numIds' => 'num_ids'];
     }
 }

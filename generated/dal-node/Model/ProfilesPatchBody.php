@@ -10,84 +10,27 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class ProfilesPatchBody extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class ProfilesPatchBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var list<int>
      */
-    protected $operators;
+    public array $operators;
     /**
      * @var list<int>
      */
-    protected $observers;
+    public array $observers;
     /**
-     * @var list<mixed>
+     * @var list<string|UnistringOneOf1>
      */
-    protected $attesters;
+    public array $attesters;
 
-    /**
-     * @return list<int>
-     */
-    public function getOperators(): array
+    public function definedProperties(): array
     {
-        return $this->operators;
-    }
-
-    /**
-     * @param list<int> $operators
-     */
-    public function setOperators(array $operators): self
-    {
-        $this->initialized['operators'] = true;
-        $this->operators = $operators;
-
-        return $this;
-    }
-
-    /**
-     * @return list<int>
-     */
-    public function getObservers(): array
-    {
-        return $this->observers;
-    }
-
-    /**
-     * @param list<int> $observers
-     */
-    public function setObservers(array $observers): self
-    {
-        $this->initialized['observers'] = true;
-        $this->observers = $observers;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getAttesters(): array
-    {
-        return $this->attesters;
-    }
-
-    /**
-     * @param list<mixed> $attesters
-     */
-    public function setAttesters(array $attesters): self
-    {
-        $this->initialized['attesters'] = true;
-        $this->attesters = $attesters;
-
-        return $this;
+        return ['operators' => 'operators', 'observers' => 'observers', 'attesters' => 'attesters'];
     }
 }

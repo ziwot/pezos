@@ -25,7 +25,7 @@ class GetOperationsByListOffset extends \Pezos\Generated\Proto\Runtime\Client\Ba
      *    "metadata"?: string, //defines the way metadata are queried Specifies whether or not if the operations metadata should be returned. To get the metadata, even if it is needed to recompute them, use "always". To avoid getting the metadata, use "never". By default, the metadata will be returned depending on the node's metadata size limit policy.
      * } $queryParameters
      */
-    public function __construct(string $listOffset, array $queryParameters = [])
+    public function __construct(string $listOffset, array $queryParameters)
     {
         $this->list_offset = $listOffset;
         $this->queryParameters = $queryParameters;
@@ -38,10 +38,10 @@ class GetOperationsByListOffset extends \Pezos\Generated\Proto\Runtime\Client\Ba
 
     public function getUri(): string
     {
-        return str_replace(['{list_offset}'], [$this->list_offset], '/operations/{list_offset}');
+        return str_replace(['{list_offset}'], [rawurlencode($this->list_offset)], '/operations/{list_offset}');
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -64,23 +64,46 @@ class GetOperationsByListOffset extends \Pezos\Generated\Proto\Runtime\Client\Ba
         return $optionsResolver;
     }
 
-    /**
-     * @return null
-     */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
-            return json_decode($body);
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+
+                return $decodedBody;
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (mb_strpos(strtolower($contentType), 'application/json') !== false) {
-            return json_decode($body);
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                try {
+                    $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+
+                    return $decodedBody;
+                } catch (\JsonException $jsonException) {
+                    throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+                }
+            }
         }
+
+        return null;
     }
 
     public function getAuthenticationScopes(): array
     {
         return [];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

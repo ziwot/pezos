@@ -10,60 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HeaderProtocolDataGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HeaderProtocolDataGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public string $protocol;
     /**
-     * @var array
+     * @var HeaderProtocolDataGetResponse200ContentOneOf0|HeaderProtocolDataGetResponse200ContentOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    public $content;
     /**
-     * @var string
+     * @var string|UnistringOneOf1
      */
-    protected $protocol;
-    protected $content;
-    protected $signature;
+    public $signature;
 
-    public function getProtocol(): string
+    public function definedProperties(): array
     {
-        return $this->protocol;
-    }
-
-    public function setProtocol(string $protocol): self
-    {
-        $this->initialized['protocol'] = true;
-        $this->protocol = $protocol;
-
-        return $this;
-    }
-
-    public function getContent()
-    {
-        return $this->content;
-    }
-
-    public function setContent($content): self
-    {
-        $this->initialized['content'] = true;
-        $this->content = $content;
-
-        return $this;
-    }
-
-    public function getSignature()
-    {
-        return $this->signature;
-    }
-
-    public function setSignature($signature): self
-    {
-        $this->initialized['signature'] = true;
-        $this->signature = $signature;
-
-        return $this;
+        return ['protocol' => 'protocol', 'content' => 'content', 'signature' => 'signature'];
     }
 }

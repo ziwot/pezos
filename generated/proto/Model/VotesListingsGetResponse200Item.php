@@ -10,54 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class VotesListingsGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class VotesListingsGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $pkh;
-    /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
-     */
-    protected $votingPower;
-
-    public function getPkh()
-    {
-        return $this->pkh;
-    }
-
-    public function setPkh($pkh): self
-    {
-        $this->initialized['pkh'] = true;
-        $this->pkh = $pkh;
-
-        return $this;
-    }
-
+    public $pkh;
     /**
      * Decimal representation of 64 bit integers.
      */
-    public function getVotingPower(): string
-    {
-        return $this->votingPower;
-    }
+    public string $votingPower;
 
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setVotingPower(string $votingPower): self
+    public function definedProperties(): array
     {
-        $this->initialized['votingPower'] = true;
-        $this->votingPower = $votingPower;
-
-        return $this;
+        return ['pkh' => 'pkh', 'votingPower' => 'voting_power'];
     }
 }

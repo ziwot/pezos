@@ -10,74 +10,21 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class VersionGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class VersionGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var VersionGetResponse200Version
-     */
-    protected $version;
-    /**
-     * A version number for the network protocol (includes distributed DB version and p2p version).
-     *
-     * @var NetworkVersion
-     */
-    protected $networkVersion;
-    /**
-     * @var mixed|null
-     */
-    protected $commitInfo;
-
-    public function getVersion(): VersionGetResponse200Version
-    {
-        return $this->version;
-    }
-
-    public function setVersion(VersionGetResponse200Version $version): self
-    {
-        $this->initialized['version'] = true;
-        $this->version = $version;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public VersionGetResponse200Version $version;
     /**
      * A version number for the network protocol (includes distributed DB version and p2p version).
      */
-    public function getNetworkVersion(): NetworkVersion
+    public NetworkVersion $networkVersion;
+    public ?VersionGetResponse200CommitInfoOneOf0 $commitInfo;
+
+    public function definedProperties(): array
     {
-        return $this->networkVersion;
-    }
-
-    /**
-     * A version number for the network protocol (includes distributed DB version and p2p version).
-     */
-    public function setNetworkVersion(NetworkVersion $networkVersion): self
-    {
-        $this->initialized['networkVersion'] = true;
-        $this->networkVersion = $networkVersion;
-
-        return $this;
-    }
-
-    public function getCommitInfo()
-    {
-        return $this->commitInfo;
-    }
-
-    public function setCommitInfo($commitInfo): self
-    {
-        $this->initialized['commitInfo'] = true;
-        $this->commitInfo = $commitInfo;
-
-        return $this;
+        return ['version' => 'version', 'networkVersion' => 'network_version', 'commitInfo' => 'commit_info'];
     }
 }

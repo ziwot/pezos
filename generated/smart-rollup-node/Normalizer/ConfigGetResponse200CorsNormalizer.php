@@ -41,33 +41,48 @@ class ConfigGetResponse200CorsNormalizer implements DenormalizerInterface, Norma
     {
         $object = new \Pezos\Generated\Rollup\Model\ConfigGetResponse200Cors();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\ConfigGetResponse200Cors::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('allowed_headers', $data)) {
             $values = [];
             foreach ($data['allowed_headers'] as $value) {
-                $values[] = $value;
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_array($value) and \array_key_exists('invalid_utf8_string', $value)) {
+                    $value_1 = $this->denormalizer->denormalize($value, \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values[] = $value_1;
             }
-            $object->setAllowedHeaders($values);
+            $object->allowedHeaders = $values;
             unset($data['allowed_headers']);
         }
         if (\array_key_exists('allowed_origins', $data)) {
             $values_1 = [];
-            foreach ($data['allowed_origins'] as $value_1) {
-                $values_1[] = $value_1;
+            foreach ($data['allowed_origins'] as $value_2) {
+                $value_3 = $value_2;
+                if (is_string($value_2)) {
+                    $value_3 = $value_2;
+                } elseif (is_array($value_2) and \array_key_exists('invalid_utf8_string', $value_2)) {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values_1[] = $value_3;
             }
-            $object->setAllowedOrigins($values_1);
+            $object->allowedOrigins = $values_1;
             unset($data['allowed_origins']);
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_2;
+                $object[$key] = $value_4;
             }
         }
 
@@ -77,19 +92,45 @@ class ConfigGetResponse200CorsNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getAllowedHeaders() as $value) {
-            $values[] = $value;
+        if (!array_key_exists('allowedHeaders', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200Cors::class, 'allowedHeaders');
+        }
+        $values = null;
+        if (null !== $data->allowedHeaders) {
+            $values = [];
+            foreach ($data->allowedHeaders as $value) {
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_object($value)) {
+                    $normalized = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+                }
+                $values[] = $value_1;
+            }
         }
         $dataArray['allowed_headers'] = $values;
-        $values_1 = [];
-        foreach ($data->getAllowedOrigins() as $value_1) {
-            $values_1[] = $value_1;
+        if (!array_key_exists('allowedOrigins', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200Cors::class, 'allowedOrigins');
+        }
+        $values_1 = null;
+        if (null !== $data->allowedOrigins) {
+            $values_1 = [];
+            foreach ($data->allowedOrigins as $value_2) {
+                $value_3 = $value_2;
+                if (is_string($value_2)) {
+                    $value_3 = $value_2;
+                } elseif (is_object($value_2)) {
+                    $normalized_1 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+                }
+                $values_1[] = $value_3;
+            }
         }
         $dataArray['allowed_origins'] = $values_1;
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_2;
+                $dataArray[$key] = $value_4;
             }
         }
 

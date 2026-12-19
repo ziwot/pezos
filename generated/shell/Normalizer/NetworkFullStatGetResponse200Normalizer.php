@@ -41,16 +41,19 @@ class NetworkFullStatGetResponse200Normalizer implements DenormalizerInterface, 
     {
         $object = new \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('stat', $data)) {
-            $object->setStat($this->denormalizer->denormalize($data['stat'], \Pezos\Generated\Shell\Model\P2pStat::class, 'json', $context));
+            $object->stat = $this->denormalizer->denormalize($data['stat'], \Pezos\Generated\Shell\Model\P2pStat::class, 'json', $context);
             unset($data['stat']);
         }
         if (\array_key_exists('incoming_connections', $data)) {
@@ -58,7 +61,7 @@ class NetworkFullStatGetResponse200Normalizer implements DenormalizerInterface, 
             foreach ($data['incoming_connections'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200IncomingConnectionsItem::class, 'json', $context);
             }
-            $object->setIncomingConnections($values);
+            $object->incomingConnections = $values;
             unset($data['incoming_connections']);
         }
         if (\array_key_exists('outgoing_connections', $data)) {
@@ -66,7 +69,7 @@ class NetworkFullStatGetResponse200Normalizer implements DenormalizerInterface, 
             foreach ($data['outgoing_connections'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200OutgoingConnectionsItem::class, 'json', $context);
             }
-            $object->setOutgoingConnections($values_1);
+            $object->outgoingConnections = $values_1;
             unset($data['outgoing_connections']);
         }
         if (\array_key_exists('peers', $data)) {
@@ -74,28 +77,44 @@ class NetworkFullStatGetResponse200Normalizer implements DenormalizerInterface, 
             foreach ($data['peers'] as $value_2) {
                 $values_3 = [];
                 foreach ($value_2 as $value_3) {
-                    $values_3[] = $value_3;
+                    $value_4 = $value_3;
+                    if (is_string($value_3)) {
+                        $value_4 = $value_3;
+                    } elseif ((is_array($value_3) and \array_key_exists('invalid_utf8_string', $value_3)) && ([] !== \array_intersect_key($value_3, ['invalid_utf8_string' => true]) && [] === \array_intersect_key($value_3, ['score' => true, 'trusted' => true, 'conn_metadata' => true, 'peer_metadata' => true, 'state' => true, 'reachable_at' => true, 'stat' => true, 'last_failed_connection' => true, 'last_rejected_connection' => true, 'last_established_connection' => true, 'last_disconnection' => true, 'last_seen' => true, 'last_miss' => true]))) {
+                        $value_4 = $this->denormalizer->denormalize($value_3, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                    } elseif ((is_array($value_3) and \array_key_exists('score', $value_3) and \array_key_exists('trusted', $value_3) and \array_key_exists('peer_metadata', $value_3) and (\array_key_exists('state', $value_3) and ($value_3['state'] == 'running' or $value_3['state'] == 'accepted' or $value_3['state'] == 'disconnected')) and \array_key_exists('stat', $value_3)) && ([] !== \array_intersect_key($value_3, ['score' => true, 'trusted' => true, 'conn_metadata' => true, 'peer_metadata' => true, 'state' => true, 'reachable_at' => true, 'stat' => true, 'last_failed_connection' => true, 'last_rejected_connection' => true, 'last_established_connection' => true, 'last_disconnection' => true, 'last_seen' => true, 'last_miss' => true]) && [] === \array_intersect_key($value_3, ['invalid_utf8_string' => true]))) {
+                        $value_4 = $this->denormalizer->denormalize($value_3, \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1::class, 'json', $context);
+                    }
+                    $values_3[] = $value_4;
                 }
                 $values_2[] = $values_3;
             }
-            $object->setPeers($values_2);
+            $object->peers = $values_2;
             unset($data['peers']);
         }
         if (\array_key_exists('points', $data)) {
             $values_4 = [];
-            foreach ($data['points'] as $value_4) {
+            foreach ($data['points'] as $value_5) {
                 $values_5 = [];
-                foreach ($value_4 as $value_5) {
-                    $values_5[] = $value_5;
+                foreach ($value_5 as $value_6) {
+                    $value_7 = $value_6;
+                    if (is_string($value_6)) {
+                        $value_7 = $value_6;
+                    } elseif ((is_array($value_6) and \array_key_exists('invalid_utf8_string', $value_6)) && ([] !== \array_intersect_key($value_6, ['invalid_utf8_string' => true]) && [] === \array_intersect_key($value_6, ['trusted' => true, 'greylisted_until' => true, 'state' => true, 'p2p_peer_id' => true, 'last_failed_connection' => true, 'last_rejected_connection' => true, 'last_established_connection' => true, 'last_disconnection' => true, 'last_seen' => true, 'last_miss' => true, 'expected_peer_id' => true]))) {
+                        $value_7 = $this->denormalizer->denormalize($value_6, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                    } elseif ((is_array($value_6) and \array_key_exists('trusted', $value_6) and \array_key_exists('state', $value_6)) && ([] !== \array_intersect_key($value_6, ['trusted' => true, 'greylisted_until' => true, 'state' => true, 'p2p_peer_id' => true, 'last_failed_connection' => true, 'last_rejected_connection' => true, 'last_established_connection' => true, 'last_disconnection' => true, 'last_seen' => true, 'last_miss' => true, 'expected_peer_id' => true]) && [] === \array_intersect_key($value_6, ['invalid_utf8_string' => true]))) {
+                        $value_7 = $this->denormalizer->denormalize($value_6, \Pezos\Generated\Shell\Model\P2pPointInfo::class, 'json', $context);
+                    }
+                    $values_5[] = $value_7;
                 }
                 $values_4[] = $values_5;
             }
-            $object->setPoints($values_4);
+            $object->points = $values_4;
             unset($data['points']);
         }
-        foreach ($data as $key => $value_6) {
+        foreach ($data as $key => $value_8) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_6;
+                $object[$key] = $value_8;
             }
         }
 
@@ -105,38 +124,94 @@ class NetworkFullStatGetResponse200Normalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['stat'] = $this->normalizer->normalize($data->getStat(), 'json', $context);
-        $values = [];
-        foreach ($data->getIncomingConnections() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        if (!array_key_exists('stat', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200::class, 'stat');
+        }
+        $normalized = $data->stat === null ? null : $this->normalizer->normalize($data->stat, 'json', $context);
+        $dataArray['stat'] = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('incomingConnections', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200::class, 'incomingConnections');
+        }
+        $values = null;
+        if (null !== $data->incomingConnections) {
+            $values = [];
+            foreach ($data->incomingConnections as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
         }
         $dataArray['incoming_connections'] = $values;
-        $values_1 = [];
-        foreach ($data->getOutgoingConnections() as $value_1) {
-            $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+        if (!array_key_exists('outgoingConnections', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200::class, 'outgoingConnections');
+        }
+        $values_1 = null;
+        if (null !== $data->outgoingConnections) {
+            $values_1 = [];
+            foreach ($data->outgoingConnections as $value_1) {
+                $normalized_2 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
         }
         $dataArray['outgoing_connections'] = $values_1;
-        $values_2 = [];
-        foreach ($data->getPeers() as $value_2) {
-            $values_3 = [];
-            foreach ($value_2 as $value_3) {
-                $values_3[] = $value_3;
+        if (!array_key_exists('peers', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200::class, 'peers');
+        }
+        $values_2 = null;
+        if (null !== $data->peers) {
+            $values_2 = [];
+            foreach ($data->peers as $value_2) {
+                $values_3 = null;
+                if (null !== $value_2) {
+                    $values_3 = [];
+                    foreach ($value_2 as $value_3) {
+                        $value_4 = $value_3;
+                        if (is_string($value_3)) {
+                            $value_4 = $value_3;
+                        } elseif (is_object($value_3)) {
+                            $normalized_3 = $this->normalizer->normalize($value_3, 'json', $context);
+                            $value_4 = \is_iterable($normalized_3) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_3) : $normalized_3;
+                        } elseif (is_object($value_3)) {
+                            $normalized_4 = $this->normalizer->normalize($value_3, 'json', $context);
+                            $value_4 = \is_iterable($normalized_4) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_4) : $normalized_4;
+                        }
+                        $values_3[] = $value_4;
+                    }
+                }
+                $values_2[] = $values_3;
             }
-            $values_2[] = $values_3;
         }
         $dataArray['peers'] = $values_2;
-        $values_4 = [];
-        foreach ($data->getPoints() as $value_4) {
-            $values_5 = [];
-            foreach ($value_4 as $value_5) {
-                $values_5[] = $value_5;
+        if (!array_key_exists('points', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200::class, 'points');
+        }
+        $values_4 = null;
+        if (null !== $data->points) {
+            $values_4 = [];
+            foreach ($data->points as $value_5) {
+                $values_5 = null;
+                if (null !== $value_5) {
+                    $values_5 = [];
+                    foreach ($value_5 as $value_6) {
+                        $value_7 = $value_6;
+                        if (is_string($value_6)) {
+                            $value_7 = $value_6;
+                        } elseif (is_object($value_6)) {
+                            $normalized_5 = $this->normalizer->normalize($value_6, 'json', $context);
+                            $value_7 = \is_iterable($normalized_5) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_5) : $normalized_5;
+                        } elseif (is_object($value_6)) {
+                            $normalized_6 = $this->normalizer->normalize($value_6, 'json', $context);
+                            $value_7 = \is_iterable($normalized_6) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_6) : $normalized_6;
+                        }
+                        $values_5[] = $value_7;
+                    }
+                }
+                $values_4[] = $values_5;
             }
-            $values_4[] = $values_5;
         }
         $dataArray['points'] = $values_4;
-        foreach ($data as $key => $value_6) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_8) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_6;
+                $dataArray[$key] = $value_8;
             }
         }
 

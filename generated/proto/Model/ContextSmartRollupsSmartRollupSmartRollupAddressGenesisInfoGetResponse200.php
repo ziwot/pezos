@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextSmartRollupsSmartRollupSmartRollupAddressGenesisInfoGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextSmartRollupsSmartRollupSmartRollupAddressGenesisInfoGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public int $level;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $commitmentHash;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $level;
-    protected $commitmentHash;
-
-    public function getLevel(): int
-    {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    public function getCommitmentHash()
-    {
-        return $this->commitmentHash;
-    }
-
-    public function setCommitmentHash($commitmentHash): self
-    {
-        $this->initialized['commitmentHash'] = true;
-        $this->commitmentHash = $commitmentHash;
-
-        return $this;
+        return ['level' => 'level', 'commitmentHash' => 'commitment_hash'];
     }
 }

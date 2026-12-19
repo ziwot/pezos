@@ -41,37 +41,46 @@ class ContextDelegatesPkhGetResponse200VotingInfoNormalizer implements Denormali
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200VotingInfo();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200VotingInfo::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('voting_power', $data)) {
-            $object->setVotingPower($data['voting_power']);
+            $object->votingPower = $data['voting_power'];
             unset($data['voting_power']);
         }
         if (\array_key_exists('current_ballot', $data)) {
-            $object->setCurrentBallot($data['current_ballot']);
+            $object->currentBallot = $data['current_ballot'];
             unset($data['current_ballot']);
         }
         if (\array_key_exists('current_proposals', $data)) {
             $values = [];
             foreach ($data['current_proposals'] as $value) {
-                $values[] = $value;
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_array($value) and \array_key_exists('invalid_utf8_string', $value)) {
+                    $value_1 = $this->denormalizer->denormalize($value, \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values[] = $value_1;
             }
-            $object->setCurrentProposals($values);
+            $object->currentProposals = $values;
             unset($data['current_proposals']);
         }
         if (\array_key_exists('remaining_proposals', $data)) {
-            $object->setRemainingProposals($data['remaining_proposals']);
+            $object->remainingProposals = $data['remaining_proposals'];
             unset($data['remaining_proposals']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_2;
             }
         }
 
@@ -81,25 +90,32 @@ class ContextDelegatesPkhGetResponse200VotingInfoNormalizer implements Denormali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('votingPower') && null !== $data->getVotingPower()) {
-            $dataArray['voting_power'] = $data->getVotingPower();
+        if (array_key_exists('votingPower', get_object_vars($data)) && null !== ($data->votingPower ?? null)) {
+            $dataArray['voting_power'] = $data->votingPower;
         }
-        if ($data->isInitialized('currentBallot') && null !== $data->getCurrentBallot()) {
-            $dataArray['current_ballot'] = $data->getCurrentBallot();
+        if (array_key_exists('currentBallot', get_object_vars($data)) && null !== ($data->currentBallot ?? null)) {
+            $dataArray['current_ballot'] = $data->currentBallot;
         }
-        if ($data->isInitialized('currentProposals') && null !== $data->getCurrentProposals()) {
+        if (array_key_exists('currentProposals', get_object_vars($data)) && null !== ($data->currentProposals ?? null)) {
             $values = [];
-            foreach ($data->getCurrentProposals() as $value) {
-                $values[] = $value;
+            foreach ($data->currentProposals as $value) {
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_object($value)) {
+                    $normalized = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+                }
+                $values[] = $value_1;
             }
             $dataArray['current_proposals'] = $values;
         }
-        if ($data->isInitialized('remainingProposals') && null !== $data->getRemainingProposals()) {
-            $dataArray['remaining_proposals'] = $data->getRemainingProposals();
+        if (array_key_exists('remainingProposals', get_object_vars($data)) && null !== ($data->remainingProposals ?? null)) {
+            $dataArray['remaining_proposals'] = $data->remainingProposals;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_2;
             }
         }
 

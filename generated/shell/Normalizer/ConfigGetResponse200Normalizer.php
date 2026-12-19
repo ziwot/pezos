@@ -41,60 +41,97 @@ class ConfigGetResponse200Normalizer implements DenormalizerInterface, Normalize
     {
         $object = new \Pezos\Generated\Shell\Model\ConfigGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ConfigGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('disable-config-validation', $data) && \is_int($data['disable-config-validation'])) {
             $data['disable-config-validation'] = (bool) $data['disable-config-validation'];
         }
         if (\array_key_exists('data-dir', $data)) {
-            $object->setDataDir($data['data-dir']);
+            $value = $data['data-dir'];
+            if (is_string($data['data-dir'])) {
+                $value = $data['data-dir'];
+            } elseif (is_array($data['data-dir']) and \array_key_exists('invalid_utf8_string', $data['data-dir'])) {
+                $value = $this->denormalizer->denormalize($data['data-dir'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->dataDir = $value;
             unset($data['data-dir']);
         }
         if (\array_key_exists('disable-config-validation', $data)) {
-            $object->setDisableConfigValidation($data['disable-config-validation']);
+            $object->disableConfigValidation = $data['disable-config-validation'];
             unset($data['disable-config-validation']);
         }
         if (\array_key_exists('rpc', $data)) {
-            $object->setRpc($this->denormalizer->denormalize($data['rpc'], \Pezos\Generated\Shell\Model\ConfigGetResponse200Rpc::class, 'json', $context));
+            $object->rpc = $this->denormalizer->denormalize($data['rpc'], \Pezos\Generated\Shell\Model\ConfigGetResponse200Rpc::class, 'json', $context);
             unset($data['rpc']);
         }
         if (\array_key_exists('p2p', $data)) {
-            $object->setP2p($this->denormalizer->denormalize($data['p2p'], \Pezos\Generated\Shell\Model\ConfigGetResponse200P2p::class, 'json', $context));
+            $object->p2p = $this->denormalizer->denormalize($data['p2p'], \Pezos\Generated\Shell\Model\ConfigGetResponse200P2p::class, 'json', $context);
             unset($data['p2p']);
         }
         if (\array_key_exists('log', $data)) {
-            $object->setLog($this->denormalizer->denormalize($data['log'], \Pezos\Generated\Shell\Model\ConfigGetResponse200Log::class, 'json', $context));
+            $object->log = $this->denormalizer->denormalize($data['log'], \Pezos\Generated\Shell\Model\ConfigGetResponse200Log::class, 'json', $context);
             unset($data['log']);
         }
         if (\array_key_exists('internal-events', $data)) {
-            $object->setInternalEvents($data['internal-events']);
+            $value_1 = $data['internal-events'];
+            if (is_array($data['internal-events']) && ([] !== \array_intersect_key($data['internal-events'], ['active_sinks' => true]) && [] === \array_intersect_key($data['internal-events'], ['activate' => true]))) {
+                $value_1 = $this->denormalizer->denormalize($data['internal-events'], \Pezos\Generated\Shell\Model\ConfigGetResponse200InternalEventsOneOf0::class, 'json', $context);
+            } elseif (is_array($data['internal-events']) && ([] !== \array_intersect_key($data['internal-events'], ['activate' => true]) && [] === \array_intersect_key($data['internal-events'], ['active_sinks' => true]))) {
+                $value_1 = $this->denormalizer->denormalize($data['internal-events'], \Pezos\Generated\Shell\Model\ConfigGetResponse200InternalEventsOneOf1::class, 'json', $context);
+            }
+            $object->internalEvents = $value_1;
             unset($data['internal-events']);
         }
         if (\array_key_exists('shell', $data)) {
-            $object->setShell($this->denormalizer->denormalize($data['shell'], \Pezos\Generated\Shell\Model\ConfigGetResponse200Shell::class, 'json', $context));
+            $object->shell = $this->denormalizer->denormalize($data['shell'], \Pezos\Generated\Shell\Model\ConfigGetResponse200Shell::class, 'json', $context);
             unset($data['shell']);
         }
         if (\array_key_exists('network', $data)) {
-            $object->setNetwork($data['network']);
+            $value_2 = $data['network'];
+            if (is_string($data['network'])) {
+                $value_2 = $data['network'];
+            } elseif (is_string($data['network'])) {
+                $value_2 = $data['network'];
+            } elseif (is_string($data['network'])) {
+                $value_2 = $data['network'];
+            } elseif (is_string($data['network'])) {
+                $value_2 = $data['network'];
+            } elseif (is_array($data['network']) and \array_key_exists('genesis', $data['network']) and \array_key_exists('chain_name', $data['network']) and \array_key_exists('sandboxed_chain_name', $data['network'])) {
+                $value_2 = $this->denormalizer->denormalize($data['network'], \Pezos\Generated\Shell\Model\ConfigGetResponse200NetworkOneOf4::class, 'json', $context);
+            }
+            $object->network = $value_2;
             unset($data['network']);
         }
         if (\array_key_exists('metrics_addr', $data)) {
             $values = [];
-            foreach ($data['metrics_addr'] as $value) {
-                $values[] = $value;
+            foreach ($data['metrics_addr'] as $value_3) {
+                $value_4 = $value_3;
+                if (is_string($value_3)) {
+                    $value_4 = $value_3;
+                } elseif (is_array($value_3) and \array_key_exists('invalid_utf8_string', $value_3)) {
+                    $value_4 = $this->denormalizer->denormalize($value_3, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values[] = $value_4;
             }
-            $object->setMetricsAddr($values);
+            $object->metricsAddr = $values;
             unset($data['metrics_addr']);
         }
-        foreach ($data as $key => $value_1) {
+        if (\array_key_exists('profiling', $data)) {
+            $object->profiling = $this->denormalizer->denormalize($data['profiling'], \Pezos\Generated\Shell\Model\ConfigGetResponse200Profiling::class, 'json', $context);
+            unset($data['profiling']);
+        }
+        foreach ($data as $key => $value_5) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_5;
             }
         }
 
@@ -104,40 +141,83 @@ class ConfigGetResponse200Normalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('dataDir') && null !== $data->getDataDir()) {
-            $dataArray['data-dir'] = $data->getDataDir();
+        if (array_key_exists('dataDir', get_object_vars($data)) && null !== ($data->dataDir ?? null)) {
+            $value = $data->dataDir;
+            if (is_string($data->dataDir)) {
+                $value = $data->dataDir;
+            } elseif (is_object($data->dataDir)) {
+                $normalized = $this->normalizer->normalize($data->dataDir, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['data-dir'] = $value;
         }
-        if ($data->isInitialized('disableConfigValidation') && null !== $data->getDisableConfigValidation()) {
-            $dataArray['disable-config-validation'] = $data->getDisableConfigValidation();
+        if (array_key_exists('disableConfigValidation', get_object_vars($data)) && null !== ($data->disableConfigValidation ?? null)) {
+            $dataArray['disable-config-validation'] = $data->disableConfigValidation;
         }
-        if ($data->isInitialized('rpc') && null !== $data->getRpc()) {
-            $dataArray['rpc'] = $this->normalizer->normalize($data->getRpc(), 'json', $context);
+        if (array_key_exists('rpc', get_object_vars($data)) && null !== ($data->rpc ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->rpc, 'json', $context);
+            $dataArray['rpc'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('p2p') && null !== $data->getP2p()) {
-            $dataArray['p2p'] = $this->normalizer->normalize($data->getP2p(), 'json', $context);
+        if (array_key_exists('p2p', get_object_vars($data)) && null !== ($data->p2p ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->p2p, 'json', $context);
+            $dataArray['p2p'] = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('log') && null !== $data->getLog()) {
-            $dataArray['log'] = $this->normalizer->normalize($data->getLog(), 'json', $context);
+        if (array_key_exists('log', get_object_vars($data)) && null !== ($data->log ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->log, 'json', $context);
+            $dataArray['log'] = \is_iterable($normalized_3) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('internalEvents') && null !== $data->getInternalEvents()) {
-            $dataArray['internal-events'] = $data->getInternalEvents();
+        if (array_key_exists('internalEvents', get_object_vars($data)) && null !== ($data->internalEvents ?? null)) {
+            $value_1 = $data->internalEvents;
+            if (is_object($data->internalEvents)) {
+                $normalized_4 = $this->normalizer->normalize($data->internalEvents, 'json', $context);
+                $value_1 = \is_iterable($normalized_4) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_4) : $normalized_4;
+            } elseif (is_object($data->internalEvents)) {
+                $normalized_5 = $this->normalizer->normalize($data->internalEvents, 'json', $context);
+                $value_1 = \is_iterable($normalized_5) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_5) : $normalized_5;
+            }
+            $dataArray['internal-events'] = $value_1;
         }
-        if ($data->isInitialized('shell') && null !== $data->getShell()) {
-            $dataArray['shell'] = $this->normalizer->normalize($data->getShell(), 'json', $context);
+        if (array_key_exists('shell', get_object_vars($data)) && null !== ($data->shell ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->shell, 'json', $context);
+            $dataArray['shell'] = \is_iterable($normalized_6) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        if ($data->isInitialized('network') && null !== $data->getNetwork()) {
-            $dataArray['network'] = $data->getNetwork();
+        if (array_key_exists('network', get_object_vars($data)) && null !== ($data->network ?? null)) {
+            $value_2 = $data->network;
+            if (is_string($data->network)) {
+                $value_2 = $data->network;
+            } elseif (is_string($data->network)) {
+                $value_2 = $data->network;
+            } elseif (is_string($data->network)) {
+                $value_2 = $data->network;
+            } elseif (is_string($data->network)) {
+                $value_2 = $data->network;
+            } elseif (is_object($data->network)) {
+                $normalized_7 = $this->normalizer->normalize($data->network, 'json', $context);
+                $value_2 = \is_iterable($normalized_7) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_7) : $normalized_7;
+            }
+            $dataArray['network'] = $value_2;
         }
-        if ($data->isInitialized('metricsAddr') && null !== $data->getMetricsAddr()) {
+        if (array_key_exists('metricsAddr', get_object_vars($data)) && null !== ($data->metricsAddr ?? null)) {
             $values = [];
-            foreach ($data->getMetricsAddr() as $value) {
-                $values[] = $value;
+            foreach ($data->metricsAddr as $value_3) {
+                $value_4 = $value_3;
+                if (is_string($value_3)) {
+                    $value_4 = $value_3;
+                } elseif (is_object($value_3)) {
+                    $normalized_8 = $this->normalizer->normalize($value_3, 'json', $context);
+                    $value_4 = \is_iterable($normalized_8) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_8) : $normalized_8;
+                }
+                $values[] = $value_4;
             }
             $dataArray['metrics_addr'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        if (array_key_exists('profiling', get_object_vars($data)) && null !== ($data->profiling ?? null)) {
+            $normalized_9 = $this->normalizer->normalize($data->profiling, 'json', $context);
+            $dataArray['profiling'] = \is_iterable($normalized_9) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_9) : $normalized_9;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_5) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_5;
             }
         }
 

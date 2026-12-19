@@ -10,52 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsEntrypointPostBody extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsEntrypointPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $script;
+    public $script;
     /**
      * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $entrypoint;
+    public $entrypoint;
 
-    public function getScript()
+    public function definedProperties(): array
     {
-        return $this->script;
-    }
-
-    public function setScript($script): self
-    {
-        $this->initialized['script'] = true;
-        $this->script = $script;
-
-        return $this;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function getEntrypoint()
-    {
-        return $this->entrypoint;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function setEntrypoint($entrypoint): self
-    {
-        $this->initialized['entrypoint'] = true;
-        $this->entrypoint = $entrypoint;
-
-        return $this;
+        return ['script' => 'script', 'entrypoint' => 'entrypoint'];
     }
 }

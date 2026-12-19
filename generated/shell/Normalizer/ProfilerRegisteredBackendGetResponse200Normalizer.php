@@ -41,37 +41,64 @@ class ProfilerRegisteredBackendGetResponse200Normalizer implements DenormalizerI
     {
         $object = new \Pezos\Generated\Shell\Model\ProfilerRegisteredBackendGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ProfilerRegisteredBackendGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('registered_backends', $data)) {
             $values = [];
             foreach ($data['registered_backends'] as $value) {
-                $values[] = $value;
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_string($value)) {
+                    $value_1 = $value;
+                }
+                $values[] = $value_1;
             }
-            $object->setRegisteredBackends($values);
+            $object->registeredBackends = $values;
             unset($data['registered_backends']);
         }
         if (\array_key_exists('backends', $data)) {
             $values_1 = [];
-            foreach ($data['backends'] as $value_1) {
+            foreach ($data['backends'] as $value_2) {
                 $values_2 = [];
-                foreach ($value_1 as $value_2) {
-                    $values_2[] = $value_2;
+                foreach ($value_2 as $value_3) {
+                    $value_4 = $value_3;
+                    if (is_string($value_3)) {
+                        $value_4 = $value_3;
+                    } elseif (is_array($value_3) and \array_key_exists('invalid_utf8_string', $value_3)) {
+                        $value_4 = $this->denormalizer->denormalize($value_3, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                    } elseif (is_string($value_3)) {
+                        $value_4 = $value_3;
+                    } elseif (is_string($value_3)) {
+                        $value_4 = $value_3;
+                    } elseif (is_string($value_3)) {
+                        $value_4 = $value_3;
+                    } elseif (is_string($value_3)) {
+                        $value_4 = $value_3;
+                    }
+                    $values_2[] = $value_4;
                 }
                 $values_1[] = $values_2;
             }
-            $object->setBackends($values_1);
+            $object->backends = $values_1;
             unset($data['backends']);
         }
-        foreach ($data as $key => $value_3) {
+        foreach ($data as $key => $value_5) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_3;
+                $object[$key] = $value_5;
             }
         }
 
@@ -81,23 +108,63 @@ class ProfilerRegisteredBackendGetResponse200Normalizer implements DenormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getRegisteredBackends() as $value) {
-            $values[] = $value;
+        if (!array_key_exists('registeredBackends', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ProfilerRegisteredBackendGetResponse200::class, 'registeredBackends');
+        }
+        $values = null;
+        if (null !== $data->registeredBackends) {
+            $values = [];
+            foreach ($data->registeredBackends as $value) {
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_string($value)) {
+                    $value_1 = $value;
+                }
+                $values[] = $value_1;
+            }
         }
         $dataArray['registered_backends'] = $values;
-        $values_1 = [];
-        foreach ($data->getBackends() as $value_1) {
-            $values_2 = [];
-            foreach ($value_1 as $value_2) {
-                $values_2[] = $value_2;
+        if (!array_key_exists('backends', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ProfilerRegisteredBackendGetResponse200::class, 'backends');
+        }
+        $values_1 = null;
+        if (null !== $data->backends) {
+            $values_1 = [];
+            foreach ($data->backends as $value_2) {
+                $values_2 = null;
+                if (null !== $value_2) {
+                    $values_2 = [];
+                    foreach ($value_2 as $value_3) {
+                        $value_4 = $value_3;
+                        if (is_string($value_3)) {
+                            $value_4 = $value_3;
+                        } elseif (is_object($value_3)) {
+                            $normalized = $this->normalizer->normalize($value_3, 'json', $context);
+                            $value_4 = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+                        } elseif (is_string($value_3)) {
+                            $value_4 = $value_3;
+                        } elseif (is_string($value_3)) {
+                            $value_4 = $value_3;
+                        } elseif (is_string($value_3)) {
+                            $value_4 = $value_3;
+                        } elseif (is_string($value_3)) {
+                            $value_4 = $value_3;
+                        }
+                        $values_2[] = $value_4;
+                    }
+                }
+                $values_1[] = $values_2;
             }
-            $values_1[] = $values_2;
         }
         $dataArray['backends'] = $values_1;
-        foreach ($data as $key => $value_3) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_5) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_3;
+                $dataArray[$key] = $value_5;
             }
         }
 

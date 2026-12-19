@@ -41,44 +41,47 @@ class ConfigGetResponse200FeeParametersNormalizer implements DenormalizerInterfa
     {
         $object = new \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParameters();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParameters::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('publish', $data)) {
-            $object->setPublish($this->denormalizer->denormalize($data['publish'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersPublish::class, 'json', $context));
+            $object->publish = $this->denormalizer->denormalize($data['publish'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersPublish::class, 'json', $context);
             unset($data['publish']);
         }
         if (\array_key_exists('add_messages', $data)) {
-            $object->setAddMessages($this->denormalizer->denormalize($data['add_messages'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersAddMessages::class, 'json', $context));
+            $object->addMessages = $this->denormalizer->denormalize($data['add_messages'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersAddMessages::class, 'json', $context);
             unset($data['add_messages']);
         }
         if (\array_key_exists('cement', $data)) {
-            $object->setCement($this->denormalizer->denormalize($data['cement'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersCement::class, 'json', $context));
+            $object->cement = $this->denormalizer->denormalize($data['cement'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersCement::class, 'json', $context);
             unset($data['cement']);
         }
         if (\array_key_exists('timeout', $data)) {
-            $object->setTimeout($this->denormalizer->denormalize($data['timeout'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersTimeout::class, 'json', $context));
+            $object->timeout = $this->denormalizer->denormalize($data['timeout'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersTimeout::class, 'json', $context);
             unset($data['timeout']);
         }
         if (\array_key_exists('refute', $data)) {
-            $object->setRefute($this->denormalizer->denormalize($data['refute'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersRefute::class, 'json', $context));
+            $object->refute = $this->denormalizer->denormalize($data['refute'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersRefute::class, 'json', $context);
             unset($data['refute']);
         }
         if (\array_key_exists('recover', $data)) {
-            $object->setRecover($this->denormalizer->denormalize($data['recover'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersRecover::class, 'json', $context));
+            $object->recover = $this->denormalizer->denormalize($data['recover'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersRecover::class, 'json', $context);
             unset($data['recover']);
         }
         if (\array_key_exists('execute_outbox_message', $data)) {
-            $object->setExecuteOutboxMessage($this->denormalizer->denormalize($data['execute_outbox_message'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersExecuteOutboxMessage::class, 'json', $context));
+            $object->executeOutboxMessage = $this->denormalizer->denormalize($data['execute_outbox_message'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersExecuteOutboxMessage::class, 'json', $context);
             unset($data['execute_outbox_message']);
         }
         if (\array_key_exists('publish_dal_commitment', $data)) {
-            $object->setPublishDalCommitment($this->denormalizer->denormalize($data['publish_dal_commitment'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersPublishDalCommitment::class, 'json', $context));
+            $object->publishDalCommitment = $this->denormalizer->denormalize($data['publish_dal_commitment'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersPublishDalCommitment::class, 'json', $context);
             unset($data['publish_dal_commitment']);
         }
         foreach ($data as $key => $value) {
@@ -93,31 +96,39 @@ class ConfigGetResponse200FeeParametersNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('publish') && null !== $data->getPublish()) {
-            $dataArray['publish'] = $this->normalizer->normalize($data->getPublish(), 'json', $context);
+        if (array_key_exists('publish', get_object_vars($data)) && null !== ($data->publish ?? null)) {
+            $normalized = $this->normalizer->normalize($data->publish, 'json', $context);
+            $dataArray['publish'] = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('addMessages') && null !== $data->getAddMessages()) {
-            $dataArray['add_messages'] = $this->normalizer->normalize($data->getAddMessages(), 'json', $context);
+        if (array_key_exists('addMessages', get_object_vars($data)) && null !== ($data->addMessages ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->addMessages, 'json', $context);
+            $dataArray['add_messages'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('cement') && null !== $data->getCement()) {
-            $dataArray['cement'] = $this->normalizer->normalize($data->getCement(), 'json', $context);
+        if (array_key_exists('cement', get_object_vars($data)) && null !== ($data->cement ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->cement, 'json', $context);
+            $dataArray['cement'] = \is_iterable($normalized_2) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('timeout') && null !== $data->getTimeout()) {
-            $dataArray['timeout'] = $this->normalizer->normalize($data->getTimeout(), 'json', $context);
+        if (array_key_exists('timeout', get_object_vars($data)) && null !== ($data->timeout ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->timeout, 'json', $context);
+            $dataArray['timeout'] = \is_iterable($normalized_3) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('refute') && null !== $data->getRefute()) {
-            $dataArray['refute'] = $this->normalizer->normalize($data->getRefute(), 'json', $context);
+        if (array_key_exists('refute', get_object_vars($data)) && null !== ($data->refute ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->refute, 'json', $context);
+            $dataArray['refute'] = \is_iterable($normalized_4) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('recover') && null !== $data->getRecover()) {
-            $dataArray['recover'] = $this->normalizer->normalize($data->getRecover(), 'json', $context);
+        if (array_key_exists('recover', get_object_vars($data)) && null !== ($data->recover ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->recover, 'json', $context);
+            $dataArray['recover'] = \is_iterable($normalized_5) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
-        if ($data->isInitialized('executeOutboxMessage') && null !== $data->getExecuteOutboxMessage()) {
-            $dataArray['execute_outbox_message'] = $this->normalizer->normalize($data->getExecuteOutboxMessage(), 'json', $context);
+        if (array_key_exists('executeOutboxMessage', get_object_vars($data)) && null !== ($data->executeOutboxMessage ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->executeOutboxMessage, 'json', $context);
+            $dataArray['execute_outbox_message'] = \is_iterable($normalized_6) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        if ($data->isInitialized('publishDalCommitment') && null !== $data->getPublishDalCommitment()) {
-            $dataArray['publish_dal_commitment'] = $this->normalizer->normalize($data->getPublishDalCommitment(), 'json', $context);
+        if (array_key_exists('publishDalCommitment', get_object_vars($data)) && null !== ($data->publishDalCommitment ?? null)) {
+            $normalized_7 = $this->normalizer->normalize($data->publishDalCommitment, 'json', $context);
+            $dataArray['publish_dal_commitment'] = \is_iterable($normalized_7) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

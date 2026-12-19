@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhMinDelegatedInCurrentCycleGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDelegatesPkhMinDelegatedInCurrentCycleGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $amount;
-    /**
-     * @var ContextDelegatesPkhMinDelegatedInCurrentCycleGetResponse200Level
-     */
-    protected $level;
-
+    use AdditionalAndPatternProperties;
     /**
      * Decimal representation of a positive big number.
      */
-    public function getAmount(): string
+    public string $amount;
+    public ContextDelegatesPkhMinDelegatedInCurrentCycleGetResponse200Level $level;
+
+    public function definedProperties(): array
     {
-        return $this->amount;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setAmount(string $amount): self
-    {
-        $this->initialized['amount'] = true;
-        $this->amount = $amount;
-
-        return $this;
-    }
-
-    public function getLevel(): ContextDelegatesPkhMinDelegatedInCurrentCycleGetResponse200Level
-    {
-        return $this->level;
-    }
-
-    public function setLevel(ContextDelegatesPkhMinDelegatedInCurrentCycleGetResponse200Level $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
+        return ['amount' => 'amount', 'level' => 'level'];
     }
 }

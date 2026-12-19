@@ -41,33 +41,54 @@ class VersionGetResponse200VersionNormalizer implements DenormalizerInterface, N
     {
         $object = new \Pezos\Generated\Shell\Model\VersionGetResponse200Version();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\VersionGetResponse200Version::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('major', $data)) {
-            $object->setMajor($data['major']);
+            $object->major = $data['major'];
             unset($data['major']);
         }
         if (\array_key_exists('minor', $data)) {
-            $object->setMinor($data['minor']);
+            $object->minor = $data['minor'];
             unset($data['minor']);
         }
         if (\array_key_exists('build', $data)) {
-            $object->setBuild($data['build']);
+            $object->build = $data['build'];
             unset($data['build']);
         }
         if (\array_key_exists('additional_info', $data)) {
-            $object->setAdditionalInfo($data['additional_info']);
+            $value = $data['additional_info'];
+            if (is_string($data['additional_info'])) {
+                $value = $data['additional_info'];
+            } elseif ((is_array($data['additional_info']) and \array_key_exists('rc', $data['additional_info'])) && ([] !== \array_intersect_key($data['additional_info'], ['rc' => true]) && [] === \array_intersect_key($data['additional_info'], ['rc_dev' => true, 'beta' => true, 'beta_dev' => true, 'pre' => true, 'pre_dev' => true]))) {
+                $value = $this->denormalizer->denormalize($data['additional_info'], \Pezos\Generated\Shell\Model\VersionGetResponse200VersionAdditionalInfoOneOf1::class, 'json', $context);
+            } elseif (is_string($data['additional_info'])) {
+                $value = $data['additional_info'];
+            } elseif ((is_array($data['additional_info']) and \array_key_exists('rc_dev', $data['additional_info'])) && ([] !== \array_intersect_key($data['additional_info'], ['rc_dev' => true]) && [] === \array_intersect_key($data['additional_info'], ['rc' => true, 'beta' => true, 'beta_dev' => true, 'pre' => true, 'pre_dev' => true]))) {
+                $value = $this->denormalizer->denormalize($data['additional_info'], \Pezos\Generated\Shell\Model\VersionGetResponse200VersionAdditionalInfoOneOf3::class, 'json', $context);
+            } elseif ((is_array($data['additional_info']) and \array_key_exists('beta', $data['additional_info'])) && ([] !== \array_intersect_key($data['additional_info'], ['beta' => true]) && [] === \array_intersect_key($data['additional_info'], ['rc' => true, 'rc_dev' => true, 'beta_dev' => true, 'pre' => true, 'pre_dev' => true]))) {
+                $value = $this->denormalizer->denormalize($data['additional_info'], \Pezos\Generated\Shell\Model\VersionGetResponse200VersionAdditionalInfoOneOf4::class, 'json', $context);
+            } elseif ((is_array($data['additional_info']) and \array_key_exists('beta_dev', $data['additional_info'])) && ([] !== \array_intersect_key($data['additional_info'], ['beta_dev' => true]) && [] === \array_intersect_key($data['additional_info'], ['rc' => true, 'rc_dev' => true, 'beta' => true, 'pre' => true, 'pre_dev' => true]))) {
+                $value = $this->denormalizer->denormalize($data['additional_info'], \Pezos\Generated\Shell\Model\VersionGetResponse200VersionAdditionalInfoOneOf5::class, 'json', $context);
+            } elseif ((is_array($data['additional_info']) and \array_key_exists('pre', $data['additional_info'])) && ([] !== \array_intersect_key($data['additional_info'], ['pre' => true]) && [] === \array_intersect_key($data['additional_info'], ['rc' => true, 'rc_dev' => true, 'beta' => true, 'beta_dev' => true, 'pre_dev' => true]))) {
+                $value = $this->denormalizer->denormalize($data['additional_info'], \Pezos\Generated\Shell\Model\VersionGetResponse200VersionAdditionalInfoOneOf6::class, 'json', $context);
+            } elseif ((is_array($data['additional_info']) and \array_key_exists('pre_dev', $data['additional_info'])) && ([] !== \array_intersect_key($data['additional_info'], ['pre_dev' => true]) && [] === \array_intersect_key($data['additional_info'], ['rc' => true, 'rc_dev' => true, 'beta' => true, 'beta_dev' => true, 'pre' => true]))) {
+                $value = $this->denormalizer->denormalize($data['additional_info'], \Pezos\Generated\Shell\Model\VersionGetResponse200VersionAdditionalInfoOneOf7::class, 'json', $context);
+            }
+            $object->additionalInfo = $value;
             unset($data['additional_info']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -77,13 +98,46 @@ class VersionGetResponse200VersionNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['major'] = $data->getMajor();
-        $dataArray['minor'] = $data->getMinor();
-        $dataArray['build'] = $data->getBuild();
-        $dataArray['additional_info'] = $data->getAdditionalInfo();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('major', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\VersionGetResponse200Version::class, 'major');
+        }
+        $dataArray['major'] = $data->major;
+        if (!array_key_exists('minor', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\VersionGetResponse200Version::class, 'minor');
+        }
+        $dataArray['minor'] = $data->minor;
+        if (!array_key_exists('build', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\VersionGetResponse200Version::class, 'build');
+        }
+        $dataArray['build'] = $data->build;
+        $value = $data->additionalInfo;
+        if (is_string($data->additionalInfo)) {
+            $value = $data->additionalInfo;
+        } elseif (is_object($data->additionalInfo)) {
+            $normalized = $this->normalizer->normalize($data->additionalInfo, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        } elseif (is_string($data->additionalInfo)) {
+            $value = $data->additionalInfo;
+        } elseif (is_object($data->additionalInfo)) {
+            $normalized_1 = $this->normalizer->normalize($data->additionalInfo, 'json', $context);
+            $value = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        } elseif (is_object($data->additionalInfo)) {
+            $normalized_2 = $this->normalizer->normalize($data->additionalInfo, 'json', $context);
+            $value = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+        } elseif (is_object($data->additionalInfo)) {
+            $normalized_3 = $this->normalizer->normalize($data->additionalInfo, 'json', $context);
+            $value = \is_iterable($normalized_3) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_3) : $normalized_3;
+        } elseif (is_object($data->additionalInfo)) {
+            $normalized_4 = $this->normalizer->normalize($data->additionalInfo, 'json', $context);
+            $value = \is_iterable($normalized_4) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_4) : $normalized_4;
+        } elseif (is_object($data->additionalInfo)) {
+            $normalized_5 = $this->normalizer->normalize($data->additionalInfo, 'json', $context);
+            $value = \is_iterable($normalized_5) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
+        $dataArray['additional_info'] = $value;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

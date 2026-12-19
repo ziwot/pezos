@@ -10,84 +10,33 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class InjectionProtocolPostBodyComponentsItem extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class InjectionProtocolPostBodyComponentsItem implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $name;
+    /**
+     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
+     *
+     * @var string|UnistringOneOf1
+     */
+    public $interface;
+    /**
+     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
+     *
+     * @var string|UnistringOneOf1
+     */
+    public $implementation;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    protected $name;
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    protected $interface;
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    protected $implementation;
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function getName()
-    {
-        return $this->name;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function setName($name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function getInterface()
-    {
-        return $this->interface;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function setInterface($interface): self
-    {
-        $this->initialized['interface'] = true;
-        $this->interface = $interface;
-
-        return $this;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function getImplementation()
-    {
-        return $this->implementation;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function setImplementation($implementation): self
-    {
-        $this->initialized['implementation'] = true;
-        $this->implementation = $implementation;
-
-        return $this;
+        return ['name' => 'name', 'interface' => 'interface', 'implementation' => 'implementation'];
     }
 }

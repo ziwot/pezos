@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhGetResponse200DenunciationsItemMisbehaviour extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDelegatesPkhGetResponse200DenunciationsItemMisbehaviour implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $level;
+    public int $round;
+    public string $kind;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $level;
-    /**
-     * @var int
-     */
-    protected $round;
-    /**
-     * @var string
-     */
-    protected $kind;
-
-    public function getLevel(): int
-    {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    public function getRound(): int
-    {
-        return $this->round;
-    }
-
-    public function setRound(int $round): self
-    {
-        $this->initialized['round'] = true;
-        $this->round = $round;
-
-        return $this;
-    }
-
-    public function getKind(): string
-    {
-        return $this->kind;
-    }
-
-    public function setKind(string $kind): self
-    {
-        $this->initialized['kind'] = true;
-        $this->kind = $kind;
-
-        return $this;
+        return ['level' => 'level', 'round' => 'round', 'kind' => 'kind'];
     }
 }

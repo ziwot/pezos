@@ -10,815 +10,154 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class ConfigGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class ConfigGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * Smart rollup address.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $smartRollupAddress;
+    public $smartRollupAddress;
     /**
      * Whether the rollup is an Etherlink rollup. Defaults to identification based on known Etherlink addresses.
-     *
-     * @var bool
      */
-    protected $etherlink;
+    public bool $etherlink;
     /**
      * Boot sector.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $bootSector;
+    public $bootSector;
     /**
      * Operators that sign operations of the smart rollup, by purpose.
-     *
-     * @var ConfigGetResponse200SmartRollupNodeOperator
      */
-    protected $smartRollupNodeOperator;
+    public ConfigGetResponse200SmartRollupNodeOperator $smartRollupNodeOperator;
     /**
      * RPC address.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $rpcAddr;
+    public $rpcAddr;
     /**
      * RPC port.
-     *
-     * @var int
      */
-    protected $rpcPort;
+    public int $rpcPort;
     /**
      * Access control list.
      *
-     * @var list<mixed>
+     * @var list<ConfigGetResponse200AclItemOneOf0|ConfigGetResponse200AclItemOneOf1>
      */
-    protected $acl;
+    public array $acl;
     /**
      * Metrics address.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $metricsAddr;
-    /**
-     * @var bool
-     */
-    protected $performanceMetrics;
+    public $metricsAddr;
+    public bool $performanceMetrics;
     /**
      * The reconnection (to the tezos node) delay in seconds.
-     *
-     * @var float
      */
-    protected $reconnectionDelay;
+    public float $reconnectionDelay;
     /**
      * The fee parameters for each purpose used when injecting operations in L1.
-     *
-     * @var ConfigGetResponse200FeeParameters
      */
-    protected $feeParameters;
+    public ConfigGetResponse200FeeParameters $feeParameters;
     /**
      * The mode for this rollup node.
+     *
+     * @var ScRollupNodeModeOneOf0|string
      */
-    protected $mode;
+    public $mode;
     /**
      * If enabled, the rollup node will issue wrong commitments (for test only!).
+     *
+     * @var list<object>|ConfigGetResponse200LoserModeOneOf1|ConfigGetResponse200LoserModeOneOf2
      */
-    protected $loserMode;
+    public $loserMode;
     /**
      * Apply the unsafe PVM patches for this rollup (either user provided or hardcoded).
-     *
-     * @var bool
      */
-    protected $applyUnsafePatches;
+    public bool $applyUnsafePatches;
     /**
      * Unsafe patches to apply to the PVM. For tests only, don't set this value in production.
      *
-     * @var list<mixed>
+     * @var list<ConfigGetResponse200UnsafePvmPatchesItemOneOf0|ConfigGetResponse200UnsafePvmPatchesItemOneOf1>
      */
-    protected $unsafePvmPatches;
+    public array $unsafePvmPatches;
     /**
      * A filter to select which outbox messages the rollup will execute automatically (must be in maintenance or operator mode).
      *
      * @var list<ConfigGetResponse200ExecuteOutboxMessagesFilterItem>
      */
-    protected $executeOutboxMessagesFilter;
+    public array $executeOutboxMessagesFilter;
     /**
      * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $dALNodeEndpoint;
+    public $dALNodeEndpoint;
     /**
      * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $preImagesEndpoint;
+    public $preImagesEndpoint;
+    public ConfigGetResponse200Batcher $batcher;
+    public ConfigGetResponse200Injector $injector;
+    public int $l1BlocksCacheSize;
+    public int $l2BlocksCacheSize;
+    public int $prefetchBlocks;
     /**
-     * @var ConfigGetResponse200Batcher
+     * When set to true, the rollup node only monitors L1 head which are finalized. This option has no effect for RISC-V rollups.
      */
-    protected $batcher;
-    /**
-     * @var ConfigGetResponse200Injector
-     */
-    protected $injector;
-    /**
-     * @var int
-     */
-    protected $l1BlocksCacheSize;
-    /**
-     * @var int
-     */
-    protected $l2BlocksCacheSize;
-    /**
-     * @var int
-     */
-    protected $prefetchBlocks;
-    /**
-     * @var bool
-     */
-    protected $l1MonitorFinalized;
-    /**
-     * @var float
-     */
-    protected $l1RpcTimeout;
-    /**
-     * @var float
-     */
-    protected $loopRetryDelay;
+    public bool $l1MonitorFinalized;
+    public float $l1RpcTimeout;
+    public float $loopRetryDelay;
     /**
      * Deprecated.
-     *
-     * @var int
      */
-    protected $indexBufferSize;
-    /**
-     * @var int
-     */
-    protected $irminCacheSize;
-    /**
-     * @var bool
-     */
-    protected $logKernelDebug;
+    public int $indexBufferSize;
+    public int $irminCacheSize;
+    public bool $logKernelDebug;
     /**
      * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $logKernelDebugFile;
+    public $logKernelDebugFile;
+    public bool $unsafeDisableWasmKernelChecks;
+    public bool $noDegraded;
     /**
-     * @var bool
+     * When set to true, the rollup node will fall back to the slow VM interpreter when the fast execution engine fails instead of exiting.
      */
-    protected $unsafeDisableWasmKernelChecks;
-    /**
-     * @var bool
-     */
-    protected $noDegraded;
-    /**
-     * @var ConfigGetResponse200GcParameters
-     */
-    protected $gcParameters;
+    public bool $slowVmFallback;
+    public ConfigGetResponse200GcParameters $gcParameters;
+    public string $historyMode;
+    public ConfigGetResponse200Cors $cors;
+    public bool $bailOnDisagree;
     /**
      * @var string
      */
-    protected $historyMode;
-    /**
-     * @var ConfigGetResponse200Cors
-     */
-    protected $cors;
-    /**
-     * @var bool
-     */
-    protected $bailOnDisagree;
+    public $commitOn;
     /**
      * Enable or disable opentelemetry profiling.
      *
-     * @var mixed|null
+     * @var ConfigGetResponse200OpentelemetryOneOf0|bool|null
      */
-    protected $opentelemetry;
+    public $opentelemetry;
+    public int $dalSlotStatusMaxFetchAttempts;
     /**
-     * @var int
+     * The maximum size, in bytes, of an RPC request body the server will read into memory. Requests whose body exceeds this size are rejected with HTTP 413 before routing or ACL checks are performed.
      */
-    protected $dalSlotStatusMaxFetchAttempts;
+    public string $rpcMaxRequestBodySize;
 
-    /**
-     * Smart rollup address.
-     */
-    public function getSmartRollupAddress()
+    public function definedProperties(): array
     {
-        return $this->smartRollupAddress;
-    }
-
-    /**
-     * Smart rollup address.
-     */
-    public function setSmartRollupAddress($smartRollupAddress): self
-    {
-        $this->initialized['smartRollupAddress'] = true;
-        $this->smartRollupAddress = $smartRollupAddress;
-
-        return $this;
-    }
-
-    /**
-     * Whether the rollup is an Etherlink rollup. Defaults to identification based on known Etherlink addresses.
-     */
-    public function getEtherlink(): bool
-    {
-        return $this->etherlink;
-    }
-
-    /**
-     * Whether the rollup is an Etherlink rollup. Defaults to identification based on known Etherlink addresses.
-     */
-    public function setEtherlink(bool $etherlink): self
-    {
-        $this->initialized['etherlink'] = true;
-        $this->etherlink = $etherlink;
-
-        return $this;
-    }
-
-    /**
-     * Boot sector.
-     */
-    public function getBootSector()
-    {
-        return $this->bootSector;
-    }
-
-    /**
-     * Boot sector.
-     */
-    public function setBootSector($bootSector): self
-    {
-        $this->initialized['bootSector'] = true;
-        $this->bootSector = $bootSector;
-
-        return $this;
-    }
-
-    /**
-     * Operators that sign operations of the smart rollup, by purpose.
-     */
-    public function getSmartRollupNodeOperator(): ConfigGetResponse200SmartRollupNodeOperator
-    {
-        return $this->smartRollupNodeOperator;
-    }
-
-    /**
-     * Operators that sign operations of the smart rollup, by purpose.
-     */
-    public function setSmartRollupNodeOperator(ConfigGetResponse200SmartRollupNodeOperator $smartRollupNodeOperator): self
-    {
-        $this->initialized['smartRollupNodeOperator'] = true;
-        $this->smartRollupNodeOperator = $smartRollupNodeOperator;
-
-        return $this;
-    }
-
-    /**
-     * RPC address.
-     */
-    public function getRpcAddr()
-    {
-        return $this->rpcAddr;
-    }
-
-    /**
-     * RPC address.
-     */
-    public function setRpcAddr($rpcAddr): self
-    {
-        $this->initialized['rpcAddr'] = true;
-        $this->rpcAddr = $rpcAddr;
-
-        return $this;
-    }
-
-    /**
-     * RPC port.
-     */
-    public function getRpcPort(): int
-    {
-        return $this->rpcPort;
-    }
-
-    /**
-     * RPC port.
-     */
-    public function setRpcPort(int $rpcPort): self
-    {
-        $this->initialized['rpcPort'] = true;
-        $this->rpcPort = $rpcPort;
-
-        return $this;
-    }
-
-    /**
-     * Access control list.
-     *
-     * @return list<mixed>
-     */
-    public function getAcl(): array
-    {
-        return $this->acl;
-    }
-
-    /**
-     * Access control list.
-     *
-     * @param list<mixed> $acl
-     */
-    public function setAcl(array $acl): self
-    {
-        $this->initialized['acl'] = true;
-        $this->acl = $acl;
-
-        return $this;
-    }
-
-    /**
-     * Metrics address.
-     */
-    public function getMetricsAddr()
-    {
-        return $this->metricsAddr;
-    }
-
-    /**
-     * Metrics address.
-     */
-    public function setMetricsAddr($metricsAddr): self
-    {
-        $this->initialized['metricsAddr'] = true;
-        $this->metricsAddr = $metricsAddr;
-
-        return $this;
-    }
-
-    public function getPerformanceMetrics(): bool
-    {
-        return $this->performanceMetrics;
-    }
-
-    public function setPerformanceMetrics(bool $performanceMetrics): self
-    {
-        $this->initialized['performanceMetrics'] = true;
-        $this->performanceMetrics = $performanceMetrics;
-
-        return $this;
-    }
-
-    /**
-     * The reconnection (to the tezos node) delay in seconds.
-     */
-    public function getReconnectionDelay(): float
-    {
-        return $this->reconnectionDelay;
-    }
-
-    /**
-     * The reconnection (to the tezos node) delay in seconds.
-     */
-    public function setReconnectionDelay(float $reconnectionDelay): self
-    {
-        $this->initialized['reconnectionDelay'] = true;
-        $this->reconnectionDelay = $reconnectionDelay;
-
-        return $this;
-    }
-
-    /**
-     * The fee parameters for each purpose used when injecting operations in L1.
-     */
-    public function getFeeParameters(): ConfigGetResponse200FeeParameters
-    {
-        return $this->feeParameters;
-    }
-
-    /**
-     * The fee parameters for each purpose used when injecting operations in L1.
-     */
-    public function setFeeParameters(ConfigGetResponse200FeeParameters $feeParameters): self
-    {
-        $this->initialized['feeParameters'] = true;
-        $this->feeParameters = $feeParameters;
-
-        return $this;
-    }
-
-    /**
-     * The mode for this rollup node.
-     */
-    public function getMode()
-    {
-        return $this->mode;
-    }
-
-    /**
-     * The mode for this rollup node.
-     */
-    public function setMode($mode): self
-    {
-        $this->initialized['mode'] = true;
-        $this->mode = $mode;
-
-        return $this;
-    }
-
-    /**
-     * If enabled, the rollup node will issue wrong commitments (for test only!).
-     */
-    public function getLoserMode()
-    {
-        return $this->loserMode;
-    }
-
-    /**
-     * If enabled, the rollup node will issue wrong commitments (for test only!).
-     */
-    public function setLoserMode($loserMode): self
-    {
-        $this->initialized['loserMode'] = true;
-        $this->loserMode = $loserMode;
-
-        return $this;
-    }
-
-    /**
-     * Apply the unsafe PVM patches for this rollup (either user provided or hardcoded).
-     */
-    public function getApplyUnsafePatches(): bool
-    {
-        return $this->applyUnsafePatches;
-    }
-
-    /**
-     * Apply the unsafe PVM patches for this rollup (either user provided or hardcoded).
-     */
-    public function setApplyUnsafePatches(bool $applyUnsafePatches): self
-    {
-        $this->initialized['applyUnsafePatches'] = true;
-        $this->applyUnsafePatches = $applyUnsafePatches;
-
-        return $this;
-    }
-
-    /**
-     * Unsafe patches to apply to the PVM. For tests only, don't set this value in production.
-     *
-     * @return list<mixed>
-     */
-    public function getUnsafePvmPatches(): array
-    {
-        return $this->unsafePvmPatches;
-    }
-
-    /**
-     * Unsafe patches to apply to the PVM. For tests only, don't set this value in production.
-     *
-     * @param list<mixed> $unsafePvmPatches
-     */
-    public function setUnsafePvmPatches(array $unsafePvmPatches): self
-    {
-        $this->initialized['unsafePvmPatches'] = true;
-        $this->unsafePvmPatches = $unsafePvmPatches;
-
-        return $this;
-    }
-
-    /**
-     * A filter to select which outbox messages the rollup will execute automatically (must be in maintenance or operator mode).
-     *
-     * @return list<ConfigGetResponse200ExecuteOutboxMessagesFilterItem>
-     */
-    public function getExecuteOutboxMessagesFilter(): array
-    {
-        return $this->executeOutboxMessagesFilter;
-    }
-
-    /**
-     * A filter to select which outbox messages the rollup will execute automatically (must be in maintenance or operator mode).
-     *
-     * @param list<ConfigGetResponse200ExecuteOutboxMessagesFilterItem> $executeOutboxMessagesFilter
-     */
-    public function setExecuteOutboxMessagesFilter(array $executeOutboxMessagesFilter): self
-    {
-        $this->initialized['executeOutboxMessagesFilter'] = true;
-        $this->executeOutboxMessagesFilter = $executeOutboxMessagesFilter;
-
-        return $this;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function getDALNodeEndpoint()
-    {
-        return $this->dALNodeEndpoint;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function setDALNodeEndpoint($dALNodeEndpoint): self
-    {
-        $this->initialized['dALNodeEndpoint'] = true;
-        $this->dALNodeEndpoint = $dALNodeEndpoint;
-
-        return $this;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function getPreImagesEndpoint()
-    {
-        return $this->preImagesEndpoint;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function setPreImagesEndpoint($preImagesEndpoint): self
-    {
-        $this->initialized['preImagesEndpoint'] = true;
-        $this->preImagesEndpoint = $preImagesEndpoint;
-
-        return $this;
-    }
-
-    public function getBatcher(): ConfigGetResponse200Batcher
-    {
-        return $this->batcher;
-    }
-
-    public function setBatcher(ConfigGetResponse200Batcher $batcher): self
-    {
-        $this->initialized['batcher'] = true;
-        $this->batcher = $batcher;
-
-        return $this;
-    }
-
-    public function getInjector(): ConfigGetResponse200Injector
-    {
-        return $this->injector;
-    }
-
-    public function setInjector(ConfigGetResponse200Injector $injector): self
-    {
-        $this->initialized['injector'] = true;
-        $this->injector = $injector;
-
-        return $this;
-    }
-
-    public function getL1BlocksCacheSize(): int
-    {
-        return $this->l1BlocksCacheSize;
-    }
-
-    public function setL1BlocksCacheSize(int $l1BlocksCacheSize): self
-    {
-        $this->initialized['l1BlocksCacheSize'] = true;
-        $this->l1BlocksCacheSize = $l1BlocksCacheSize;
-
-        return $this;
-    }
-
-    public function getL2BlocksCacheSize(): int
-    {
-        return $this->l2BlocksCacheSize;
-    }
-
-    public function setL2BlocksCacheSize(int $l2BlocksCacheSize): self
-    {
-        $this->initialized['l2BlocksCacheSize'] = true;
-        $this->l2BlocksCacheSize = $l2BlocksCacheSize;
-
-        return $this;
-    }
-
-    public function getPrefetchBlocks(): int
-    {
-        return $this->prefetchBlocks;
-    }
-
-    public function setPrefetchBlocks(int $prefetchBlocks): self
-    {
-        $this->initialized['prefetchBlocks'] = true;
-        $this->prefetchBlocks = $prefetchBlocks;
-
-        return $this;
-    }
-
-    public function getL1MonitorFinalized(): bool
-    {
-        return $this->l1MonitorFinalized;
-    }
-
-    public function setL1MonitorFinalized(bool $l1MonitorFinalized): self
-    {
-        $this->initialized['l1MonitorFinalized'] = true;
-        $this->l1MonitorFinalized = $l1MonitorFinalized;
-
-        return $this;
-    }
-
-    public function getL1RpcTimeout(): float
-    {
-        return $this->l1RpcTimeout;
-    }
-
-    public function setL1RpcTimeout(float $l1RpcTimeout): self
-    {
-        $this->initialized['l1RpcTimeout'] = true;
-        $this->l1RpcTimeout = $l1RpcTimeout;
-
-        return $this;
-    }
-
-    public function getLoopRetryDelay(): float
-    {
-        return $this->loopRetryDelay;
-    }
-
-    public function setLoopRetryDelay(float $loopRetryDelay): self
-    {
-        $this->initialized['loopRetryDelay'] = true;
-        $this->loopRetryDelay = $loopRetryDelay;
-
-        return $this;
-    }
-
-    /**
-     * Deprecated.
-     */
-    public function getIndexBufferSize(): int
-    {
-        return $this->indexBufferSize;
-    }
-
-    /**
-     * Deprecated.
-     */
-    public function setIndexBufferSize(int $indexBufferSize): self
-    {
-        $this->initialized['indexBufferSize'] = true;
-        $this->indexBufferSize = $indexBufferSize;
-
-        return $this;
-    }
-
-    public function getIrminCacheSize(): int
-    {
-        return $this->irminCacheSize;
-    }
-
-    public function setIrminCacheSize(int $irminCacheSize): self
-    {
-        $this->initialized['irminCacheSize'] = true;
-        $this->irminCacheSize = $irminCacheSize;
-
-        return $this;
-    }
-
-    public function getLogKernelDebug(): bool
-    {
-        return $this->logKernelDebug;
-    }
-
-    public function setLogKernelDebug(bool $logKernelDebug): self
-    {
-        $this->initialized['logKernelDebug'] = true;
-        $this->logKernelDebug = $logKernelDebug;
-
-        return $this;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function getLogKernelDebugFile()
-    {
-        return $this->logKernelDebugFile;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function setLogKernelDebugFile($logKernelDebugFile): self
-    {
-        $this->initialized['logKernelDebugFile'] = true;
-        $this->logKernelDebugFile = $logKernelDebugFile;
-
-        return $this;
-    }
-
-    public function getUnsafeDisableWasmKernelChecks(): bool
-    {
-        return $this->unsafeDisableWasmKernelChecks;
-    }
-
-    public function setUnsafeDisableWasmKernelChecks(bool $unsafeDisableWasmKernelChecks): self
-    {
-        $this->initialized['unsafeDisableWasmKernelChecks'] = true;
-        $this->unsafeDisableWasmKernelChecks = $unsafeDisableWasmKernelChecks;
-
-        return $this;
-    }
-
-    public function getNoDegraded(): bool
-    {
-        return $this->noDegraded;
-    }
-
-    public function setNoDegraded(bool $noDegraded): self
-    {
-        $this->initialized['noDegraded'] = true;
-        $this->noDegraded = $noDegraded;
-
-        return $this;
-    }
-
-    public function getGcParameters(): ConfigGetResponse200GcParameters
-    {
-        return $this->gcParameters;
-    }
-
-    public function setGcParameters(ConfigGetResponse200GcParameters $gcParameters): self
-    {
-        $this->initialized['gcParameters'] = true;
-        $this->gcParameters = $gcParameters;
-
-        return $this;
-    }
-
-    public function getHistoryMode(): string
-    {
-        return $this->historyMode;
-    }
-
-    public function setHistoryMode(string $historyMode): self
-    {
-        $this->initialized['historyMode'] = true;
-        $this->historyMode = $historyMode;
-
-        return $this;
-    }
-
-    public function getCors(): ConfigGetResponse200Cors
-    {
-        return $this->cors;
-    }
-
-    public function setCors(ConfigGetResponse200Cors $cors): self
-    {
-        $this->initialized['cors'] = true;
-        $this->cors = $cors;
-
-        return $this;
-    }
-
-    public function getBailOnDisagree(): bool
-    {
-        return $this->bailOnDisagree;
-    }
-
-    public function setBailOnDisagree(bool $bailOnDisagree): self
-    {
-        $this->initialized['bailOnDisagree'] = true;
-        $this->bailOnDisagree = $bailOnDisagree;
-
-        return $this;
-    }
-
-    /**
-     * Enable or disable opentelemetry profiling.
-     */
-    public function getOpentelemetry()
-    {
-        return $this->opentelemetry;
-    }
-
-    /**
-     * Enable or disable opentelemetry profiling.
-     */
-    public function setOpentelemetry($opentelemetry): self
-    {
-        $this->initialized['opentelemetry'] = true;
-        $this->opentelemetry = $opentelemetry;
-
-        return $this;
-    }
-
-    public function getDalSlotStatusMaxFetchAttempts(): int
-    {
-        return $this->dalSlotStatusMaxFetchAttempts;
-    }
-
-    public function setDalSlotStatusMaxFetchAttempts(int $dalSlotStatusMaxFetchAttempts): self
-    {
-        $this->initialized['dalSlotStatusMaxFetchAttempts'] = true;
-        $this->dalSlotStatusMaxFetchAttempts = $dalSlotStatusMaxFetchAttempts;
-
-        return $this;
+        return ['smartRollupAddress' => 'smart-rollup-address', 'etherlink' => 'etherlink', 'bootSector' => 'boot-sector', 'smartRollupNodeOperator' => 'smart-rollup-node-operator', 'rpcAddr' => 'rpc-addr', 'rpcPort' => 'rpc-port', 'acl' => 'acl', 'metricsAddr' => 'metrics-addr', 'performanceMetrics' => 'performance-metrics', 'reconnectionDelay' => 'reconnection_delay', 'feeParameters' => 'fee-parameters', 'mode' => 'mode', 'loserMode' => 'loser-mode', 'applyUnsafePatches' => 'apply-unsafe-patches', 'unsafePvmPatches' => 'unsafe-pvm-patches', 'executeOutboxMessagesFilter' => 'execute-outbox-messages-filter', 'dALNodeEndpoint' => 'DAL node endpoint', 'preImagesEndpoint' => 'pre-images-endpoint', 'batcher' => 'batcher', 'injector' => 'injector', 'l1BlocksCacheSize' => 'l1_blocks_cache_size', 'l2BlocksCacheSize' => 'l2_blocks_cache_size', 'prefetchBlocks' => 'prefetch_blocks', 'l1MonitorFinalized' => 'l1_monitor_finalized', 'l1RpcTimeout' => 'l1_rpc_timeout', 'loopRetryDelay' => 'loop_retry_delay', 'indexBufferSize' => 'index_buffer_size', 'irminCacheSize' => 'irmin_cache_size', 'logKernelDebug' => 'log-kernel-debug', 'logKernelDebugFile' => 'log-kernel-debug-file', 'unsafeDisableWasmKernelChecks' => 'unsafe-disable-wasm-kernel-checks', 'noDegraded' => 'no-degraded', 'slowVmFallback' => 'slow-vm-fallback', 'gcParameters' => 'gc-parameters', 'historyMode' => 'history-mode', 'cors' => 'cors', 'bailOnDisagree' => 'bail-on-disagree', 'commitOn' => 'commit-on', 'opentelemetry' => 'opentelemetry', 'dalSlotStatusMaxFetchAttempts' => 'dal_slot_status_max_fetch_attempts', 'rpcMaxRequestBodySize' => 'rpc-max-request-body-size'];
     }
 }

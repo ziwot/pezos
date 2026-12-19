@@ -41,12 +41,15 @@ class P2pGossipsubConnectionsGetResponse200ItemConnectionNormalizer implements D
     {
         $object = new \Pezos\Generated\Dal\Model\P2pGossipsubConnectionsGetResponse200ItemConnection();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\P2pGossipsubConnectionsGetResponse200ItemConnection::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('direct', $data) && \is_int($data['direct'])) {
@@ -63,19 +66,19 @@ class P2pGossipsubConnectionsGetResponse200ItemConnectionNormalizer implements D
             foreach ($data['topics'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Dal\Model\P2pGossipsubConnectionsGetResponse200ItemConnectionTopicsItem::class, 'json', $context);
             }
-            $object->setTopics($values);
+            $object->topics = $values;
             unset($data['topics']);
         }
         if (\array_key_exists('direct', $data)) {
-            $object->setDirect($data['direct']);
+            $object->direct = $data['direct'];
             unset($data['direct']);
         }
         if (\array_key_exists('outbound', $data)) {
-            $object->setOutbound($data['outbound']);
+            $object->outbound = $data['outbound'];
             unset($data['outbound']);
         }
         if (\array_key_exists('bootstrap', $data)) {
-            $object->setBootstrap($data['bootstrap']);
+            $object->bootstrap = $data['bootstrap'];
             unset($data['bootstrap']);
         }
         foreach ($data as $key => $value_1) {
@@ -90,15 +93,31 @@ class P2pGossipsubConnectionsGetResponse200ItemConnectionNormalizer implements D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getTopics() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        if (!array_key_exists('topics', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pGossipsubConnectionsGetResponse200ItemConnection::class, 'topics');
+        }
+        $values = null;
+        if (null !== $data->topics) {
+            $values = [];
+            foreach ($data->topics as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['topics'] = $values;
-        $dataArray['direct'] = $data->getDirect();
-        $dataArray['outbound'] = $data->getOutbound();
-        $dataArray['bootstrap'] = $data->getBootstrap();
-        foreach ($data as $key => $value_1) {
+        if (!array_key_exists('direct', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pGossipsubConnectionsGetResponse200ItemConnection::class, 'direct');
+        }
+        $dataArray['direct'] = $data->direct;
+        if (!array_key_exists('outbound', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pGossipsubConnectionsGetResponse200ItemConnection::class, 'outbound');
+        }
+        $dataArray['outbound'] = $data->outbound;
+        if (!array_key_exists('bootstrap', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pGossipsubConnectionsGetResponse200ItemConnection::class, 'bootstrap');
+        }
+        $dataArray['bootstrap'] = $data->bootstrap;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

@@ -10,77 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $other;
+    public $other;
+    public ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200ItemTheirCommitment $theirCommitment;
+    public ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200ItemOurCommitment $ourCommitment;
     /**
-     * @var ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200ItemTheirCommitment
+     * @var string|UnistringOneOf1
      */
-    protected $theirCommitment;
-    /**
-     * @var ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200ItemOurCommitment
-     */
-    protected $ourCommitment;
-    protected $parentCommitment;
+    public $parentCommitment;
 
-    public function getOther()
+    public function definedProperties(): array
     {
-        return $this->other;
-    }
-
-    public function setOther($other): self
-    {
-        $this->initialized['other'] = true;
-        $this->other = $other;
-
-        return $this;
-    }
-
-    public function getTheirCommitment(): ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200ItemTheirCommitment
-    {
-        return $this->theirCommitment;
-    }
-
-    public function setTheirCommitment(ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200ItemTheirCommitment $theirCommitment): self
-    {
-        $this->initialized['theirCommitment'] = true;
-        $this->theirCommitment = $theirCommitment;
-
-        return $this;
-    }
-
-    public function getOurCommitment(): ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200ItemOurCommitment
-    {
-        return $this->ourCommitment;
-    }
-
-    public function setOurCommitment(ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200ItemOurCommitment $ourCommitment): self
-    {
-        $this->initialized['ourCommitment'] = true;
-        $this->ourCommitment = $ourCommitment;
-
-        return $this;
-    }
-
-    public function getParentCommitment()
-    {
-        return $this->parentCommitment;
-    }
-
-    public function setParentCommitment($parentCommitment): self
-    {
-        $this->initialized['parentCommitment'] = true;
-        $this->parentCommitment = $parentCommitment;
-
-        return $this;
+        return ['other' => 'other', 'theirCommitment' => 'their_commitment', 'ourCommitment' => 'our_commitment', 'parentCommitment' => 'parent_commitment'];
     }
 }

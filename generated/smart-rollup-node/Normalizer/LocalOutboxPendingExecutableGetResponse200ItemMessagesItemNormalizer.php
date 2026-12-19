@@ -41,25 +41,36 @@ class LocalOutboxPendingExecutableGetResponse200ItemMessagesItemNormalizer imple
     {
         $object = new \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200ItemMessagesItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200ItemMessagesItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('message_index', $data)) {
-            $object->setMessageIndex($data['message_index']);
+            $object->messageIndex = $data['message_index'];
             unset($data['message_index']);
         }
         if (\array_key_exists('message', $data)) {
-            $object->setMessage($data['message']);
+            $value = $data['message'];
+            if ((is_array($data['message']) and \array_key_exists('whitelist_update', $data['message'])) && ([] !== \array_intersect_key($data['message'], ['whitelist_update' => true]) && [] === \array_intersect_key($data['message'], ['transactions' => true, 'canonical_rollup_signal' => true]))) {
+                $value = $this->denormalizer->denormalize($data['message'], \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['message']) and \array_key_exists('transactions', $data['message'])) && ([] !== \array_intersect_key($data['message'], ['transactions' => true]) && [] === \array_intersect_key($data['message'], ['whitelist_update' => true, 'canonical_rollup_signal' => true]))) {
+                $value = $this->denormalizer->denormalize($data['message'], \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['message']) and \array_key_exists('canonical_rollup_signal', $data['message'])) && ([] !== \array_intersect_key($data['message'], ['canonical_rollup_signal' => true]) && [] === \array_intersect_key($data['message'], ['whitelist_update' => true, 'transactions' => true]))) {
+                $value = $this->denormalizer->denormalize($data['message'], \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf2::class, 'json', $context);
+            }
+            $object->message = $value;
             unset($data['message']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -69,13 +80,27 @@ class LocalOutboxPendingExecutableGetResponse200ItemMessagesItemNormalizer imple
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['message_index'] = $data->getMessageIndex();
-        if ($data->isInitialized('message') && null !== $data->getMessage()) {
-            $dataArray['message'] = $data->getMessage();
+        if (!array_key_exists('messageIndex', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200ItemMessagesItem::class, 'messageIndex');
         }
-        foreach ($data as $key => $value) {
+        $dataArray['message_index'] = $data->messageIndex;
+        if (array_key_exists('message', get_object_vars($data)) && null !== ($data->message ?? null)) {
+            $value = $data->message;
+            if (is_object($data->message)) {
+                $normalized = $this->normalizer->normalize($data->message, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+            } elseif (is_object($data->message)) {
+                $normalized_1 = $this->normalizer->normalize($data->message, 'json', $context);
+                $value = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+            } elseif (is_object($data->message)) {
+                $normalized_2 = $this->normalizer->normalize($data->message, 'json', $context);
+                $value = \is_iterable($normalized_2) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
+            $dataArray['message'] = $value;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

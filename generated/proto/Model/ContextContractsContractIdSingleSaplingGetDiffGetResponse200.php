@@ -10,78 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextContractsContractIdSingleSaplingGetDiffGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class ContextContractsContractIdSingleSaplingGetDiffGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $root;
     /**
-     * @var string
+     * @var list<list<string|SaplingTransactionCiphertext>>
      */
-    protected $root;
-    /**
-     * @var list<list<mixed>>
-     */
-    protected $commitmentsAndCiphertexts;
+    public array $commitmentsAndCiphertexts;
     /**
      * @var list<string>
      */
-    protected $nullifiers;
+    public array $nullifiers;
 
-    public function getRoot(): string
+    public function definedProperties(): array
     {
-        return $this->root;
-    }
-
-    public function setRoot(string $root): self
-    {
-        $this->initialized['root'] = true;
-        $this->root = $root;
-
-        return $this;
-    }
-
-    /**
-     * @return list<list<mixed>>
-     */
-    public function getCommitmentsAndCiphertexts(): array
-    {
-        return $this->commitmentsAndCiphertexts;
-    }
-
-    /**
-     * @param list<list<mixed>> $commitmentsAndCiphertexts
-     */
-    public function setCommitmentsAndCiphertexts(array $commitmentsAndCiphertexts): self
-    {
-        $this->initialized['commitmentsAndCiphertexts'] = true;
-        $this->commitmentsAndCiphertexts = $commitmentsAndCiphertexts;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getNullifiers(): array
-    {
-        return $this->nullifiers;
-    }
-
-    /**
-     * @param list<string> $nullifiers
-     */
-    public function setNullifiers(array $nullifiers): self
-    {
-        $this->initialized['nullifiers'] = true;
-        $this->nullifiers = $nullifiers;
-
-        return $this;
+        return ['root' => 'root', 'commitmentsAndCiphertexts' => 'commitments_and_ciphertexts', 'nullifiers' => 'nullifiers'];
     }
 }

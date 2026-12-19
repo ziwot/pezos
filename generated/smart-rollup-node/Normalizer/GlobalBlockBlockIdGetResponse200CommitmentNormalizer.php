@@ -41,33 +41,48 @@ class GlobalBlockBlockIdGetResponse200CommitmentNormalizer implements Denormaliz
     {
         $object = new \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Commitment();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Commitment::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('compressed_state', $data)) {
-            $object->setCompressedState($data['compressed_state']);
+            $value = $data['compressed_state'];
+            if (is_string($data['compressed_state'])) {
+                $value = $data['compressed_state'];
+            } elseif (is_array($data['compressed_state']) and \array_key_exists('invalid_utf8_string', $data['compressed_state'])) {
+                $value = $this->denormalizer->denormalize($data['compressed_state'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->compressedState = $value;
             unset($data['compressed_state']);
         }
         if (\array_key_exists('inbox_level', $data)) {
-            $object->setInboxLevel($data['inbox_level']);
+            $object->inboxLevel = $data['inbox_level'];
             unset($data['inbox_level']);
         }
         if (\array_key_exists('predecessor', $data)) {
-            $object->setPredecessor($data['predecessor']);
+            $value_1 = $data['predecessor'];
+            if (is_string($data['predecessor'])) {
+                $value_1 = $data['predecessor'];
+            } elseif (is_array($data['predecessor']) and \array_key_exists('invalid_utf8_string', $data['predecessor'])) {
+                $value_1 = $this->denormalizer->denormalize($data['predecessor'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->predecessor = $value_1;
             unset($data['predecessor']);
         }
         if (\array_key_exists('number_of_ticks', $data)) {
-            $object->setNumberOfTicks($data['number_of_ticks']);
+            $object->numberOfTicks = $data['number_of_ticks'];
             unset($data['number_of_ticks']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -77,13 +92,33 @@ class GlobalBlockBlockIdGetResponse200CommitmentNormalizer implements Denormaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['compressed_state'] = $data->getCompressedState();
-        $dataArray['inbox_level'] = $data->getInboxLevel();
-        $dataArray['predecessor'] = $data->getPredecessor();
-        $dataArray['number_of_ticks'] = $data->getNumberOfTicks();
-        foreach ($data as $key => $value) {
+        $value = $data->compressedState;
+        if (is_string($data->compressedState)) {
+            $value = $data->compressedState;
+        } elseif (is_object($data->compressedState)) {
+            $normalized = $this->normalizer->normalize($data->compressedState, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['compressed_state'] = $value;
+        if (!array_key_exists('inboxLevel', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Commitment::class, 'inboxLevel');
+        }
+        $dataArray['inbox_level'] = $data->inboxLevel;
+        $value_1 = $data->predecessor;
+        if (is_string($data->predecessor)) {
+            $value_1 = $data->predecessor;
+        } elseif (is_object($data->predecessor)) {
+            $normalized_1 = $this->normalizer->normalize($data->predecessor, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['predecessor'] = $value_1;
+        if (!array_key_exists('numberOfTicks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Commitment::class, 'numberOfTicks');
+        }
+        $dataArray['number_of_ticks'] = $data->numberOfTicks;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

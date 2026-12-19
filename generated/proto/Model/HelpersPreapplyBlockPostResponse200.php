@@ -10,63 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersPreapplyBlockPostResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class HelpersPreapplyBlockPostResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * Block header's shell-related content. It contains information such as the block level, its predecessor and timestamp.
-     *
-     * @var BlockHeaderShell
      */
-    protected $shellHeader;
+    public BlockHeaderShell $shellHeader;
     /**
      * @var list<HelpersPreapplyBlockPostResponse200OperationsItem>
      */
-    protected $operations;
+    public array $operations;
 
-    /**
-     * Block header's shell-related content. It contains information such as the block level, its predecessor and timestamp.
-     */
-    public function getShellHeader(): BlockHeaderShell
+    public function definedProperties(): array
     {
-        return $this->shellHeader;
-    }
-
-    /**
-     * Block header's shell-related content. It contains information such as the block level, its predecessor and timestamp.
-     */
-    public function setShellHeader(BlockHeaderShell $shellHeader): self
-    {
-        $this->initialized['shellHeader'] = true;
-        $this->shellHeader = $shellHeader;
-
-        return $this;
-    }
-
-    /**
-     * @return list<HelpersPreapplyBlockPostResponse200OperationsItem>
-     */
-    public function getOperations(): array
-    {
-        return $this->operations;
-    }
-
-    /**
-     * @param list<HelpersPreapplyBlockPostResponse200OperationsItem> $operations
-     */
-    public function setOperations(array $operations): self
-    {
-        $this->initialized['operations'] = true;
-        $this->operations = $operations;
-
-        return $this;
+        return ['shellHeader' => 'shell_header', 'operations' => 'operations'];
     }
 }

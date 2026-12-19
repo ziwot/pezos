@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextSmartRollupsAllInboxGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextSmartRollupsAllInboxGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $level;
+    public ContextSmartRollupsAllInboxGetResponse200OldLevelsMessages $oldLevelsMessages;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $level;
-    /**
-     * @var ContextSmartRollupsAllInboxGetResponse200OldLevelsMessages
-     */
-    protected $oldLevelsMessages;
-
-    public function getLevel(): int
-    {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    public function getOldLevelsMessages(): ContextSmartRollupsAllInboxGetResponse200OldLevelsMessages
-    {
-        return $this->oldLevelsMessages;
-    }
-
-    public function setOldLevelsMessages(ContextSmartRollupsAllInboxGetResponse200OldLevelsMessages $oldLevelsMessages): self
-    {
-        $this->initialized['oldLevelsMessages'] = true;
-        $this->oldLevelsMessages = $oldLevelsMessages;
-
-        return $this;
+        return ['level' => 'level', 'oldLevelsMessages' => 'old_levels_messages'];
     }
 }

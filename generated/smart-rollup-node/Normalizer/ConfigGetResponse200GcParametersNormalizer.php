@@ -41,20 +41,23 @@ class ConfigGetResponse200GcParametersNormalizer implements DenormalizerInterfac
     {
         $object = new \Pezos\Generated\Rollup\Model\ConfigGetResponse200GcParameters();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\ConfigGetResponse200GcParameters::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('frequency', $data)) {
-            $object->setFrequency($data['frequency']);
+            $object->frequency = $data['frequency'];
             unset($data['frequency']);
         }
         if (\array_key_exists('context_splitting_period', $data)) {
-            $object->setContextSplittingPeriod($data['context_splitting_period']);
+            $object->contextSplittingPeriod = $data['context_splitting_period'];
             unset($data['context_splitting_period']);
         }
         foreach ($data as $key => $value) {
@@ -69,13 +72,13 @@ class ConfigGetResponse200GcParametersNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('frequency') && null !== $data->getFrequency()) {
-            $dataArray['frequency'] = $data->getFrequency();
+        if (array_key_exists('frequency', get_object_vars($data)) && null !== ($data->frequency ?? null)) {
+            $dataArray['frequency'] = $data->frequency;
         }
-        if ($data->isInitialized('contextSplittingPeriod') && null !== $data->getContextSplittingPeriod()) {
-            $dataArray['context_splitting_period'] = $data->getContextSplittingPeriod();
+        if (array_key_exists('contextSplittingPeriod', get_object_vars($data)) && null !== ($data->contextSplittingPeriod ?? null)) {
+            $dataArray['context_splitting_period'] = $data->contextSplittingPeriod;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

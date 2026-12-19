@@ -10,125 +10,33 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class GetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class GetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public string $protocol;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    public $chainId;
     /**
-     * @var string
+     * @var string|UnistringOneOf1
      */
-    protected $protocol;
-    protected $chainId;
-    protected $hash;
-    /**
-     * Block header's shell-related content. It contains information such as the block level, its predecessor and timestamp.
-     *
-     * @var RawBlockHeader
-     */
-    protected $header;
-    /**
-     * @var BlockHeaderMetadata
-     */
-    protected $metadata;
-    /**
-     * @var list<list<mixed>>
-     */
-    protected $operations;
-
-    public function getProtocol(): string
-    {
-        return $this->protocol;
-    }
-
-    public function setProtocol(string $protocol): self
-    {
-        $this->initialized['protocol'] = true;
-        $this->protocol = $protocol;
-
-        return $this;
-    }
-
-    public function getChainId()
-    {
-        return $this->chainId;
-    }
-
-    public function setChainId($chainId): self
-    {
-        $this->initialized['chainId'] = true;
-        $this->chainId = $chainId;
-
-        return $this;
-    }
-
-    public function getHash()
-    {
-        return $this->hash;
-    }
-
-    public function setHash($hash): self
-    {
-        $this->initialized['hash'] = true;
-        $this->hash = $hash;
-
-        return $this;
-    }
-
+    public $hash;
     /**
      * Block header's shell-related content. It contains information such as the block level, its predecessor and timestamp.
      */
-    public function getHeader(): RawBlockHeader
-    {
-        return $this->header;
-    }
-
+    public RawBlockHeader $header;
+    public BlockHeaderMetadata $metadata;
     /**
-     * Block header's shell-related content. It contains information such as the block level, its predecessor and timestamp.
+     * @var list<list<OperationOneOf0|OperationOneOf1|OperationOneOf2>>
      */
-    public function setHeader(RawBlockHeader $header): self
+    public array $operations;
+
+    public function definedProperties(): array
     {
-        $this->initialized['header'] = true;
-        $this->header = $header;
-
-        return $this;
-    }
-
-    public function getMetadata(): BlockHeaderMetadata
-    {
-        return $this->metadata;
-    }
-
-    public function setMetadata(BlockHeaderMetadata $metadata): self
-    {
-        $this->initialized['metadata'] = true;
-        $this->metadata = $metadata;
-
-        return $this;
-    }
-
-    /**
-     * @return list<list<mixed>>
-     */
-    public function getOperations(): array
-    {
-        return $this->operations;
-    }
-
-    /**
-     * @param list<list<mixed>> $operations
-     */
-    public function setOperations(array $operations): self
-    {
-        $this->initialized['operations'] = true;
-        $this->operations = $operations;
-
-        return $this;
+        return ['protocol' => 'protocol', 'chainId' => 'chain_id', 'hash' => 'hash', 'header' => 'header', 'metadata' => 'metadata', 'operations' => 'operations'];
     }
 }

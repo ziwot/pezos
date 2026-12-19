@@ -10,117 +10,21 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class SaplingTransactionCiphertext extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class SaplingTransactionCiphertext implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $cv;
+    public string $epk;
+    public string $payloadEnc;
+    public string $nonceEnc;
+    public string $payloadOut;
+    public string $nonceOut;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $cv;
-    /**
-     * @var string
-     */
-    protected $epk;
-    /**
-     * @var string
-     */
-    protected $payloadEnc;
-    /**
-     * @var string
-     */
-    protected $nonceEnc;
-    /**
-     * @var string
-     */
-    protected $payloadOut;
-    /**
-     * @var string
-     */
-    protected $nonceOut;
-
-    public function getCv(): string
-    {
-        return $this->cv;
-    }
-
-    public function setCv(string $cv): self
-    {
-        $this->initialized['cv'] = true;
-        $this->cv = $cv;
-
-        return $this;
-    }
-
-    public function getEpk(): string
-    {
-        return $this->epk;
-    }
-
-    public function setEpk(string $epk): self
-    {
-        $this->initialized['epk'] = true;
-        $this->epk = $epk;
-
-        return $this;
-    }
-
-    public function getPayloadEnc(): string
-    {
-        return $this->payloadEnc;
-    }
-
-    public function setPayloadEnc(string $payloadEnc): self
-    {
-        $this->initialized['payloadEnc'] = true;
-        $this->payloadEnc = $payloadEnc;
-
-        return $this;
-    }
-
-    public function getNonceEnc(): string
-    {
-        return $this->nonceEnc;
-    }
-
-    public function setNonceEnc(string $nonceEnc): self
-    {
-        $this->initialized['nonceEnc'] = true;
-        $this->nonceEnc = $nonceEnc;
-
-        return $this;
-    }
-
-    public function getPayloadOut(): string
-    {
-        return $this->payloadOut;
-    }
-
-    public function setPayloadOut(string $payloadOut): self
-    {
-        $this->initialized['payloadOut'] = true;
-        $this->payloadOut = $payloadOut;
-
-        return $this;
-    }
-
-    public function getNonceOut(): string
-    {
-        return $this->nonceOut;
-    }
-
-    public function setNonceOut(string $nonceOut): self
-    {
-        $this->initialized['nonceOut'] = true;
-        $this->nonceOut = $nonceOut;
-
-        return $this;
+        return ['cv' => 'cv', 'epk' => 'epk', 'payloadEnc' => 'payload_enc', 'nonceEnc' => 'nonce_enc', 'payloadOut' => 'payload_out', 'nonceOut' => 'nonce_out'];
     }
 }

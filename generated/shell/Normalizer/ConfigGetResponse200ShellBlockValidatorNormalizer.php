@@ -41,28 +41,37 @@ class ConfigGetResponse200ShellBlockValidatorNormalizer implements DenormalizerI
     {
         $object = new \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellBlockValidator();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellBlockValidator::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('protocol_request_timeout', $data) && \is_int($data['protocol_request_timeout'])) {
             $data['protocol_request_timeout'] = (float) $data['protocol_request_timeout'];
         }
         if (\array_key_exists('protocol_request_timeout', $data)) {
-            $object->setProtocolRequestTimeout($data['protocol_request_timeout']);
+            $object->protocolRequestTimeout = $data['protocol_request_timeout'];
             unset($data['protocol_request_timeout']);
         }
         if (\array_key_exists('operation_metadata_size_limit', $data)) {
-            $object->setOperationMetadataSizeLimit($data['operation_metadata_size_limit']);
+            $value = $data['operation_metadata_size_limit'];
+            if (is_string($data['operation_metadata_size_limit'])) {
+                $value = $data['operation_metadata_size_limit'];
+            } elseif (is_int($data['operation_metadata_size_limit'])) {
+                $value = $data['operation_metadata_size_limit'];
+            }
+            $object->operationMetadataSizeLimit = $value;
             unset($data['operation_metadata_size_limit']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -72,15 +81,21 @@ class ConfigGetResponse200ShellBlockValidatorNormalizer implements DenormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('protocolRequestTimeout') && null !== $data->getProtocolRequestTimeout()) {
-            $dataArray['protocol_request_timeout'] = $data->getProtocolRequestTimeout();
+        if (array_key_exists('protocolRequestTimeout', get_object_vars($data)) && null !== ($data->protocolRequestTimeout ?? null)) {
+            $dataArray['protocol_request_timeout'] = $data->protocolRequestTimeout;
         }
-        if ($data->isInitialized('operationMetadataSizeLimit') && null !== $data->getOperationMetadataSizeLimit()) {
-            $dataArray['operation_metadata_size_limit'] = $data->getOperationMetadataSizeLimit();
+        if (array_key_exists('operationMetadataSizeLimit', get_object_vars($data)) && null !== ($data->operationMetadataSizeLimit ?? null)) {
+            $value = $data->operationMetadataSizeLimit;
+            if (is_string($data->operationMetadataSizeLimit)) {
+                $value = $data->operationMetadataSizeLimit;
+            } elseif (is_int($data->operationMetadataSizeLimit)) {
+                $value = $data->operationMetadataSizeLimit;
+            }
+            $dataArray['operation_metadata_size_limit'] = $value;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

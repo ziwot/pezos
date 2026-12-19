@@ -26,7 +26,579 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     use CheckArray;
     use ValidatorTrait;
     protected $normalizers = [
+        \Pezos\Generated\Rollup\Model\LayoutOneOf0::class => LayoutOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf1::class => LayoutOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf2::class => LayoutOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf3::class => LayoutOneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf4::class => LayoutOneOf4Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf5::class => LayoutOneOf5Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf6::class => LayoutOneOf6Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf7::class => LayoutOneOf7Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf8::class => LayoutOneOf8Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf9::class => LayoutOneOf9Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf9LengthLimitOneOf0::class => LayoutOneOf9LengthLimitOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf9LengthLimitOneOf1::class => LayoutOneOf9LengthLimitOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf9LengthLimitOneOf2::class => LayoutOneOf9LengthLimitOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf10::class => LayoutOneOf10Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LayoutOneOf11::class => LayoutOneOf11Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0::class => Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1::class => Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2::class => Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4::class => Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\MichelineOutboxTransactionParametersExpressionOneOf0::class => MichelineOutboxTransactionParametersExpressionOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\MichelineOutboxTransactionParametersExpressionOneOf1::class => MichelineOutboxTransactionParametersExpressionOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\MichelineOutboxTransactionParametersExpressionOneOf2::class => MichelineOutboxTransactionParametersExpressionOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\MichelineOutboxTransactionParametersExpressionOneOf4::class => MichelineOutboxTransactionParametersExpressionOneOf4Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\MichelineOutboxTransactionParametersTypeExpressionOneOf0::class => MichelineOutboxTransactionParametersTypeExpressionOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\MichelineOutboxTransactionParametersTypeExpressionOneOf1::class => MichelineOutboxTransactionParametersTypeExpressionOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\MichelineOutboxTransactionParametersTypeExpressionOneOf2::class => MichelineOutboxTransactionParametersTypeExpressionOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\MichelineOutboxTransactionParametersTypeExpressionOneOf4::class => MichelineOutboxTransactionParametersTypeExpressionOneOf4Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeL1OperationOneOf0::class => ScRollupNodeL1OperationOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeL1OperationOneOf1::class => ScRollupNodeL1OperationOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeL1OperationOneOf2::class => ScRollupNodeL1OperationOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeL1OperationOneOf2Commitment::class => ScRollupNodeL1OperationOneOf2CommitmentNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeL1OperationOneOf3::class => ScRollupNodeL1OperationOneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeL1OperationOneOf3RefutationOneOf0::class => ScRollupNodeL1OperationOneOf3RefutationOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeL1OperationOneOf3RefutationOneOf1::class => ScRollupNodeL1OperationOneOf3RefutationOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeL1OperationOneOf4::class => ScRollupNodeL1OperationOneOf4Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeL1OperationOneOf4Stakers::class => ScRollupNodeL1OperationOneOf4StakersNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeL1OperationOneOf5::class => ScRollupNodeL1OperationOneOf5Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeL1OperationOneOf6::class => ScRollupNodeL1OperationOneOf6Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeL1OperationOneOf7::class => ScRollupNodeL1OperationOneOf7Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ScRollupNodeModeOneOf0::class => ScRollupNodeModeOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\SchemaFieldOneOf0::class => SchemaFieldOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\SchemaFieldOneOf1::class => SchemaFieldOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\SchemaFieldOneOf2::class => SchemaFieldOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\SchemaFieldOneOf3::class => SchemaFieldOneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\SchemaKindOneOf0::class => SchemaKindOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\SchemaKindOneOf1::class => SchemaKindOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\SchemaKindOneOf2::class => SchemaKindOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0::class => ServiceTreeOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0Static::class => ServiceTreeOneOf0StaticNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetService::class => ServiceTreeOneOf0StaticGetServiceNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServicePathItemOneOf1::class => ServiceTreeOneOf0StaticGetServicePathItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServicePathItemOneOf2::class => ServiceTreeOneOf0StaticGetServicePathItemOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceQueryItem::class => ServiceTreeOneOf0StaticGetServiceQueryItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf0::class => ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf0Single::class => ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf0SingleNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf1::class => ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf1Optional::class => ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf1OptionalNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf2::class => ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf2Flag::class => ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf2FlagNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf3::class => ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf3Multi::class => ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf3MultiNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceInput::class => ServiceTreeOneOf0StaticGetServiceInputNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceInputBinarySchema::class => ServiceTreeOneOf0StaticGetServiceInputBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceInputBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticGetServiceInputBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceInputBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticGetServiceInputBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceInputBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticGetServiceInputBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceOutput::class => ServiceTreeOneOf0StaticGetServiceOutputNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceOutputBinarySchema::class => ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceError::class => ServiceTreeOneOf0StaticGetServiceErrorNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceErrorBinarySchema::class => ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostService::class => ServiceTreeOneOf0StaticPostServiceNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServicePathItemOneOf1::class => ServiceTreeOneOf0StaticPostServicePathItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServicePathItemOneOf2::class => ServiceTreeOneOf0StaticPostServicePathItemOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceQueryItem::class => ServiceTreeOneOf0StaticPostServiceQueryItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf0::class => ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf0Single::class => ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf0SingleNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf1::class => ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf1Optional::class => ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf1OptionalNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf2::class => ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf2Flag::class => ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf2FlagNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf3::class => ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf3Multi::class => ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf3MultiNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceInput::class => ServiceTreeOneOf0StaticPostServiceInputNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceInputBinarySchema::class => ServiceTreeOneOf0StaticPostServiceInputBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceInputBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticPostServiceInputBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceInputBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticPostServiceInputBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceInputBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticPostServiceInputBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceOutput::class => ServiceTreeOneOf0StaticPostServiceOutputNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceOutputBinarySchema::class => ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceError::class => ServiceTreeOneOf0StaticPostServiceErrorNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceErrorBinarySchema::class => ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteService::class => ServiceTreeOneOf0StaticDeleteServiceNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServicePathItemOneOf1::class => ServiceTreeOneOf0StaticDeleteServicePathItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServicePathItemOneOf2::class => ServiceTreeOneOf0StaticDeleteServicePathItemOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceQueryItem::class => ServiceTreeOneOf0StaticDeleteServiceQueryItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf0::class => ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf0Single::class => ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf0SingleNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf1::class => ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf1Optional::class => ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf1OptionalNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf2::class => ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf2Flag::class => ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf2FlagNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf3::class => ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf3Multi::class => ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf3MultiNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceInput::class => ServiceTreeOneOf0StaticDeleteServiceInputNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceInputBinarySchema::class => ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceOutput::class => ServiceTreeOneOf0StaticDeleteServiceOutputNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchema::class => ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceError::class => ServiceTreeOneOf0StaticDeleteServiceErrorNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchema::class => ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutService::class => ServiceTreeOneOf0StaticPutServiceNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServicePathItemOneOf1::class => ServiceTreeOneOf0StaticPutServicePathItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServicePathItemOneOf2::class => ServiceTreeOneOf0StaticPutServicePathItemOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceQueryItem::class => ServiceTreeOneOf0StaticPutServiceQueryItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf0::class => ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf0Single::class => ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf0SingleNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf1::class => ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf1Optional::class => ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf1OptionalNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf2::class => ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf2Flag::class => ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf2FlagNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf3::class => ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf3Multi::class => ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf3MultiNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceInput::class => ServiceTreeOneOf0StaticPutServiceInputNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceInputBinarySchema::class => ServiceTreeOneOf0StaticPutServiceInputBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceInputBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticPutServiceInputBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceInputBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticPutServiceInputBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceInputBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticPutServiceInputBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceOutput::class => ServiceTreeOneOf0StaticPutServiceOutputNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceOutputBinarySchema::class => ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceError::class => ServiceTreeOneOf0StaticPutServiceErrorNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceErrorBinarySchema::class => ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchService::class => ServiceTreeOneOf0StaticPatchServiceNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServicePathItemOneOf1::class => ServiceTreeOneOf0StaticPatchServicePathItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServicePathItemOneOf2::class => ServiceTreeOneOf0StaticPatchServicePathItemOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceQueryItem::class => ServiceTreeOneOf0StaticPatchServiceQueryItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf0::class => ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf0Single::class => ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf0SingleNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf1::class => ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf1Optional::class => ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf1OptionalNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf2::class => ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf2Flag::class => ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf2FlagNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf3::class => ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf3Multi::class => ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf3MultiNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceInput::class => ServiceTreeOneOf0StaticPatchServiceInputNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceInputBinarySchema::class => ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceOutput::class => ServiceTreeOneOf0StaticPatchServiceOutputNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceOutputBinarySchema::class => ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceError::class => ServiceTreeOneOf0StaticPatchServiceErrorNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceErrorBinarySchema::class => ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaToplevelOneOf0::class => ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaToplevelOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaToplevelOneOf1::class => ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaToplevelOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaToplevelOneOf2::class => ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaToplevelOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItem::class => ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemDescription::class => ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemDescriptionNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemEncodingOneOf0::class => ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemEncodingOneOf1::class => ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemEncodingOneOf2::class => ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticSubdirsOneOf0::class => ServiceTreeOneOf0StaticSubdirsOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticSubdirsOneOf0SuffixesItem::class => ServiceTreeOneOf0StaticSubdirsOneOf0SuffixesItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticSubdirsOneOf1::class => ServiceTreeOneOf0StaticSubdirsOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticSubdirsOneOf1DynamicDispatch::class => ServiceTreeOneOf0StaticSubdirsOneOf1DynamicDispatchNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf0StaticSubdirsOneOf1DynamicDispatchArg::class => ServiceTreeOneOf0StaticSubdirsOneOf1DynamicDispatchArgNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ServiceTreeOneOf1::class => ServiceTreeOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\UnistringOneOf1::class => UnistringOneOf1Normalizer::class,
+
         \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200Item::class => AdminInjectorQueuesGetResponse200ItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf0::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf0Errors::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf0ErrorsNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf1::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf1Errors::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf1ErrorsNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2Commitment::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2CommitmentNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2Errors::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2ErrorsNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3RefutationOneOf0::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3RefutationOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3RefutationOneOf1::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3RefutationOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3Errors::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3ErrorsNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4Stakers::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4StakersNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4Errors::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4ErrorsNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf5::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf5Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf5Errors::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf5ErrorsNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf6::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf6Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf6Errors::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf6ErrorsNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf7::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf7Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf7Errors::class => AdminInjectorQueuesGetResponse200ItemQueueItemOneOf7ErrorsNormalizer::class,
 
         \Pezos\Generated\Rollup\Model\AdminInjectorQueuesTotalGetResponse200::class => AdminInjectorQueuesTotalGetResponse200Normalizer::class,
 
@@ -35,6 +607,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Pezos\Generated\Rollup\Model\ConfigGetResponse200::class => ConfigGetResponse200Normalizer::class,
 
         \Pezos\Generated\Rollup\Model\ConfigGetResponse200SmartRollupNodeOperator::class => ConfigGetResponse200SmartRollupNodeOperatorNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ConfigGetResponse200AclItemOneOf0::class => ConfigGetResponse200AclItemOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ConfigGetResponse200AclItemOneOf1::class => ConfigGetResponse200AclItemOneOf1Normalizer::class,
 
         \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParameters::class => ConfigGetResponse200FeeParametersNormalizer::class,
 
@@ -54,6 +630,16 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersPublishDalCommitment::class => ConfigGetResponse200FeeParametersPublishDalCommitmentNormalizer::class,
 
+        \Pezos\Generated\Rollup\Model\ConfigGetResponse200LoserModeOneOf1::class => ConfigGetResponse200LoserModeOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ConfigGetResponse200LoserModeOneOf2::class => ConfigGetResponse200LoserModeOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ConfigGetResponse200UnsafePvmPatchesItemOneOf0::class => ConfigGetResponse200UnsafePvmPatchesItemOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ConfigGetResponse200UnsafePvmPatchesItemOneOf1::class => ConfigGetResponse200UnsafePvmPatchesItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ConfigGetResponse200UnsafePvmPatchesItemOneOf1PatchDurableStorage::class => ConfigGetResponse200UnsafePvmPatchesItemOneOf1PatchDurableStorageNormalizer::class,
+
         \Pezos\Generated\Rollup\Model\ConfigGetResponse200ExecuteOutboxMessagesFilterItem::class => ConfigGetResponse200ExecuteOutboxMessagesFilterItemNormalizer::class,
 
         \Pezos\Generated\Rollup\Model\ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransaction::class => ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransactionNormalizer::class,
@@ -66,6 +652,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Rollup\Model\ConfigGetResponse200Cors::class => ConfigGetResponse200CorsNormalizer::class,
 
+        \Pezos\Generated\Rollup\Model\ConfigGetResponse200OpentelemetryOneOf0::class => ConfigGetResponse200OpentelemetryOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\ConfigGetResponse200OpentelemetryOneOf0GcTelemetry::class => ConfigGetResponse200OpentelemetryOneOf0GcTelemetryNormalizer::class,
+
         \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200::class => GlobalBlockBlockIdGetResponse200Normalizer::class,
 
         \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Inbox::class => GlobalBlockBlockIdGetResponse200InboxNormalizer::class,
@@ -75,6 +665,26 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200InboxOldLevelsMessagesContent::class => GlobalBlockBlockIdGetResponse200InboxOldLevelsMessagesContentNormalizer::class,
 
         \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Commitment::class => GlobalBlockBlockIdGetResponse200CommitmentNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200OutboxItemOneOf0::class => GlobalBlockBlockIdGetResponse200OutboxItemOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200OutboxItemOneOf1::class => GlobalBlockBlockIdGetResponse200OutboxItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200OutboxItemOneOf1TransactionsItem::class => GlobalBlockBlockIdGetResponse200OutboxItemOneOf1TransactionsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200OutboxItemOneOf2::class => GlobalBlockBlockIdGetResponse200OutboxItemOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdCommittedStatusGetResponse200OneOf0::class => GlobalBlockBlockIdCommittedStatusGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdCommittedStatusGetResponse200OneOf0Uncommitted::class => GlobalBlockBlockIdCommittedStatusGetResponse200OneOf0UncommittedNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdCommittedStatusGetResponse200OneOf1::class => GlobalBlockBlockIdCommittedStatusGetResponse200OneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdCommittedStatusGetResponse200OneOf1Committed::class => GlobalBlockBlockIdCommittedStatusGetResponse200OneOf1CommittedNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdCommittedStatusGetResponse200OneOf2::class => GlobalBlockBlockIdCommittedStatusGetResponse200OneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdCommittedStatusGetResponse200OneOf2Cemented::class => GlobalBlockBlockIdCommittedStatusGetResponse200OneOf2CementedNormalizer::class,
 
         \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdDurableWasm200ValuesGetResponse200Item::class => GlobalBlockBlockIdDurableWasm200ValuesGetResponse200ItemNormalizer::class,
 
@@ -88,13 +698,63 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxGetResponse200Item::class => GlobalBlockBlockIdOutboxGetResponse200ItemNormalizer::class,
 
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf0::class => GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf0TransactionsItem::class => GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf0TransactionsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf1::class => GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf1TransactionsItem::class => GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf1TransactionsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf2::class => GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf3::class => GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf3Normalizer::class,
+
         \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxLevelMessagesGetResponse200Item::class => GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemNormalizer::class,
 
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf0::class => GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf0TransactionsItem::class => GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf0TransactionsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf1::class => GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf1TransactionsItem::class => GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf1TransactionsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf2::class => GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf3::class => GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf3Normalizer::class,
+
         \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostBody::class => GlobalBlockBlockIdSimulatePostBodyNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostBodyInsightRequestsItemOneOf0::class => GlobalBlockBlockIdSimulatePostBodyInsightRequestsItemOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostBodyInsightRequestsItemOneOf1::class => GlobalBlockBlockIdSimulatePostBodyInsightRequestsItemOneOf1Normalizer::class,
 
         \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200::class => GlobalBlockBlockIdSimulatePostResponse200Normalizer::class,
 
         \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200OutputItem::class => GlobalBlockBlockIdSimulatePostResponse200OutputItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf0::class => GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf0TransactionsItem::class => GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf0TransactionsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf1::class => GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf1TransactionsItem::class => GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf1TransactionsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf2::class => GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf3::class => GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdStatusGetResponse200OneOf1::class => GlobalBlockBlockIdStatusGetResponse200OneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalLastCementedCommitmentGetResponse200::class => GlobalLastCementedCommitmentGetResponse200Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalLastCementedCommitmentGetResponse200Commitment::class => GlobalLastCementedCommitmentGetResponse200CommitmentNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalLastStoredCommitmentGetResponse200OneOf0::class => GlobalLastStoredCommitmentGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\GlobalLastStoredCommitmentGetResponse200OneOf0Commitment::class => GlobalLastStoredCommitmentGetResponse200OneOf0CommitmentNormalizer::class,
 
         \Pezos\Generated\Rollup\Model\GlobalMonitorBlocksGetResponse200::class => GlobalMonitorBlocksGetResponse200Normalizer::class,
 
@@ -110,23 +770,123 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Rollup\Model\LocalBatcherQueueGetResponse200ItemMessage::class => LocalBatcherQueueGetResponse200ItemMessageNormalizer::class,
 
+        \Pezos\Generated\Rollup\Model\LocalBatcherQueueL2MessageIdGetResponse200OneOf0::class => LocalBatcherQueueL2MessageIdGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalBatcherQueueL2MessageIdGetResponse200OneOf1::class => LocalBatcherQueueL2MessageIdGetResponse200OneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalBatcherQueueL2MessageIdGetResponse200OneOf2::class => LocalBatcherQueueL2MessageIdGetResponse200OneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalBatcherQueueL2MessageIdGetResponse200OneOf3::class => LocalBatcherQueueL2MessageIdGetResponse200OneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalBatcherQueueL2MessageIdGetResponse200OneOf3Layer1::class => LocalBatcherQueueL2MessageIdGetResponse200OneOf3Layer1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalBatcherQueueL2MessageIdGetResponse200OneOf4::class => LocalBatcherQueueL2MessageIdGetResponse200OneOf4Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalBatcherQueueL2MessageIdGetResponse200OneOf4Layer1::class => LocalBatcherQueueL2MessageIdGetResponse200OneOf4Layer1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalBatcherQueueL2MessageIdGetResponse200OneOf5::class => LocalBatcherQueueL2MessageIdGetResponse200OneOf5Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalBatcherQueueL2MessageIdGetResponse200OneOf5Layer1::class => LocalBatcherQueueL2MessageIdGetResponse200OneOf5Layer1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalBatcherQueueL2MessageIdGetResponse200OneOf5Commitment::class => LocalBatcherQueueL2MessageIdGetResponse200OneOf5CommitmentNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalCommitmentsCommitmentHashGetResponse200OneOf0::class => LocalCommitmentsCommitmentHashGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalCommitmentsCommitmentHashGetResponse200OneOf0Commitment::class => LocalCommitmentsCommitmentHashGetResponse200OneOf0CommitmentNormalizer::class,
+
         \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200Item::class => LocalDalInjectedOperationsStatusesGetResponse200ItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf0::class => LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf1::class => LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf2::class => LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf3::class => LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf3Layer1::class => LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf3Layer1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf4::class => LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf4Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf4Layer1::class => LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf4Layer1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5::class => LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5Layer1::class => LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5Layer1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5Commitment::class => LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5CommitmentNormalizer::class,
 
         \Pezos\Generated\Rollup\Model\LocalDalSlotIndicesPostBody::class => LocalDalSlotIndicesPostBodyNormalizer::class,
 
         \Pezos\Generated\Rollup\Model\LocalGcInfoGetResponse200::class => LocalGcInfoGetResponse200Normalizer::class,
 
+        \Pezos\Generated\Rollup\Model\LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf0::class => LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf1::class => LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf2::class => LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf3::class => LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf3Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf3Layer1::class => LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf3Layer1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf4::class => LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf4Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf4Layer1::class => LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf4Layer1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf5::class => LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf5Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf5Layer1::class => LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf5Layer1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf5Commitment::class => LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf5CommitmentNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalLastPublishedCommitmentGetResponse200OneOf0::class => LocalLastPublishedCommitmentGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalLastPublishedCommitmentGetResponse200OneOf0Commitment::class => LocalLastPublishedCommitmentGetResponse200OneOf0CommitmentNormalizer::class,
+
         \Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200Item::class => LocalOutboxPendingGetResponse200ItemNormalizer::class,
 
         \Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200ItemMessagesItem::class => LocalOutboxPendingGetResponse200ItemMessagesItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf0::class => LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf1::class => LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf1TransactionsItem::class => LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf1TransactionsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf2::class => LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf2Normalizer::class,
 
         \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200Item::class => LocalOutboxPendingExecutableGetResponse200ItemNormalizer::class,
 
         \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200ItemMessagesItem::class => LocalOutboxPendingExecutableGetResponse200ItemMessagesItemNormalizer::class,
 
+        \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf0::class => LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf1::class => LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf1TransactionsItem::class => LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf1TransactionsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf2::class => LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf2Normalizer::class,
+
         \Pezos\Generated\Rollup\Model\LocalOutboxPendingUnexecutableGetResponse200Item::class => LocalOutboxPendingUnexecutableGetResponse200ItemNormalizer::class,
 
         \Pezos\Generated\Rollup\Model\LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItem::class => LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf0::class => LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf1::class => LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf1TransactionsItem::class => LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf1TransactionsItemNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf2::class => LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf2Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalSynchronizedGetResponse200OneOf1::class => LocalSynchronizedGetResponse200OneOf1Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\LocalSynchronizedGetResponse200OneOf1Synchronizing::class => LocalSynchronizedGetResponse200OneOf1SynchronizingNormalizer::class,
+
+        \Pezos\Generated\Rollup\Model\StatsMemoryGetResponse200OneOf0::class => StatsMemoryGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Rollup\Model\StatsMemoryGetResponse200OneOf1::class => StatsMemoryGetResponse200OneOf1Normalizer::class,
 
         \Pezos\Generated\Rollup\Model\StatsOcamlGcGetResponse200::class => StatsOcamlGcGetResponse200Normalizer::class,
 
@@ -135,6 +895,18 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Pezos\Generated\Rollup\Runtime\Normalizer\ReferenceNormalizer::class,
     ];
     protected $normalizersCache = [];
+
+    public function setNormalizer(NormalizerInterface $normalizer): void
+    {
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
+    }
+
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
+    {
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
 
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
@@ -169,9 +941,449 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
     private function initNormalizer(string $normalizerClass)
     {
-        $normalizer = new $normalizerClass();
-        $normalizer->setNormalizer($this->normalizer);
-        $normalizer->setDenormalizer($this->denormalizer);
+        $normalizer = match ($normalizerClass) {
+            LayoutOneOf0Normalizer::class => new LayoutOneOf0Normalizer(),
+            LayoutOneOf1Normalizer::class => new LayoutOneOf1Normalizer(),
+            LayoutOneOf2Normalizer::class => new LayoutOneOf2Normalizer(),
+            LayoutOneOf3Normalizer::class => new LayoutOneOf3Normalizer(),
+            LayoutOneOf4Normalizer::class => new LayoutOneOf4Normalizer(),
+            LayoutOneOf5Normalizer::class => new LayoutOneOf5Normalizer(),
+            LayoutOneOf6Normalizer::class => new LayoutOneOf6Normalizer(),
+            LayoutOneOf7Normalizer::class => new LayoutOneOf7Normalizer(),
+            LayoutOneOf8Normalizer::class => new LayoutOneOf8Normalizer(),
+            LayoutOneOf9Normalizer::class => new LayoutOneOf9Normalizer(),
+            LayoutOneOf9LengthLimitOneOf0Normalizer::class => new LayoutOneOf9LengthLimitOneOf0Normalizer(),
+            LayoutOneOf9LengthLimitOneOf1Normalizer::class => new LayoutOneOf9LengthLimitOneOf1Normalizer(),
+            LayoutOneOf9LengthLimitOneOf2Normalizer::class => new LayoutOneOf9LengthLimitOneOf2Normalizer(),
+            LayoutOneOf10Normalizer::class => new LayoutOneOf10Normalizer(),
+            LayoutOneOf11Normalizer::class => new LayoutOneOf11Normalizer(),
+            Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0Normalizer::class => new Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0Normalizer(),
+            Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1Normalizer::class => new Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1Normalizer(),
+            Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2Normalizer::class => new Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2Normalizer(),
+            Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4Normalizer::class => new Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4Normalizer(),
+            MichelineOutboxTransactionParametersExpressionOneOf0Normalizer::class => new MichelineOutboxTransactionParametersExpressionOneOf0Normalizer(),
+            MichelineOutboxTransactionParametersExpressionOneOf1Normalizer::class => new MichelineOutboxTransactionParametersExpressionOneOf1Normalizer(),
+            MichelineOutboxTransactionParametersExpressionOneOf2Normalizer::class => new MichelineOutboxTransactionParametersExpressionOneOf2Normalizer(),
+            MichelineOutboxTransactionParametersExpressionOneOf4Normalizer::class => new MichelineOutboxTransactionParametersExpressionOneOf4Normalizer(),
+            MichelineOutboxTransactionParametersTypeExpressionOneOf0Normalizer::class => new MichelineOutboxTransactionParametersTypeExpressionOneOf0Normalizer(),
+            MichelineOutboxTransactionParametersTypeExpressionOneOf1Normalizer::class => new MichelineOutboxTransactionParametersTypeExpressionOneOf1Normalizer(),
+            MichelineOutboxTransactionParametersTypeExpressionOneOf2Normalizer::class => new MichelineOutboxTransactionParametersTypeExpressionOneOf2Normalizer(),
+            MichelineOutboxTransactionParametersTypeExpressionOneOf4Normalizer::class => new MichelineOutboxTransactionParametersTypeExpressionOneOf4Normalizer(),
+            ScRollupNodeL1OperationOneOf0Normalizer::class => new ScRollupNodeL1OperationOneOf0Normalizer(),
+            ScRollupNodeL1OperationOneOf1Normalizer::class => new ScRollupNodeL1OperationOneOf1Normalizer(),
+            ScRollupNodeL1OperationOneOf2Normalizer::class => new ScRollupNodeL1OperationOneOf2Normalizer(),
+            ScRollupNodeL1OperationOneOf2CommitmentNormalizer::class => new ScRollupNodeL1OperationOneOf2CommitmentNormalizer(),
+            ScRollupNodeL1OperationOneOf3Normalizer::class => new ScRollupNodeL1OperationOneOf3Normalizer(),
+            ScRollupNodeL1OperationOneOf3RefutationOneOf0Normalizer::class => new ScRollupNodeL1OperationOneOf3RefutationOneOf0Normalizer(),
+            ScRollupNodeL1OperationOneOf3RefutationOneOf1Normalizer::class => new ScRollupNodeL1OperationOneOf3RefutationOneOf1Normalizer(),
+            ScRollupNodeL1OperationOneOf4Normalizer::class => new ScRollupNodeL1OperationOneOf4Normalizer(),
+            ScRollupNodeL1OperationOneOf4StakersNormalizer::class => new ScRollupNodeL1OperationOneOf4StakersNormalizer(),
+            ScRollupNodeL1OperationOneOf5Normalizer::class => new ScRollupNodeL1OperationOneOf5Normalizer(),
+            ScRollupNodeL1OperationOneOf6Normalizer::class => new ScRollupNodeL1OperationOneOf6Normalizer(),
+            ScRollupNodeL1OperationOneOf7Normalizer::class => new ScRollupNodeL1OperationOneOf7Normalizer(),
+            ScRollupNodeModeOneOf0Normalizer::class => new ScRollupNodeModeOneOf0Normalizer(),
+            SchemaFieldOneOf0Normalizer::class => new SchemaFieldOneOf0Normalizer(),
+            SchemaFieldOneOf1Normalizer::class => new SchemaFieldOneOf1Normalizer(),
+            SchemaFieldOneOf2Normalizer::class => new SchemaFieldOneOf2Normalizer(),
+            SchemaFieldOneOf3Normalizer::class => new SchemaFieldOneOf3Normalizer(),
+            SchemaKindOneOf0Normalizer::class => new SchemaKindOneOf0Normalizer(),
+            SchemaKindOneOf1Normalizer::class => new SchemaKindOneOf1Normalizer(),
+            SchemaKindOneOf2Normalizer::class => new SchemaKindOneOf2Normalizer(),
+            ServiceTreeOneOf0Normalizer::class => new ServiceTreeOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticNormalizer::class => new ServiceTreeOneOf0StaticNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceNormalizer::class => new ServiceTreeOneOf0StaticGetServiceNormalizer(),
+            ServiceTreeOneOf0StaticGetServicePathItemOneOf1Normalizer::class => new ServiceTreeOneOf0StaticGetServicePathItemOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticGetServicePathItemOneOf2Normalizer::class => new ServiceTreeOneOf0StaticGetServicePathItemOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceQueryItemNormalizer::class => new ServiceTreeOneOf0StaticGetServiceQueryItemNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf0Normalizer::class => new ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf0SingleNormalizer::class => new ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf0SingleNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf1Normalizer::class => new ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf1OptionalNormalizer::class => new ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf1OptionalNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf2Normalizer::class => new ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf2FlagNormalizer::class => new ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf2FlagNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf3Normalizer::class => new ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf3Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf3MultiNormalizer::class => new ServiceTreeOneOf0StaticGetServiceQueryItemKindOneOf3MultiNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceInputNormalizer::class => new ServiceTreeOneOf0StaticGetServiceInputNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceInputBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticGetServiceInputBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceInputBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticGetServiceInputBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceInputBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticGetServiceInputBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceInputBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticGetServiceInputBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticGetServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceOutputNormalizer::class => new ServiceTreeOneOf0StaticGetServiceOutputNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticGetServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceErrorNormalizer::class => new ServiceTreeOneOf0StaticGetServiceErrorNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticGetServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceNormalizer::class => new ServiceTreeOneOf0StaticPostServiceNormalizer(),
+            ServiceTreeOneOf0StaticPostServicePathItemOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPostServicePathItemOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPostServicePathItemOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPostServicePathItemOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceQueryItemNormalizer::class => new ServiceTreeOneOf0StaticPostServiceQueryItemNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf0SingleNormalizer::class => new ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf0SingleNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf1OptionalNormalizer::class => new ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf1OptionalNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf2FlagNormalizer::class => new ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf2FlagNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf3Normalizer::class => new ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf3Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf3MultiNormalizer::class => new ServiceTreeOneOf0StaticPostServiceQueryItemKindOneOf3MultiNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceInputNormalizer::class => new ServiceTreeOneOf0StaticPostServiceInputNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceInputBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticPostServiceInputBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceInputBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPostServiceInputBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceInputBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPostServiceInputBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceInputBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPostServiceInputBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPostServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceOutputNormalizer::class => new ServiceTreeOneOf0StaticPostServiceOutputNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPostServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceErrorNormalizer::class => new ServiceTreeOneOf0StaticPostServiceErrorNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPostServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServicePathItemOneOf1Normalizer::class => new ServiceTreeOneOf0StaticDeleteServicePathItemOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServicePathItemOneOf2Normalizer::class => new ServiceTreeOneOf0StaticDeleteServicePathItemOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceQueryItemNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceQueryItemNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf0Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf0SingleNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf0SingleNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf1Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf1OptionalNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf1OptionalNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf2Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf2FlagNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf2FlagNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf3Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf3Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf3MultiNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceQueryItemKindOneOf3MultiNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceInputNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceInputNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceOutputNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceOutputNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceErrorNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceErrorNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticDeleteServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceNormalizer::class => new ServiceTreeOneOf0StaticPutServiceNormalizer(),
+            ServiceTreeOneOf0StaticPutServicePathItemOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPutServicePathItemOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPutServicePathItemOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPutServicePathItemOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceQueryItemNormalizer::class => new ServiceTreeOneOf0StaticPutServiceQueryItemNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf0SingleNormalizer::class => new ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf0SingleNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf1OptionalNormalizer::class => new ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf1OptionalNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf2FlagNormalizer::class => new ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf2FlagNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf3Normalizer::class => new ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf3Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf3MultiNormalizer::class => new ServiceTreeOneOf0StaticPutServiceQueryItemKindOneOf3MultiNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceInputNormalizer::class => new ServiceTreeOneOf0StaticPutServiceInputNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceInputBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticPutServiceInputBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceInputBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPutServiceInputBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceInputBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPutServiceInputBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceInputBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPutServiceInputBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPutServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceOutputNormalizer::class => new ServiceTreeOneOf0StaticPutServiceOutputNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPutServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceErrorNormalizer::class => new ServiceTreeOneOf0StaticPutServiceErrorNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPutServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceNormalizer(),
+            ServiceTreeOneOf0StaticPatchServicePathItemOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPatchServicePathItemOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPatchServicePathItemOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPatchServicePathItemOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceQueryItemNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceQueryItemNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf0SingleNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf0SingleNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf1OptionalNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf1OptionalNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf2FlagNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf2FlagNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf3Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf3Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf3MultiNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceQueryItemKindOneOf3MultiNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceInputNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceInputNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceInputBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceOutputNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceOutputNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceOutputBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceErrorNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceErrorNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaToplevelOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaToplevelOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaToplevelOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaToplevelOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaToplevelOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaToplevelOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemDescriptionNormalizer::class => new ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemDescriptionNormalizer(),
+            ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemEncodingOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemEncodingOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer::class => new ServiceTreeOneOf0StaticPatchServiceErrorBinarySchemaFieldsItemEncodingOneOf2Normalizer(),
+            ServiceTreeOneOf0StaticSubdirsOneOf0Normalizer::class => new ServiceTreeOneOf0StaticSubdirsOneOf0Normalizer(),
+            ServiceTreeOneOf0StaticSubdirsOneOf0SuffixesItemNormalizer::class => new ServiceTreeOneOf0StaticSubdirsOneOf0SuffixesItemNormalizer(),
+            ServiceTreeOneOf0StaticSubdirsOneOf1Normalizer::class => new ServiceTreeOneOf0StaticSubdirsOneOf1Normalizer(),
+            ServiceTreeOneOf0StaticSubdirsOneOf1DynamicDispatchNormalizer::class => new ServiceTreeOneOf0StaticSubdirsOneOf1DynamicDispatchNormalizer(),
+            ServiceTreeOneOf0StaticSubdirsOneOf1DynamicDispatchArgNormalizer::class => new ServiceTreeOneOf0StaticSubdirsOneOf1DynamicDispatchArgNormalizer(),
+            ServiceTreeOneOf1Normalizer::class => new ServiceTreeOneOf1Normalizer(),
+            UnistringOneOf1Normalizer::class => new UnistringOneOf1Normalizer(),
+            AdminInjectorQueuesGetResponse200ItemNormalizer::class => new AdminInjectorQueuesGetResponse200ItemNormalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf0Normalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf0Normalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf0ErrorsNormalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf0ErrorsNormalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf1Normalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf1Normalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf1ErrorsNormalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf1ErrorsNormalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2Normalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2Normalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2CommitmentNormalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2CommitmentNormalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2ErrorsNormalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2ErrorsNormalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3Normalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3Normalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3RefutationOneOf0Normalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3RefutationOneOf0Normalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3RefutationOneOf1Normalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3RefutationOneOf1Normalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3ErrorsNormalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3ErrorsNormalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4Normalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4Normalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4StakersNormalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4StakersNormalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4ErrorsNormalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4ErrorsNormalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf5Normalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf5Normalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf5ErrorsNormalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf5ErrorsNormalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf6Normalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf6Normalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf6ErrorsNormalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf6ErrorsNormalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf7Normalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf7Normalizer(),
+            AdminInjectorQueuesGetResponse200ItemQueueItemOneOf7ErrorsNormalizer::class => new AdminInjectorQueuesGetResponse200ItemQueueItemOneOf7ErrorsNormalizer(),
+            AdminInjectorQueuesTotalGetResponse200Normalizer::class => new AdminInjectorQueuesTotalGetResponse200Normalizer(),
+            AdminInjectorQueuesTotalGetResponse200InjectorsItemNormalizer::class => new AdminInjectorQueuesTotalGetResponse200InjectorsItemNormalizer(),
+            ConfigGetResponse200Normalizer::class => new ConfigGetResponse200Normalizer(),
+            ConfigGetResponse200SmartRollupNodeOperatorNormalizer::class => new ConfigGetResponse200SmartRollupNodeOperatorNormalizer(),
+            ConfigGetResponse200AclItemOneOf0Normalizer::class => new ConfigGetResponse200AclItemOneOf0Normalizer(),
+            ConfigGetResponse200AclItemOneOf1Normalizer::class => new ConfigGetResponse200AclItemOneOf1Normalizer(),
+            ConfigGetResponse200FeeParametersNormalizer::class => new ConfigGetResponse200FeeParametersNormalizer(),
+            ConfigGetResponse200FeeParametersPublishNormalizer::class => new ConfigGetResponse200FeeParametersPublishNormalizer(),
+            ConfigGetResponse200FeeParametersAddMessagesNormalizer::class => new ConfigGetResponse200FeeParametersAddMessagesNormalizer(),
+            ConfigGetResponse200FeeParametersCementNormalizer::class => new ConfigGetResponse200FeeParametersCementNormalizer(),
+            ConfigGetResponse200FeeParametersTimeoutNormalizer::class => new ConfigGetResponse200FeeParametersTimeoutNormalizer(),
+            ConfigGetResponse200FeeParametersRefuteNormalizer::class => new ConfigGetResponse200FeeParametersRefuteNormalizer(),
+            ConfigGetResponse200FeeParametersRecoverNormalizer::class => new ConfigGetResponse200FeeParametersRecoverNormalizer(),
+            ConfigGetResponse200FeeParametersExecuteOutboxMessageNormalizer::class => new ConfigGetResponse200FeeParametersExecuteOutboxMessageNormalizer(),
+            ConfigGetResponse200FeeParametersPublishDalCommitmentNormalizer::class => new ConfigGetResponse200FeeParametersPublishDalCommitmentNormalizer(),
+            ConfigGetResponse200LoserModeOneOf1Normalizer::class => new ConfigGetResponse200LoserModeOneOf1Normalizer(),
+            ConfigGetResponse200LoserModeOneOf2Normalizer::class => new ConfigGetResponse200LoserModeOneOf2Normalizer(),
+            ConfigGetResponse200UnsafePvmPatchesItemOneOf0Normalizer::class => new ConfigGetResponse200UnsafePvmPatchesItemOneOf0Normalizer(),
+            ConfigGetResponse200UnsafePvmPatchesItemOneOf1Normalizer::class => new ConfigGetResponse200UnsafePvmPatchesItemOneOf1Normalizer(),
+            ConfigGetResponse200UnsafePvmPatchesItemOneOf1PatchDurableStorageNormalizer::class => new ConfigGetResponse200UnsafePvmPatchesItemOneOf1PatchDurableStorageNormalizer(),
+            ConfigGetResponse200ExecuteOutboxMessagesFilterItemNormalizer::class => new ConfigGetResponse200ExecuteOutboxMessagesFilterItemNormalizer(),
+            ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransactionNormalizer::class => new ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransactionNormalizer(),
+            ConfigGetResponse200BatcherNormalizer::class => new ConfigGetResponse200BatcherNormalizer(),
+            ConfigGetResponse200InjectorNormalizer::class => new ConfigGetResponse200InjectorNormalizer(),
+            ConfigGetResponse200GcParametersNormalizer::class => new ConfigGetResponse200GcParametersNormalizer(),
+            ConfigGetResponse200CorsNormalizer::class => new ConfigGetResponse200CorsNormalizer(),
+            ConfigGetResponse200OpentelemetryOneOf0Normalizer::class => new ConfigGetResponse200OpentelemetryOneOf0Normalizer(),
+            ConfigGetResponse200OpentelemetryOneOf0GcTelemetryNormalizer::class => new ConfigGetResponse200OpentelemetryOneOf0GcTelemetryNormalizer(),
+            GlobalBlockBlockIdGetResponse200Normalizer::class => new GlobalBlockBlockIdGetResponse200Normalizer(),
+            GlobalBlockBlockIdGetResponse200InboxNormalizer::class => new GlobalBlockBlockIdGetResponse200InboxNormalizer(),
+            GlobalBlockBlockIdGetResponse200InboxOldLevelsMessagesNormalizer::class => new GlobalBlockBlockIdGetResponse200InboxOldLevelsMessagesNormalizer(),
+            GlobalBlockBlockIdGetResponse200InboxOldLevelsMessagesContentNormalizer::class => new GlobalBlockBlockIdGetResponse200InboxOldLevelsMessagesContentNormalizer(),
+            GlobalBlockBlockIdGetResponse200CommitmentNormalizer::class => new GlobalBlockBlockIdGetResponse200CommitmentNormalizer(),
+            GlobalBlockBlockIdGetResponse200OutboxItemOneOf0Normalizer::class => new GlobalBlockBlockIdGetResponse200OutboxItemOneOf0Normalizer(),
+            GlobalBlockBlockIdGetResponse200OutboxItemOneOf1Normalizer::class => new GlobalBlockBlockIdGetResponse200OutboxItemOneOf1Normalizer(),
+            GlobalBlockBlockIdGetResponse200OutboxItemOneOf1TransactionsItemNormalizer::class => new GlobalBlockBlockIdGetResponse200OutboxItemOneOf1TransactionsItemNormalizer(),
+            GlobalBlockBlockIdGetResponse200OutboxItemOneOf2Normalizer::class => new GlobalBlockBlockIdGetResponse200OutboxItemOneOf2Normalizer(),
+            GlobalBlockBlockIdCommittedStatusGetResponse200OneOf0Normalizer::class => new GlobalBlockBlockIdCommittedStatusGetResponse200OneOf0Normalizer(),
+            GlobalBlockBlockIdCommittedStatusGetResponse200OneOf0UncommittedNormalizer::class => new GlobalBlockBlockIdCommittedStatusGetResponse200OneOf0UncommittedNormalizer(),
+            GlobalBlockBlockIdCommittedStatusGetResponse200OneOf1Normalizer::class => new GlobalBlockBlockIdCommittedStatusGetResponse200OneOf1Normalizer(),
+            GlobalBlockBlockIdCommittedStatusGetResponse200OneOf1CommittedNormalizer::class => new GlobalBlockBlockIdCommittedStatusGetResponse200OneOf1CommittedNormalizer(),
+            GlobalBlockBlockIdCommittedStatusGetResponse200OneOf2Normalizer::class => new GlobalBlockBlockIdCommittedStatusGetResponse200OneOf2Normalizer(),
+            GlobalBlockBlockIdCommittedStatusGetResponse200OneOf2CementedNormalizer::class => new GlobalBlockBlockIdCommittedStatusGetResponse200OneOf2CementedNormalizer(),
+            GlobalBlockBlockIdDurableWasm200ValuesGetResponse200ItemNormalizer::class => new GlobalBlockBlockIdDurableWasm200ValuesGetResponse200ItemNormalizer(),
+            GlobalBlockBlockIdHelpersProofsOutboxLevelMessagesGetResponse200Normalizer::class => new GlobalBlockBlockIdHelpersProofsOutboxLevelMessagesGetResponse200Normalizer(),
+            GlobalBlockBlockIdInboxGetResponse200Normalizer::class => new GlobalBlockBlockIdInboxGetResponse200Normalizer(),
+            GlobalBlockBlockIdInboxGetResponse200OldLevelsMessagesNormalizer::class => new GlobalBlockBlockIdInboxGetResponse200OldLevelsMessagesNormalizer(),
+            GlobalBlockBlockIdInboxGetResponse200OldLevelsMessagesContentNormalizer::class => new GlobalBlockBlockIdInboxGetResponse200OldLevelsMessagesContentNormalizer(),
+            GlobalBlockBlockIdOutboxGetResponse200ItemNormalizer::class => new GlobalBlockBlockIdOutboxGetResponse200ItemNormalizer(),
+            GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf0Normalizer::class => new GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf0Normalizer(),
+            GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf0TransactionsItemNormalizer::class => new GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf0TransactionsItemNormalizer(),
+            GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf1Normalizer::class => new GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf1Normalizer(),
+            GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf1TransactionsItemNormalizer::class => new GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf1TransactionsItemNormalizer(),
+            GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf2Normalizer::class => new GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf2Normalizer(),
+            GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf3Normalizer::class => new GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf3Normalizer(),
+            GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemNormalizer::class => new GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemNormalizer(),
+            GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf0Normalizer::class => new GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf0Normalizer(),
+            GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf0TransactionsItemNormalizer::class => new GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf0TransactionsItemNormalizer(),
+            GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf1Normalizer::class => new GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf1Normalizer(),
+            GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf1TransactionsItemNormalizer::class => new GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf1TransactionsItemNormalizer(),
+            GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf2Normalizer::class => new GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf2Normalizer(),
+            GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf3Normalizer::class => new GlobalBlockBlockIdOutboxLevelMessagesGetResponse200ItemMessageOneOf3Normalizer(),
+            GlobalBlockBlockIdSimulatePostBodyNormalizer::class => new GlobalBlockBlockIdSimulatePostBodyNormalizer(),
+            GlobalBlockBlockIdSimulatePostBodyInsightRequestsItemOneOf0Normalizer::class => new GlobalBlockBlockIdSimulatePostBodyInsightRequestsItemOneOf0Normalizer(),
+            GlobalBlockBlockIdSimulatePostBodyInsightRequestsItemOneOf1Normalizer::class => new GlobalBlockBlockIdSimulatePostBodyInsightRequestsItemOneOf1Normalizer(),
+            GlobalBlockBlockIdSimulatePostResponse200Normalizer::class => new GlobalBlockBlockIdSimulatePostResponse200Normalizer(),
+            GlobalBlockBlockIdSimulatePostResponse200OutputItemNormalizer::class => new GlobalBlockBlockIdSimulatePostResponse200OutputItemNormalizer(),
+            GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf0Normalizer::class => new GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf0Normalizer(),
+            GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf0TransactionsItemNormalizer::class => new GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf0TransactionsItemNormalizer(),
+            GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf1Normalizer::class => new GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf1Normalizer(),
+            GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf1TransactionsItemNormalizer::class => new GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf1TransactionsItemNormalizer(),
+            GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf2Normalizer::class => new GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf2Normalizer(),
+            GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf3Normalizer::class => new GlobalBlockBlockIdSimulatePostResponse200OutputItemMessageOneOf3Normalizer(),
+            GlobalBlockBlockIdStatusGetResponse200OneOf1Normalizer::class => new GlobalBlockBlockIdStatusGetResponse200OneOf1Normalizer(),
+            GlobalLastCementedCommitmentGetResponse200Normalizer::class => new GlobalLastCementedCommitmentGetResponse200Normalizer(),
+            GlobalLastCementedCommitmentGetResponse200CommitmentNormalizer::class => new GlobalLastCementedCommitmentGetResponse200CommitmentNormalizer(),
+            GlobalLastStoredCommitmentGetResponse200OneOf0Normalizer::class => new GlobalLastStoredCommitmentGetResponse200OneOf0Normalizer(),
+            GlobalLastStoredCommitmentGetResponse200OneOf0CommitmentNormalizer::class => new GlobalLastStoredCommitmentGetResponse200OneOf0CommitmentNormalizer(),
+            GlobalMonitorBlocksGetResponse200Normalizer::class => new GlobalMonitorBlocksGetResponse200Normalizer(),
+            GlobalMonitorFinalizedBlocksGetResponse200Normalizer::class => new GlobalMonitorFinalizedBlocksGetResponse200Normalizer(),
+            HealthGetResponse200Normalizer::class => new HealthGetResponse200Normalizer(),
+            HealthGetResponse200L1Normalizer::class => new HealthGetResponse200L1Normalizer(),
+            HealthGetResponse200L1LastSeenHeadNormalizer::class => new HealthGetResponse200L1LastSeenHeadNormalizer(),
+            LocalBatcherQueueGetResponse200ItemNormalizer::class => new LocalBatcherQueueGetResponse200ItemNormalizer(),
+            LocalBatcherQueueGetResponse200ItemMessageNormalizer::class => new LocalBatcherQueueGetResponse200ItemMessageNormalizer(),
+            LocalBatcherQueueL2MessageIdGetResponse200OneOf0Normalizer::class => new LocalBatcherQueueL2MessageIdGetResponse200OneOf0Normalizer(),
+            LocalBatcherQueueL2MessageIdGetResponse200OneOf1Normalizer::class => new LocalBatcherQueueL2MessageIdGetResponse200OneOf1Normalizer(),
+            LocalBatcherQueueL2MessageIdGetResponse200OneOf2Normalizer::class => new LocalBatcherQueueL2MessageIdGetResponse200OneOf2Normalizer(),
+            LocalBatcherQueueL2MessageIdGetResponse200OneOf3Normalizer::class => new LocalBatcherQueueL2MessageIdGetResponse200OneOf3Normalizer(),
+            LocalBatcherQueueL2MessageIdGetResponse200OneOf3Layer1Normalizer::class => new LocalBatcherQueueL2MessageIdGetResponse200OneOf3Layer1Normalizer(),
+            LocalBatcherQueueL2MessageIdGetResponse200OneOf4Normalizer::class => new LocalBatcherQueueL2MessageIdGetResponse200OneOf4Normalizer(),
+            LocalBatcherQueueL2MessageIdGetResponse200OneOf4Layer1Normalizer::class => new LocalBatcherQueueL2MessageIdGetResponse200OneOf4Layer1Normalizer(),
+            LocalBatcherQueueL2MessageIdGetResponse200OneOf5Normalizer::class => new LocalBatcherQueueL2MessageIdGetResponse200OneOf5Normalizer(),
+            LocalBatcherQueueL2MessageIdGetResponse200OneOf5Layer1Normalizer::class => new LocalBatcherQueueL2MessageIdGetResponse200OneOf5Layer1Normalizer(),
+            LocalBatcherQueueL2MessageIdGetResponse200OneOf5CommitmentNormalizer::class => new LocalBatcherQueueL2MessageIdGetResponse200OneOf5CommitmentNormalizer(),
+            LocalCommitmentsCommitmentHashGetResponse200OneOf0Normalizer::class => new LocalCommitmentsCommitmentHashGetResponse200OneOf0Normalizer(),
+            LocalCommitmentsCommitmentHashGetResponse200OneOf0CommitmentNormalizer::class => new LocalCommitmentsCommitmentHashGetResponse200OneOf0CommitmentNormalizer(),
+            LocalDalInjectedOperationsStatusesGetResponse200ItemNormalizer::class => new LocalDalInjectedOperationsStatusesGetResponse200ItemNormalizer(),
+            LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf0Normalizer::class => new LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf0Normalizer(),
+            LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf1Normalizer::class => new LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf1Normalizer(),
+            LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf2Normalizer::class => new LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf2Normalizer(),
+            LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf3Normalizer::class => new LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf3Normalizer(),
+            LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf3Layer1Normalizer::class => new LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf3Layer1Normalizer(),
+            LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf4Normalizer::class => new LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf4Normalizer(),
+            LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf4Layer1Normalizer::class => new LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf4Layer1Normalizer(),
+            LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5Normalizer::class => new LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5Normalizer(),
+            LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5Layer1Normalizer::class => new LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5Layer1Normalizer(),
+            LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5CommitmentNormalizer::class => new LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5CommitmentNormalizer(),
+            LocalDalSlotIndicesPostBodyNormalizer::class => new LocalDalSlotIndicesPostBodyNormalizer(),
+            LocalGcInfoGetResponse200Normalizer::class => new LocalGcInfoGetResponse200Normalizer(),
+            LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf0Normalizer::class => new LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf0Normalizer(),
+            LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf1Normalizer::class => new LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf1Normalizer(),
+            LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf2Normalizer::class => new LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf2Normalizer(),
+            LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf3Normalizer::class => new LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf3Normalizer(),
+            LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf3Layer1Normalizer::class => new LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf3Layer1Normalizer(),
+            LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf4Normalizer::class => new LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf4Normalizer(),
+            LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf4Layer1Normalizer::class => new LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf4Layer1Normalizer(),
+            LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf5Normalizer::class => new LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf5Normalizer(),
+            LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf5Layer1Normalizer::class => new LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf5Layer1Normalizer(),
+            LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf5CommitmentNormalizer::class => new LocalInjectorOperationInjectorOperationHashStatusGetResponse200OneOf5CommitmentNormalizer(),
+            LocalLastPublishedCommitmentGetResponse200OneOf0Normalizer::class => new LocalLastPublishedCommitmentGetResponse200OneOf0Normalizer(),
+            LocalLastPublishedCommitmentGetResponse200OneOf0CommitmentNormalizer::class => new LocalLastPublishedCommitmentGetResponse200OneOf0CommitmentNormalizer(),
+            LocalOutboxPendingGetResponse200ItemNormalizer::class => new LocalOutboxPendingGetResponse200ItemNormalizer(),
+            LocalOutboxPendingGetResponse200ItemMessagesItemNormalizer::class => new LocalOutboxPendingGetResponse200ItemMessagesItemNormalizer(),
+            LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf0Normalizer::class => new LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf0Normalizer(),
+            LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf1Normalizer::class => new LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf1Normalizer(),
+            LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf1TransactionsItemNormalizer::class => new LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf1TransactionsItemNormalizer(),
+            LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf2Normalizer::class => new LocalOutboxPendingGetResponse200ItemMessagesItemMessageOneOf2Normalizer(),
+            LocalOutboxPendingExecutableGetResponse200ItemNormalizer::class => new LocalOutboxPendingExecutableGetResponse200ItemNormalizer(),
+            LocalOutboxPendingExecutableGetResponse200ItemMessagesItemNormalizer::class => new LocalOutboxPendingExecutableGetResponse200ItemMessagesItemNormalizer(),
+            LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf0Normalizer::class => new LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf0Normalizer(),
+            LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf1Normalizer::class => new LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf1Normalizer(),
+            LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf1TransactionsItemNormalizer::class => new LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf1TransactionsItemNormalizer(),
+            LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf2Normalizer::class => new LocalOutboxPendingExecutableGetResponse200ItemMessagesItemMessageOneOf2Normalizer(),
+            LocalOutboxPendingUnexecutableGetResponse200ItemNormalizer::class => new LocalOutboxPendingUnexecutableGetResponse200ItemNormalizer(),
+            LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemNormalizer::class => new LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemNormalizer(),
+            LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf0Normalizer::class => new LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf0Normalizer(),
+            LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf1Normalizer::class => new LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf1Normalizer(),
+            LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf1TransactionsItemNormalizer::class => new LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf1TransactionsItemNormalizer(),
+            LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf2Normalizer::class => new LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf2Normalizer(),
+            LocalSynchronizedGetResponse200OneOf1Normalizer::class => new LocalSynchronizedGetResponse200OneOf1Normalizer(),
+            LocalSynchronizedGetResponse200OneOf1SynchronizingNormalizer::class => new LocalSynchronizedGetResponse200OneOf1SynchronizingNormalizer(),
+            StatsMemoryGetResponse200OneOf0Normalizer::class => new StatsMemoryGetResponse200OneOf0Normalizer(),
+            StatsMemoryGetResponse200OneOf1Normalizer::class => new StatsMemoryGetResponse200OneOf1Normalizer(),
+            StatsOcamlGcGetResponse200Normalizer::class => new StatsOcamlGcGetResponse200Normalizer(),
+            VersionGetResponse200Normalizer::class => new VersionGetResponse200Normalizer(),
+            \Pezos\Generated\Rollup\Runtime\Normalizer\ReferenceNormalizer::class => new \Pezos\Generated\Rollup\Runtime\Normalizer\ReferenceNormalizer(),
+            default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),
+        };
+        if ($normalizer instanceof NormalizerAwareInterface) {
+            $normalizer->setNormalizer($this->normalizer);
+        }
+        if ($normalizer instanceof DenormalizerAwareInterface) {
+            $normalizer->setDenormalizer($this->denormalizer);
+        }
         $this->normalizersCache[$normalizerClass] = $normalizer;
 
         return $normalizer;
@@ -179,61 +1391,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
     public function getSupportedTypes(?string $format = null): array
     {
-        return [
-            \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200Item::class => false,
-            \Pezos\Generated\Rollup\Model\AdminInjectorQueuesTotalGetResponse200::class => false,
-            \Pezos\Generated\Rollup\Model\AdminInjectorQueuesTotalGetResponse200InjectorsItem::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200SmartRollupNodeOperator::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParameters::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersPublish::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersAddMessages::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersCement::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersTimeout::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersRefute::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersRecover::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersExecuteOutboxMessage::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersPublishDalCommitment::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200ExecuteOutboxMessagesFilterItem::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransaction::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200Batcher::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200Injector::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200GcParameters::class => false,
-            \Pezos\Generated\Rollup\Model\ConfigGetResponse200Cors::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Inbox::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200InboxOldLevelsMessages::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200InboxOldLevelsMessagesContent::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Commitment::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdDurableWasm200ValuesGetResponse200Item::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdHelpersProofsOutboxLevelMessagesGetResponse200::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdInboxGetResponse200::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdInboxGetResponse200OldLevelsMessages::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdInboxGetResponse200OldLevelsMessagesContent::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxGetResponse200Item::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdOutboxLevelMessagesGetResponse200Item::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostBody::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200OutputItem::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalMonitorBlocksGetResponse200::class => false,
-            \Pezos\Generated\Rollup\Model\GlobalMonitorFinalizedBlocksGetResponse200::class => false,
-            \Pezos\Generated\Rollup\Model\HealthGetResponse200::class => false,
-            \Pezos\Generated\Rollup\Model\HealthGetResponse200L1::class => false,
-            \Pezos\Generated\Rollup\Model\HealthGetResponse200L1LastSeenHead::class => false,
-            \Pezos\Generated\Rollup\Model\LocalBatcherQueueGetResponse200Item::class => false,
-            \Pezos\Generated\Rollup\Model\LocalBatcherQueueGetResponse200ItemMessage::class => false,
-            \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200Item::class => false,
-            \Pezos\Generated\Rollup\Model\LocalDalSlotIndicesPostBody::class => false,
-            \Pezos\Generated\Rollup\Model\LocalGcInfoGetResponse200::class => false,
-            \Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200Item::class => false,
-            \Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200ItemMessagesItem::class => false,
-            \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200Item::class => false,
-            \Pezos\Generated\Rollup\Model\LocalOutboxPendingExecutableGetResponse200ItemMessagesItem::class => false,
-            \Pezos\Generated\Rollup\Model\LocalOutboxPendingUnexecutableGetResponse200Item::class => false,
-            \Pezos\Generated\Rollup\Model\LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItem::class => false,
-            \Pezos\Generated\Rollup\Model\StatsOcamlGcGetResponse200::class => false,
-            \Pezos\Generated\Rollup\Model\VersionGetResponse200::class => false,
-            \Jane\Component\JsonSchemaRuntime\Reference::class => false,
-        ];
+        return array_combine(array_keys($this->normalizers), array_fill(0, count($this->normalizers), false));
     }
 }

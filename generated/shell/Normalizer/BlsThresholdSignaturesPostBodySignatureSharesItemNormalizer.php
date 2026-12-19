@@ -41,25 +41,34 @@ class BlsThresholdSignaturesPostBodySignatureSharesItemNormalizer implements Den
     {
         $object = new \Pezos\Generated\Shell\Model\BlsThresholdSignaturesPostBodySignatureSharesItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\BlsThresholdSignaturesPostBodySignatureSharesItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
             unset($data['id']);
         }
         if (\array_key_exists('signature', $data)) {
-            $object->setSignature($data['signature']);
+            $value = $data['signature'];
+            if (is_string($data['signature'])) {
+                $value = $data['signature'];
+            } elseif (is_array($data['signature']) and \array_key_exists('invalid_utf8_string', $data['signature'])) {
+                $value = $this->denormalizer->denormalize($data['signature'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->signature = $value;
             unset($data['signature']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -69,11 +78,21 @@ class BlsThresholdSignaturesPostBodySignatureSharesItemNormalizer implements Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['signature'] = $data->getSignature();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\BlsThresholdSignaturesPostBodySignatureSharesItem::class, 'id');
+        }
+        $dataArray['id'] = $data->id;
+        $value = $data->signature;
+        if (is_string($data->signature)) {
+            $value = $data->signature;
+        } elseif (is_object($data->signature)) {
+            $normalized = $this->normalizer->normalize($data->signature, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['signature'] = $value;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

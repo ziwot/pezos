@@ -7,6 +7,7 @@
     "autoload": {
         "psr-4": {
             "Pezos\\": "src/",
+            "Pezos\\Generated\\Dal\\": "generated/dal-node",
             "Pezos\\Generated\\Mempool\\": "generated/mempool",
             "Pezos\\Generated\\Proto\\": "generated/proto",
             "Pezos\\Generated\\Shell\\": "generated/shell",
@@ -24,16 +25,12 @@
         "ext-sodium": "*",
         "tuupola/base58": "^2.1",
         "simplito/elliptic-php": "^1.0",
-        "jane-php/open-api-runtime": "^8.2"
+        "jane-php/open-api-runtime": "^8.2",
+        "symfony/http-client": "^7.4 || ^8.0"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.0",
         "phpunit/phpunit": "^12",
-        "php-http/client-common": "^2.3",
-        "php-http/message": "^1.11",
-        "php-http/discovery": "^1.13",
-        "nyholm/psr7": "^1.4",
-        "php-http/curl-client": "^2.2",
         "jane-php/open-api-3": "^8.2"
     },
     "archive": {
@@ -48,9 +45,6 @@
         ]
     },
     "config": {
-        "allow-plugins": {
-            "php-http/discovery": true
-        },
         "platform": {
             "php": "8.3.0"
         }

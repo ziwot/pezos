@@ -10,15 +10,10 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkPointsPointPutResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class NetworkPointsPointPutResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
 }

@@ -10,132 +10,35 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkFullStatGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class NetworkFullStatGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * Statistics about the p2p network.
-     *
-     * @var P2pStat
      */
-    protected $stat;
+    public P2pStat $stat;
     /**
      * @var list<NetworkFullStatGetResponse200IncomingConnectionsItem>
      */
-    protected $incomingConnections;
+    public array $incomingConnections;
     /**
      * @var list<NetworkFullStatGetResponse200OutgoingConnectionsItem>
      */
-    protected $outgoingConnections;
+    public array $outgoingConnections;
     /**
-     * @var list<list<mixed>>
+     * @var list<list<string|UnistringOneOf1|NetworkFullStatGetResponse200PeersItemItemOneOf1>>
      */
-    protected $peers;
+    public array $peers;
     /**
-     * @var list<list<mixed>>
+     * @var list<list<string|UnistringOneOf1|P2pPointInfo>>
      */
-    protected $points;
+    public array $points;
 
-    /**
-     * Statistics about the p2p network.
-     */
-    public function getStat(): P2pStat
+    public function definedProperties(): array
     {
-        return $this->stat;
-    }
-
-    /**
-     * Statistics about the p2p network.
-     */
-    public function setStat(P2pStat $stat): self
-    {
-        $this->initialized['stat'] = true;
-        $this->stat = $stat;
-
-        return $this;
-    }
-
-    /**
-     * @return list<NetworkFullStatGetResponse200IncomingConnectionsItem>
-     */
-    public function getIncomingConnections(): array
-    {
-        return $this->incomingConnections;
-    }
-
-    /**
-     * @param list<NetworkFullStatGetResponse200IncomingConnectionsItem> $incomingConnections
-     */
-    public function setIncomingConnections(array $incomingConnections): self
-    {
-        $this->initialized['incomingConnections'] = true;
-        $this->incomingConnections = $incomingConnections;
-
-        return $this;
-    }
-
-    /**
-     * @return list<NetworkFullStatGetResponse200OutgoingConnectionsItem>
-     */
-    public function getOutgoingConnections(): array
-    {
-        return $this->outgoingConnections;
-    }
-
-    /**
-     * @param list<NetworkFullStatGetResponse200OutgoingConnectionsItem> $outgoingConnections
-     */
-    public function setOutgoingConnections(array $outgoingConnections): self
-    {
-        $this->initialized['outgoingConnections'] = true;
-        $this->outgoingConnections = $outgoingConnections;
-
-        return $this;
-    }
-
-    /**
-     * @return list<list<mixed>>
-     */
-    public function getPeers(): array
-    {
-        return $this->peers;
-    }
-
-    /**
-     * @param list<list<mixed>> $peers
-     */
-    public function setPeers(array $peers): self
-    {
-        $this->initialized['peers'] = true;
-        $this->peers = $peers;
-
-        return $this;
-    }
-
-    /**
-     * @return list<list<mixed>>
-     */
-    public function getPoints(): array
-    {
-        return $this->points;
-    }
-
-    /**
-     * @param list<list<mixed>> $points
-     */
-    public function setPoints(array $points): self
-    {
-        $this->initialized['points'] = true;
-        $this->points = $points;
-
-        return $this;
+        return ['stat' => 'stat', 'incomingConnections' => 'incoming_connections', 'outgoingConnections' => 'outgoing_connections', 'peers' => 'peers', 'points' => 'points'];
     }
 }

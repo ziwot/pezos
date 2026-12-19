@@ -10,100 +10,31 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersBakingRightsGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersBakingRightsGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public int $level;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $level;
-    protected $delegate;
-    /**
-     * @var int
-     */
-    protected $round;
+    public $delegate;
+    public int $round;
     /**
      * A timestamp as seen by the protocol: second-level precision, epoch based.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $estimatedTime;
-    protected $consensusKey;
-
-    public function getLevel(): int
-    {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    public function getDelegate()
-    {
-        return $this->delegate;
-    }
-
-    public function setDelegate($delegate): self
-    {
-        $this->initialized['delegate'] = true;
-        $this->delegate = $delegate;
-
-        return $this;
-    }
-
-    public function getRound(): int
-    {
-        return $this->round;
-    }
-
-    public function setRound(int $round): self
-    {
-        $this->initialized['round'] = true;
-        $this->round = $round;
-
-        return $this;
-    }
-
+    public $estimatedTime;
     /**
-     * A timestamp as seen by the protocol: second-level precision, epoch based.
+     * @var string|UnistringOneOf1
      */
-    public function getEstimatedTime()
+    public $consensusKey;
+
+    public function definedProperties(): array
     {
-        return $this->estimatedTime;
-    }
-
-    /**
-     * A timestamp as seen by the protocol: second-level precision, epoch based.
-     */
-    public function setEstimatedTime($estimatedTime): self
-    {
-        $this->initialized['estimatedTime'] = true;
-        $this->estimatedTime = $estimatedTime;
-
-        return $this;
-    }
-
-    public function getConsensusKey()
-    {
-        return $this->consensusKey;
-    }
-
-    public function setConsensusKey($consensusKey): self
-    {
-        $this->initialized['consensusKey'] = true;
-        $this->consensusKey = $consensusKey;
-
-        return $this;
+        return ['level' => 'level', 'delegate' => 'delegate', 'round' => 'round', 'estimatedTime' => 'estimated_time', 'consensusKey' => 'consensus_key'];
     }
 }

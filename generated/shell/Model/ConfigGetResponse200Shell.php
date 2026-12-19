@@ -10,143 +10,35 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ConfigGetResponse200Shell extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200Shell implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public ConfigGetResponse200ShellPeerValidator $peerValidator;
+    public ConfigGetResponse200ShellBlockValidator $blockValidator;
+    public ConfigGetResponse200ShellPrevalidator $prevalidator;
     /**
-     * @var array
+     * @var ConfigGetResponse200ShellChainValidatorOneOf0|ConfigGetResponse200ShellChainValidatorOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var ConfigGetResponse200ShellPeerValidator
-     */
-    protected $peerValidator;
-    /**
-     * @var ConfigGetResponse200ShellBlockValidator
-     */
-    protected $blockValidator;
-    /**
-     * @var ConfigGetResponse200ShellPrevalidator
-     */
-    protected $prevalidator;
-    protected $chainValidator;
+    public $chainValidator;
     /**
      * Storage mode for the Tezos shell.
+     *
+     * @var string|HistoryModeOneOf1|HistoryModeOneOf2
      */
-    protected $historyMode;
-    /**
-     * @var bool
-     */
-    protected $disableContextPruning;
-    /**
-     * Delay prior to the storage maintenance trigger.
-     */
-    protected $storageMaintenanceDelay;
-
-    public function getPeerValidator(): ConfigGetResponse200ShellPeerValidator
-    {
-        return $this->peerValidator;
-    }
-
-    public function setPeerValidator(ConfigGetResponse200ShellPeerValidator $peerValidator): self
-    {
-        $this->initialized['peerValidator'] = true;
-        $this->peerValidator = $peerValidator;
-
-        return $this;
-    }
-
-    public function getBlockValidator(): ConfigGetResponse200ShellBlockValidator
-    {
-        return $this->blockValidator;
-    }
-
-    public function setBlockValidator(ConfigGetResponse200ShellBlockValidator $blockValidator): self
-    {
-        $this->initialized['blockValidator'] = true;
-        $this->blockValidator = $blockValidator;
-
-        return $this;
-    }
-
-    public function getPrevalidator(): ConfigGetResponse200ShellPrevalidator
-    {
-        return $this->prevalidator;
-    }
-
-    public function setPrevalidator(ConfigGetResponse200ShellPrevalidator $prevalidator): self
-    {
-        $this->initialized['prevalidator'] = true;
-        $this->prevalidator = $prevalidator;
-
-        return $this;
-    }
-
-    public function getChainValidator()
-    {
-        return $this->chainValidator;
-    }
-
-    public function setChainValidator($chainValidator): self
-    {
-        $this->initialized['chainValidator'] = true;
-        $this->chainValidator = $chainValidator;
-
-        return $this;
-    }
-
-    /**
-     * Storage mode for the Tezos shell.
-     */
-    public function getHistoryMode()
-    {
-        return $this->historyMode;
-    }
-
-    /**
-     * Storage mode for the Tezos shell.
-     */
-    public function setHistoryMode($historyMode): self
-    {
-        $this->initialized['historyMode'] = true;
-        $this->historyMode = $historyMode;
-
-        return $this;
-    }
-
-    public function getDisableContextPruning(): bool
-    {
-        return $this->disableContextPruning;
-    }
-
-    public function setDisableContextPruning(bool $disableContextPruning): self
-    {
-        $this->initialized['disableContextPruning'] = true;
-        $this->disableContextPruning = $disableContextPruning;
-
-        return $this;
-    }
-
+    public $historyMode;
+    public bool $disableContextPruning;
     /**
      * Delay prior to the storage maintenance trigger.
+     *
+     * @var string|StorageMaintenanceDelayOneOf1
      */
-    public function getStorageMaintenanceDelay()
-    {
-        return $this->storageMaintenanceDelay;
-    }
+    public $storageMaintenanceDelay;
 
-    /**
-     * Delay prior to the storage maintenance trigger.
-     */
-    public function setStorageMaintenanceDelay($storageMaintenanceDelay): self
+    public function definedProperties(): array
     {
-        $this->initialized['storageMaintenanceDelay'] = true;
-        $this->storageMaintenanceDelay = $storageMaintenanceDelay;
-
-        return $this;
+        return ['peerValidator' => 'peer_validator', 'blockValidator' => 'block_validator', 'prevalidator' => 'prevalidator', 'chainValidator' => 'chain_validator', 'historyMode' => 'history_mode', 'disableContextPruning' => 'disable_context_pruning', 'storageMaintenanceDelay' => 'storage_maintenance_delay'];
     }
 }

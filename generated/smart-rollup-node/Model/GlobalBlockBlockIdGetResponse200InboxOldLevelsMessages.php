@@ -10,80 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class GlobalBlockBlockIdGetResponse200InboxOldLevelsMessages extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class GlobalBlockBlockIdGetResponse200InboxOldLevelsMessages implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $index;
-    /**
-     * @var GlobalBlockBlockIdGetResponse200InboxOldLevelsMessagesContent
-     */
-    protected $content;
-    /**
-     * @var list<mixed>
-     */
-    protected $backPointers;
-
+    use AdditionalAndPatternProperties;
     /**
      * Decimal representation of a positive big number.
      */
-    public function getIndex(): string
-    {
-        return $this->index;
-    }
-
+    public string $index;
+    public GlobalBlockBlockIdGetResponse200InboxOldLevelsMessagesContent $content;
     /**
-     * Decimal representation of a positive big number.
+     * @var list<string|UnistringOneOf1>
      */
-    public function setIndex(string $index): self
+    public array $backPointers;
+
+    public function definedProperties(): array
     {
-        $this->initialized['index'] = true;
-        $this->index = $index;
-
-        return $this;
-    }
-
-    public function getContent(): GlobalBlockBlockIdGetResponse200InboxOldLevelsMessagesContent
-    {
-        return $this->content;
-    }
-
-    public function setContent(GlobalBlockBlockIdGetResponse200InboxOldLevelsMessagesContent $content): self
-    {
-        $this->initialized['content'] = true;
-        $this->content = $content;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getBackPointers(): array
-    {
-        return $this->backPointers;
-    }
-
-    /**
-     * @param list<mixed> $backPointers
-     */
-    public function setBackPointers(array $backPointers): self
-    {
-        $this->initialized['backPointers'] = true;
-        $this->backPointers = $backPointers;
-
-        return $this;
+        return ['index' => 'index', 'content' => 'content', 'backPointers' => 'back_pointers'];
     }
 }

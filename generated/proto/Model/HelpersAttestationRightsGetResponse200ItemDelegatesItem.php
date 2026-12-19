@@ -10,77 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersAttestationRightsGetResponse200ItemDelegatesItem extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersAttestationRightsGetResponse200ItemDelegatesItem implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $delegate;
+    public $delegate;
+    public int $firstSlot;
+    public int $attestingPower;
     /**
-     * @var int
+     * @var string|UnistringOneOf1
      */
-    protected $firstSlot;
-    /**
-     * @var int
-     */
-    protected $attestingPower;
-    protected $consensusKey;
+    public $consensusKey;
 
-    public function getDelegate()
+    public function definedProperties(): array
     {
-        return $this->delegate;
-    }
-
-    public function setDelegate($delegate): self
-    {
-        $this->initialized['delegate'] = true;
-        $this->delegate = $delegate;
-
-        return $this;
-    }
-
-    public function getFirstSlot(): int
-    {
-        return $this->firstSlot;
-    }
-
-    public function setFirstSlot(int $firstSlot): self
-    {
-        $this->initialized['firstSlot'] = true;
-        $this->firstSlot = $firstSlot;
-
-        return $this;
-    }
-
-    public function getAttestingPower(): int
-    {
-        return $this->attestingPower;
-    }
-
-    public function setAttestingPower(int $attestingPower): self
-    {
-        $this->initialized['attestingPower'] = true;
-        $this->attestingPower = $attestingPower;
-
-        return $this;
-    }
-
-    public function getConsensusKey()
-    {
-        return $this->consensusKey;
-    }
-
-    public function setConsensusKey($consensusKey): self
-    {
-        $this->initialized['consensusKey'] = true;
-        $this->consensusKey = $consensusKey;
-
-        return $this;
+        return ['delegate' => 'delegate', 'firstSlot' => 'first_slot', 'attestingPower' => 'attesting_power', 'consensusKey' => 'consensus_key'];
     }
 }

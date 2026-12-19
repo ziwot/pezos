@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class VersionGetResponse200 extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class VersionGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public VersionGetResponse200NetworkVersion $networkVersion;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var VersionGetResponse200NetworkVersion
-     */
-    protected $networkVersion;
-
-    public function getNetworkVersion(): VersionGetResponse200NetworkVersion
-    {
-        return $this->networkVersion;
-    }
-
-    public function setNetworkVersion(VersionGetResponse200NetworkVersion $networkVersion): self
-    {
-        $this->initialized['networkVersion'] = true;
-        $this->networkVersion = $networkVersion;
-
-        return $this;
+        return ['networkVersion' => 'network_version'];
     }
 }

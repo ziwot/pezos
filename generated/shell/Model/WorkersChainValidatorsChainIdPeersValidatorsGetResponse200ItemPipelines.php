@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelines extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelines implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $fetchedHeaders;
+    public int $fetchedBlocks;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $fetchedHeaders;
-    /**
-     * @var int
-     */
-    protected $fetchedBlocks;
-
-    public function getFetchedHeaders(): int
-    {
-        return $this->fetchedHeaders;
-    }
-
-    public function setFetchedHeaders(int $fetchedHeaders): self
-    {
-        $this->initialized['fetchedHeaders'] = true;
-        $this->fetchedHeaders = $fetchedHeaders;
-
-        return $this;
-    }
-
-    public function getFetchedBlocks(): int
-    {
-        return $this->fetchedBlocks;
-    }
-
-    public function setFetchedBlocks(int $fetchedBlocks): self
-    {
-        $this->initialized['fetchedBlocks'] = true;
-        $this->fetchedBlocks = $fetchedBlocks;
-
-        return $this;
+        return ['fetchedHeaders' => 'fetched_headers', 'fetchedBlocks' => 'fetched_blocks'];
     }
 }

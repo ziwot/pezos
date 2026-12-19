@@ -41,31 +41,49 @@ class NetworkGreylistIpsGetResponse200Normalizer implements DenormalizerInterfac
     {
         $object = new \Pezos\Generated\Shell\Model\NetworkGreylistIpsGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\NetworkGreylistIpsGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('ips', $data)) {
             $values = [];
             foreach ($data['ips'] as $value) {
-                $values[] = $value;
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_array($value) and \array_key_exists('invalid_utf8_string', $value)) {
+                    $value_1 = $this->denormalizer->denormalize($value, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values[] = $value_1;
             }
-            $object->setIps($values);
+            $object->ips = $values;
             unset($data['ips']);
         }
         if (\array_key_exists('not_reliable_since', $data) && $data['not_reliable_since'] !== null) {
-            $object->setNotReliableSince($data['not_reliable_since']);
+            $value_2 = $data['not_reliable_since'];
+            if (is_string($data['not_reliable_since'])) {
+                $value_2 = $data['not_reliable_since'];
+            } elseif (is_array($data['not_reliable_since']) and \array_key_exists('invalid_utf8_string', $data['not_reliable_since'])) {
+                $value_2 = $this->denormalizer->denormalize($data['not_reliable_since'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            } elseif (is_string($data['not_reliable_since'])) {
+                $value_2 = $data['not_reliable_since'];
+            }
+            $object->notReliableSince = $value_2;
             unset($data['not_reliable_since']);
-        } elseif (\array_key_exists('not_reliable_since', $data) && $data['not_reliable_since'] === null) {
-            $object->setNotReliableSince(null);
+        } elseif (\array_key_exists('not_reliable_since', $data)) {
+            $object->notReliableSince = null;
+            unset($data['not_reliable_since']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_3;
             }
         }
 
@@ -75,15 +93,37 @@ class NetworkGreylistIpsGetResponse200Normalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getIps() as $value) {
-            $values[] = $value;
+        if (!array_key_exists('ips', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkGreylistIpsGetResponse200::class, 'ips');
+        }
+        $values = null;
+        if (null !== $data->ips) {
+            $values = [];
+            foreach ($data->ips as $value) {
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_object($value)) {
+                    $normalized = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+                }
+                $values[] = $value_1;
+            }
         }
         $dataArray['ips'] = $values;
-        $dataArray['not_reliable_since'] = $data->getNotReliableSince();
-        foreach ($data as $key => $value_1) {
+        $value_2 = $data->notReliableSince;
+        if (is_string($data->notReliableSince)) {
+            $value_2 = $data->notReliableSince;
+        } elseif (is_object($data->notReliableSince)) {
+            $normalized_1 = $this->normalizer->normalize($data->notReliableSince, 'json', $context);
+            $value_2 = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        } elseif (is_string($data->notReliableSince)) {
+            $value_2 = $data->notReliableSince;
+        }
+        $dataArray['not_reliable_since'] = $value_2;
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_3;
             }
         }
 

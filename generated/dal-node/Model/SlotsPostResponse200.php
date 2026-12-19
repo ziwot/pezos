@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class SlotsPostResponse200 extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class SlotsPostResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $commitment;
+    public string $commitmentProof;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $commitment;
-    /**
-     * @var string
-     */
-    protected $commitmentProof;
-
-    public function getCommitment()
-    {
-        return $this->commitment;
-    }
-
-    public function setCommitment($commitment): self
-    {
-        $this->initialized['commitment'] = true;
-        $this->commitment = $commitment;
-
-        return $this;
-    }
-
-    public function getCommitmentProof(): string
-    {
-        return $this->commitmentProof;
-    }
-
-    public function setCommitmentProof(string $commitmentProof): self
-    {
-        $this->initialized['commitmentProof'] = true;
-        $this->commitmentProof = $commitmentProof;
-
-        return $this;
+        return ['commitment' => 'commitment', 'commitmentProof' => 'commitment_proof'];
     }
 }

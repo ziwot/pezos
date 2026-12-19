@@ -10,225 +10,40 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkPeersPeerIdPatchResponse200PeerMetadata extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkPeersPeerIdPatchResponse200PeerMetadata implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var NetworkPeersPeerIdPatchResponse200PeerMetadataResponses
-     */
-    protected $responses;
-    /**
-     * @var NetworkPeersPeerIdPatchResponse200PeerMetadataRequests
-     */
-    protected $requests;
-    /**
-     * Decimal representation of a big number.
-     *
-     * @var string
-     */
-    protected $validBlocks;
-    /**
-     * Decimal representation of a big number.
-     *
-     * @var string
-     */
-    protected $oldHeads;
-    /**
-     * @var NetworkPeersPeerIdPatchResponse200PeerMetadataPrevalidatorResults
-     */
-    protected $prevalidatorResults;
-    /**
-     * Decimal representation of a big number.
-     *
-     * @var string
-     */
-    protected $unactivatedChains;
-    /**
-     * Decimal representation of a big number.
-     *
-     * @var string
-     */
-    protected $inactiveChains;
-    /**
-     * Decimal representation of a big number.
-     *
-     * @var string
-     */
-    protected $futureBlocksAdvertised;
-    /**
-     * @var NetworkPeersPeerIdPatchResponse200PeerMetadataUnadvertised
-     */
-    protected $unadvertised;
-    /**
-     * @var NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisements
-     */
-    protected $advertisements;
-
-    public function getResponses(): NetworkPeersPeerIdPatchResponse200PeerMetadataResponses
-    {
-        return $this->responses;
-    }
-
-    public function setResponses(NetworkPeersPeerIdPatchResponse200PeerMetadataResponses $responses): self
-    {
-        $this->initialized['responses'] = true;
-        $this->responses = $responses;
-
-        return $this;
-    }
-
-    public function getRequests(): NetworkPeersPeerIdPatchResponse200PeerMetadataRequests
-    {
-        return $this->requests;
-    }
-
-    public function setRequests(NetworkPeersPeerIdPatchResponse200PeerMetadataRequests $requests): self
-    {
-        $this->initialized['requests'] = true;
-        $this->requests = $requests;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public NetworkPeersPeerIdPatchResponse200PeerMetadataResponses $responses;
+    public NetworkPeersPeerIdPatchResponse200PeerMetadataRequests $requests;
     /**
      * Decimal representation of a big number.
      */
-    public function getValidBlocks(): string
-    {
-        return $this->validBlocks;
-    }
-
+    public string $validBlocks;
     /**
      * Decimal representation of a big number.
      */
-    public function setValidBlocks(string $validBlocks): self
-    {
-        $this->initialized['validBlocks'] = true;
-        $this->validBlocks = $validBlocks;
-
-        return $this;
-    }
-
+    public string $oldHeads;
+    public NetworkPeersPeerIdPatchResponse200PeerMetadataPrevalidatorResults $prevalidatorResults;
     /**
      * Decimal representation of a big number.
      */
-    public function getOldHeads(): string
-    {
-        return $this->oldHeads;
-    }
-
+    public string $unactivatedChains;
     /**
      * Decimal representation of a big number.
      */
-    public function setOldHeads(string $oldHeads): self
-    {
-        $this->initialized['oldHeads'] = true;
-        $this->oldHeads = $oldHeads;
-
-        return $this;
-    }
-
-    public function getPrevalidatorResults(): NetworkPeersPeerIdPatchResponse200PeerMetadataPrevalidatorResults
-    {
-        return $this->prevalidatorResults;
-    }
-
-    public function setPrevalidatorResults(NetworkPeersPeerIdPatchResponse200PeerMetadataPrevalidatorResults $prevalidatorResults): self
-    {
-        $this->initialized['prevalidatorResults'] = true;
-        $this->prevalidatorResults = $prevalidatorResults;
-
-        return $this;
-    }
-
+    public string $inactiveChains;
     /**
      * Decimal representation of a big number.
      */
-    public function getUnactivatedChains(): string
+    public string $futureBlocksAdvertised;
+    public NetworkPeersPeerIdPatchResponse200PeerMetadataUnadvertised $unadvertised;
+    public NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisements $advertisements;
+
+    public function definedProperties(): array
     {
-        return $this->unactivatedChains;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setUnactivatedChains(string $unactivatedChains): self
-    {
-        $this->initialized['unactivatedChains'] = true;
-        $this->unactivatedChains = $unactivatedChains;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getInactiveChains(): string
-    {
-        return $this->inactiveChains;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setInactiveChains(string $inactiveChains): self
-    {
-        $this->initialized['inactiveChains'] = true;
-        $this->inactiveChains = $inactiveChains;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getFutureBlocksAdvertised(): string
-    {
-        return $this->futureBlocksAdvertised;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setFutureBlocksAdvertised(string $futureBlocksAdvertised): self
-    {
-        $this->initialized['futureBlocksAdvertised'] = true;
-        $this->futureBlocksAdvertised = $futureBlocksAdvertised;
-
-        return $this;
-    }
-
-    public function getUnadvertised(): NetworkPeersPeerIdPatchResponse200PeerMetadataUnadvertised
-    {
-        return $this->unadvertised;
-    }
-
-    public function setUnadvertised(NetworkPeersPeerIdPatchResponse200PeerMetadataUnadvertised $unadvertised): self
-    {
-        $this->initialized['unadvertised'] = true;
-        $this->unadvertised = $unadvertised;
-
-        return $this;
-    }
-
-    public function getAdvertisements(): NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisements
-    {
-        return $this->advertisements;
-    }
-
-    public function setAdvertisements(NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisements $advertisements): self
-    {
-        $this->initialized['advertisements'] = true;
-        $this->advertisements = $advertisements;
-
-        return $this;
+        return ['responses' => 'responses', 'requests' => 'requests', 'validBlocks' => 'valid_blocks', 'oldHeads' => 'old_heads', 'prevalidatorResults' => 'prevalidator_results', 'unactivatedChains' => 'unactivated_chains', 'inactiveChains' => 'inactive_chains', 'futureBlocksAdvertised' => 'future_blocks_advertised', 'unadvertised' => 'unadvertised', 'advertisements' => 'advertisements'];
     }
 }

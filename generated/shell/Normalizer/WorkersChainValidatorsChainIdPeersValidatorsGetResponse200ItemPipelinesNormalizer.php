@@ -41,20 +41,23 @@ class WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelinesNor
     {
         $object = new \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelines();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelines::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('fetched_headers', $data)) {
-            $object->setFetchedHeaders($data['fetched_headers']);
+            $object->fetchedHeaders = $data['fetched_headers'];
             unset($data['fetched_headers']);
         }
         if (\array_key_exists('fetched_blocks', $data)) {
-            $object->setFetchedBlocks($data['fetched_blocks']);
+            $object->fetchedBlocks = $data['fetched_blocks'];
             unset($data['fetched_blocks']);
         }
         foreach ($data as $key => $value) {
@@ -69,9 +72,15 @@ class WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelinesNor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['fetched_headers'] = $data->getFetchedHeaders();
-        $dataArray['fetched_blocks'] = $data->getFetchedBlocks();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('fetchedHeaders', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelines::class, 'fetchedHeaders');
+        }
+        $dataArray['fetched_headers'] = $data->fetchedHeaders;
+        if (!array_key_exists('fetchedBlocks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelines::class, 'fetchedBlocks');
+        }
+        $dataArray['fetched_blocks'] = $data->fetchedBlocks;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

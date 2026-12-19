@@ -41,29 +41,43 @@ class ConfigGetResponse200InjectorNormalizer implements DenormalizerInterface, N
     {
         $object = new \Pezos\Generated\Rollup\Model\ConfigGetResponse200Injector();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\ConfigGetResponse200Injector::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('retention_period', $data)) {
-            $object->setRetentionPeriod($data['retention_period']);
+            $object->retentionPeriod = $data['retention_period'];
             unset($data['retention_period']);
         }
         if (\array_key_exists('attempts', $data)) {
-            $object->setAttempts($data['attempts']);
+            $object->attempts = $data['attempts'];
             unset($data['attempts']);
         }
         if (\array_key_exists('injection_ttl', $data)) {
-            $object->setInjectionTtl($data['injection_ttl']);
+            $object->injectionTtl = $data['injection_ttl'];
             unset($data['injection_ttl']);
         }
-        foreach ($data as $key => $value) {
+        if (\array_key_exists('max_batch_length', $data) && $data['max_batch_length'] !== null) {
+            $value = $data['max_batch_length'];
+            if (is_int($data['max_batch_length'])) {
+                $value = $data['max_batch_length'];
+            }
+            $object->maxBatchLength = $value;
+            unset($data['max_batch_length']);
+        } elseif (\array_key_exists('max_batch_length', $data)) {
+            $object->maxBatchLength = null;
+            unset($data['max_batch_length']);
+        }
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -73,18 +87,25 @@ class ConfigGetResponse200InjectorNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('retentionPeriod') && null !== $data->getRetentionPeriod()) {
-            $dataArray['retention_period'] = $data->getRetentionPeriod();
+        if (array_key_exists('retentionPeriod', get_object_vars($data)) && null !== ($data->retentionPeriod ?? null)) {
+            $dataArray['retention_period'] = $data->retentionPeriod;
         }
-        if ($data->isInitialized('attempts') && null !== $data->getAttempts()) {
-            $dataArray['attempts'] = $data->getAttempts();
+        if (array_key_exists('attempts', get_object_vars($data)) && null !== ($data->attempts ?? null)) {
+            $dataArray['attempts'] = $data->attempts;
         }
-        if ($data->isInitialized('injectionTtl') && null !== $data->getInjectionTtl()) {
-            $dataArray['injection_ttl'] = $data->getInjectionTtl();
+        if (array_key_exists('injectionTtl', get_object_vars($data)) && null !== ($data->injectionTtl ?? null)) {
+            $dataArray['injection_ttl'] = $data->injectionTtl;
         }
-        foreach ($data as $key => $value) {
+        if (array_key_exists('maxBatchLength', get_object_vars($data)) && null !== ($data->maxBatchLength ?? null)) {
+            $value = $data->maxBatchLength;
+            if (is_int($data->maxBatchLength)) {
+                $value = $data->maxBatchLength;
+            }
+            $dataArray['max_batch_length'] = $value;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

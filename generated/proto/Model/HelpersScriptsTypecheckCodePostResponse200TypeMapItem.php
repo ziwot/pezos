@@ -10,86 +10,27 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsTypecheckCodePostResponse200TypeMapItem extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsTypecheckCodePostResponse200TypeMapItem implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The location of a node in a Micheline expression tree in prefix order, with zero being the root and adding one for every basic node, sequence and primitive application.
-     *
-     * @var int
-     */
-    protected $location;
-    /**
-     * @var list<mixed>
-     */
-    protected $stackBefore;
-    /**
-     * @var list<mixed>
-     */
-    protected $stackAfter;
-
+    use AdditionalAndPatternProperties;
     /**
      * The location of a node in a Micheline expression tree in prefix order, with zero being the root and adding one for every basic node, sequence and primitive application.
      */
-    public function getLocation(): int
-    {
-        return $this->location;
-    }
-
+    public int $location;
     /**
-     * The location of a node in a Micheline expression tree in prefix order, with zero being the root and adding one for every basic node, sequence and primitive application.
+     * @var list<Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4>
      */
-    public function setLocation(int $location): self
-    {
-        $this->initialized['location'] = true;
-        $this->location = $location;
-
-        return $this;
-    }
-
+    public array $stackBefore;
     /**
-     * @return list<mixed>
+     * @var list<Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4>
      */
-    public function getStackBefore(): array
+    public array $stackAfter;
+
+    public function definedProperties(): array
     {
-        return $this->stackBefore;
-    }
-
-    /**
-     * @param list<mixed> $stackBefore
-     */
-    public function setStackBefore(array $stackBefore): self
-    {
-        $this->initialized['stackBefore'] = true;
-        $this->stackBefore = $stackBefore;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getStackAfter(): array
-    {
-        return $this->stackAfter;
-    }
-
-    /**
-     * @param list<mixed> $stackAfter
-     */
-    public function setStackAfter(array $stackAfter): self
-    {
-        $this->initialized['stackAfter'] = true;
-        $this->stackAfter = $stackAfter;
-
-        return $this;
+        return ['location' => 'location', 'stackBefore' => 'stack_before', 'stackAfter' => 'stack_after'];
     }
 }

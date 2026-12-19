@@ -10,69 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class BlsThresholdSignaturesPostBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $publicKey;
+class BlsThresholdSignaturesPostBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
-     * @var string
+     * @var string|UnistringOneOf1
      */
-    protected $message;
+    public $publicKey;
+    public string $message;
     /**
      * @var list<BlsThresholdSignaturesPostBodySignatureSharesItem>
      */
-    protected $signatureShares;
+    public array $signatureShares;
 
-    public function getPublicKey()
+    public function definedProperties(): array
     {
-        return $this->publicKey;
-    }
-
-    public function setPublicKey($publicKey): self
-    {
-        $this->initialized['publicKey'] = true;
-        $this->publicKey = $publicKey;
-
-        return $this;
-    }
-
-    public function getMessage(): string
-    {
-        return $this->message;
-    }
-
-    public function setMessage(string $message): self
-    {
-        $this->initialized['message'] = true;
-        $this->message = $message;
-
-        return $this;
-    }
-
-    /**
-     * @return list<BlsThresholdSignaturesPostBodySignatureSharesItem>
-     */
-    public function getSignatureShares(): array
-    {
-        return $this->signatureShares;
-    }
-
-    /**
-     * @param list<BlsThresholdSignaturesPostBodySignatureSharesItem> $signatureShares
-     */
-    public function setSignatureShares(array $signatureShares): self
-    {
-        $this->initialized['signatureShares'] = true;
-        $this->signatureShares = $signatureShares;
-
-        return $this;
+        return ['publicKey' => 'public_key', 'message' => 'message', 'signatureShares' => 'signature_shares'];
     }
 }

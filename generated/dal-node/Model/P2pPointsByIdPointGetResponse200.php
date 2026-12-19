@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pPointsByIdPointGetResponse200 extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class P2pPointsByIdPointGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Information about a peer point. Includes flags, state, and records about past events.
-     *
-     * @var P2pPointInfo
-     */
-    protected $info;
-
+    use AdditionalAndPatternProperties;
     /**
      * Information about a peer point. Includes flags, state, and records about past events.
      */
-    public function getInfo(): P2pPointInfo
-    {
-        return $this->info;
-    }
+    public P2pPointInfo $info;
 
-    /**
-     * Information about a peer point. Includes flags, state, and records about past events.
-     */
-    public function setInfo(P2pPointInfo $info): self
+    public function definedProperties(): array
     {
-        $this->initialized['info'] = true;
-        $this->info = $info;
-
-        return $this;
+        return ['info' => 'info'];
     }
 }

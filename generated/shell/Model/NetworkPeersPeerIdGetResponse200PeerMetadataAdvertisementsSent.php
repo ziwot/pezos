@@ -10,65 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisementsSent extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisementsSent implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * Decimal representation of a big number.
      */
-    protected $initialized = [];
+    public string $head;
+    /**
+     * Decimal representation of a big number.
+     */
+    public string $branch;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Decimal representation of a big number.
-     *
-     * @var string
-     */
-    protected $head;
-    /**
-     * Decimal representation of a big number.
-     *
-     * @var string
-     */
-    protected $branch;
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getHead(): string
-    {
-        return $this->head;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setHead(string $head): self
-    {
-        $this->initialized['head'] = true;
-        $this->head = $head;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getBranch(): string
-    {
-        return $this->branch;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setBranch(string $branch): self
-    {
-        $this->initialized['branch'] = true;
-        $this->branch = $branch;
-
-        return $this;
+        return ['head' => 'head', 'branch' => 'branch'];
     }
 }

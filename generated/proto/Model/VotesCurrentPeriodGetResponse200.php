@@ -10,90 +10,27 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class VotesCurrentPeriodGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class VotesCurrentPeriodGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The voting period to which the block belongs.
-     *
-     * @var VotesCurrentPeriodGetResponse200VotingPeriod
-     */
-    protected $votingPeriod;
-    /**
-     * The position of the block within the voting period.
-     *
-     * @var int
-     */
-    protected $position;
-    /**
-     * The number of blocks remaining till the end of the voting period.
-     *
-     * @var int
-     */
-    protected $remaining;
-
+    use AdditionalAndPatternProperties;
     /**
      * The voting period to which the block belongs.
      */
-    public function getVotingPeriod(): VotesCurrentPeriodGetResponse200VotingPeriod
-    {
-        return $this->votingPeriod;
-    }
-
-    /**
-     * The voting period to which the block belongs.
-     */
-    public function setVotingPeriod(VotesCurrentPeriodGetResponse200VotingPeriod $votingPeriod): self
-    {
-        $this->initialized['votingPeriod'] = true;
-        $this->votingPeriod = $votingPeriod;
-
-        return $this;
-    }
-
+    public VotesCurrentPeriodGetResponse200VotingPeriod $votingPeriod;
     /**
      * The position of the block within the voting period.
      */
-    public function getPosition(): int
-    {
-        return $this->position;
-    }
-
-    /**
-     * The position of the block within the voting period.
-     */
-    public function setPosition(int $position): self
-    {
-        $this->initialized['position'] = true;
-        $this->position = $position;
-
-        return $this;
-    }
-
+    public int $position;
     /**
      * The number of blocks remaining till the end of the voting period.
      */
-    public function getRemaining(): int
-    {
-        return $this->remaining;
-    }
+    public int $remaining;
 
-    /**
-     * The number of blocks remaining till the end of the voting period.
-     */
-    public function setRemaining(int $remaining): self
+    public function definedProperties(): array
     {
-        $this->initialized['remaining'] = true;
-        $this->remaining = $remaining;
-
-        return $this;
+        return ['votingPeriod' => 'voting_period', 'position' => 'position', 'remaining' => 'remaining'];
     }
 }

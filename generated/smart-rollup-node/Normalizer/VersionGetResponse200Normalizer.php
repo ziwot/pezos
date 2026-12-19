@@ -41,29 +41,50 @@ class VersionGetResponse200Normalizer implements DenormalizerInterface, Normaliz
     {
         $object = new \Pezos\Generated\Rollup\Model\VersionGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\VersionGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('version', $data)) {
-            $object->setVersion($data['version']);
+            $value = $data['version'];
+            if (is_string($data['version'])) {
+                $value = $data['version'];
+            } elseif (is_array($data['version']) and \array_key_exists('invalid_utf8_string', $data['version'])) {
+                $value = $this->denormalizer->denormalize($data['version'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->version = $value;
             unset($data['version']);
         }
         if (\array_key_exists('store_version', $data)) {
-            $object->setStoreVersion($data['store_version']);
+            $value_1 = $data['store_version'];
+            if (is_string($data['store_version'])) {
+                $value_1 = $data['store_version'];
+            } elseif (is_array($data['store_version']) and \array_key_exists('invalid_utf8_string', $data['store_version'])) {
+                $value_1 = $this->denormalizer->denormalize($data['store_version'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->storeVersion = $value_1;
             unset($data['store_version']);
         }
         if (\array_key_exists('context_version', $data)) {
-            $object->setContextVersion($data['context_version']);
+            $value_2 = $data['context_version'];
+            if (is_string($data['context_version'])) {
+                $value_2 = $data['context_version'];
+            } elseif (is_array($data['context_version']) and \array_key_exists('invalid_utf8_string', $data['context_version'])) {
+                $value_2 = $this->denormalizer->denormalize($data['context_version'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->contextVersion = $value_2;
             unset($data['context_version']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_3;
             }
         }
 
@@ -73,12 +94,33 @@ class VersionGetResponse200Normalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['version'] = $data->getVersion();
-        $dataArray['store_version'] = $data->getStoreVersion();
-        $dataArray['context_version'] = $data->getContextVersion();
-        foreach ($data as $key => $value) {
+        $value = $data->version;
+        if (is_string($data->version)) {
+            $value = $data->version;
+        } elseif (is_object($data->version)) {
+            $normalized = $this->normalizer->normalize($data->version, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['version'] = $value;
+        $value_1 = $data->storeVersion;
+        if (is_string($data->storeVersion)) {
+            $value_1 = $data->storeVersion;
+        } elseif (is_object($data->storeVersion)) {
+            $normalized_1 = $this->normalizer->normalize($data->storeVersion, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['store_version'] = $value_1;
+        $value_2 = $data->contextVersion;
+        if (is_string($data->contextVersion)) {
+            $value_2 = $data->contextVersion;
+        } elseif (is_object($data->contextVersion)) {
+            $normalized_2 = $this->normalizer->normalize($data->contextVersion, 'json', $context);
+            $value_2 = \is_iterable($normalized_2) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        $dataArray['context_version'] = $value_2;
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_3;
             }
         }
 

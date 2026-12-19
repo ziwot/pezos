@@ -41,27 +41,30 @@ class ConfigGetResponse200ShellPrevalidatorNormalizer implements DenormalizerInt
     {
         $object = new \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellPrevalidator();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellPrevalidator::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('operations_request_timeout', $data) && \is_int($data['operations_request_timeout'])) {
             $data['operations_request_timeout'] = (float) $data['operations_request_timeout'];
         }
         if (\array_key_exists('operations_request_timeout', $data)) {
-            $object->setOperationsRequestTimeout($data['operations_request_timeout']);
+            $object->operationsRequestTimeout = $data['operations_request_timeout'];
             unset($data['operations_request_timeout']);
         }
         if (\array_key_exists('max_refused_operations', $data)) {
-            $object->setMaxRefusedOperations($data['max_refused_operations']);
+            $object->maxRefusedOperations = $data['max_refused_operations'];
             unset($data['max_refused_operations']);
         }
         if (\array_key_exists('operations_batch_size', $data)) {
-            $object->setOperationsBatchSize($data['operations_batch_size']);
+            $object->operationsBatchSize = $data['operations_batch_size'];
             unset($data['operations_batch_size']);
         }
         foreach ($data as $key => $value) {
@@ -76,16 +79,16 @@ class ConfigGetResponse200ShellPrevalidatorNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('operationsRequestTimeout') && null !== $data->getOperationsRequestTimeout()) {
-            $dataArray['operations_request_timeout'] = $data->getOperationsRequestTimeout();
+        if (array_key_exists('operationsRequestTimeout', get_object_vars($data)) && null !== ($data->operationsRequestTimeout ?? null)) {
+            $dataArray['operations_request_timeout'] = $data->operationsRequestTimeout;
         }
-        if ($data->isInitialized('maxRefusedOperations') && null !== $data->getMaxRefusedOperations()) {
-            $dataArray['max_refused_operations'] = $data->getMaxRefusedOperations();
+        if (array_key_exists('maxRefusedOperations', get_object_vars($data)) && null !== ($data->maxRefusedOperations ?? null)) {
+            $dataArray['max_refused_operations'] = $data->maxRefusedOperations;
         }
-        if ($data->isInitialized('operationsBatchSize') && null !== $data->getOperationsBatchSize()) {
-            $dataArray['operations_batch_size'] = $data->getOperationsBatchSize();
+        if (array_key_exists('operationsBatchSize', get_object_vars($data)) && null !== ($data->operationsBatchSize ?? null)) {
+            $dataArray['operations_batch_size'] = $data->operationsBatchSize;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

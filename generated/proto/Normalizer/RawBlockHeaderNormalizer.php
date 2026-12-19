@@ -41,61 +41,100 @@ class RawBlockHeaderNormalizer implements DenormalizerInterface, NormalizerInter
     {
         $object = new \Pezos\Generated\Proto\Model\RawBlockHeader();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\RawBlockHeader::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('level', $data)) {
-            $object->setLevel($data['level']);
+            $object->level = $data['level'];
             unset($data['level']);
         }
         if (\array_key_exists('proto', $data)) {
-            $object->setProto($data['proto']);
+            $object->proto = $data['proto'];
             unset($data['proto']);
         }
         if (\array_key_exists('predecessor', $data)) {
-            $object->setPredecessor($data['predecessor']);
+            $value = $data['predecessor'];
+            if (is_string($data['predecessor'])) {
+                $value = $data['predecessor'];
+            } elseif (is_array($data['predecessor']) and \array_key_exists('invalid_utf8_string', $data['predecessor'])) {
+                $value = $this->denormalizer->denormalize($data['predecessor'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->predecessor = $value;
             unset($data['predecessor']);
         }
         if (\array_key_exists('timestamp', $data)) {
-            $object->setTimestamp($data['timestamp']);
+            $value_1 = $data['timestamp'];
+            if (is_string($data['timestamp'])) {
+                $value_1 = $data['timestamp'];
+            } elseif (is_array($data['timestamp']) and \array_key_exists('invalid_utf8_string', $data['timestamp'])) {
+                $value_1 = $this->denormalizer->denormalize($data['timestamp'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->timestamp = $value_1;
             unset($data['timestamp']);
         }
         if (\array_key_exists('validation_pass', $data)) {
-            $object->setValidationPass($data['validation_pass']);
+            $object->validationPass = $data['validation_pass'];
             unset($data['validation_pass']);
         }
         if (\array_key_exists('operations_hash', $data)) {
-            $object->setOperationsHash($data['operations_hash']);
+            $value_2 = $data['operations_hash'];
+            if (is_string($data['operations_hash'])) {
+                $value_2 = $data['operations_hash'];
+            } elseif (is_array($data['operations_hash']) and \array_key_exists('invalid_utf8_string', $data['operations_hash'])) {
+                $value_2 = $this->denormalizer->denormalize($data['operations_hash'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->operationsHash = $value_2;
             unset($data['operations_hash']);
         }
         if (\array_key_exists('fitness', $data)) {
             $values = [];
-            foreach ($data['fitness'] as $value) {
-                $values[] = $value;
+            foreach ($data['fitness'] as $value_3) {
+                $values[] = $value_3;
             }
-            $object->setFitness($values);
+            $object->fitness = $values;
             unset($data['fitness']);
         }
         if (\array_key_exists('context', $data)) {
-            $object->setContext($data['context']);
+            $value_4 = $data['context'];
+            if (is_string($data['context'])) {
+                $value_4 = $data['context'];
+            } elseif (is_array($data['context']) and \array_key_exists('invalid_utf8_string', $data['context'])) {
+                $value_4 = $this->denormalizer->denormalize($data['context'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->context = $value_4;
             unset($data['context']);
         }
         if (\array_key_exists('content', $data)) {
-            $object->setContent($data['content']);
+            $value_5 = $data['content'];
+            if ((is_array($data['content']) and (\array_key_exists('command', $data['content']) and $data['content']['command'] == 'activate') and \array_key_exists('hash', $data['content']) and \array_key_exists('fitness', $data['content']) and \array_key_exists('protocol_parameters', $data['content'])) && ($data['content']['command'] ?? null) === 'activate') {
+                $value_5 = $this->denormalizer->denormalize($data['content'], \Pezos\Generated\Proto\Model\RawBlockHeaderContentOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['content']) and (\array_key_exists('command', $data['content']) and $data['content']['command'] == 'activate_testchain') and \array_key_exists('hash', $data['content']) and \array_key_exists('fitness', $data['content']) and \array_key_exists('protocol_parameters', $data['content']) and \array_key_exists('validity_time', $data['content'])) && ($data['content']['command'] ?? null) === 'activate_testchain') {
+                $value_5 = $this->denormalizer->denormalize($data['content'], \Pezos\Generated\Proto\Model\RawBlockHeaderContentOneOf1::class, 'json', $context);
+            }
+            $object->content = $value_5;
             unset($data['content']);
         }
         if (\array_key_exists('signature', $data)) {
-            $object->setSignature($data['signature']);
+            $value_6 = $data['signature'];
+            if (is_string($data['signature'])) {
+                $value_6 = $data['signature'];
+            } elseif (is_array($data['signature']) and \array_key_exists('invalid_utf8_string', $data['signature'])) {
+                $value_6 = $this->denormalizer->denormalize($data['signature'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->signature = $value_6;
             unset($data['signature']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_7) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_7;
             }
         }
 
@@ -105,23 +144,81 @@ class RawBlockHeaderNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['level'] = $data->getLevel();
-        $dataArray['proto'] = $data->getProto();
-        $dataArray['predecessor'] = $data->getPredecessor();
-        $dataArray['timestamp'] = $data->getTimestamp();
-        $dataArray['validation_pass'] = $data->getValidationPass();
-        $dataArray['operations_hash'] = $data->getOperationsHash();
-        $values = [];
-        foreach ($data->getFitness() as $value) {
-            $values[] = $value;
+        if (!array_key_exists('level', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\RawBlockHeader::class, 'level');
+        }
+        $dataArray['level'] = $data->level;
+        if (!array_key_exists('proto', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\RawBlockHeader::class, 'proto');
+        }
+        $dataArray['proto'] = $data->proto;
+        $value = $data->predecessor;
+        if (is_string($data->predecessor)) {
+            $value = $data->predecessor;
+        } elseif (is_object($data->predecessor)) {
+            $normalized = $this->normalizer->normalize($data->predecessor, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['predecessor'] = $value;
+        $value_1 = $data->timestamp;
+        if (is_string($data->timestamp)) {
+            $value_1 = $data->timestamp;
+        } elseif (is_object($data->timestamp)) {
+            $normalized_1 = $this->normalizer->normalize($data->timestamp, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['timestamp'] = $value_1;
+        if (!array_key_exists('validationPass', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\RawBlockHeader::class, 'validationPass');
+        }
+        $dataArray['validation_pass'] = $data->validationPass;
+        $value_2 = $data->operationsHash;
+        if (is_string($data->operationsHash)) {
+            $value_2 = $data->operationsHash;
+        } elseif (is_object($data->operationsHash)) {
+            $normalized_2 = $this->normalizer->normalize($data->operationsHash, 'json', $context);
+            $value_2 = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        $dataArray['operations_hash'] = $value_2;
+        if (!array_key_exists('fitness', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\RawBlockHeader::class, 'fitness');
+        }
+        $values = null;
+        if (null !== $data->fitness) {
+            $values = [];
+            foreach ($data->fitness as $value_3) {
+                $values[] = $value_3;
+            }
         }
         $dataArray['fitness'] = $values;
-        $dataArray['context'] = $data->getContext();
-        $dataArray['content'] = $data->getContent();
-        $dataArray['signature'] = $data->getSignature();
-        foreach ($data as $key => $value_1) {
+        $value_4 = $data->context;
+        if (is_string($data->context)) {
+            $value_4 = $data->context;
+        } elseif (is_object($data->context)) {
+            $normalized_3 = $this->normalizer->normalize($data->context, 'json', $context);
+            $value_4 = \is_iterable($normalized_3) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        $dataArray['context'] = $value_4;
+        $value_5 = $data->content;
+        if (is_object($data->content)) {
+            $normalized_4 = $this->normalizer->normalize($data->content, 'json', $context);
+            $value_5 = \is_iterable($normalized_4) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_4) : $normalized_4;
+        } elseif (is_object($data->content)) {
+            $normalized_5 = $this->normalizer->normalize($data->content, 'json', $context);
+            $value_5 = \is_iterable($normalized_5) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
+        $dataArray['content'] = $value_5;
+        $value_6 = $data->signature;
+        if (is_string($data->signature)) {
+            $value_6 = $data->signature;
+        } elseif (is_object($data->signature)) {
+            $normalized_6 = $this->normalizer->normalize($data->signature, 'json', $context);
+            $value_6 = \is_iterable($normalized_6) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_6) : $normalized_6;
+        }
+        $dataArray['signature'] = $value_6;
+        foreach ($data->additionalPropertyEntries() as $key => $value_7) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_7;
             }
         }
 

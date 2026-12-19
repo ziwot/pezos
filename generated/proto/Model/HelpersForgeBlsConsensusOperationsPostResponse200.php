@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersForgeBlsConsensusOperationsPostResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersForgeBlsConsensusOperationsPostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $sign;
+    public string $inject;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $sign;
-    /**
-     * @var string
-     */
-    protected $inject;
-
-    public function getSign(): string
-    {
-        return $this->sign;
-    }
-
-    public function setSign(string $sign): self
-    {
-        $this->initialized['sign'] = true;
-        $this->sign = $sign;
-
-        return $this;
-    }
-
-    public function getInject(): string
-    {
-        return $this->inject;
-    }
-
-    public function setInject(string $inject): self
-    {
-        $this->initialized['inject'] = true;
-        $this->inject = $inject;
-
-        return $this;
+        return ['sign' => 'sign', 'inject' => 'inject'];
     }
 }

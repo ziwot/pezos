@@ -41,12 +41,15 @@ class HelpersScriptsNormalizeStackPostBodyNormalizer implements DenormalizerInte
     {
         $object = new \Pezos\Generated\Proto\Model\HelpersScriptsNormalizeStackPostBody();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HelpersScriptsNormalizeStackPostBody::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('legacy', $data) && \is_int($data['legacy'])) {
@@ -57,36 +60,44 @@ class HelpersScriptsNormalizeStackPostBodyNormalizer implements DenormalizerInte
             foreach ($data['input'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Proto\Model\HelpersScriptsNormalizeStackPostBodyInputItem::class, 'json', $context);
             }
-            $object->setInput($values);
+            $object->input = $values;
             unset($data['input']);
         }
         if (\array_key_exists('unparsing_mode', $data)) {
-            $object->setUnparsingMode($data['unparsing_mode']);
+            $value_1 = $data['unparsing_mode'];
+            if (is_string($data['unparsing_mode'])) {
+                $value_1 = $data['unparsing_mode'];
+            } elseif (is_string($data['unparsing_mode'])) {
+                $value_1 = $data['unparsing_mode'];
+            } elseif (is_string($data['unparsing_mode'])) {
+                $value_1 = $data['unparsing_mode'];
+            }
+            $object->unparsingMode = $value_1;
             unset($data['unparsing_mode']);
         }
         if (\array_key_exists('legacy', $data)) {
-            $object->setLegacy($data['legacy']);
+            $object->legacy = $data['legacy'];
             unset($data['legacy']);
         }
         if (\array_key_exists('other_contracts', $data)) {
             $values_1 = [];
-            foreach ($data['other_contracts'] as $value_1) {
-                $values_1[] = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Proto\Model\HelpersScriptsNormalizeStackPostBodyOtherContractsItem::class, 'json', $context);
+            foreach ($data['other_contracts'] as $value_2) {
+                $values_1[] = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Proto\Model\HelpersScriptsNormalizeStackPostBodyOtherContractsItem::class, 'json', $context);
             }
-            $object->setOtherContracts($values_1);
+            $object->otherContracts = $values_1;
             unset($data['other_contracts']);
         }
         if (\array_key_exists('extra_big_maps', $data)) {
             $values_2 = [];
-            foreach ($data['extra_big_maps'] as $value_2) {
-                $values_2[] = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Proto\Model\HelpersScriptsNormalizeStackPostBodyExtraBigMapsItem::class, 'json', $context);
+            foreach ($data['extra_big_maps'] as $value_3) {
+                $values_2[] = $this->denormalizer->denormalize($value_3, \Pezos\Generated\Proto\Model\HelpersScriptsNormalizeStackPostBodyExtraBigMapsItem::class, 'json', $context);
             }
-            $object->setExtraBigMaps($values_2);
+            $object->extraBigMaps = $values_2;
             unset($data['extra_big_maps']);
         }
-        foreach ($data as $key => $value_3) {
+        foreach ($data as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_3;
+                $object[$key] = $value_4;
             }
         }
 
@@ -96,32 +107,49 @@ class HelpersScriptsNormalizeStackPostBodyNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getInput() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        if (!array_key_exists('input', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersScriptsNormalizeStackPostBody::class, 'input');
+        }
+        $values = null;
+        if (null !== $data->input) {
+            $values = [];
+            foreach ($data->input as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['input'] = $values;
-        $dataArray['unparsing_mode'] = $data->getUnparsingMode();
-        if ($data->isInitialized('legacy') && null !== $data->getLegacy()) {
-            $dataArray['legacy'] = $data->getLegacy();
+        $value_1 = $data->unparsingMode;
+        if (is_string($data->unparsingMode)) {
+            $value_1 = $data->unparsingMode;
+        } elseif (is_string($data->unparsingMode)) {
+            $value_1 = $data->unparsingMode;
+        } elseif (is_string($data->unparsingMode)) {
+            $value_1 = $data->unparsingMode;
         }
-        if ($data->isInitialized('otherContracts') && null !== $data->getOtherContracts()) {
+        $dataArray['unparsing_mode'] = $value_1;
+        if (array_key_exists('legacy', get_object_vars($data)) && null !== ($data->legacy ?? null)) {
+            $dataArray['legacy'] = $data->legacy;
+        }
+        if (array_key_exists('otherContracts', get_object_vars($data)) && null !== ($data->otherContracts ?? null)) {
             $values_1 = [];
-            foreach ($data->getOtherContracts() as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+            foreach ($data->otherContracts as $value_2) {
+                $normalized_1 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $values_1[] = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['other_contracts'] = $values_1;
         }
-        if ($data->isInitialized('extraBigMaps') && null !== $data->getExtraBigMaps()) {
+        if (array_key_exists('extraBigMaps', get_object_vars($data)) && null !== ($data->extraBigMaps ?? null)) {
             $values_2 = [];
-            foreach ($data->getExtraBigMaps() as $value_2) {
-                $values_2[] = $this->normalizer->normalize($value_2, 'json', $context);
+            foreach ($data->extraBigMaps as $value_3) {
+                $normalized_2 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $context);
+                $values_2[] = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['extra_big_maps'] = $values_2;
         }
-        foreach ($data as $key => $value_3) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_3;
+                $dataArray[$key] = $value_4;
             }
         }
 

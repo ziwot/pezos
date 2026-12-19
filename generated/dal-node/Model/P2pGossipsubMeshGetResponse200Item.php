@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pGossipsubMeshGetResponse200Item extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var P2pGossipsubMeshGetResponse200ItemTopic
-     */
-    protected $topic;
+class P2pGossipsubMeshGetResponse200Item implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public P2pGossipsubMeshGetResponse200ItemTopic $topic;
     /**
      * @var list<P2pGossipsubMeshGetResponse200ItemPeersItem>
      */
-    protected $peers;
+    public array $peers;
 
-    public function getTopic(): P2pGossipsubMeshGetResponse200ItemTopic
+    public function definedProperties(): array
     {
-        return $this->topic;
-    }
-
-    public function setTopic(P2pGossipsubMeshGetResponse200ItemTopic $topic): self
-    {
-        $this->initialized['topic'] = true;
-        $this->topic = $topic;
-
-        return $this;
-    }
-
-    /**
-     * @return list<P2pGossipsubMeshGetResponse200ItemPeersItem>
-     */
-    public function getPeers(): array
-    {
-        return $this->peers;
-    }
-
-    /**
-     * @param list<P2pGossipsubMeshGetResponse200ItemPeersItem> $peers
-     */
-    public function setPeers(array $peers): self
-    {
-        $this->initialized['peers'] = true;
-        $this->peers = $peers;
-
-        return $this;
+        return ['topic' => 'topic', 'peers' => 'peers'];
     }
 }

@@ -41,20 +41,23 @@ class NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceivedNormal
     {
         $object = new \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceived();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceived::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('head', $data)) {
-            $object->setHead($data['head']);
+            $object->head = $data['head'];
             unset($data['head']);
         }
         if (\array_key_exists('branch', $data)) {
-            $object->setBranch($data['branch']);
+            $object->branch = $data['branch'];
             unset($data['branch']);
         }
         foreach ($data as $key => $value) {
@@ -69,9 +72,15 @@ class NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceivedNormal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['head'] = $data->getHead();
-        $dataArray['branch'] = $data->getBranch();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('head', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceived::class, 'head');
+        }
+        $dataArray['head'] = $data->head;
+        if (!array_key_exists('branch', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceived::class, 'branch');
+        }
+        $dataArray['branch'] = $data->branch;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

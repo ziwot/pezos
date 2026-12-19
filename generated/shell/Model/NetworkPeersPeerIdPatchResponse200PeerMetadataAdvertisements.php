@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisements extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisements implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsSent $sent;
+    public NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceived $received;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsSent
-     */
-    protected $sent;
-    /**
-     * @var NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceived
-     */
-    protected $received;
-
-    public function getSent(): NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsSent
-    {
-        return $this->sent;
-    }
-
-    public function setSent(NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsSent $sent): self
-    {
-        $this->initialized['sent'] = true;
-        $this->sent = $sent;
-
-        return $this;
-    }
-
-    public function getReceived(): NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceived
-    {
-        return $this->received;
-    }
-
-    public function setReceived(NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceived $received): self
-    {
-        $this->initialized['received'] = true;
-        $this->received = $received;
-
-        return $this;
+        return ['sent' => 'sent', 'received' => 'received'];
     }
 }

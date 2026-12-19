@@ -10,90 +10,27 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class VotesBallotsGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class VotesBallotsGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * Decimal representation of 64 bit integers.
      */
-    protected $initialized = [];
+    public string $yay;
+    /**
+     * Decimal representation of 64 bit integers.
+     */
+    public string $nay;
+    /**
+     * Decimal representation of 64 bit integers.
+     */
+    public string $pass;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
-     */
-    protected $yay;
-    /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
-     */
-    protected $nay;
-    /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
-     */
-    protected $pass;
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getYay(): string
-    {
-        return $this->yay;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setYay(string $yay): self
-    {
-        $this->initialized['yay'] = true;
-        $this->yay = $yay;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getNay(): string
-    {
-        return $this->nay;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setNay(string $nay): self
-    {
-        $this->initialized['nay'] = true;
-        $this->nay = $nay;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getPass(): string
-    {
-        return $this->pass;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setPass(string $pass): self
-    {
-        $this->initialized['pass'] = true;
-        $this->pass = $pass;
-
-        return $this;
+        return ['yay' => 'yay', 'nay' => 'nay', 'pass' => 'pass'];
     }
 }

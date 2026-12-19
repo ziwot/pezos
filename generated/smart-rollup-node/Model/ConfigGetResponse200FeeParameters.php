@@ -10,151 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class ConfigGetResponse200FeeParameters extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200FeeParameters implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ConfigGetResponse200FeeParametersPublish $publish;
+    public ConfigGetResponse200FeeParametersAddMessages $addMessages;
+    public ConfigGetResponse200FeeParametersCement $cement;
+    public ConfigGetResponse200FeeParametersTimeout $timeout;
+    public ConfigGetResponse200FeeParametersRefute $refute;
+    public ConfigGetResponse200FeeParametersRecover $recover;
+    public ConfigGetResponse200FeeParametersExecuteOutboxMessage $executeOutboxMessage;
+    public ConfigGetResponse200FeeParametersPublishDalCommitment $publishDalCommitment;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var ConfigGetResponse200FeeParametersPublish
-     */
-    protected $publish;
-    /**
-     * @var ConfigGetResponse200FeeParametersAddMessages
-     */
-    protected $addMessages;
-    /**
-     * @var ConfigGetResponse200FeeParametersCement
-     */
-    protected $cement;
-    /**
-     * @var ConfigGetResponse200FeeParametersTimeout
-     */
-    protected $timeout;
-    /**
-     * @var ConfigGetResponse200FeeParametersRefute
-     */
-    protected $refute;
-    /**
-     * @var ConfigGetResponse200FeeParametersRecover
-     */
-    protected $recover;
-    /**
-     * @var ConfigGetResponse200FeeParametersExecuteOutboxMessage
-     */
-    protected $executeOutboxMessage;
-    /**
-     * @var ConfigGetResponse200FeeParametersPublishDalCommitment
-     */
-    protected $publishDalCommitment;
-
-    public function getPublish(): ConfigGetResponse200FeeParametersPublish
-    {
-        return $this->publish;
-    }
-
-    public function setPublish(ConfigGetResponse200FeeParametersPublish $publish): self
-    {
-        $this->initialized['publish'] = true;
-        $this->publish = $publish;
-
-        return $this;
-    }
-
-    public function getAddMessages(): ConfigGetResponse200FeeParametersAddMessages
-    {
-        return $this->addMessages;
-    }
-
-    public function setAddMessages(ConfigGetResponse200FeeParametersAddMessages $addMessages): self
-    {
-        $this->initialized['addMessages'] = true;
-        $this->addMessages = $addMessages;
-
-        return $this;
-    }
-
-    public function getCement(): ConfigGetResponse200FeeParametersCement
-    {
-        return $this->cement;
-    }
-
-    public function setCement(ConfigGetResponse200FeeParametersCement $cement): self
-    {
-        $this->initialized['cement'] = true;
-        $this->cement = $cement;
-
-        return $this;
-    }
-
-    public function getTimeout(): ConfigGetResponse200FeeParametersTimeout
-    {
-        return $this->timeout;
-    }
-
-    public function setTimeout(ConfigGetResponse200FeeParametersTimeout $timeout): self
-    {
-        $this->initialized['timeout'] = true;
-        $this->timeout = $timeout;
-
-        return $this;
-    }
-
-    public function getRefute(): ConfigGetResponse200FeeParametersRefute
-    {
-        return $this->refute;
-    }
-
-    public function setRefute(ConfigGetResponse200FeeParametersRefute $refute): self
-    {
-        $this->initialized['refute'] = true;
-        $this->refute = $refute;
-
-        return $this;
-    }
-
-    public function getRecover(): ConfigGetResponse200FeeParametersRecover
-    {
-        return $this->recover;
-    }
-
-    public function setRecover(ConfigGetResponse200FeeParametersRecover $recover): self
-    {
-        $this->initialized['recover'] = true;
-        $this->recover = $recover;
-
-        return $this;
-    }
-
-    public function getExecuteOutboxMessage(): ConfigGetResponse200FeeParametersExecuteOutboxMessage
-    {
-        return $this->executeOutboxMessage;
-    }
-
-    public function setExecuteOutboxMessage(ConfigGetResponse200FeeParametersExecuteOutboxMessage $executeOutboxMessage): self
-    {
-        $this->initialized['executeOutboxMessage'] = true;
-        $this->executeOutboxMessage = $executeOutboxMessage;
-
-        return $this;
-    }
-
-    public function getPublishDalCommitment(): ConfigGetResponse200FeeParametersPublishDalCommitment
-    {
-        return $this->publishDalCommitment;
-    }
-
-    public function setPublishDalCommitment(ConfigGetResponse200FeeParametersPublishDalCommitment $publishDalCommitment): self
-    {
-        $this->initialized['publishDalCommitment'] = true;
-        $this->publishDalCommitment = $publishDalCommitment;
-
-        return $this;
+        return ['publish' => 'publish', 'addMessages' => 'add_messages', 'cement' => 'cement', 'timeout' => 'timeout', 'refute' => 'refute', 'recover' => 'recover', 'executeOutboxMessage' => 'execute_outbox_message', 'publishDalCommitment' => 'publish_dal_commitment'];
     }
 }

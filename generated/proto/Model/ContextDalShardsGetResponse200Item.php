@@ -10,52 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDalShardsGetResponse200Item extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $delegate;
+class ContextDalShardsGetResponse200Item implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $delegate;
     /**
      * @var list<int>
      */
-    protected $indexes;
+    public array $indexes;
 
-    public function getDelegate()
+    public function definedProperties(): array
     {
-        return $this->delegate;
-    }
-
-    public function setDelegate($delegate): self
-    {
-        $this->initialized['delegate'] = true;
-        $this->delegate = $delegate;
-
-        return $this;
-    }
-
-    /**
-     * @return list<int>
-     */
-    public function getIndexes(): array
-    {
-        return $this->indexes;
-    }
-
-    /**
-     * @param list<int> $indexes
-     */
-    public function setIndexes(array $indexes): self
-    {
-        $this->initialized['indexes'] = true;
-        $this->indexes = $indexes;
-
-        return $this;
+        return ['delegate' => 'delegate', 'indexes' => 'indexes'];
     }
 }

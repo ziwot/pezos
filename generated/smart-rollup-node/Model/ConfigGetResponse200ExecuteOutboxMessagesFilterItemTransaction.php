@@ -10,43 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransaction extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransaction implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|list<string|UnistringOneOf1>
      */
-    protected $initialized = [];
+    public $destination;
+    /**
+     * @var string|list<string|UnistringOneOf1>
+     */
+    public $entrypoint;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $destination;
-    protected $entrypoint;
-
-    public function getDestination()
-    {
-        return $this->destination;
-    }
-
-    public function setDestination($destination): self
-    {
-        $this->initialized['destination'] = true;
-        $this->destination = $destination;
-
-        return $this;
-    }
-
-    public function getEntrypoint()
-    {
-        return $this->entrypoint;
-    }
-
-    public function setEntrypoint($entrypoint): self
-    {
-        $this->initialized['entrypoint'] = true;
-        $this->entrypoint = $entrypoint;
-
-        return $this;
+        return ['destination' => 'destination', 'entrypoint' => 'entrypoint'];
     }
 }

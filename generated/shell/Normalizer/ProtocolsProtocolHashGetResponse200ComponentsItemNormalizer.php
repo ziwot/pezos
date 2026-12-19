@@ -41,29 +41,50 @@ class ProtocolsProtocolHashGetResponse200ComponentsItemNormalizer implements Den
     {
         $object = new \Pezos\Generated\Shell\Model\ProtocolsProtocolHashGetResponse200ComponentsItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ProtocolsProtocolHashGetResponse200ComponentsItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('name', $data)) {
-            $object->setName($data['name']);
+            $value = $data['name'];
+            if (is_string($data['name'])) {
+                $value = $data['name'];
+            } elseif (is_array($data['name']) and \array_key_exists('invalid_utf8_string', $data['name'])) {
+                $value = $this->denormalizer->denormalize($data['name'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->name = $value;
             unset($data['name']);
         }
         if (\array_key_exists('interface', $data)) {
-            $object->setInterface($data['interface']);
+            $value_1 = $data['interface'];
+            if (is_string($data['interface'])) {
+                $value_1 = $data['interface'];
+            } elseif (is_array($data['interface']) and \array_key_exists('invalid_utf8_string', $data['interface'])) {
+                $value_1 = $this->denormalizer->denormalize($data['interface'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->interface = $value_1;
             unset($data['interface']);
         }
         if (\array_key_exists('implementation', $data)) {
-            $object->setImplementation($data['implementation']);
+            $value_2 = $data['implementation'];
+            if (is_string($data['implementation'])) {
+                $value_2 = $data['implementation'];
+            } elseif (is_array($data['implementation']) and \array_key_exists('invalid_utf8_string', $data['implementation'])) {
+                $value_2 = $this->denormalizer->denormalize($data['implementation'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->implementation = $value_2;
             unset($data['implementation']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_3;
             }
         }
 
@@ -73,14 +94,35 @@ class ProtocolsProtocolHashGetResponse200ComponentsItemNormalizer implements Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['name'] = $data->getName();
-        if ($data->isInitialized('interface') && null !== $data->getInterface()) {
-            $dataArray['interface'] = $data->getInterface();
+        $value = $data->name;
+        if (is_string($data->name)) {
+            $value = $data->name;
+        } elseif (is_object($data->name)) {
+            $normalized = $this->normalizer->normalize($data->name, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
         }
-        $dataArray['implementation'] = $data->getImplementation();
-        foreach ($data as $key => $value) {
+        $dataArray['name'] = $value;
+        if (array_key_exists('interface', get_object_vars($data)) && null !== ($data->interface ?? null)) {
+            $value_1 = $data->interface;
+            if (is_string($data->interface)) {
+                $value_1 = $data->interface;
+            } elseif (is_object($data->interface)) {
+                $normalized_1 = $this->normalizer->normalize($data->interface, 'json', $context);
+                $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
+            $dataArray['interface'] = $value_1;
+        }
+        $value_2 = $data->implementation;
+        if (is_string($data->implementation)) {
+            $value_2 = $data->implementation;
+        } elseif (is_object($data->implementation)) {
+            $normalized_2 = $this->normalizer->normalize($data->implementation, 'json', $context);
+            $value_2 = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        $dataArray['implementation'] = $value_2;
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_3;
             }
         }
 

@@ -10,63 +10,22 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ChainsChainIdIsBootstrappedGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ChainsChainIdIsBootstrappedGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $bootstrapped;
-    /**
-     * If 'unsynced', the node is not currently synchronized with of its peers (it is probably still bootstrapping and its head is lagging behind the chain's).
-     * If 'synced', the node considers itself synchronized with its peers and the current head timestamp is recent.
-     * If 'stuck', the node considers itself synchronized with its peers but the chain seems to be halted from its viewpoint.
-     *
-     * @var string
-     */
-    protected $syncState;
-
-    public function getBootstrapped(): bool
-    {
-        return $this->bootstrapped;
-    }
-
-    public function setBootstrapped(bool $bootstrapped): self
-    {
-        $this->initialized['bootstrapped'] = true;
-        $this->bootstrapped = $bootstrapped;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public bool $bootstrapped;
     /**
      * If 'unsynced', the node is not currently synchronized with of its peers (it is probably still bootstrapping and its head is lagging behind the chain's).
      * If 'synced', the node considers itself synchronized with its peers and the current head timestamp is recent.
      * If 'stuck', the node considers itself synchronized with its peers but the chain seems to be halted from its viewpoint.
      */
-    public function getSyncState(): string
-    {
-        return $this->syncState;
-    }
+    public string $syncState;
 
-    /**
-     * If 'unsynced', the node is not currently synchronized with of its peers (it is probably still bootstrapping and its head is lagging behind the chain's).
-     * If 'synced', the node considers itself synchronized with its peers and the current head timestamp is recent.
-     * If 'stuck', the node considers itself synchronized with its peers but the chain seems to be halted from its viewpoint.
-     */
-    public function setSyncState(string $syncState): self
+    public function definedProperties(): array
     {
-        $this->initialized['syncState'] = true;
-        $this->syncState = $syncState;
-
-        return $this;
+        return ['bootstrapped' => 'bootstrapped', 'syncState' => 'sync_state'];
     }
 }

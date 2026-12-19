@@ -10,90 +10,27 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkPeersPeerIdPatchResponse200PeerMetadataUnadvertised extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkPeersPeerIdPatchResponse200PeerMetadataUnadvertised implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * Decimal representation of a big number.
      */
-    protected $initialized = [];
+    public string $block;
+    /**
+     * Decimal representation of a big number.
+     */
+    public string $operations;
+    /**
+     * Decimal representation of a big number.
+     */
+    public string $protocol;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Decimal representation of a big number.
-     *
-     * @var string
-     */
-    protected $block;
-    /**
-     * Decimal representation of a big number.
-     *
-     * @var string
-     */
-    protected $operations;
-    /**
-     * Decimal representation of a big number.
-     *
-     * @var string
-     */
-    protected $protocol;
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getBlock(): string
-    {
-        return $this->block;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setBlock(string $block): self
-    {
-        $this->initialized['block'] = true;
-        $this->block = $block;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getOperations(): string
-    {
-        return $this->operations;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setOperations(string $operations): self
-    {
-        $this->initialized['operations'] = true;
-        $this->operations = $operations;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getProtocol(): string
-    {
-        return $this->protocol;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setProtocol(string $protocol): self
-    {
-        $this->initialized['protocol'] = true;
-        $this->protocol = $protocol;
-
-        return $this;
+        return ['block' => 'block', 'operations' => 'operations', 'protocol' => 'protocol'];
     }
 }

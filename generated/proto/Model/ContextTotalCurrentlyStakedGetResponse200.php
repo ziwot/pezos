@@ -10,90 +10,27 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextTotalCurrentlyStakedGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextTotalCurrentlyStakedGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * Decimal representation of a positive big number.
      */
-    protected $initialized = [];
+    public string $delegates;
+    /**
+     * Decimal representation of a positive big number.
+     */
+    public string $delegators;
+    /**
+     * Decimal representation of a positive big number.
+     */
+    public string $overstaked;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $delegates;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $delegators;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $overstaked;
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getDelegates(): string
-    {
-        return $this->delegates;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setDelegates(string $delegates): self
-    {
-        $this->initialized['delegates'] = true;
-        $this->delegates = $delegates;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getDelegators(): string
-    {
-        return $this->delegators;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setDelegators(string $delegators): self
-    {
-        $this->initialized['delegators'] = true;
-        $this->delegators = $delegators;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getOverstaked(): string
-    {
-        return $this->overstaked;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setOverstaked(string $overstaked): self
-    {
-        $this->initialized['overstaked'] = true;
-        $this->overstaked = $overstaked;
-
-        return $this;
+        return ['delegates' => 'delegates', 'delegators' => 'delegators', 'overstaked' => 'overstaked'];
     }
 }

@@ -41,21 +41,40 @@ class HelpersScriptsEntrypointPostResponse200Normalizer implements DenormalizerI
     {
         $object = new \Pezos\Generated\Proto\Model\HelpersScriptsEntrypointPostResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HelpersScriptsEntrypointPostResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('entrypoint_type', $data)) {
-            $object->setEntrypointType($data['entrypoint_type']);
+            $value = $data['entrypoint_type'];
+            if (is_array($data['entrypoint_type']) && $this->isOnlyNumericKeys($data['entrypoint_type'])) {
+                $values = [];
+                foreach ($data['entrypoint_type'] as $value_1) {
+                    $values[] = $value_1;
+                }
+                $value = $values;
+            } elseif ((is_array($data['entrypoint_type']) and \array_key_exists('int', $data['entrypoint_type'])) && ([] !== \array_intersect_key($data['entrypoint_type'], ['int' => true]) && [] === \array_intersect_key($data['entrypoint_type'], ['string' => true, 'bytes' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value = $this->denormalizer->denormalize($data['entrypoint_type'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['entrypoint_type']) and \array_key_exists('string', $data['entrypoint_type'])) && ([] !== \array_intersect_key($data['entrypoint_type'], ['string' => true]) && [] === \array_intersect_key($data['entrypoint_type'], ['int' => true, 'bytes' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value = $this->denormalizer->denormalize($data['entrypoint_type'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['entrypoint_type']) and \array_key_exists('bytes', $data['entrypoint_type'])) && ([] !== \array_intersect_key($data['entrypoint_type'], ['bytes' => true]) && [] === \array_intersect_key($data['entrypoint_type'], ['int' => true, 'string' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value = $this->denormalizer->denormalize($data['entrypoint_type'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2::class, 'json', $context);
+            } elseif ((is_array($data['entrypoint_type']) and (\array_key_exists('prim', $data['entrypoint_type']) and ($data['entrypoint_type']['prim'] == 'SHA256' or $data['entrypoint_type']['prim'] == 'PUSH' or $data['entrypoint_type']['prim'] == 'GET_AND_UPDATE' or $data['entrypoint_type']['prim'] == 'RENAME' or $data['entrypoint_type']['prim'] == 'False' or $data['entrypoint_type']['prim'] == 'CAST' or $data['entrypoint_type']['prim'] == 'ISNAT' or $data['entrypoint_type']['prim'] == 'unit' or $data['entrypoint_type']['prim'] == 'PACK' or $data['entrypoint_type']['prim'] == 'EMIT' or $data['entrypoint_type']['prim'] == 'string' or $data['entrypoint_type']['prim'] == 'chain_id' or $data['entrypoint_type']['prim'] == 'Pair' or $data['entrypoint_type']['prim'] == 'constant' or $data['entrypoint_type']['prim'] == 'IF_CONS' or $data['entrypoint_type']['prim'] == 'INDEX_ADDRESS' or $data['entrypoint_type']['prim'] == 'signature' or $data['entrypoint_type']['prim'] == 'storage' or $data['entrypoint_type']['prim'] == 'OR' or $data['entrypoint_type']['prim'] == 'chest' or $data['entrypoint_type']['prim'] == 'view' or $data['entrypoint_type']['prim'] == 'UNPACK' or $data['entrypoint_type']['prim'] == 'ADD' or $data['entrypoint_type']['prim'] == 'DIP' or $data['entrypoint_type']['prim'] == 'lambda' or $data['entrypoint_type']['prim'] == 'MEM' or $data['entrypoint_type']['prim'] == 'BYTES' or $data['entrypoint_type']['prim'] == 'SENDER' or $data['entrypoint_type']['prim'] == 'ADDRESS' or $data['entrypoint_type']['prim'] == 'CDR' or $data['entrypoint_type']['prim'] == 'SAPLING_EMPTY_STATE' or $data['entrypoint_type']['prim'] == 'nat' or $data['entrypoint_type']['prim'] == 'LOOP' or $data['entrypoint_type']['prim'] == 'GET_ADDRESS_INDEX' or $data['entrypoint_type']['prim'] == 'mutez' or $data['entrypoint_type']['prim'] == 'SHA512' or $data['entrypoint_type']['prim'] == 'CREATE_ACCOUNT' or $data['entrypoint_type']['prim'] == 'BLAKE2B' or $data['entrypoint_type']['prim'] == 'READ_TICKET' or $data['entrypoint_type']['prim'] == 'LE' or $data['entrypoint_type']['prim'] == 'sapling_transaction_deprecated' or $data['entrypoint_type']['prim'] == 'bytes' or $data['entrypoint_type']['prim'] == 'timestamp' or $data['entrypoint_type']['prim'] == 'or' or $data['entrypoint_type']['prim'] == 'CHAIN_ID' or $data['entrypoint_type']['prim'] == 'ticket' or $data['entrypoint_type']['prim'] == 'SELF_ADDRESS' or $data['entrypoint_type']['prim'] == 'SOURCE' or $data['entrypoint_type']['prim'] == 'IMPLICIT_ACCOUNT' or $data['entrypoint_type']['prim'] == 'contract' or $data['entrypoint_type']['prim'] == 'AMOUNT' or $data['entrypoint_type']['prim'] == 'CHECK_SIGNATURE' or $data['entrypoint_type']['prim'] == 'tx_rollup_l2_address' or $data['entrypoint_type']['prim'] == 'LSR' or $data['entrypoint_type']['prim'] == 'EQ' or $data['entrypoint_type']['prim'] == 'Elt' or $data['entrypoint_type']['prim'] == 'OPEN_CHEST' or $data['entrypoint_type']['prim'] == 'NIL' or $data['entrypoint_type']['prim'] == 'CREATE_CONTRACT' or $data['entrypoint_type']['prim'] == 'LSL' or $data['entrypoint_type']['prim'] == 'TRANSFER_TOKENS' or $data['entrypoint_type']['prim'] == 'JOIN_TICKETS' or $data['entrypoint_type']['prim'] == 'SWAP' or $data['entrypoint_type']['prim'] == 'Some' or $data['entrypoint_type']['prim'] == 'parameter' or $data['entrypoint_type']['prim'] == 'option' or $data['entrypoint_type']['prim'] == 'never' or $data['entrypoint_type']['prim'] == 'VIEW' or $data['entrypoint_type']['prim'] == 'None' or $data['entrypoint_type']['prim'] == 'SLICE' or $data['entrypoint_type']['prim'] == 'bool' or $data['entrypoint_type']['prim'] == 'ABS' or $data['entrypoint_type']['prim'] == 'key' or $data['entrypoint_type']['prim'] == 'DUG' or $data['entrypoint_type']['prim'] == 'key_hash' or $data['entrypoint_type']['prim'] == 'CAR' or $data['entrypoint_type']['prim'] == 'GET' or $data['entrypoint_type']['prim'] == 'HASH_KEY' or $data['entrypoint_type']['prim'] == 'CONCAT' or $data['entrypoint_type']['prim'] == 'LEVEL' or $data['entrypoint_type']['prim'] == 'SAPLING_VERIFY_UPDATE' or $data['entrypoint_type']['prim'] == 'TOTAL_VOTING_POWER' or $data['entrypoint_type']['prim'] == 'Lambda_rec' or $data['entrypoint_type']['prim'] == 'SIZE' or $data['entrypoint_type']['prim'] == 'map' or $data['entrypoint_type']['prim'] == 'STEPS_TO_QUOTA' or $data['entrypoint_type']['prim'] == 'IF_NONE' or $data['entrypoint_type']['prim'] == 'UNPAIR' or $data['entrypoint_type']['prim'] == 'CONS' or $data['entrypoint_type']['prim'] == 'Unit' or $data['entrypoint_type']['prim'] == 'CONTRACT' or $data['entrypoint_type']['prim'] == 'MUL' or $data['entrypoint_type']['prim'] == 'UPDATE' or $data['entrypoint_type']['prim'] == 'EXEC' or $data['entrypoint_type']['prim'] == 'PAIR' or $data['entrypoint_type']['prim'] == 'SPLIT_TICKET' or $data['entrypoint_type']['prim'] == 'RIGHT' or $data['entrypoint_type']['prim'] == 'int' or $data['entrypoint_type']['prim'] == 'AND' or $data['entrypoint_type']['prim'] == 'NEG' or $data['entrypoint_type']['prim'] == 'big_map' or $data['entrypoint_type']['prim'] == 'BALANCE' or $data['entrypoint_type']['prim'] == 'SET_DELEGATE' or $data['entrypoint_type']['prim'] == 'NEVER' or $data['entrypoint_type']['prim'] == 'MIN_BLOCK_TIME' or $data['entrypoint_type']['prim'] == 'INT' or $data['entrypoint_type']['prim'] == 'bls12_381_fr' or $data['entrypoint_type']['prim'] == 'ITER' or $data['entrypoint_type']['prim'] == 'True' or $data['entrypoint_type']['prim'] == 'Right' or $data['entrypoint_type']['prim'] == 'Ticket' or $data['entrypoint_type']['prim'] == 'GT' or $data['entrypoint_type']['prim'] == 'DIG' or $data['entrypoint_type']['prim'] == 'operation' or $data['entrypoint_type']['prim'] == 'SUB' or $data['entrypoint_type']['prim'] == 'EDIV' or $data['entrypoint_type']['prim'] == 'MAP' or $data['entrypoint_type']['prim'] == 'IF_LEFT' or $data['entrypoint_type']['prim'] == 'list' or $data['entrypoint_type']['prim'] == 'VOTING_POWER' or $data['entrypoint_type']['prim'] == 'LAMBDA_REC' or $data['entrypoint_type']['prim'] == 'Left' or $data['entrypoint_type']['prim'] == 'bls12_381_g2' or $data['entrypoint_type']['prim'] == 'TICKET_DEPRECATED' or $data['entrypoint_type']['prim'] == 'bls12_381_g1' or $data['entrypoint_type']['prim'] == 'sapling_state' or $data['entrypoint_type']['prim'] == 'DUP' or $data['entrypoint_type']['prim'] == 'LEFT' or $data['entrypoint_type']['prim'] == 'chest_key' or $data['entrypoint_type']['prim'] == 'pair' or $data['entrypoint_type']['prim'] == 'SHA3' or $data['entrypoint_type']['prim'] == 'LAMBDA' or $data['entrypoint_type']['prim'] == 'NOT' or $data['entrypoint_type']['prim'] == 'KECCAK' or $data['entrypoint_type']['prim'] == 'NOW' or $data['entrypoint_type']['prim'] == 'NAT' or $data['entrypoint_type']['prim'] == 'GE' or $data['entrypoint_type']['prim'] == 'set' or $data['entrypoint_type']['prim'] == 'address' or $data['entrypoint_type']['prim'] == 'NEQ' or $data['entrypoint_type']['prim'] == 'IF' or $data['entrypoint_type']['prim'] == 'FAILWITH' or $data['entrypoint_type']['prim'] == 'NONE' or $data['entrypoint_type']['prim'] == 'SUB_MUTEZ' or $data['entrypoint_type']['prim'] == 'XOR' or $data['entrypoint_type']['prim'] == 'LOOP_LEFT' or $data['entrypoint_type']['prim'] == 'PAIRING_CHECK' or $data['entrypoint_type']['prim'] == 'DROP' or $data['entrypoint_type']['prim'] == 'EMPTY_BIG_MAP' or $data['entrypoint_type']['prim'] == 'UNIT' or $data['entrypoint_type']['prim'] == 'sapling_transaction' or $data['entrypoint_type']['prim'] == 'TICKET' or $data['entrypoint_type']['prim'] == 'EMPTY_MAP' or $data['entrypoint_type']['prim'] == 'APPLY' or $data['entrypoint_type']['prim'] == 'LT' or $data['entrypoint_type']['prim'] == 'SOME' or $data['entrypoint_type']['prim'] == 'IS_IMPLICIT_ACCOUNT' or $data['entrypoint_type']['prim'] == 'COMPARE' or $data['entrypoint_type']['prim'] == 'EMPTY_SET' or $data['entrypoint_type']['prim'] == 'SELF' or $data['entrypoint_type']['prim'] == 'code'))) && ([] !== \array_intersect_key($data['entrypoint_type'], ['prim' => true, 'args' => true, 'annots' => true]) && [] === \array_intersect_key($data['entrypoint_type'], ['int' => true, 'string' => true, 'bytes' => true]))) {
+                $value = $this->denormalizer->denormalize($data['entrypoint_type'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4::class, 'json', $context);
+            }
+            $object->entrypointType = $value;
             unset($data['entrypoint_type']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -65,10 +84,30 @@ class HelpersScriptsEntrypointPostResponse200Normalizer implements DenormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['entrypoint_type'] = $data->getEntrypointType();
-        foreach ($data as $key => $value) {
+        $value = $data->entrypointType;
+        if (is_array($data->entrypointType)) {
+            $values = [];
+            foreach ($data->entrypointType as $value_1) {
+                $values[] = $value_1;
+            }
+            $value = $values;
+        } elseif (is_object($data->entrypointType)) {
+            $normalized = $this->normalizer->normalize($data->entrypointType, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        } elseif (is_object($data->entrypointType)) {
+            $normalized_1 = $this->normalizer->normalize($data->entrypointType, 'json', $context);
+            $value = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        } elseif (is_object($data->entrypointType)) {
+            $normalized_2 = $this->normalizer->normalize($data->entrypointType, 'json', $context);
+            $value = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        } elseif (is_object($data->entrypointType)) {
+            $normalized_3 = $this->normalizer->normalize($data->entrypointType, 'json', $context);
+            $value = \is_iterable($normalized_3) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        $dataArray['entrypoint_type'] = $value;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

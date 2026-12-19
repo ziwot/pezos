@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhGetResponse200TotalUnstakedPerCycleItem extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDelegatesPkhGetResponse200TotalUnstakedPerCycleItem implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $cycle;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $deposit;
-
-    public function getCycle(): int
-    {
-        return $this->cycle;
-    }
-
-    public function setCycle(int $cycle): self
-    {
-        $this->initialized['cycle'] = true;
-        $this->cycle = $cycle;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public int $cycle;
     /**
      * Decimal representation of a positive big number.
      */
-    public function getDeposit(): string
-    {
-        return $this->deposit;
-    }
+    public string $deposit;
 
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setDeposit(string $deposit): self
+    public function definedProperties(): array
     {
-        $this->initialized['deposit'] = true;
-        $this->deposit = $deposit;
-
-        return $this;
+        return ['cycle' => 'cycle', 'deposit' => 'deposit'];
     }
 }

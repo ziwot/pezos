@@ -10,1210 +10,131 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextConstantsParametricGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextConstantsParametricGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $consensusRightsDelay;
-    /**
-     * @var int
-     */
-    protected $blocksPreservationCycles;
-    /**
-     * @var int
-     */
-    protected $delegateParametersActivationDelay;
-    /**
-     * @var int
-     */
-    protected $toleratedInactivityPeriod;
-    /**
-     * @var int
-     */
-    protected $blocksPerCycle;
-    /**
-     * @var int
-     */
-    protected $blocksPerCommitment;
-    /**
-     * @var int
-     */
-    protected $nonceRevelationThreshold;
-    /**
-     * @var int
-     */
-    protected $cyclesPerVotingPeriod;
+    use AdditionalAndPatternProperties;
+    public int $consensusRightsDelay;
+    public int $blocksPreservationCycles;
+    public int $delegateParametersActivationDelay;
+    public int $toleratedInactivityPeriod;
+    public int $blocksPerCycle;
+    public int $blocksPerCommitment;
+    public int $nonceRevelationThreshold;
+    public int $cyclesPerVotingPeriod;
     /**
      * Decimal representation of a big number.
-     *
-     * @var string
      */
-    protected $hardGasLimitPerOperation;
-    /**
-     * Decimal representation of a big number.
-     *
-     * @var string
-     */
-    protected $hardGasLimitPerBlock;
-    /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
-     */
-    protected $proofOfWorkThreshold;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $minimalStake;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $minimalFrozenStake;
-    /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
-     */
-    protected $vdfDifficulty;
-    /**
-     * @var int
-     */
-    protected $originationSize;
-    /**
-     * @var ContextConstantsParametricGetResponse200IssuanceWeights
-     */
-    protected $issuanceWeights;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $costPerByte;
-    /**
-     * Decimal representation of a big number.
-     *
-     * @var string
-     */
-    protected $hardStorageLimitPerOperation;
-    /**
-     * @var int
-     */
-    protected $quorumMin;
-    /**
-     * @var int
-     */
-    protected $quorumMax;
-    /**
-     * @var int
-     */
-    protected $minProposalQuorum;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $liquidityBakingSubsidy;
-    /**
-     * @var int
-     */
-    protected $liquidityBakingToggleEmaThreshold;
-    /**
-     * @var int
-     */
-    protected $maxOperationsTimeToLive;
-    /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
-     */
-    protected $minimalBlockDelay;
-    /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
-     */
-    protected $delayIncrementPerRound;
-    /**
-     * @var int
-     */
-    protected $consensusCommitteeSize;
-    /**
-     * @var int
-     */
-    protected $consensusThresholdSize;
-    /**
-     * @var ContextConstantsParametricGetResponse200MinimalParticipationRatio
-     */
-    protected $minimalParticipationRatio;
-    /**
-     * @var int
-     */
-    protected $limitOfDelegationOverBaking;
-    /**
-     * @var int
-     */
-    protected $percentageOfFrozenDepositsSlashedPerDoubleBaking;
-    /**
-     * @var int
-     */
-    protected $maxSlashingPerBlock;
-    /**
-     * @var ContextConstantsParametricGetResponse200MaxSlashingThreshold
-     */
-    protected $maxSlashingThreshold;
-    protected $testnetDictator;
-    protected $initialSeed;
-    /**
-     * @var int
-     */
-    protected $cacheScriptSize;
-    /**
-     * @var int
-     */
-    protected $cacheStakeDistributionCycles;
-    /**
-     * @var int
-     */
-    protected $cacheSamplerStateCycles;
-    /**
-     * @var ContextConstantsParametricGetResponse200DalParametric
-     */
-    protected $dalParametric;
-    /**
-     * @var bool
-     */
-    protected $smartRollupArithPvmEnable;
-    /**
-     * @var int
-     */
-    protected $smartRollupOriginationSize;
-    /**
-     * @var int
-     */
-    protected $smartRollupChallengeWindowInBlocks;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $smartRollupStakeAmount;
-    /**
-     * @var int
-     */
-    protected $smartRollupCommitmentPeriodInBlocks;
-    /**
-     * @var int
-     */
-    protected $smartRollupMaxLookaheadInBlocks;
-    /**
-     * @var int
-     */
-    protected $smartRollupMaxActiveOutboxLevels;
-    /**
-     * @var int
-     */
-    protected $smartRollupMaxOutboxMessagesPerLevel;
-    /**
-     * @var int
-     */
-    protected $smartRollupNumberOfSectionsInDissection;
-    /**
-     * @var int
-     */
-    protected $smartRollupTimeoutPeriodInBlocks;
-    /**
-     * @var int
-     */
-    protected $smartRollupMaxNumberOfCementedCommitments;
-    /**
-     * @var int
-     */
-    protected $smartRollupMaxNumberOfParallelGames;
-    /**
-     * @var ContextConstantsParametricGetResponse200SmartRollupRevealActivationLevel
-     */
-    protected $smartRollupRevealActivationLevel;
-    /**
-     * @var bool
-     */
-    protected $smartRollupPrivateEnable;
-    /**
-     * @var bool
-     */
-    protected $smartRollupRiscvPvmEnable;
-    /**
-     * @var bool
-     */
-    protected $zkRollupEnable;
-    /**
-     * @var int
-     */
-    protected $zkRollupOriginationSize;
-    /**
-     * @var int
-     */
-    protected $zkRollupMinPendingToProcess;
-    /**
-     * @var int
-     */
-    protected $zkRollupMaxTicketPayloadSize;
-    /**
-     * @var int
-     */
-    protected $globalLimitOfStakingOverBaking;
-    /**
-     * @var int
-     */
-    protected $edgeOfStakingOverDelegation;
-    /**
-     * @var ContextConstantsParametricGetResponse200AdaptiveRewardsParams
-     */
-    protected $adaptiveRewardsParams;
-    /**
-     * @var bool
-     */
-    protected $directTicketSpendingEnable;
-    /**
-     * @var bool
-     */
-    protected $aggregateAttestation;
-    /**
-     * @var bool
-     */
-    protected $allowTz4DelegateEnable;
-    /**
-     * @var ContextConstantsParametricGetResponse200AllBakersAttestActivationThreshold
-     */
-    protected $allBakersAttestActivationThreshold;
-
-    public function getConsensusRightsDelay(): int
-    {
-        return $this->consensusRightsDelay;
-    }
-
-    public function setConsensusRightsDelay(int $consensusRightsDelay): self
-    {
-        $this->initialized['consensusRightsDelay'] = true;
-        $this->consensusRightsDelay = $consensusRightsDelay;
-
-        return $this;
-    }
-
-    public function getBlocksPreservationCycles(): int
-    {
-        return $this->blocksPreservationCycles;
-    }
-
-    public function setBlocksPreservationCycles(int $blocksPreservationCycles): self
-    {
-        $this->initialized['blocksPreservationCycles'] = true;
-        $this->blocksPreservationCycles = $blocksPreservationCycles;
-
-        return $this;
-    }
-
-    public function getDelegateParametersActivationDelay(): int
-    {
-        return $this->delegateParametersActivationDelay;
-    }
-
-    public function setDelegateParametersActivationDelay(int $delegateParametersActivationDelay): self
-    {
-        $this->initialized['delegateParametersActivationDelay'] = true;
-        $this->delegateParametersActivationDelay = $delegateParametersActivationDelay;
-
-        return $this;
-    }
-
-    public function getToleratedInactivityPeriod(): int
-    {
-        return $this->toleratedInactivityPeriod;
-    }
-
-    public function setToleratedInactivityPeriod(int $toleratedInactivityPeriod): self
-    {
-        $this->initialized['toleratedInactivityPeriod'] = true;
-        $this->toleratedInactivityPeriod = $toleratedInactivityPeriod;
-
-        return $this;
-    }
-
-    public function getBlocksPerCycle(): int
-    {
-        return $this->blocksPerCycle;
-    }
-
-    public function setBlocksPerCycle(int $blocksPerCycle): self
-    {
-        $this->initialized['blocksPerCycle'] = true;
-        $this->blocksPerCycle = $blocksPerCycle;
-
-        return $this;
-    }
-
-    public function getBlocksPerCommitment(): int
-    {
-        return $this->blocksPerCommitment;
-    }
-
-    public function setBlocksPerCommitment(int $blocksPerCommitment): self
-    {
-        $this->initialized['blocksPerCommitment'] = true;
-        $this->blocksPerCommitment = $blocksPerCommitment;
-
-        return $this;
-    }
-
-    public function getNonceRevelationThreshold(): int
-    {
-        return $this->nonceRevelationThreshold;
-    }
-
-    public function setNonceRevelationThreshold(int $nonceRevelationThreshold): self
-    {
-        $this->initialized['nonceRevelationThreshold'] = true;
-        $this->nonceRevelationThreshold = $nonceRevelationThreshold;
-
-        return $this;
-    }
-
-    public function getCyclesPerVotingPeriod(): int
-    {
-        return $this->cyclesPerVotingPeriod;
-    }
-
-    public function setCyclesPerVotingPeriod(int $cyclesPerVotingPeriod): self
-    {
-        $this->initialized['cyclesPerVotingPeriod'] = true;
-        $this->cyclesPerVotingPeriod = $cyclesPerVotingPeriod;
-
-        return $this;
-    }
-
+    public string $hardGasLimitPerOperation;
     /**
      * Decimal representation of a big number.
      */
-    public function getHardGasLimitPerOperation(): string
-    {
-        return $this->hardGasLimitPerOperation;
-    }
-
+    public string $hardGasLimitPerBlock;
+    /**
+     * Decimal representation of 64 bit integers.
+     */
+    public string $proofOfWorkThreshold;
+    /**
+     * Decimal representation of a positive big number.
+     */
+    public string $minimalStake;
+    /**
+     * Decimal representation of a positive big number.
+     */
+    public string $minimalFrozenStake;
+    /**
+     * Decimal representation of 64 bit integers.
+     */
+    public string $vdfDifficulty;
+    public int $originationSize;
+    public ContextConstantsParametricGetResponse200IssuanceWeights $issuanceWeights;
+    /**
+     * Decimal representation of a positive big number.
+     */
+    public string $costPerByte;
     /**
      * Decimal representation of a big number.
      */
-    public function setHardGasLimitPerOperation(string $hardGasLimitPerOperation): self
-    {
-        $this->initialized['hardGasLimitPerOperation'] = true;
-        $this->hardGasLimitPerOperation = $hardGasLimitPerOperation;
-
-        return $this;
-    }
-
+    public string $hardStorageLimitPerOperation;
+    public int $quorumMin;
+    public int $quorumMax;
+    public int $minProposalQuorum;
     /**
-     * Decimal representation of a big number.
+     * Decimal representation of a positive big number.
      */
-    public function getHardGasLimitPerBlock(): string
-    {
-        return $this->hardGasLimitPerBlock;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setHardGasLimitPerBlock(string $hardGasLimitPerBlock): self
-    {
-        $this->initialized['hardGasLimitPerBlock'] = true;
-        $this->hardGasLimitPerBlock = $hardGasLimitPerBlock;
-
-        return $this;
-    }
-
+    public string $liquidityBakingSubsidy;
+    public int $liquidityBakingToggleEmaThreshold;
+    public int $maxOperationsTimeToLive;
     /**
      * Decimal representation of 64 bit integers.
      */
-    public function getProofOfWorkThreshold(): string
-    {
-        return $this->proofOfWorkThreshold;
-    }
-
+    public string $minimalBlockDelay;
     /**
      * Decimal representation of 64 bit integers.
      */
-    public function setProofOfWorkThreshold(string $proofOfWorkThreshold): self
-    {
-        $this->initialized['proofOfWorkThreshold'] = true;
-        $this->proofOfWorkThreshold = $proofOfWorkThreshold;
-
-        return $this;
-    }
-
+    public string $delayIncrementPerRound;
+    public int $consensusCommitteeSize;
+    public int $consensusThresholdSize;
+    public ContextConstantsParametricGetResponse200MinimalParticipationRatio $minimalParticipationRatio;
+    public int $limitOfDelegationOverBaking;
+    public int $percentageOfFrozenDepositsSlashedPerDoubleBaking;
+    public int $maxSlashingPerBlock;
+    public ContextConstantsParametricGetResponse200MaxSlashingThreshold $maxSlashingThreshold;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $testnetDictator;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $initialSeed;
+    public int $cacheScriptSize;
+    public int $cacheStakeDistributionCycles;
+    public int $cacheSamplerStateCycles;
+    public int $cacheStakeInfoCycles;
+    public int $cacheSwrrSelectedDistributionCycles;
+    public ContextConstantsParametricGetResponse200DalParametric $dalParametric;
+    public bool $smartRollupArithPvmEnable;
+    public int $smartRollupOriginationSize;
+    public int $smartRollupChallengeWindowInBlocks;
     /**
      * Decimal representation of a positive big number.
      */
-    public function getMinimalStake(): string
-    {
-        return $this->minimalStake;
-    }
-
+    public string $smartRollupStakeAmount;
+    public int $smartRollupCommitmentPeriodInBlocks;
+    public int $smartRollupMaxLookaheadInBlocks;
+    public int $smartRollupMaxActiveOutboxLevels;
+    public int $smartRollupMaxOutboxMessagesPerLevel;
+    public int $smartRollupNumberOfSectionsInDissection;
+    public int $smartRollupTimeoutPeriodInBlocks;
+    public int $smartRollupMaxNumberOfCementedCommitments;
+    public int $smartRollupMaxNumberOfParallelGames;
+    public ContextConstantsParametricGetResponse200SmartRollupRevealActivationLevel $smartRollupRevealActivationLevel;
+    public bool $smartRollupPrivateEnable;
+    public bool $smartRollupRiscvPvmEnable;
     /**
-     * Decimal representation of a positive big number.
+     * @var string|UnistringOneOf1
      */
-    public function setMinimalStake(string $minimalStake): self
-    {
-        $this->initialized['minimalStake'] = true;
-        $this->minimalStake = $minimalStake;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getMinimalFrozenStake(): string
-    {
-        return $this->minimalFrozenStake;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setMinimalFrozenStake(string $minimalFrozenStake): self
-    {
-        $this->initialized['minimalFrozenStake'] = true;
-        $this->minimalFrozenStake = $minimalFrozenStake;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getVdfDifficulty(): string
-    {
-        return $this->vdfDifficulty;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setVdfDifficulty(string $vdfDifficulty): self
-    {
-        $this->initialized['vdfDifficulty'] = true;
-        $this->vdfDifficulty = $vdfDifficulty;
-
-        return $this;
-    }
-
-    public function getOriginationSize(): int
-    {
-        return $this->originationSize;
-    }
-
-    public function setOriginationSize(int $originationSize): self
-    {
-        $this->initialized['originationSize'] = true;
-        $this->originationSize = $originationSize;
-
-        return $this;
-    }
-
-    public function getIssuanceWeights(): ContextConstantsParametricGetResponse200IssuanceWeights
-    {
-        return $this->issuanceWeights;
-    }
-
-    public function setIssuanceWeights(ContextConstantsParametricGetResponse200IssuanceWeights $issuanceWeights): self
-    {
-        $this->initialized['issuanceWeights'] = true;
-        $this->issuanceWeights = $issuanceWeights;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getCostPerByte(): string
-    {
-        return $this->costPerByte;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setCostPerByte(string $costPerByte): self
-    {
-        $this->initialized['costPerByte'] = true;
-        $this->costPerByte = $costPerByte;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getHardStorageLimitPerOperation(): string
-    {
-        return $this->hardStorageLimitPerOperation;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setHardStorageLimitPerOperation(string $hardStorageLimitPerOperation): self
-    {
-        $this->initialized['hardStorageLimitPerOperation'] = true;
-        $this->hardStorageLimitPerOperation = $hardStorageLimitPerOperation;
-
-        return $this;
-    }
-
-    public function getQuorumMin(): int
-    {
-        return $this->quorumMin;
-    }
-
-    public function setQuorumMin(int $quorumMin): self
-    {
-        $this->initialized['quorumMin'] = true;
-        $this->quorumMin = $quorumMin;
-
-        return $this;
-    }
-
-    public function getQuorumMax(): int
-    {
-        return $this->quorumMax;
-    }
-
-    public function setQuorumMax(int $quorumMax): self
-    {
-        $this->initialized['quorumMax'] = true;
-        $this->quorumMax = $quorumMax;
-
-        return $this;
-    }
-
-    public function getMinProposalQuorum(): int
-    {
-        return $this->minProposalQuorum;
-    }
-
-    public function setMinProposalQuorum(int $minProposalQuorum): self
-    {
-        $this->initialized['minProposalQuorum'] = true;
-        $this->minProposalQuorum = $minProposalQuorum;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getLiquidityBakingSubsidy(): string
-    {
-        return $this->liquidityBakingSubsidy;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setLiquidityBakingSubsidy(string $liquidityBakingSubsidy): self
-    {
-        $this->initialized['liquidityBakingSubsidy'] = true;
-        $this->liquidityBakingSubsidy = $liquidityBakingSubsidy;
-
-        return $this;
-    }
-
-    public function getLiquidityBakingToggleEmaThreshold(): int
-    {
-        return $this->liquidityBakingToggleEmaThreshold;
-    }
-
-    public function setLiquidityBakingToggleEmaThreshold(int $liquidityBakingToggleEmaThreshold): self
-    {
-        $this->initialized['liquidityBakingToggleEmaThreshold'] = true;
-        $this->liquidityBakingToggleEmaThreshold = $liquidityBakingToggleEmaThreshold;
-
-        return $this;
-    }
-
-    public function getMaxOperationsTimeToLive(): int
-    {
-        return $this->maxOperationsTimeToLive;
-    }
-
-    public function setMaxOperationsTimeToLive(int $maxOperationsTimeToLive): self
-    {
-        $this->initialized['maxOperationsTimeToLive'] = true;
-        $this->maxOperationsTimeToLive = $maxOperationsTimeToLive;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getMinimalBlockDelay(): string
-    {
-        return $this->minimalBlockDelay;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setMinimalBlockDelay(string $minimalBlockDelay): self
-    {
-        $this->initialized['minimalBlockDelay'] = true;
-        $this->minimalBlockDelay = $minimalBlockDelay;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getDelayIncrementPerRound(): string
-    {
-        return $this->delayIncrementPerRound;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setDelayIncrementPerRound(string $delayIncrementPerRound): self
-    {
-        $this->initialized['delayIncrementPerRound'] = true;
-        $this->delayIncrementPerRound = $delayIncrementPerRound;
-
-        return $this;
-    }
-
-    public function getConsensusCommitteeSize(): int
-    {
-        return $this->consensusCommitteeSize;
-    }
-
-    public function setConsensusCommitteeSize(int $consensusCommitteeSize): self
-    {
-        $this->initialized['consensusCommitteeSize'] = true;
-        $this->consensusCommitteeSize = $consensusCommitteeSize;
-
-        return $this;
-    }
-
-    public function getConsensusThresholdSize(): int
-    {
-        return $this->consensusThresholdSize;
-    }
-
-    public function setConsensusThresholdSize(int $consensusThresholdSize): self
-    {
-        $this->initialized['consensusThresholdSize'] = true;
-        $this->consensusThresholdSize = $consensusThresholdSize;
-
-        return $this;
-    }
-
-    public function getMinimalParticipationRatio(): ContextConstantsParametricGetResponse200MinimalParticipationRatio
-    {
-        return $this->minimalParticipationRatio;
-    }
-
-    public function setMinimalParticipationRatio(ContextConstantsParametricGetResponse200MinimalParticipationRatio $minimalParticipationRatio): self
-    {
-        $this->initialized['minimalParticipationRatio'] = true;
-        $this->minimalParticipationRatio = $minimalParticipationRatio;
-
-        return $this;
-    }
-
-    public function getLimitOfDelegationOverBaking(): int
-    {
-        return $this->limitOfDelegationOverBaking;
-    }
-
-    public function setLimitOfDelegationOverBaking(int $limitOfDelegationOverBaking): self
-    {
-        $this->initialized['limitOfDelegationOverBaking'] = true;
-        $this->limitOfDelegationOverBaking = $limitOfDelegationOverBaking;
-
-        return $this;
-    }
-
-    public function getPercentageOfFrozenDepositsSlashedPerDoubleBaking(): int
-    {
-        return $this->percentageOfFrozenDepositsSlashedPerDoubleBaking;
-    }
-
-    public function setPercentageOfFrozenDepositsSlashedPerDoubleBaking(int $percentageOfFrozenDepositsSlashedPerDoubleBaking): self
-    {
-        $this->initialized['percentageOfFrozenDepositsSlashedPerDoubleBaking'] = true;
-        $this->percentageOfFrozenDepositsSlashedPerDoubleBaking = $percentageOfFrozenDepositsSlashedPerDoubleBaking;
-
-        return $this;
-    }
-
-    public function getMaxSlashingPerBlock(): int
-    {
-        return $this->maxSlashingPerBlock;
-    }
-
-    public function setMaxSlashingPerBlock(int $maxSlashingPerBlock): self
-    {
-        $this->initialized['maxSlashingPerBlock'] = true;
-        $this->maxSlashingPerBlock = $maxSlashingPerBlock;
-
-        return $this;
-    }
-
-    public function getMaxSlashingThreshold(): ContextConstantsParametricGetResponse200MaxSlashingThreshold
-    {
-        return $this->maxSlashingThreshold;
-    }
-
-    public function setMaxSlashingThreshold(ContextConstantsParametricGetResponse200MaxSlashingThreshold $maxSlashingThreshold): self
-    {
-        $this->initialized['maxSlashingThreshold'] = true;
-        $this->maxSlashingThreshold = $maxSlashingThreshold;
-
-        return $this;
-    }
-
-    public function getTestnetDictator()
-    {
-        return $this->testnetDictator;
-    }
-
-    public function setTestnetDictator($testnetDictator): self
-    {
-        $this->initialized['testnetDictator'] = true;
-        $this->testnetDictator = $testnetDictator;
-
-        return $this;
-    }
-
-    public function getInitialSeed()
-    {
-        return $this->initialSeed;
-    }
-
-    public function setInitialSeed($initialSeed): self
-    {
-        $this->initialized['initialSeed'] = true;
-        $this->initialSeed = $initialSeed;
-
-        return $this;
-    }
-
-    public function getCacheScriptSize(): int
-    {
-        return $this->cacheScriptSize;
-    }
-
-    public function setCacheScriptSize(int $cacheScriptSize): self
-    {
-        $this->initialized['cacheScriptSize'] = true;
-        $this->cacheScriptSize = $cacheScriptSize;
-
-        return $this;
-    }
-
-    public function getCacheStakeDistributionCycles(): int
-    {
-        return $this->cacheStakeDistributionCycles;
-    }
-
-    public function setCacheStakeDistributionCycles(int $cacheStakeDistributionCycles): self
-    {
-        $this->initialized['cacheStakeDistributionCycles'] = true;
-        $this->cacheStakeDistributionCycles = $cacheStakeDistributionCycles;
-
-        return $this;
-    }
-
-    public function getCacheSamplerStateCycles(): int
-    {
-        return $this->cacheSamplerStateCycles;
-    }
-
-    public function setCacheSamplerStateCycles(int $cacheSamplerStateCycles): self
-    {
-        $this->initialized['cacheSamplerStateCycles'] = true;
-        $this->cacheSamplerStateCycles = $cacheSamplerStateCycles;
-
-        return $this;
-    }
-
-    public function getDalParametric(): ContextConstantsParametricGetResponse200DalParametric
-    {
-        return $this->dalParametric;
-    }
-
-    public function setDalParametric(ContextConstantsParametricGetResponse200DalParametric $dalParametric): self
-    {
-        $this->initialized['dalParametric'] = true;
-        $this->dalParametric = $dalParametric;
-
-        return $this;
-    }
-
-    public function getSmartRollupArithPvmEnable(): bool
-    {
-        return $this->smartRollupArithPvmEnable;
-    }
-
-    public function setSmartRollupArithPvmEnable(bool $smartRollupArithPvmEnable): self
-    {
-        $this->initialized['smartRollupArithPvmEnable'] = true;
-        $this->smartRollupArithPvmEnable = $smartRollupArithPvmEnable;
-
-        return $this;
-    }
-
-    public function getSmartRollupOriginationSize(): int
-    {
-        return $this->smartRollupOriginationSize;
-    }
-
-    public function setSmartRollupOriginationSize(int $smartRollupOriginationSize): self
-    {
-        $this->initialized['smartRollupOriginationSize'] = true;
-        $this->smartRollupOriginationSize = $smartRollupOriginationSize;
-
-        return $this;
-    }
-
-    public function getSmartRollupChallengeWindowInBlocks(): int
-    {
-        return $this->smartRollupChallengeWindowInBlocks;
-    }
-
-    public function setSmartRollupChallengeWindowInBlocks(int $smartRollupChallengeWindowInBlocks): self
-    {
-        $this->initialized['smartRollupChallengeWindowInBlocks'] = true;
-        $this->smartRollupChallengeWindowInBlocks = $smartRollupChallengeWindowInBlocks;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getSmartRollupStakeAmount(): string
-    {
-        return $this->smartRollupStakeAmount;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setSmartRollupStakeAmount(string $smartRollupStakeAmount): self
-    {
-        $this->initialized['smartRollupStakeAmount'] = true;
-        $this->smartRollupStakeAmount = $smartRollupStakeAmount;
-
-        return $this;
-    }
-
-    public function getSmartRollupCommitmentPeriodInBlocks(): int
-    {
-        return $this->smartRollupCommitmentPeriodInBlocks;
-    }
-
-    public function setSmartRollupCommitmentPeriodInBlocks(int $smartRollupCommitmentPeriodInBlocks): self
-    {
-        $this->initialized['smartRollupCommitmentPeriodInBlocks'] = true;
-        $this->smartRollupCommitmentPeriodInBlocks = $smartRollupCommitmentPeriodInBlocks;
-
-        return $this;
-    }
-
-    public function getSmartRollupMaxLookaheadInBlocks(): int
-    {
-        return $this->smartRollupMaxLookaheadInBlocks;
-    }
-
-    public function setSmartRollupMaxLookaheadInBlocks(int $smartRollupMaxLookaheadInBlocks): self
-    {
-        $this->initialized['smartRollupMaxLookaheadInBlocks'] = true;
-        $this->smartRollupMaxLookaheadInBlocks = $smartRollupMaxLookaheadInBlocks;
-
-        return $this;
-    }
-
-    public function getSmartRollupMaxActiveOutboxLevels(): int
-    {
-        return $this->smartRollupMaxActiveOutboxLevels;
-    }
-
-    public function setSmartRollupMaxActiveOutboxLevels(int $smartRollupMaxActiveOutboxLevels): self
-    {
-        $this->initialized['smartRollupMaxActiveOutboxLevels'] = true;
-        $this->smartRollupMaxActiveOutboxLevels = $smartRollupMaxActiveOutboxLevels;
-
-        return $this;
-    }
-
-    public function getSmartRollupMaxOutboxMessagesPerLevel(): int
-    {
-        return $this->smartRollupMaxOutboxMessagesPerLevel;
-    }
-
-    public function setSmartRollupMaxOutboxMessagesPerLevel(int $smartRollupMaxOutboxMessagesPerLevel): self
-    {
-        $this->initialized['smartRollupMaxOutboxMessagesPerLevel'] = true;
-        $this->smartRollupMaxOutboxMessagesPerLevel = $smartRollupMaxOutboxMessagesPerLevel;
-
-        return $this;
-    }
-
-    public function getSmartRollupNumberOfSectionsInDissection(): int
-    {
-        return $this->smartRollupNumberOfSectionsInDissection;
-    }
-
-    public function setSmartRollupNumberOfSectionsInDissection(int $smartRollupNumberOfSectionsInDissection): self
-    {
-        $this->initialized['smartRollupNumberOfSectionsInDissection'] = true;
-        $this->smartRollupNumberOfSectionsInDissection = $smartRollupNumberOfSectionsInDissection;
-
-        return $this;
-    }
-
-    public function getSmartRollupTimeoutPeriodInBlocks(): int
-    {
-        return $this->smartRollupTimeoutPeriodInBlocks;
-    }
-
-    public function setSmartRollupTimeoutPeriodInBlocks(int $smartRollupTimeoutPeriodInBlocks): self
-    {
-        $this->initialized['smartRollupTimeoutPeriodInBlocks'] = true;
-        $this->smartRollupTimeoutPeriodInBlocks = $smartRollupTimeoutPeriodInBlocks;
-
-        return $this;
-    }
-
-    public function getSmartRollupMaxNumberOfCementedCommitments(): int
-    {
-        return $this->smartRollupMaxNumberOfCementedCommitments;
-    }
-
-    public function setSmartRollupMaxNumberOfCementedCommitments(int $smartRollupMaxNumberOfCementedCommitments): self
-    {
-        $this->initialized['smartRollupMaxNumberOfCementedCommitments'] = true;
-        $this->smartRollupMaxNumberOfCementedCommitments = $smartRollupMaxNumberOfCementedCommitments;
-
-        return $this;
-    }
-
-    public function getSmartRollupMaxNumberOfParallelGames(): int
-    {
-        return $this->smartRollupMaxNumberOfParallelGames;
-    }
-
-    public function setSmartRollupMaxNumberOfParallelGames(int $smartRollupMaxNumberOfParallelGames): self
-    {
-        $this->initialized['smartRollupMaxNumberOfParallelGames'] = true;
-        $this->smartRollupMaxNumberOfParallelGames = $smartRollupMaxNumberOfParallelGames;
-
-        return $this;
-    }
-
-    public function getSmartRollupRevealActivationLevel(): ContextConstantsParametricGetResponse200SmartRollupRevealActivationLevel
-    {
-        return $this->smartRollupRevealActivationLevel;
-    }
-
-    public function setSmartRollupRevealActivationLevel(ContextConstantsParametricGetResponse200SmartRollupRevealActivationLevel $smartRollupRevealActivationLevel): self
-    {
-        $this->initialized['smartRollupRevealActivationLevel'] = true;
-        $this->smartRollupRevealActivationLevel = $smartRollupRevealActivationLevel;
-
-        return $this;
-    }
-
-    public function getSmartRollupPrivateEnable(): bool
-    {
-        return $this->smartRollupPrivateEnable;
-    }
-
-    public function setSmartRollupPrivateEnable(bool $smartRollupPrivateEnable): self
-    {
-        $this->initialized['smartRollupPrivateEnable'] = true;
-        $this->smartRollupPrivateEnable = $smartRollupPrivateEnable;
-
-        return $this;
-    }
-
-    public function getSmartRollupRiscvPvmEnable(): bool
-    {
-        return $this->smartRollupRiscvPvmEnable;
-    }
-
-    public function setSmartRollupRiscvPvmEnable(bool $smartRollupRiscvPvmEnable): self
-    {
-        $this->initialized['smartRollupRiscvPvmEnable'] = true;
-        $this->smartRollupRiscvPvmEnable = $smartRollupRiscvPvmEnable;
-
-        return $this;
-    }
-
-    public function getZkRollupEnable(): bool
-    {
-        return $this->zkRollupEnable;
-    }
-
-    public function setZkRollupEnable(bool $zkRollupEnable): self
-    {
-        $this->initialized['zkRollupEnable'] = true;
-        $this->zkRollupEnable = $zkRollupEnable;
-
-        return $this;
-    }
-
-    public function getZkRollupOriginationSize(): int
-    {
-        return $this->zkRollupOriginationSize;
-    }
-
-    public function setZkRollupOriginationSize(int $zkRollupOriginationSize): self
-    {
-        $this->initialized['zkRollupOriginationSize'] = true;
-        $this->zkRollupOriginationSize = $zkRollupOriginationSize;
-
-        return $this;
-    }
-
-    public function getZkRollupMinPendingToProcess(): int
-    {
-        return $this->zkRollupMinPendingToProcess;
-    }
-
-    public function setZkRollupMinPendingToProcess(int $zkRollupMinPendingToProcess): self
-    {
-        $this->initialized['zkRollupMinPendingToProcess'] = true;
-        $this->zkRollupMinPendingToProcess = $zkRollupMinPendingToProcess;
-
-        return $this;
-    }
-
-    public function getZkRollupMaxTicketPayloadSize(): int
-    {
-        return $this->zkRollupMaxTicketPayloadSize;
-    }
-
-    public function setZkRollupMaxTicketPayloadSize(int $zkRollupMaxTicketPayloadSize): self
-    {
-        $this->initialized['zkRollupMaxTicketPayloadSize'] = true;
-        $this->zkRollupMaxTicketPayloadSize = $zkRollupMaxTicketPayloadSize;
-
-        return $this;
-    }
-
-    public function getGlobalLimitOfStakingOverBaking(): int
-    {
-        return $this->globalLimitOfStakingOverBaking;
-    }
-
-    public function setGlobalLimitOfStakingOverBaking(int $globalLimitOfStakingOverBaking): self
-    {
-        $this->initialized['globalLimitOfStakingOverBaking'] = true;
-        $this->globalLimitOfStakingOverBaking = $globalLimitOfStakingOverBaking;
-
-        return $this;
-    }
-
-    public function getEdgeOfStakingOverDelegation(): int
-    {
-        return $this->edgeOfStakingOverDelegation;
-    }
-
-    public function setEdgeOfStakingOverDelegation(int $edgeOfStakingOverDelegation): self
-    {
-        $this->initialized['edgeOfStakingOverDelegation'] = true;
-        $this->edgeOfStakingOverDelegation = $edgeOfStakingOverDelegation;
-
-        return $this;
-    }
-
-    public function getAdaptiveRewardsParams(): ContextConstantsParametricGetResponse200AdaptiveRewardsParams
-    {
-        return $this->adaptiveRewardsParams;
-    }
-
-    public function setAdaptiveRewardsParams(ContextConstantsParametricGetResponse200AdaptiveRewardsParams $adaptiveRewardsParams): self
-    {
-        $this->initialized['adaptiveRewardsParams'] = true;
-        $this->adaptiveRewardsParams = $adaptiveRewardsParams;
-
-        return $this;
-    }
-
-    public function getDirectTicketSpendingEnable(): bool
-    {
-        return $this->directTicketSpendingEnable;
-    }
-
-    public function setDirectTicketSpendingEnable(bool $directTicketSpendingEnable): self
-    {
-        $this->initialized['directTicketSpendingEnable'] = true;
-        $this->directTicketSpendingEnable = $directTicketSpendingEnable;
-
-        return $this;
-    }
-
-    public function getAggregateAttestation(): bool
-    {
-        return $this->aggregateAttestation;
-    }
-
-    public function setAggregateAttestation(bool $aggregateAttestation): self
-    {
-        $this->initialized['aggregateAttestation'] = true;
-        $this->aggregateAttestation = $aggregateAttestation;
-
-        return $this;
-    }
-
-    public function getAllowTz4DelegateEnable(): bool
-    {
-        return $this->allowTz4DelegateEnable;
-    }
-
-    public function setAllowTz4DelegateEnable(bool $allowTz4DelegateEnable): self
-    {
-        $this->initialized['allowTz4DelegateEnable'] = true;
-        $this->allowTz4DelegateEnable = $allowTz4DelegateEnable;
-
-        return $this;
-    }
-
-    public function getAllBakersAttestActivationThreshold(): ContextConstantsParametricGetResponse200AllBakersAttestActivationThreshold
-    {
-        return $this->allBakersAttestActivationThreshold;
-    }
-
-    public function setAllBakersAttestActivationThreshold(ContextConstantsParametricGetResponse200AllBakersAttestActivationThreshold $allBakersAttestActivationThreshold): self
-    {
-        $this->initialized['allBakersAttestActivationThreshold'] = true;
-        $this->allBakersAttestActivationThreshold = $allBakersAttestActivationThreshold;
-
-        return $this;
+    public $smartRollupCanonicalRollupAddress;
+    public bool $zkRollupEnable;
+    public int $zkRollupOriginationSize;
+    public int $zkRollupMinPendingToProcess;
+    public int $zkRollupMaxTicketPayloadSize;
+    public int $globalLimitOfStakingOverBaking;
+    public int $edgeOfStakingOverDelegation;
+    public ContextConstantsParametricGetResponse200AdaptiveRewardsParams $adaptiveRewardsParams;
+    public bool $directTicketSpendingEnable;
+    public bool $aggregateAttestation;
+    public bool $allowTz4DelegateEnable;
+    public ContextConstantsParametricGetResponse200AllBakersAttestActivationThreshold $allBakersAttestActivationThreshold;
+    public bool $nativeContractsEnable;
+    public bool $swrrNewBakerLotteryEnable;
+    public bool $tz5AccountEnable;
+
+    public function definedProperties(): array
+    {
+        return ['consensusRightsDelay' => 'consensus_rights_delay', 'blocksPreservationCycles' => 'blocks_preservation_cycles', 'delegateParametersActivationDelay' => 'delegate_parameters_activation_delay', 'toleratedInactivityPeriod' => 'tolerated_inactivity_period', 'blocksPerCycle' => 'blocks_per_cycle', 'blocksPerCommitment' => 'blocks_per_commitment', 'nonceRevelationThreshold' => 'nonce_revelation_threshold', 'cyclesPerVotingPeriod' => 'cycles_per_voting_period', 'hardGasLimitPerOperation' => 'hard_gas_limit_per_operation', 'hardGasLimitPerBlock' => 'hard_gas_limit_per_block', 'proofOfWorkThreshold' => 'proof_of_work_threshold', 'minimalStake' => 'minimal_stake', 'minimalFrozenStake' => 'minimal_frozen_stake', 'vdfDifficulty' => 'vdf_difficulty', 'originationSize' => 'origination_size', 'issuanceWeights' => 'issuance_weights', 'costPerByte' => 'cost_per_byte', 'hardStorageLimitPerOperation' => 'hard_storage_limit_per_operation', 'quorumMin' => 'quorum_min', 'quorumMax' => 'quorum_max', 'minProposalQuorum' => 'min_proposal_quorum', 'liquidityBakingSubsidy' => 'liquidity_baking_subsidy', 'liquidityBakingToggleEmaThreshold' => 'liquidity_baking_toggle_ema_threshold', 'maxOperationsTimeToLive' => 'max_operations_time_to_live', 'minimalBlockDelay' => 'minimal_block_delay', 'delayIncrementPerRound' => 'delay_increment_per_round', 'consensusCommitteeSize' => 'consensus_committee_size', 'consensusThresholdSize' => 'consensus_threshold_size', 'minimalParticipationRatio' => 'minimal_participation_ratio', 'limitOfDelegationOverBaking' => 'limit_of_delegation_over_baking', 'percentageOfFrozenDepositsSlashedPerDoubleBaking' => 'percentage_of_frozen_deposits_slashed_per_double_baking', 'maxSlashingPerBlock' => 'max_slashing_per_block', 'maxSlashingThreshold' => 'max_slashing_threshold', 'testnetDictator' => 'testnet_dictator', 'initialSeed' => 'initial_seed', 'cacheScriptSize' => 'cache_script_size', 'cacheStakeDistributionCycles' => 'cache_stake_distribution_cycles', 'cacheSamplerStateCycles' => 'cache_sampler_state_cycles', 'cacheStakeInfoCycles' => 'cache_stake_info_cycles', 'cacheSwrrSelectedDistributionCycles' => 'cache_swrr_selected_distribution_cycles', 'dalParametric' => 'dal_parametric', 'smartRollupArithPvmEnable' => 'smart_rollup_arith_pvm_enable', 'smartRollupOriginationSize' => 'smart_rollup_origination_size', 'smartRollupChallengeWindowInBlocks' => 'smart_rollup_challenge_window_in_blocks', 'smartRollupStakeAmount' => 'smart_rollup_stake_amount', 'smartRollupCommitmentPeriodInBlocks' => 'smart_rollup_commitment_period_in_blocks', 'smartRollupMaxLookaheadInBlocks' => 'smart_rollup_max_lookahead_in_blocks', 'smartRollupMaxActiveOutboxLevels' => 'smart_rollup_max_active_outbox_levels', 'smartRollupMaxOutboxMessagesPerLevel' => 'smart_rollup_max_outbox_messages_per_level', 'smartRollupNumberOfSectionsInDissection' => 'smart_rollup_number_of_sections_in_dissection', 'smartRollupTimeoutPeriodInBlocks' => 'smart_rollup_timeout_period_in_blocks', 'smartRollupMaxNumberOfCementedCommitments' => 'smart_rollup_max_number_of_cemented_commitments', 'smartRollupMaxNumberOfParallelGames' => 'smart_rollup_max_number_of_parallel_games', 'smartRollupRevealActivationLevel' => 'smart_rollup_reveal_activation_level', 'smartRollupPrivateEnable' => 'smart_rollup_private_enable', 'smartRollupRiscvPvmEnable' => 'smart_rollup_riscv_pvm_enable', 'smartRollupCanonicalRollupAddress' => 'smart_rollup_canonical_rollup_address', 'zkRollupEnable' => 'zk_rollup_enable', 'zkRollupOriginationSize' => 'zk_rollup_origination_size', 'zkRollupMinPendingToProcess' => 'zk_rollup_min_pending_to_process', 'zkRollupMaxTicketPayloadSize' => 'zk_rollup_max_ticket_payload_size', 'globalLimitOfStakingOverBaking' => 'global_limit_of_staking_over_baking', 'edgeOfStakingOverDelegation' => 'edge_of_staking_over_delegation', 'adaptiveRewardsParams' => 'adaptive_rewards_params', 'directTicketSpendingEnable' => 'direct_ticket_spending_enable', 'aggregateAttestation' => 'aggregate_attestation', 'allowTz4DelegateEnable' => 'allow_tz4_delegate_enable', 'allBakersAttestActivationThreshold' => 'all_bakers_attest_activation_threshold', 'nativeContractsEnable' => 'native_contracts_enable', 'swrrNewBakerLotteryEnable' => 'swrr_new_baker_lottery_enable', 'tz5AccountEnable' => 'tz5_account_enable'];
     }
 }

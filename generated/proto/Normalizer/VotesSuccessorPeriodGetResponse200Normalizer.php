@@ -41,24 +41,27 @@ class VotesSuccessorPeriodGetResponse200Normalizer implements DenormalizerInterf
     {
         $object = new \Pezos\Generated\Proto\Model\VotesSuccessorPeriodGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\VotesSuccessorPeriodGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('voting_period', $data)) {
-            $object->setVotingPeriod($this->denormalizer->denormalize($data['voting_period'], \Pezos\Generated\Proto\Model\VotesSuccessorPeriodGetResponse200VotingPeriod::class, 'json', $context));
+            $object->votingPeriod = $this->denormalizer->denormalize($data['voting_period'], \Pezos\Generated\Proto\Model\VotesSuccessorPeriodGetResponse200VotingPeriod::class, 'json', $context);
             unset($data['voting_period']);
         }
         if (\array_key_exists('position', $data)) {
-            $object->setPosition($data['position']);
+            $object->position = $data['position'];
             unset($data['position']);
         }
         if (\array_key_exists('remaining', $data)) {
-            $object->setRemaining($data['remaining']);
+            $object->remaining = $data['remaining'];
             unset($data['remaining']);
         }
         foreach ($data as $key => $value) {
@@ -73,10 +76,20 @@ class VotesSuccessorPeriodGetResponse200Normalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['voting_period'] = $this->normalizer->normalize($data->getVotingPeriod(), 'json', $context);
-        $dataArray['position'] = $data->getPosition();
-        $dataArray['remaining'] = $data->getRemaining();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('votingPeriod', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\VotesSuccessorPeriodGetResponse200::class, 'votingPeriod');
+        }
+        $normalized = $data->votingPeriod === null ? null : $this->normalizer->normalize($data->votingPeriod, 'json', $context);
+        $dataArray['voting_period'] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('position', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\VotesSuccessorPeriodGetResponse200::class, 'position');
+        }
+        $dataArray['position'] = $data->position;
+        if (!array_key_exists('remaining', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\VotesSuccessorPeriodGetResponse200::class, 'remaining');
+        }
+        $dataArray['remaining'] = $data->remaining;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

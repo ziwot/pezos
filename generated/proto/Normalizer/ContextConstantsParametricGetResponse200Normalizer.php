@@ -41,12 +41,15 @@ class ContextConstantsParametricGetResponse200Normalizer implements Denormalizer
     {
         $object = new \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('smart_rollup_arith_pvm_enable', $data) && \is_int($data['smart_rollup_arith_pvm_enable'])) {
@@ -70,269 +73,320 @@ class ContextConstantsParametricGetResponse200Normalizer implements Denormalizer
         if (\array_key_exists('allow_tz4_delegate_enable', $data) && \is_int($data['allow_tz4_delegate_enable'])) {
             $data['allow_tz4_delegate_enable'] = (bool) $data['allow_tz4_delegate_enable'];
         }
+        if (\array_key_exists('native_contracts_enable', $data) && \is_int($data['native_contracts_enable'])) {
+            $data['native_contracts_enable'] = (bool) $data['native_contracts_enable'];
+        }
+        if (\array_key_exists('swrr_new_baker_lottery_enable', $data) && \is_int($data['swrr_new_baker_lottery_enable'])) {
+            $data['swrr_new_baker_lottery_enable'] = (bool) $data['swrr_new_baker_lottery_enable'];
+        }
+        if (\array_key_exists('tz5_account_enable', $data) && \is_int($data['tz5_account_enable'])) {
+            $data['tz5_account_enable'] = (bool) $data['tz5_account_enable'];
+        }
         if (\array_key_exists('consensus_rights_delay', $data)) {
-            $object->setConsensusRightsDelay($data['consensus_rights_delay']);
+            $object->consensusRightsDelay = $data['consensus_rights_delay'];
             unset($data['consensus_rights_delay']);
         }
         if (\array_key_exists('blocks_preservation_cycles', $data)) {
-            $object->setBlocksPreservationCycles($data['blocks_preservation_cycles']);
+            $object->blocksPreservationCycles = $data['blocks_preservation_cycles'];
             unset($data['blocks_preservation_cycles']);
         }
         if (\array_key_exists('delegate_parameters_activation_delay', $data)) {
-            $object->setDelegateParametersActivationDelay($data['delegate_parameters_activation_delay']);
+            $object->delegateParametersActivationDelay = $data['delegate_parameters_activation_delay'];
             unset($data['delegate_parameters_activation_delay']);
         }
         if (\array_key_exists('tolerated_inactivity_period', $data)) {
-            $object->setToleratedInactivityPeriod($data['tolerated_inactivity_period']);
+            $object->toleratedInactivityPeriod = $data['tolerated_inactivity_period'];
             unset($data['tolerated_inactivity_period']);
         }
         if (\array_key_exists('blocks_per_cycle', $data)) {
-            $object->setBlocksPerCycle($data['blocks_per_cycle']);
+            $object->blocksPerCycle = $data['blocks_per_cycle'];
             unset($data['blocks_per_cycle']);
         }
         if (\array_key_exists('blocks_per_commitment', $data)) {
-            $object->setBlocksPerCommitment($data['blocks_per_commitment']);
+            $object->blocksPerCommitment = $data['blocks_per_commitment'];
             unset($data['blocks_per_commitment']);
         }
         if (\array_key_exists('nonce_revelation_threshold', $data)) {
-            $object->setNonceRevelationThreshold($data['nonce_revelation_threshold']);
+            $object->nonceRevelationThreshold = $data['nonce_revelation_threshold'];
             unset($data['nonce_revelation_threshold']);
         }
         if (\array_key_exists('cycles_per_voting_period', $data)) {
-            $object->setCyclesPerVotingPeriod($data['cycles_per_voting_period']);
+            $object->cyclesPerVotingPeriod = $data['cycles_per_voting_period'];
             unset($data['cycles_per_voting_period']);
         }
         if (\array_key_exists('hard_gas_limit_per_operation', $data)) {
-            $object->setHardGasLimitPerOperation($data['hard_gas_limit_per_operation']);
+            $object->hardGasLimitPerOperation = $data['hard_gas_limit_per_operation'];
             unset($data['hard_gas_limit_per_operation']);
         }
         if (\array_key_exists('hard_gas_limit_per_block', $data)) {
-            $object->setHardGasLimitPerBlock($data['hard_gas_limit_per_block']);
+            $object->hardGasLimitPerBlock = $data['hard_gas_limit_per_block'];
             unset($data['hard_gas_limit_per_block']);
         }
         if (\array_key_exists('proof_of_work_threshold', $data)) {
-            $object->setProofOfWorkThreshold($data['proof_of_work_threshold']);
+            $object->proofOfWorkThreshold = $data['proof_of_work_threshold'];
             unset($data['proof_of_work_threshold']);
         }
         if (\array_key_exists('minimal_stake', $data)) {
-            $object->setMinimalStake($data['minimal_stake']);
+            $object->minimalStake = $data['minimal_stake'];
             unset($data['minimal_stake']);
         }
         if (\array_key_exists('minimal_frozen_stake', $data)) {
-            $object->setMinimalFrozenStake($data['minimal_frozen_stake']);
+            $object->minimalFrozenStake = $data['minimal_frozen_stake'];
             unset($data['minimal_frozen_stake']);
         }
         if (\array_key_exists('vdf_difficulty', $data)) {
-            $object->setVdfDifficulty($data['vdf_difficulty']);
+            $object->vdfDifficulty = $data['vdf_difficulty'];
             unset($data['vdf_difficulty']);
         }
         if (\array_key_exists('origination_size', $data)) {
-            $object->setOriginationSize($data['origination_size']);
+            $object->originationSize = $data['origination_size'];
             unset($data['origination_size']);
         }
         if (\array_key_exists('issuance_weights', $data)) {
-            $object->setIssuanceWeights($this->denormalizer->denormalize($data['issuance_weights'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200IssuanceWeights::class, 'json', $context));
+            $object->issuanceWeights = $this->denormalizer->denormalize($data['issuance_weights'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200IssuanceWeights::class, 'json', $context);
             unset($data['issuance_weights']);
         }
         if (\array_key_exists('cost_per_byte', $data)) {
-            $object->setCostPerByte($data['cost_per_byte']);
+            $object->costPerByte = $data['cost_per_byte'];
             unset($data['cost_per_byte']);
         }
         if (\array_key_exists('hard_storage_limit_per_operation', $data)) {
-            $object->setHardStorageLimitPerOperation($data['hard_storage_limit_per_operation']);
+            $object->hardStorageLimitPerOperation = $data['hard_storage_limit_per_operation'];
             unset($data['hard_storage_limit_per_operation']);
         }
         if (\array_key_exists('quorum_min', $data)) {
-            $object->setQuorumMin($data['quorum_min']);
+            $object->quorumMin = $data['quorum_min'];
             unset($data['quorum_min']);
         }
         if (\array_key_exists('quorum_max', $data)) {
-            $object->setQuorumMax($data['quorum_max']);
+            $object->quorumMax = $data['quorum_max'];
             unset($data['quorum_max']);
         }
         if (\array_key_exists('min_proposal_quorum', $data)) {
-            $object->setMinProposalQuorum($data['min_proposal_quorum']);
+            $object->minProposalQuorum = $data['min_proposal_quorum'];
             unset($data['min_proposal_quorum']);
         }
         if (\array_key_exists('liquidity_baking_subsidy', $data)) {
-            $object->setLiquidityBakingSubsidy($data['liquidity_baking_subsidy']);
+            $object->liquidityBakingSubsidy = $data['liquidity_baking_subsidy'];
             unset($data['liquidity_baking_subsidy']);
         }
         if (\array_key_exists('liquidity_baking_toggle_ema_threshold', $data)) {
-            $object->setLiquidityBakingToggleEmaThreshold($data['liquidity_baking_toggle_ema_threshold']);
+            $object->liquidityBakingToggleEmaThreshold = $data['liquidity_baking_toggle_ema_threshold'];
             unset($data['liquidity_baking_toggle_ema_threshold']);
         }
         if (\array_key_exists('max_operations_time_to_live', $data)) {
-            $object->setMaxOperationsTimeToLive($data['max_operations_time_to_live']);
+            $object->maxOperationsTimeToLive = $data['max_operations_time_to_live'];
             unset($data['max_operations_time_to_live']);
         }
         if (\array_key_exists('minimal_block_delay', $data)) {
-            $object->setMinimalBlockDelay($data['minimal_block_delay']);
+            $object->minimalBlockDelay = $data['minimal_block_delay'];
             unset($data['minimal_block_delay']);
         }
         if (\array_key_exists('delay_increment_per_round', $data)) {
-            $object->setDelayIncrementPerRound($data['delay_increment_per_round']);
+            $object->delayIncrementPerRound = $data['delay_increment_per_round'];
             unset($data['delay_increment_per_round']);
         }
         if (\array_key_exists('consensus_committee_size', $data)) {
-            $object->setConsensusCommitteeSize($data['consensus_committee_size']);
+            $object->consensusCommitteeSize = $data['consensus_committee_size'];
             unset($data['consensus_committee_size']);
         }
         if (\array_key_exists('consensus_threshold_size', $data)) {
-            $object->setConsensusThresholdSize($data['consensus_threshold_size']);
+            $object->consensusThresholdSize = $data['consensus_threshold_size'];
             unset($data['consensus_threshold_size']);
         }
         if (\array_key_exists('minimal_participation_ratio', $data)) {
-            $object->setMinimalParticipationRatio($this->denormalizer->denormalize($data['minimal_participation_ratio'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200MinimalParticipationRatio::class, 'json', $context));
+            $object->minimalParticipationRatio = $this->denormalizer->denormalize($data['minimal_participation_ratio'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200MinimalParticipationRatio::class, 'json', $context);
             unset($data['minimal_participation_ratio']);
         }
         if (\array_key_exists('limit_of_delegation_over_baking', $data)) {
-            $object->setLimitOfDelegationOverBaking($data['limit_of_delegation_over_baking']);
+            $object->limitOfDelegationOverBaking = $data['limit_of_delegation_over_baking'];
             unset($data['limit_of_delegation_over_baking']);
         }
         if (\array_key_exists('percentage_of_frozen_deposits_slashed_per_double_baking', $data)) {
-            $object->setPercentageOfFrozenDepositsSlashedPerDoubleBaking($data['percentage_of_frozen_deposits_slashed_per_double_baking']);
+            $object->percentageOfFrozenDepositsSlashedPerDoubleBaking = $data['percentage_of_frozen_deposits_slashed_per_double_baking'];
             unset($data['percentage_of_frozen_deposits_slashed_per_double_baking']);
         }
         if (\array_key_exists('max_slashing_per_block', $data)) {
-            $object->setMaxSlashingPerBlock($data['max_slashing_per_block']);
+            $object->maxSlashingPerBlock = $data['max_slashing_per_block'];
             unset($data['max_slashing_per_block']);
         }
         if (\array_key_exists('max_slashing_threshold', $data)) {
-            $object->setMaxSlashingThreshold($this->denormalizer->denormalize($data['max_slashing_threshold'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200MaxSlashingThreshold::class, 'json', $context));
+            $object->maxSlashingThreshold = $this->denormalizer->denormalize($data['max_slashing_threshold'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200MaxSlashingThreshold::class, 'json', $context);
             unset($data['max_slashing_threshold']);
         }
         if (\array_key_exists('testnet_dictator', $data)) {
-            $object->setTestnetDictator($data['testnet_dictator']);
+            $value = $data['testnet_dictator'];
+            if (is_string($data['testnet_dictator'])) {
+                $value = $data['testnet_dictator'];
+            } elseif (is_array($data['testnet_dictator']) and \array_key_exists('invalid_utf8_string', $data['testnet_dictator'])) {
+                $value = $this->denormalizer->denormalize($data['testnet_dictator'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->testnetDictator = $value;
             unset($data['testnet_dictator']);
         }
         if (\array_key_exists('initial_seed', $data)) {
-            $object->setInitialSeed($data['initial_seed']);
+            $value_1 = $data['initial_seed'];
+            if (is_string($data['initial_seed'])) {
+                $value_1 = $data['initial_seed'];
+            } elseif (is_array($data['initial_seed']) and \array_key_exists('invalid_utf8_string', $data['initial_seed'])) {
+                $value_1 = $this->denormalizer->denormalize($data['initial_seed'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->initialSeed = $value_1;
             unset($data['initial_seed']);
         }
         if (\array_key_exists('cache_script_size', $data)) {
-            $object->setCacheScriptSize($data['cache_script_size']);
+            $object->cacheScriptSize = $data['cache_script_size'];
             unset($data['cache_script_size']);
         }
         if (\array_key_exists('cache_stake_distribution_cycles', $data)) {
-            $object->setCacheStakeDistributionCycles($data['cache_stake_distribution_cycles']);
+            $object->cacheStakeDistributionCycles = $data['cache_stake_distribution_cycles'];
             unset($data['cache_stake_distribution_cycles']);
         }
         if (\array_key_exists('cache_sampler_state_cycles', $data)) {
-            $object->setCacheSamplerStateCycles($data['cache_sampler_state_cycles']);
+            $object->cacheSamplerStateCycles = $data['cache_sampler_state_cycles'];
             unset($data['cache_sampler_state_cycles']);
         }
+        if (\array_key_exists('cache_stake_info_cycles', $data)) {
+            $object->cacheStakeInfoCycles = $data['cache_stake_info_cycles'];
+            unset($data['cache_stake_info_cycles']);
+        }
+        if (\array_key_exists('cache_swrr_selected_distribution_cycles', $data)) {
+            $object->cacheSwrrSelectedDistributionCycles = $data['cache_swrr_selected_distribution_cycles'];
+            unset($data['cache_swrr_selected_distribution_cycles']);
+        }
         if (\array_key_exists('dal_parametric', $data)) {
-            $object->setDalParametric($this->denormalizer->denormalize($data['dal_parametric'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200DalParametric::class, 'json', $context));
+            $object->dalParametric = $this->denormalizer->denormalize($data['dal_parametric'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200DalParametric::class, 'json', $context);
             unset($data['dal_parametric']);
         }
         if (\array_key_exists('smart_rollup_arith_pvm_enable', $data)) {
-            $object->setSmartRollupArithPvmEnable($data['smart_rollup_arith_pvm_enable']);
+            $object->smartRollupArithPvmEnable = $data['smart_rollup_arith_pvm_enable'];
             unset($data['smart_rollup_arith_pvm_enable']);
         }
         if (\array_key_exists('smart_rollup_origination_size', $data)) {
-            $object->setSmartRollupOriginationSize($data['smart_rollup_origination_size']);
+            $object->smartRollupOriginationSize = $data['smart_rollup_origination_size'];
             unset($data['smart_rollup_origination_size']);
         }
         if (\array_key_exists('smart_rollup_challenge_window_in_blocks', $data)) {
-            $object->setSmartRollupChallengeWindowInBlocks($data['smart_rollup_challenge_window_in_blocks']);
+            $object->smartRollupChallengeWindowInBlocks = $data['smart_rollup_challenge_window_in_blocks'];
             unset($data['smart_rollup_challenge_window_in_blocks']);
         }
         if (\array_key_exists('smart_rollup_stake_amount', $data)) {
-            $object->setSmartRollupStakeAmount($data['smart_rollup_stake_amount']);
+            $object->smartRollupStakeAmount = $data['smart_rollup_stake_amount'];
             unset($data['smart_rollup_stake_amount']);
         }
         if (\array_key_exists('smart_rollup_commitment_period_in_blocks', $data)) {
-            $object->setSmartRollupCommitmentPeriodInBlocks($data['smart_rollup_commitment_period_in_blocks']);
+            $object->smartRollupCommitmentPeriodInBlocks = $data['smart_rollup_commitment_period_in_blocks'];
             unset($data['smart_rollup_commitment_period_in_blocks']);
         }
         if (\array_key_exists('smart_rollup_max_lookahead_in_blocks', $data)) {
-            $object->setSmartRollupMaxLookaheadInBlocks($data['smart_rollup_max_lookahead_in_blocks']);
+            $object->smartRollupMaxLookaheadInBlocks = $data['smart_rollup_max_lookahead_in_blocks'];
             unset($data['smart_rollup_max_lookahead_in_blocks']);
         }
         if (\array_key_exists('smart_rollup_max_active_outbox_levels', $data)) {
-            $object->setSmartRollupMaxActiveOutboxLevels($data['smart_rollup_max_active_outbox_levels']);
+            $object->smartRollupMaxActiveOutboxLevels = $data['smart_rollup_max_active_outbox_levels'];
             unset($data['smart_rollup_max_active_outbox_levels']);
         }
         if (\array_key_exists('smart_rollup_max_outbox_messages_per_level', $data)) {
-            $object->setSmartRollupMaxOutboxMessagesPerLevel($data['smart_rollup_max_outbox_messages_per_level']);
+            $object->smartRollupMaxOutboxMessagesPerLevel = $data['smart_rollup_max_outbox_messages_per_level'];
             unset($data['smart_rollup_max_outbox_messages_per_level']);
         }
         if (\array_key_exists('smart_rollup_number_of_sections_in_dissection', $data)) {
-            $object->setSmartRollupNumberOfSectionsInDissection($data['smart_rollup_number_of_sections_in_dissection']);
+            $object->smartRollupNumberOfSectionsInDissection = $data['smart_rollup_number_of_sections_in_dissection'];
             unset($data['smart_rollup_number_of_sections_in_dissection']);
         }
         if (\array_key_exists('smart_rollup_timeout_period_in_blocks', $data)) {
-            $object->setSmartRollupTimeoutPeriodInBlocks($data['smart_rollup_timeout_period_in_blocks']);
+            $object->smartRollupTimeoutPeriodInBlocks = $data['smart_rollup_timeout_period_in_blocks'];
             unset($data['smart_rollup_timeout_period_in_blocks']);
         }
         if (\array_key_exists('smart_rollup_max_number_of_cemented_commitments', $data)) {
-            $object->setSmartRollupMaxNumberOfCementedCommitments($data['smart_rollup_max_number_of_cemented_commitments']);
+            $object->smartRollupMaxNumberOfCementedCommitments = $data['smart_rollup_max_number_of_cemented_commitments'];
             unset($data['smart_rollup_max_number_of_cemented_commitments']);
         }
         if (\array_key_exists('smart_rollup_max_number_of_parallel_games', $data)) {
-            $object->setSmartRollupMaxNumberOfParallelGames($data['smart_rollup_max_number_of_parallel_games']);
+            $object->smartRollupMaxNumberOfParallelGames = $data['smart_rollup_max_number_of_parallel_games'];
             unset($data['smart_rollup_max_number_of_parallel_games']);
         }
         if (\array_key_exists('smart_rollup_reveal_activation_level', $data)) {
-            $object->setSmartRollupRevealActivationLevel($this->denormalizer->denormalize($data['smart_rollup_reveal_activation_level'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200SmartRollupRevealActivationLevel::class, 'json', $context));
+            $object->smartRollupRevealActivationLevel = $this->denormalizer->denormalize($data['smart_rollup_reveal_activation_level'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200SmartRollupRevealActivationLevel::class, 'json', $context);
             unset($data['smart_rollup_reveal_activation_level']);
         }
         if (\array_key_exists('smart_rollup_private_enable', $data)) {
-            $object->setSmartRollupPrivateEnable($data['smart_rollup_private_enable']);
+            $object->smartRollupPrivateEnable = $data['smart_rollup_private_enable'];
             unset($data['smart_rollup_private_enable']);
         }
         if (\array_key_exists('smart_rollup_riscv_pvm_enable', $data)) {
-            $object->setSmartRollupRiscvPvmEnable($data['smart_rollup_riscv_pvm_enable']);
+            $object->smartRollupRiscvPvmEnable = $data['smart_rollup_riscv_pvm_enable'];
             unset($data['smart_rollup_riscv_pvm_enable']);
         }
+        if (\array_key_exists('smart_rollup_canonical_rollup_address', $data)) {
+            $value_2 = $data['smart_rollup_canonical_rollup_address'];
+            if (is_string($data['smart_rollup_canonical_rollup_address'])) {
+                $value_2 = $data['smart_rollup_canonical_rollup_address'];
+            } elseif (is_array($data['smart_rollup_canonical_rollup_address']) and \array_key_exists('invalid_utf8_string', $data['smart_rollup_canonical_rollup_address'])) {
+                $value_2 = $this->denormalizer->denormalize($data['smart_rollup_canonical_rollup_address'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->smartRollupCanonicalRollupAddress = $value_2;
+            unset($data['smart_rollup_canonical_rollup_address']);
+        }
         if (\array_key_exists('zk_rollup_enable', $data)) {
-            $object->setZkRollupEnable($data['zk_rollup_enable']);
+            $object->zkRollupEnable = $data['zk_rollup_enable'];
             unset($data['zk_rollup_enable']);
         }
         if (\array_key_exists('zk_rollup_origination_size', $data)) {
-            $object->setZkRollupOriginationSize($data['zk_rollup_origination_size']);
+            $object->zkRollupOriginationSize = $data['zk_rollup_origination_size'];
             unset($data['zk_rollup_origination_size']);
         }
         if (\array_key_exists('zk_rollup_min_pending_to_process', $data)) {
-            $object->setZkRollupMinPendingToProcess($data['zk_rollup_min_pending_to_process']);
+            $object->zkRollupMinPendingToProcess = $data['zk_rollup_min_pending_to_process'];
             unset($data['zk_rollup_min_pending_to_process']);
         }
         if (\array_key_exists('zk_rollup_max_ticket_payload_size', $data)) {
-            $object->setZkRollupMaxTicketPayloadSize($data['zk_rollup_max_ticket_payload_size']);
+            $object->zkRollupMaxTicketPayloadSize = $data['zk_rollup_max_ticket_payload_size'];
             unset($data['zk_rollup_max_ticket_payload_size']);
         }
         if (\array_key_exists('global_limit_of_staking_over_baking', $data)) {
-            $object->setGlobalLimitOfStakingOverBaking($data['global_limit_of_staking_over_baking']);
+            $object->globalLimitOfStakingOverBaking = $data['global_limit_of_staking_over_baking'];
             unset($data['global_limit_of_staking_over_baking']);
         }
         if (\array_key_exists('edge_of_staking_over_delegation', $data)) {
-            $object->setEdgeOfStakingOverDelegation($data['edge_of_staking_over_delegation']);
+            $object->edgeOfStakingOverDelegation = $data['edge_of_staking_over_delegation'];
             unset($data['edge_of_staking_over_delegation']);
         }
         if (\array_key_exists('adaptive_rewards_params', $data)) {
-            $object->setAdaptiveRewardsParams($this->denormalizer->denormalize($data['adaptive_rewards_params'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200AdaptiveRewardsParams::class, 'json', $context));
+            $object->adaptiveRewardsParams = $this->denormalizer->denormalize($data['adaptive_rewards_params'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200AdaptiveRewardsParams::class, 'json', $context);
             unset($data['adaptive_rewards_params']);
         }
         if (\array_key_exists('direct_ticket_spending_enable', $data)) {
-            $object->setDirectTicketSpendingEnable($data['direct_ticket_spending_enable']);
+            $object->directTicketSpendingEnable = $data['direct_ticket_spending_enable'];
             unset($data['direct_ticket_spending_enable']);
         }
         if (\array_key_exists('aggregate_attestation', $data)) {
-            $object->setAggregateAttestation($data['aggregate_attestation']);
+            $object->aggregateAttestation = $data['aggregate_attestation'];
             unset($data['aggregate_attestation']);
         }
         if (\array_key_exists('allow_tz4_delegate_enable', $data)) {
-            $object->setAllowTz4DelegateEnable($data['allow_tz4_delegate_enable']);
+            $object->allowTz4DelegateEnable = $data['allow_tz4_delegate_enable'];
             unset($data['allow_tz4_delegate_enable']);
         }
         if (\array_key_exists('all_bakers_attest_activation_threshold', $data)) {
-            $object->setAllBakersAttestActivationThreshold($this->denormalizer->denormalize($data['all_bakers_attest_activation_threshold'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200AllBakersAttestActivationThreshold::class, 'json', $context));
+            $object->allBakersAttestActivationThreshold = $this->denormalizer->denormalize($data['all_bakers_attest_activation_threshold'], \Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200AllBakersAttestActivationThreshold::class, 'json', $context);
             unset($data['all_bakers_attest_activation_threshold']);
         }
-        foreach ($data as $key => $value) {
+        if (\array_key_exists('native_contracts_enable', $data)) {
+            $object->nativeContractsEnable = $data['native_contracts_enable'];
+            unset($data['native_contracts_enable']);
+        }
+        if (\array_key_exists('swrr_new_baker_lottery_enable', $data)) {
+            $object->swrrNewBakerLotteryEnable = $data['swrr_new_baker_lottery_enable'];
+            unset($data['swrr_new_baker_lottery_enable']);
+        }
+        if (\array_key_exists('tz5_account_enable', $data)) {
+            $object->tz5AccountEnable = $data['tz5_account_enable'];
+            unset($data['tz5_account_enable']);
+        }
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_3;
             }
         }
 
@@ -342,78 +396,318 @@ class ContextConstantsParametricGetResponse200Normalizer implements Denormalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['consensus_rights_delay'] = $data->getConsensusRightsDelay();
-        $dataArray['blocks_preservation_cycles'] = $data->getBlocksPreservationCycles();
-        $dataArray['delegate_parameters_activation_delay'] = $data->getDelegateParametersActivationDelay();
-        $dataArray['tolerated_inactivity_period'] = $data->getToleratedInactivityPeriod();
-        $dataArray['blocks_per_cycle'] = $data->getBlocksPerCycle();
-        $dataArray['blocks_per_commitment'] = $data->getBlocksPerCommitment();
-        $dataArray['nonce_revelation_threshold'] = $data->getNonceRevelationThreshold();
-        $dataArray['cycles_per_voting_period'] = $data->getCyclesPerVotingPeriod();
-        $dataArray['hard_gas_limit_per_operation'] = $data->getHardGasLimitPerOperation();
-        $dataArray['hard_gas_limit_per_block'] = $data->getHardGasLimitPerBlock();
-        $dataArray['proof_of_work_threshold'] = $data->getProofOfWorkThreshold();
-        $dataArray['minimal_stake'] = $data->getMinimalStake();
-        $dataArray['minimal_frozen_stake'] = $data->getMinimalFrozenStake();
-        $dataArray['vdf_difficulty'] = $data->getVdfDifficulty();
-        $dataArray['origination_size'] = $data->getOriginationSize();
-        $dataArray['issuance_weights'] = $this->normalizer->normalize($data->getIssuanceWeights(), 'json', $context);
-        $dataArray['cost_per_byte'] = $data->getCostPerByte();
-        $dataArray['hard_storage_limit_per_operation'] = $data->getHardStorageLimitPerOperation();
-        $dataArray['quorum_min'] = $data->getQuorumMin();
-        $dataArray['quorum_max'] = $data->getQuorumMax();
-        $dataArray['min_proposal_quorum'] = $data->getMinProposalQuorum();
-        $dataArray['liquidity_baking_subsidy'] = $data->getLiquidityBakingSubsidy();
-        $dataArray['liquidity_baking_toggle_ema_threshold'] = $data->getLiquidityBakingToggleEmaThreshold();
-        $dataArray['max_operations_time_to_live'] = $data->getMaxOperationsTimeToLive();
-        $dataArray['minimal_block_delay'] = $data->getMinimalBlockDelay();
-        $dataArray['delay_increment_per_round'] = $data->getDelayIncrementPerRound();
-        $dataArray['consensus_committee_size'] = $data->getConsensusCommitteeSize();
-        $dataArray['consensus_threshold_size'] = $data->getConsensusThresholdSize();
-        $dataArray['minimal_participation_ratio'] = $this->normalizer->normalize($data->getMinimalParticipationRatio(), 'json', $context);
-        $dataArray['limit_of_delegation_over_baking'] = $data->getLimitOfDelegationOverBaking();
-        $dataArray['percentage_of_frozen_deposits_slashed_per_double_baking'] = $data->getPercentageOfFrozenDepositsSlashedPerDoubleBaking();
-        $dataArray['max_slashing_per_block'] = $data->getMaxSlashingPerBlock();
-        $dataArray['max_slashing_threshold'] = $this->normalizer->normalize($data->getMaxSlashingThreshold(), 'json', $context);
-        if ($data->isInitialized('testnetDictator') && null !== $data->getTestnetDictator()) {
-            $dataArray['testnet_dictator'] = $data->getTestnetDictator();
+        if (!array_key_exists('consensusRightsDelay', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'consensusRightsDelay');
         }
-        if ($data->isInitialized('initialSeed') && null !== $data->getInitialSeed()) {
-            $dataArray['initial_seed'] = $data->getInitialSeed();
+        $dataArray['consensus_rights_delay'] = $data->consensusRightsDelay;
+        if (!array_key_exists('blocksPreservationCycles', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'blocksPreservationCycles');
         }
-        $dataArray['cache_script_size'] = $data->getCacheScriptSize();
-        $dataArray['cache_stake_distribution_cycles'] = $data->getCacheStakeDistributionCycles();
-        $dataArray['cache_sampler_state_cycles'] = $data->getCacheSamplerStateCycles();
-        $dataArray['dal_parametric'] = $this->normalizer->normalize($data->getDalParametric(), 'json', $context);
-        $dataArray['smart_rollup_arith_pvm_enable'] = $data->getSmartRollupArithPvmEnable();
-        $dataArray['smart_rollup_origination_size'] = $data->getSmartRollupOriginationSize();
-        $dataArray['smart_rollup_challenge_window_in_blocks'] = $data->getSmartRollupChallengeWindowInBlocks();
-        $dataArray['smart_rollup_stake_amount'] = $data->getSmartRollupStakeAmount();
-        $dataArray['smart_rollup_commitment_period_in_blocks'] = $data->getSmartRollupCommitmentPeriodInBlocks();
-        $dataArray['smart_rollup_max_lookahead_in_blocks'] = $data->getSmartRollupMaxLookaheadInBlocks();
-        $dataArray['smart_rollup_max_active_outbox_levels'] = $data->getSmartRollupMaxActiveOutboxLevels();
-        $dataArray['smart_rollup_max_outbox_messages_per_level'] = $data->getSmartRollupMaxOutboxMessagesPerLevel();
-        $dataArray['smart_rollup_number_of_sections_in_dissection'] = $data->getSmartRollupNumberOfSectionsInDissection();
-        $dataArray['smart_rollup_timeout_period_in_blocks'] = $data->getSmartRollupTimeoutPeriodInBlocks();
-        $dataArray['smart_rollup_max_number_of_cemented_commitments'] = $data->getSmartRollupMaxNumberOfCementedCommitments();
-        $dataArray['smart_rollup_max_number_of_parallel_games'] = $data->getSmartRollupMaxNumberOfParallelGames();
-        $dataArray['smart_rollup_reveal_activation_level'] = $this->normalizer->normalize($data->getSmartRollupRevealActivationLevel(), 'json', $context);
-        $dataArray['smart_rollup_private_enable'] = $data->getSmartRollupPrivateEnable();
-        $dataArray['smart_rollup_riscv_pvm_enable'] = $data->getSmartRollupRiscvPvmEnable();
-        $dataArray['zk_rollup_enable'] = $data->getZkRollupEnable();
-        $dataArray['zk_rollup_origination_size'] = $data->getZkRollupOriginationSize();
-        $dataArray['zk_rollup_min_pending_to_process'] = $data->getZkRollupMinPendingToProcess();
-        $dataArray['zk_rollup_max_ticket_payload_size'] = $data->getZkRollupMaxTicketPayloadSize();
-        $dataArray['global_limit_of_staking_over_baking'] = $data->getGlobalLimitOfStakingOverBaking();
-        $dataArray['edge_of_staking_over_delegation'] = $data->getEdgeOfStakingOverDelegation();
-        $dataArray['adaptive_rewards_params'] = $this->normalizer->normalize($data->getAdaptiveRewardsParams(), 'json', $context);
-        $dataArray['direct_ticket_spending_enable'] = $data->getDirectTicketSpendingEnable();
-        $dataArray['aggregate_attestation'] = $data->getAggregateAttestation();
-        $dataArray['allow_tz4_delegate_enable'] = $data->getAllowTz4DelegateEnable();
-        $dataArray['all_bakers_attest_activation_threshold'] = $this->normalizer->normalize($data->getAllBakersAttestActivationThreshold(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $dataArray['blocks_preservation_cycles'] = $data->blocksPreservationCycles;
+        if (!array_key_exists('delegateParametersActivationDelay', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'delegateParametersActivationDelay');
+        }
+        $dataArray['delegate_parameters_activation_delay'] = $data->delegateParametersActivationDelay;
+        if (!array_key_exists('toleratedInactivityPeriod', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'toleratedInactivityPeriod');
+        }
+        $dataArray['tolerated_inactivity_period'] = $data->toleratedInactivityPeriod;
+        if (!array_key_exists('blocksPerCycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'blocksPerCycle');
+        }
+        $dataArray['blocks_per_cycle'] = $data->blocksPerCycle;
+        if (!array_key_exists('blocksPerCommitment', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'blocksPerCommitment');
+        }
+        $dataArray['blocks_per_commitment'] = $data->blocksPerCommitment;
+        if (!array_key_exists('nonceRevelationThreshold', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'nonceRevelationThreshold');
+        }
+        $dataArray['nonce_revelation_threshold'] = $data->nonceRevelationThreshold;
+        if (!array_key_exists('cyclesPerVotingPeriod', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'cyclesPerVotingPeriod');
+        }
+        $dataArray['cycles_per_voting_period'] = $data->cyclesPerVotingPeriod;
+        if (!array_key_exists('hardGasLimitPerOperation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'hardGasLimitPerOperation');
+        }
+        $dataArray['hard_gas_limit_per_operation'] = $data->hardGasLimitPerOperation;
+        if (!array_key_exists('hardGasLimitPerBlock', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'hardGasLimitPerBlock');
+        }
+        $dataArray['hard_gas_limit_per_block'] = $data->hardGasLimitPerBlock;
+        if (!array_key_exists('proofOfWorkThreshold', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'proofOfWorkThreshold');
+        }
+        $dataArray['proof_of_work_threshold'] = $data->proofOfWorkThreshold;
+        if (!array_key_exists('minimalStake', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'minimalStake');
+        }
+        $dataArray['minimal_stake'] = $data->minimalStake;
+        if (!array_key_exists('minimalFrozenStake', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'minimalFrozenStake');
+        }
+        $dataArray['minimal_frozen_stake'] = $data->minimalFrozenStake;
+        if (!array_key_exists('vdfDifficulty', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'vdfDifficulty');
+        }
+        $dataArray['vdf_difficulty'] = $data->vdfDifficulty;
+        if (!array_key_exists('originationSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'originationSize');
+        }
+        $dataArray['origination_size'] = $data->originationSize;
+        if (!array_key_exists('issuanceWeights', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'issuanceWeights');
+        }
+        $normalized = $data->issuanceWeights === null ? null : $this->normalizer->normalize($data->issuanceWeights, 'json', $context);
+        $dataArray['issuance_weights'] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('costPerByte', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'costPerByte');
+        }
+        $dataArray['cost_per_byte'] = $data->costPerByte;
+        if (!array_key_exists('hardStorageLimitPerOperation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'hardStorageLimitPerOperation');
+        }
+        $dataArray['hard_storage_limit_per_operation'] = $data->hardStorageLimitPerOperation;
+        if (!array_key_exists('quorumMin', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'quorumMin');
+        }
+        $dataArray['quorum_min'] = $data->quorumMin;
+        if (!array_key_exists('quorumMax', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'quorumMax');
+        }
+        $dataArray['quorum_max'] = $data->quorumMax;
+        if (!array_key_exists('minProposalQuorum', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'minProposalQuorum');
+        }
+        $dataArray['min_proposal_quorum'] = $data->minProposalQuorum;
+        if (!array_key_exists('liquidityBakingSubsidy', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'liquidityBakingSubsidy');
+        }
+        $dataArray['liquidity_baking_subsidy'] = $data->liquidityBakingSubsidy;
+        if (!array_key_exists('liquidityBakingToggleEmaThreshold', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'liquidityBakingToggleEmaThreshold');
+        }
+        $dataArray['liquidity_baking_toggle_ema_threshold'] = $data->liquidityBakingToggleEmaThreshold;
+        if (!array_key_exists('maxOperationsTimeToLive', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'maxOperationsTimeToLive');
+        }
+        $dataArray['max_operations_time_to_live'] = $data->maxOperationsTimeToLive;
+        if (!array_key_exists('minimalBlockDelay', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'minimalBlockDelay');
+        }
+        $dataArray['minimal_block_delay'] = $data->minimalBlockDelay;
+        if (!array_key_exists('delayIncrementPerRound', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'delayIncrementPerRound');
+        }
+        $dataArray['delay_increment_per_round'] = $data->delayIncrementPerRound;
+        if (!array_key_exists('consensusCommitteeSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'consensusCommitteeSize');
+        }
+        $dataArray['consensus_committee_size'] = $data->consensusCommitteeSize;
+        if (!array_key_exists('consensusThresholdSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'consensusThresholdSize');
+        }
+        $dataArray['consensus_threshold_size'] = $data->consensusThresholdSize;
+        if (!array_key_exists('minimalParticipationRatio', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'minimalParticipationRatio');
+        }
+        $normalized_1 = $data->minimalParticipationRatio === null ? null : $this->normalizer->normalize($data->minimalParticipationRatio, 'json', $context);
+        $dataArray['minimal_participation_ratio'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (!array_key_exists('limitOfDelegationOverBaking', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'limitOfDelegationOverBaking');
+        }
+        $dataArray['limit_of_delegation_over_baking'] = $data->limitOfDelegationOverBaking;
+        if (!array_key_exists('percentageOfFrozenDepositsSlashedPerDoubleBaking', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'percentageOfFrozenDepositsSlashedPerDoubleBaking');
+        }
+        $dataArray['percentage_of_frozen_deposits_slashed_per_double_baking'] = $data->percentageOfFrozenDepositsSlashedPerDoubleBaking;
+        if (!array_key_exists('maxSlashingPerBlock', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'maxSlashingPerBlock');
+        }
+        $dataArray['max_slashing_per_block'] = $data->maxSlashingPerBlock;
+        if (!array_key_exists('maxSlashingThreshold', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'maxSlashingThreshold');
+        }
+        $normalized_2 = $data->maxSlashingThreshold === null ? null : $this->normalizer->normalize($data->maxSlashingThreshold, 'json', $context);
+        $dataArray['max_slashing_threshold'] = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (array_key_exists('testnetDictator', get_object_vars($data)) && null !== ($data->testnetDictator ?? null)) {
+            $value = $data->testnetDictator;
+            if (is_string($data->testnetDictator)) {
+                $value = $data->testnetDictator;
+            } elseif (is_object($data->testnetDictator)) {
+                $normalized_3 = $this->normalizer->normalize($data->testnetDictator, 'json', $context);
+                $value = \is_iterable($normalized_3) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_3) : $normalized_3;
+            }
+            $dataArray['testnet_dictator'] = $value;
+        }
+        if (array_key_exists('initialSeed', get_object_vars($data)) && null !== ($data->initialSeed ?? null)) {
+            $value_1 = $data->initialSeed;
+            if (is_string($data->initialSeed)) {
+                $value_1 = $data->initialSeed;
+            } elseif (is_object($data->initialSeed)) {
+                $normalized_4 = $this->normalizer->normalize($data->initialSeed, 'json', $context);
+                $value_1 = \is_iterable($normalized_4) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_4) : $normalized_4;
+            }
+            $dataArray['initial_seed'] = $value_1;
+        }
+        if (!array_key_exists('cacheScriptSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'cacheScriptSize');
+        }
+        $dataArray['cache_script_size'] = $data->cacheScriptSize;
+        if (!array_key_exists('cacheStakeDistributionCycles', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'cacheStakeDistributionCycles');
+        }
+        $dataArray['cache_stake_distribution_cycles'] = $data->cacheStakeDistributionCycles;
+        if (!array_key_exists('cacheSamplerStateCycles', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'cacheSamplerStateCycles');
+        }
+        $dataArray['cache_sampler_state_cycles'] = $data->cacheSamplerStateCycles;
+        if (!array_key_exists('cacheStakeInfoCycles', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'cacheStakeInfoCycles');
+        }
+        $dataArray['cache_stake_info_cycles'] = $data->cacheStakeInfoCycles;
+        if (!array_key_exists('cacheSwrrSelectedDistributionCycles', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'cacheSwrrSelectedDistributionCycles');
+        }
+        $dataArray['cache_swrr_selected_distribution_cycles'] = $data->cacheSwrrSelectedDistributionCycles;
+        if (!array_key_exists('dalParametric', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'dalParametric');
+        }
+        $normalized_5 = $data->dalParametric === null ? null : $this->normalizer->normalize($data->dalParametric, 'json', $context);
+        $dataArray['dal_parametric'] = \is_iterable($normalized_5) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_5) : $normalized_5;
+        if (!array_key_exists('smartRollupArithPvmEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupArithPvmEnable');
+        }
+        $dataArray['smart_rollup_arith_pvm_enable'] = $data->smartRollupArithPvmEnable;
+        if (!array_key_exists('smartRollupOriginationSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupOriginationSize');
+        }
+        $dataArray['smart_rollup_origination_size'] = $data->smartRollupOriginationSize;
+        if (!array_key_exists('smartRollupChallengeWindowInBlocks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupChallengeWindowInBlocks');
+        }
+        $dataArray['smart_rollup_challenge_window_in_blocks'] = $data->smartRollupChallengeWindowInBlocks;
+        if (!array_key_exists('smartRollupStakeAmount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupStakeAmount');
+        }
+        $dataArray['smart_rollup_stake_amount'] = $data->smartRollupStakeAmount;
+        if (!array_key_exists('smartRollupCommitmentPeriodInBlocks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupCommitmentPeriodInBlocks');
+        }
+        $dataArray['smart_rollup_commitment_period_in_blocks'] = $data->smartRollupCommitmentPeriodInBlocks;
+        if (!array_key_exists('smartRollupMaxLookaheadInBlocks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupMaxLookaheadInBlocks');
+        }
+        $dataArray['smart_rollup_max_lookahead_in_blocks'] = $data->smartRollupMaxLookaheadInBlocks;
+        if (!array_key_exists('smartRollupMaxActiveOutboxLevels', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupMaxActiveOutboxLevels');
+        }
+        $dataArray['smart_rollup_max_active_outbox_levels'] = $data->smartRollupMaxActiveOutboxLevels;
+        if (!array_key_exists('smartRollupMaxOutboxMessagesPerLevel', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupMaxOutboxMessagesPerLevel');
+        }
+        $dataArray['smart_rollup_max_outbox_messages_per_level'] = $data->smartRollupMaxOutboxMessagesPerLevel;
+        if (!array_key_exists('smartRollupNumberOfSectionsInDissection', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupNumberOfSectionsInDissection');
+        }
+        $dataArray['smart_rollup_number_of_sections_in_dissection'] = $data->smartRollupNumberOfSectionsInDissection;
+        if (!array_key_exists('smartRollupTimeoutPeriodInBlocks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupTimeoutPeriodInBlocks');
+        }
+        $dataArray['smart_rollup_timeout_period_in_blocks'] = $data->smartRollupTimeoutPeriodInBlocks;
+        if (!array_key_exists('smartRollupMaxNumberOfCementedCommitments', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupMaxNumberOfCementedCommitments');
+        }
+        $dataArray['smart_rollup_max_number_of_cemented_commitments'] = $data->smartRollupMaxNumberOfCementedCommitments;
+        if (!array_key_exists('smartRollupMaxNumberOfParallelGames', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupMaxNumberOfParallelGames');
+        }
+        $dataArray['smart_rollup_max_number_of_parallel_games'] = $data->smartRollupMaxNumberOfParallelGames;
+        if (!array_key_exists('smartRollupRevealActivationLevel', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupRevealActivationLevel');
+        }
+        $normalized_6 = $data->smartRollupRevealActivationLevel === null ? null : $this->normalizer->normalize($data->smartRollupRevealActivationLevel, 'json', $context);
+        $dataArray['smart_rollup_reveal_activation_level'] = \is_iterable($normalized_6) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_6) : $normalized_6;
+        if (!array_key_exists('smartRollupPrivateEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupPrivateEnable');
+        }
+        $dataArray['smart_rollup_private_enable'] = $data->smartRollupPrivateEnable;
+        if (!array_key_exists('smartRollupRiscvPvmEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'smartRollupRiscvPvmEnable');
+        }
+        $dataArray['smart_rollup_riscv_pvm_enable'] = $data->smartRollupRiscvPvmEnable;
+        if (array_key_exists('smartRollupCanonicalRollupAddress', get_object_vars($data)) && null !== ($data->smartRollupCanonicalRollupAddress ?? null)) {
+            $value_2 = $data->smartRollupCanonicalRollupAddress;
+            if (is_string($data->smartRollupCanonicalRollupAddress)) {
+                $value_2 = $data->smartRollupCanonicalRollupAddress;
+            } elseif (is_object($data->smartRollupCanonicalRollupAddress)) {
+                $normalized_7 = $this->normalizer->normalize($data->smartRollupCanonicalRollupAddress, 'json', $context);
+                $value_2 = \is_iterable($normalized_7) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_7) : $normalized_7;
+            }
+            $dataArray['smart_rollup_canonical_rollup_address'] = $value_2;
+        }
+        if (!array_key_exists('zkRollupEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'zkRollupEnable');
+        }
+        $dataArray['zk_rollup_enable'] = $data->zkRollupEnable;
+        if (!array_key_exists('zkRollupOriginationSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'zkRollupOriginationSize');
+        }
+        $dataArray['zk_rollup_origination_size'] = $data->zkRollupOriginationSize;
+        if (!array_key_exists('zkRollupMinPendingToProcess', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'zkRollupMinPendingToProcess');
+        }
+        $dataArray['zk_rollup_min_pending_to_process'] = $data->zkRollupMinPendingToProcess;
+        if (!array_key_exists('zkRollupMaxTicketPayloadSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'zkRollupMaxTicketPayloadSize');
+        }
+        $dataArray['zk_rollup_max_ticket_payload_size'] = $data->zkRollupMaxTicketPayloadSize;
+        if (!array_key_exists('globalLimitOfStakingOverBaking', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'globalLimitOfStakingOverBaking');
+        }
+        $dataArray['global_limit_of_staking_over_baking'] = $data->globalLimitOfStakingOverBaking;
+        if (!array_key_exists('edgeOfStakingOverDelegation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'edgeOfStakingOverDelegation');
+        }
+        $dataArray['edge_of_staking_over_delegation'] = $data->edgeOfStakingOverDelegation;
+        if (!array_key_exists('adaptiveRewardsParams', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'adaptiveRewardsParams');
+        }
+        $normalized_8 = $data->adaptiveRewardsParams === null ? null : $this->normalizer->normalize($data->adaptiveRewardsParams, 'json', $context);
+        $dataArray['adaptive_rewards_params'] = \is_iterable($normalized_8) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_8) : $normalized_8;
+        if (!array_key_exists('directTicketSpendingEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'directTicketSpendingEnable');
+        }
+        $dataArray['direct_ticket_spending_enable'] = $data->directTicketSpendingEnable;
+        if (!array_key_exists('aggregateAttestation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'aggregateAttestation');
+        }
+        $dataArray['aggregate_attestation'] = $data->aggregateAttestation;
+        if (!array_key_exists('allowTz4DelegateEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'allowTz4DelegateEnable');
+        }
+        $dataArray['allow_tz4_delegate_enable'] = $data->allowTz4DelegateEnable;
+        if (!array_key_exists('allBakersAttestActivationThreshold', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'allBakersAttestActivationThreshold');
+        }
+        $normalized_9 = $data->allBakersAttestActivationThreshold === null ? null : $this->normalizer->normalize($data->allBakersAttestActivationThreshold, 'json', $context);
+        $dataArray['all_bakers_attest_activation_threshold'] = \is_iterable($normalized_9) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_9) : $normalized_9;
+        if (!array_key_exists('nativeContractsEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'nativeContractsEnable');
+        }
+        $dataArray['native_contracts_enable'] = $data->nativeContractsEnable;
+        if (!array_key_exists('swrrNewBakerLotteryEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'swrrNewBakerLotteryEnable');
+        }
+        $dataArray['swrr_new_baker_lottery_enable'] = $data->swrrNewBakerLotteryEnable;
+        if (!array_key_exists('tz5AccountEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsParametricGetResponse200::class, 'tz5AccountEnable');
+        }
+        $dataArray['tz5_account_enable'] = $data->tz5AccountEnable;
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_3;
             }
         }
 

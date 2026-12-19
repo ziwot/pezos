@@ -10,43 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextContractsContractIdScriptGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextContractsContractIdScriptGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public $code;
+    public $storage;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $code;
-    protected $storage;
-
-    public function getCode()
-    {
-        return $this->code;
-    }
-
-    public function setCode($code): self
-    {
-        $this->initialized['code'] = true;
-        $this->code = $code;
-
-        return $this;
-    }
-
-    public function getStorage()
-    {
-        return $this->storage;
-    }
-
-    public function setStorage($storage): self
-    {
-        $this->initialized['storage'] = true;
-        $this->storage = $storage;
-
-        return $this;
+        return ['code' => 'code', 'storage' => 'storage'];
     }
 }

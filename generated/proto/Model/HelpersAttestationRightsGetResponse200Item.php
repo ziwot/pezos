@@ -10,78 +10,26 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersAttestationRightsGetResponse200Item extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $level;
+class HelpersAttestationRightsGetResponse200Item implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public int $level;
     /**
      * @var list<HelpersAttestationRightsGetResponse200ItemDelegatesItem>
      */
-    protected $delegates;
+    public array $delegates;
     /**
      * A timestamp as seen by the protocol: second-level precision, epoch based.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $estimatedTime;
+    public $estimatedTime;
 
-    public function getLevel(): int
+    public function definedProperties(): array
     {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    /**
-     * @return list<HelpersAttestationRightsGetResponse200ItemDelegatesItem>
-     */
-    public function getDelegates(): array
-    {
-        return $this->delegates;
-    }
-
-    /**
-     * @param list<HelpersAttestationRightsGetResponse200ItemDelegatesItem> $delegates
-     */
-    public function setDelegates(array $delegates): self
-    {
-        $this->initialized['delegates'] = true;
-        $this->delegates = $delegates;
-
-        return $this;
-    }
-
-    /**
-     * A timestamp as seen by the protocol: second-level precision, epoch based.
-     */
-    public function getEstimatedTime()
-    {
-        return $this->estimatedTime;
-    }
-
-    /**
-     * A timestamp as seen by the protocol: second-level precision, epoch based.
-     */
-    public function setEstimatedTime($estimatedTime): self
-    {
-        $this->initialized['estimatedTime'] = true;
-        $this->estimatedTime = $estimatedTime;
-
-        return $this;
+        return ['level' => 'level', 'delegates' => 'delegates', 'estimatedTime' => 'estimated_time'];
     }
 }

@@ -10,69 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ChainsChainIdInvalidBlocksBlockHashGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ChainsChainIdInvalidBlocksBlockHashGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $block;
-    /**
-     * @var int
-     */
-    protected $level;
+    public $block;
+    public int $level;
     /**
      * An error trace. The full list of errors is available with the global RPC `GET errors`.
      */
-    protected $errors;
+    public $errors;
 
-    public function getBlock()
+    public function definedProperties(): array
     {
-        return $this->block;
-    }
-
-    public function setBlock($block): self
-    {
-        $this->initialized['block'] = true;
-        $this->block = $block;
-
-        return $this;
-    }
-
-    public function getLevel(): int
-    {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    /**
-     * An error trace. The full list of errors is available with the global RPC `GET errors`.
-     */
-    public function getErrors()
-    {
-        return $this->errors;
-    }
-
-    /**
-     * An error trace. The full list of errors is available with the global RPC `GET errors`.
-     */
-    public function setErrors($errors): self
-    {
-        $this->initialized['errors'] = true;
-        $this->errors = $errors;
-
-        return $this;
+        return ['block' => 'block', 'level' => 'level', 'errors' => 'errors'];
     }
 }

@@ -10,75 +10,27 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsRunCodePostResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsRunCodePostResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $storage;
+    public $storage;
     /**
-     * @var list<mixed>
+     * @var list<_026PtUSHuaiApplyInternalResultsAlphaOperationResultOneOf0|_026PtUSHuaiApplyInternalResultsAlphaOperationResultOneOf1|_026PtUSHuaiApplyInternalResultsAlphaOperationResultOneOf2|_026PtUSHuaiApplyInternalResultsAlphaOperationResultOneOf3>
      */
-    protected $operations;
+    public array $operations;
     /**
-     * @var list<mixed>
+     * @var list<_026PtUSHuaiLazyStorageDiffItemOneOf0|_026PtUSHuaiLazyStorageDiffItemOneOf1>
      */
-    protected $lazyStorageDiff;
+    public array $lazyStorageDiff;
 
-    public function getStorage()
+    public function definedProperties(): array
     {
-        return $this->storage;
-    }
-
-    public function setStorage($storage): self
-    {
-        $this->initialized['storage'] = true;
-        $this->storage = $storage;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getOperations(): array
-    {
-        return $this->operations;
-    }
-
-    /**
-     * @param list<mixed> $operations
-     */
-    public function setOperations(array $operations): self
-    {
-        $this->initialized['operations'] = true;
-        $this->operations = $operations;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getLazyStorageDiff(): array
-    {
-        return $this->lazyStorageDiff;
-    }
-
-    /**
-     * @param list<mixed> $lazyStorageDiff
-     */
-    public function setLazyStorageDiff(array $lazyStorageDiff): self
-    {
-        $this->initialized['lazyStorageDiff'] = true;
-        $this->lazyStorageDiff = $lazyStorageDiff;
-
-        return $this;
+        return ['storage' => 'storage', 'operations' => 'operations', 'lazyStorageDiff' => 'lazy_storage_diff'];
     }
 }

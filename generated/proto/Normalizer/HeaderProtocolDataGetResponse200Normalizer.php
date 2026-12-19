@@ -41,29 +41,44 @@ class HeaderProtocolDataGetResponse200Normalizer implements DenormalizerInterfac
     {
         $object = new \Pezos\Generated\Proto\Model\HeaderProtocolDataGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HeaderProtocolDataGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('protocol', $data)) {
-            $object->setProtocol($data['protocol']);
+            $object->protocol = $data['protocol'];
             unset($data['protocol']);
         }
         if (\array_key_exists('content', $data)) {
-            $object->setContent($data['content']);
+            $value = $data['content'];
+            if ((is_array($data['content']) and (\array_key_exists('command', $data['content']) and $data['content']['command'] == 'activate') and \array_key_exists('hash', $data['content']) and \array_key_exists('fitness', $data['content']) and \array_key_exists('protocol_parameters', $data['content'])) && ($data['content']['command'] ?? null) === 'activate') {
+                $value = $this->denormalizer->denormalize($data['content'], \Pezos\Generated\Proto\Model\HeaderProtocolDataGetResponse200ContentOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['content']) and (\array_key_exists('command', $data['content']) and $data['content']['command'] == 'activate_testchain') and \array_key_exists('hash', $data['content']) and \array_key_exists('fitness', $data['content']) and \array_key_exists('protocol_parameters', $data['content']) and \array_key_exists('validity_time', $data['content'])) && ($data['content']['command'] ?? null) === 'activate_testchain') {
+                $value = $this->denormalizer->denormalize($data['content'], \Pezos\Generated\Proto\Model\HeaderProtocolDataGetResponse200ContentOneOf1::class, 'json', $context);
+            }
+            $object->content = $value;
             unset($data['content']);
         }
         if (\array_key_exists('signature', $data)) {
-            $object->setSignature($data['signature']);
+            $value_1 = $data['signature'];
+            if (is_string($data['signature'])) {
+                $value_1 = $data['signature'];
+            } elseif (is_array($data['signature']) and \array_key_exists('invalid_utf8_string', $data['signature'])) {
+                $value_1 = $this->denormalizer->denormalize($data['signature'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->signature = $value_1;
             unset($data['signature']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -73,12 +88,30 @@ class HeaderProtocolDataGetResponse200Normalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['protocol'] = $data->getProtocol();
-        $dataArray['content'] = $data->getContent();
-        $dataArray['signature'] = $data->getSignature();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('protocol', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HeaderProtocolDataGetResponse200::class, 'protocol');
+        }
+        $dataArray['protocol'] = $data->protocol;
+        $value = $data->content;
+        if (is_object($data->content)) {
+            $normalized = $this->normalizer->normalize($data->content, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        } elseif (is_object($data->content)) {
+            $normalized_1 = $this->normalizer->normalize($data->content, 'json', $context);
+            $value = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['content'] = $value;
+        $value_1 = $data->signature;
+        if (is_string($data->signature)) {
+            $value_1 = $data->signature;
+        } elseif (is_object($data->signature)) {
+            $normalized_2 = $this->normalizer->normalize($data->signature, 'json', $context);
+            $value_1 = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        $dataArray['signature'] = $value_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

@@ -41,36 +41,39 @@ class ContextDelegatesPkhGetResponse200ParticipationNormalizer implements Denorm
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200Participation();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200Participation::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('expected_cycle_activity', $data)) {
-            $object->setExpectedCycleActivity($data['expected_cycle_activity']);
+            $object->expectedCycleActivity = $data['expected_cycle_activity'];
             unset($data['expected_cycle_activity']);
         }
         if (\array_key_exists('minimal_cycle_activity', $data)) {
-            $object->setMinimalCycleActivity($data['minimal_cycle_activity']);
+            $object->minimalCycleActivity = $data['minimal_cycle_activity'];
             unset($data['minimal_cycle_activity']);
         }
         if (\array_key_exists('missed_slots', $data)) {
-            $object->setMissedSlots($data['missed_slots']);
+            $object->missedSlots = $data['missed_slots'];
             unset($data['missed_slots']);
         }
         if (\array_key_exists('missed_levels', $data)) {
-            $object->setMissedLevels($data['missed_levels']);
+            $object->missedLevels = $data['missed_levels'];
             unset($data['missed_levels']);
         }
         if (\array_key_exists('remaining_allowed_missed_slots', $data)) {
-            $object->setRemainingAllowedMissedSlots($data['remaining_allowed_missed_slots']);
+            $object->remainingAllowedMissedSlots = $data['remaining_allowed_missed_slots'];
             unset($data['remaining_allowed_missed_slots']);
         }
         if (\array_key_exists('expected_attesting_rewards', $data)) {
-            $object->setExpectedAttestingRewards($data['expected_attesting_rewards']);
+            $object->expectedAttestingRewards = $data['expected_attesting_rewards'];
             unset($data['expected_attesting_rewards']);
         }
         foreach ($data as $key => $value) {
@@ -85,13 +88,31 @@ class ContextDelegatesPkhGetResponse200ParticipationNormalizer implements Denorm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['expected_cycle_activity'] = $data->getExpectedCycleActivity();
-        $dataArray['minimal_cycle_activity'] = $data->getMinimalCycleActivity();
-        $dataArray['missed_slots'] = $data->getMissedSlots();
-        $dataArray['missed_levels'] = $data->getMissedLevels();
-        $dataArray['remaining_allowed_missed_slots'] = $data->getRemainingAllowedMissedSlots();
-        $dataArray['expected_attesting_rewards'] = $data->getExpectedAttestingRewards();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('expectedCycleActivity', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200Participation::class, 'expectedCycleActivity');
+        }
+        $dataArray['expected_cycle_activity'] = $data->expectedCycleActivity;
+        if (!array_key_exists('minimalCycleActivity', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200Participation::class, 'minimalCycleActivity');
+        }
+        $dataArray['minimal_cycle_activity'] = $data->minimalCycleActivity;
+        if (!array_key_exists('missedSlots', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200Participation::class, 'missedSlots');
+        }
+        $dataArray['missed_slots'] = $data->missedSlots;
+        if (!array_key_exists('missedLevels', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200Participation::class, 'missedLevels');
+        }
+        $dataArray['missed_levels'] = $data->missedLevels;
+        if (!array_key_exists('remainingAllowedMissedSlots', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200Participation::class, 'remainingAllowedMissedSlots');
+        }
+        $dataArray['remaining_allowed_missed_slots'] = $data->remainingAllowedMissedSlots;
+        if (!array_key_exists('expectedAttestingRewards', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200Participation::class, 'expectedAttestingRewards');
+        }
+        $dataArray['expected_attesting_rewards'] = $data->expectedAttestingRewards;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

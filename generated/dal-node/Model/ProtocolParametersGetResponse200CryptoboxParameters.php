@@ -10,83 +10,19 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class ProtocolParametersGetResponse200CryptoboxParameters extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class ProtocolParametersGetResponse200CryptoboxParameters implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $redundancyFactor;
+    public int $pageSize;
+    public int $slotSize;
+    public int $numberOfShards;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $redundancyFactor;
-    /**
-     * @var int
-     */
-    protected $pageSize;
-    /**
-     * @var int
-     */
-    protected $slotSize;
-    /**
-     * @var int
-     */
-    protected $numberOfShards;
-
-    public function getRedundancyFactor(): int
-    {
-        return $this->redundancyFactor;
-    }
-
-    public function setRedundancyFactor(int $redundancyFactor): self
-    {
-        $this->initialized['redundancyFactor'] = true;
-        $this->redundancyFactor = $redundancyFactor;
-
-        return $this;
-    }
-
-    public function getPageSize(): int
-    {
-        return $this->pageSize;
-    }
-
-    public function setPageSize(int $pageSize): self
-    {
-        $this->initialized['pageSize'] = true;
-        $this->pageSize = $pageSize;
-
-        return $this;
-    }
-
-    public function getSlotSize(): int
-    {
-        return $this->slotSize;
-    }
-
-    public function setSlotSize(int $slotSize): self
-    {
-        $this->initialized['slotSize'] = true;
-        $this->slotSize = $slotSize;
-
-        return $this;
-    }
-
-    public function getNumberOfShards(): int
-    {
-        return $this->numberOfShards;
-    }
-
-    public function setNumberOfShards(int $numberOfShards): self
-    {
-        $this->initialized['numberOfShards'] = true;
-        $this->numberOfShards = $numberOfShards;
-
-        return $this;
+        return ['redundancyFactor' => 'redundancy_factor', 'pageSize' => 'page_size', 'slotSize' => 'slot_size', 'numberOfShards' => 'number_of_shards'];
     }
 }

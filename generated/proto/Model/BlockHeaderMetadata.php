@@ -10,146 +10,30 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class BlockHeaderMetadata extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $protocol;
-    /**
-     * @var string
-     */
-    protected $nextProtocol;
+class BlockHeaderMetadata implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $protocol;
+    public string $nextProtocol;
     /**
      * The status of the test chain: not_running (there is no test chain at the moment), forking (the test chain is being setup), running (the test chain is running).
+     *
+     * @var TestChainStatusOneOf0|TestChainStatusOneOf1|TestChainStatusOneOf2
      */
-    protected $testChainStatus;
-    /**
-     * @var int
-     */
-    protected $maxOperationsTtl;
-    /**
-     * @var int
-     */
-    protected $maxOperationDataLength;
-    /**
-     * @var int
-     */
-    protected $maxBlockHeaderLength;
+    public $testChainStatus;
+    public int $maxOperationsTtl;
+    public int $maxOperationDataLength;
+    public int $maxBlockHeaderLength;
     /**
      * @var list<BlockHeaderMetadataMaxOperationListLengthItem>
      */
-    protected $maxOperationListLength;
+    public array $maxOperationListLength;
 
-    public function getProtocol(): string
+    public function definedProperties(): array
     {
-        return $this->protocol;
-    }
-
-    public function setProtocol(string $protocol): self
-    {
-        $this->initialized['protocol'] = true;
-        $this->protocol = $protocol;
-
-        return $this;
-    }
-
-    public function getNextProtocol(): string
-    {
-        return $this->nextProtocol;
-    }
-
-    public function setNextProtocol(string $nextProtocol): self
-    {
-        $this->initialized['nextProtocol'] = true;
-        $this->nextProtocol = $nextProtocol;
-
-        return $this;
-    }
-
-    /**
-     * The status of the test chain: not_running (there is no test chain at the moment), forking (the test chain is being setup), running (the test chain is running).
-     */
-    public function getTestChainStatus()
-    {
-        return $this->testChainStatus;
-    }
-
-    /**
-     * The status of the test chain: not_running (there is no test chain at the moment), forking (the test chain is being setup), running (the test chain is running).
-     */
-    public function setTestChainStatus($testChainStatus): self
-    {
-        $this->initialized['testChainStatus'] = true;
-        $this->testChainStatus = $testChainStatus;
-
-        return $this;
-    }
-
-    public function getMaxOperationsTtl(): int
-    {
-        return $this->maxOperationsTtl;
-    }
-
-    public function setMaxOperationsTtl(int $maxOperationsTtl): self
-    {
-        $this->initialized['maxOperationsTtl'] = true;
-        $this->maxOperationsTtl = $maxOperationsTtl;
-
-        return $this;
-    }
-
-    public function getMaxOperationDataLength(): int
-    {
-        return $this->maxOperationDataLength;
-    }
-
-    public function setMaxOperationDataLength(int $maxOperationDataLength): self
-    {
-        $this->initialized['maxOperationDataLength'] = true;
-        $this->maxOperationDataLength = $maxOperationDataLength;
-
-        return $this;
-    }
-
-    public function getMaxBlockHeaderLength(): int
-    {
-        return $this->maxBlockHeaderLength;
-    }
-
-    public function setMaxBlockHeaderLength(int $maxBlockHeaderLength): self
-    {
-        $this->initialized['maxBlockHeaderLength'] = true;
-        $this->maxBlockHeaderLength = $maxBlockHeaderLength;
-
-        return $this;
-    }
-
-    /**
-     * @return list<BlockHeaderMetadataMaxOperationListLengthItem>
-     */
-    public function getMaxOperationListLength(): array
-    {
-        return $this->maxOperationListLength;
-    }
-
-    /**
-     * @param list<BlockHeaderMetadataMaxOperationListLengthItem> $maxOperationListLength
-     */
-    public function setMaxOperationListLength(array $maxOperationListLength): self
-    {
-        $this->initialized['maxOperationListLength'] = true;
-        $this->maxOperationListLength = $maxOperationListLength;
-
-        return $this;
+        return ['protocol' => 'protocol', 'nextProtocol' => 'next_protocol', 'testChainStatus' => 'test_chain_status', 'maxOperationsTtl' => 'max_operations_ttl', 'maxOperationDataLength' => 'max_operation_data_length', 'maxBlockHeaderLength' => 'max_block_header_length', 'maxOperationListLength' => 'max_operation_list_length'];
     }
 }

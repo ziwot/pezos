@@ -10,66 +10,22 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class ConfigGetResponse200Injector extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200Injector implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public int $retentionPeriod;
+    public int $attempts;
+    public int $injectionTtl;
     /**
-     * @var array
+     * Maximum number of operations to include in a single L1 batch. If not specified, batches are limited only by the operation size limit.
      */
-    protected $initialized = [];
+    public ?int $maxBatchLength;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $retentionPeriod;
-    /**
-     * @var int
-     */
-    protected $attempts;
-    /**
-     * @var int
-     */
-    protected $injectionTtl;
-
-    public function getRetentionPeriod(): int
-    {
-        return $this->retentionPeriod;
-    }
-
-    public function setRetentionPeriod(int $retentionPeriod): self
-    {
-        $this->initialized['retentionPeriod'] = true;
-        $this->retentionPeriod = $retentionPeriod;
-
-        return $this;
-    }
-
-    public function getAttempts(): int
-    {
-        return $this->attempts;
-    }
-
-    public function setAttempts(int $attempts): self
-    {
-        $this->initialized['attempts'] = true;
-        $this->attempts = $attempts;
-
-        return $this;
-    }
-
-    public function getInjectionTtl(): int
-    {
-        return $this->injectionTtl;
-    }
-
-    public function setInjectionTtl(int $injectionTtl): self
-    {
-        $this->initialized['injectionTtl'] = true;
-        $this->injectionTtl = $injectionTtl;
-
-        return $this;
+        return ['retentionPeriod' => 'retention_period', 'attempts' => 'attempts', 'injectionTtl' => 'injection_ttl', 'maxBatchLength' => 'max_batch_length'];
     }
 }

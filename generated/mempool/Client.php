@@ -16,13 +16,10 @@ class Client extends Runtime\Client\Client
      * Remove an operation from the mempool if present. Also add it to the set of banned operations to prevent it from being fetched/processed/injected in the future. Note: If the baker has already received the operation, then it's necessary to restart it to flush the operation from it.
      *
      * @param mixed|null $requestBody
-     * @param string     $fetch       Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postBanOperation($requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postBanOperation($requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostBanOperation($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostBanOperation($requestBody));
     }
 
     /**
@@ -31,26 +28,20 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "include_default": string, //Show fields equal to their default value (set by default)
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getFilter(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getFilter(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetFilter($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetFilter($queryParameters));
     }
 
     /**
      * Set the configuration of the mempool's filter and bounds. **If any of the fields is absent from the input JSON, then it is set to the default value for this field (i.e. its value in the default configuration), even if it previously had a different value.** If the input JSON does not describe a valid configuration, then the configuration is left unchanged. This RPC also returns the new configuration of the mempool (which may differ from the input if the latter omits fields or is invalid). You may call [octez-client rpc get '/chains/main/mempool/filter?include_default=true'] to see an example of JSON describing a valid configuration. See the description of that RPC for details on each configurable value.
      *
      * @param mixed|null $requestBody
-     * @param string     $fetch       Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postFilter($requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postFilter($requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostFilter($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostFilter($requestBody));
     }
 
     /**
@@ -66,13 +57,10 @@ class Client extends Runtime\Client\Client
      *    "validation_pass"?: string, //Include operations filtered by validation pass (all by default)
      *    "sources"?: string, //Include operations filtered by sources (all by default)
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\MonitorOperationsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getMonitorOperations(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getMonitorOperations(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetMonitorOperations($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetMonitorOperations($queryParameters));
     }
 
     /**
@@ -89,13 +77,10 @@ class Client extends Runtime\Client\Client
      *    "source"?: string, //Include operations filtered by source (all by default)
      *    "operation_hash"?: string, //Include operations filtered by hash (all by default)
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\PendingOperationsGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getPendingOperation(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getPendingOperation(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetPendingOperation($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetPendingOperation($queryParameters));
     }
 
     /**
@@ -104,58 +89,52 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "peer_id"?: string, //A cryptographic node identity (Base58Check-encoded)
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\RequestOperationsPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postRequestOperation(?Model\RequestOperationsPostBody $requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function postRequestOperation(?Model\RequestOperationsPostBody $requestBody = null, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\PostRequestOperation($requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostRequestOperation($requestBody, $queryParameters));
     }
 
     /**
      * Clear the set of banned operations.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postUnbanAllOperation(?Model\UnbanAllOperationsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postUnbanAllOperation(?Model\UnbanAllOperationsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostUnbanAllOperation($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostUnbanAllOperation($requestBody));
     }
 
     /**
      * Remove an operation from the set of banned operations (nothing happens if it was not banned).
      *
      * @param mixed|null $requestBody
-     * @param string     $fetch       Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postUnbanOperation($requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postUnbanOperation($requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostUnbanOperation($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostUnbanOperation($requestBody));
     }
 
-    public static function create($httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
+    /**
+     * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface>              $additionalPlugins     HttpClientInterface decorator factories, applied left-to-right after the server URL decorator
+     * @param list<\Symfony\Component\Serializer\Normalizer\NormalizerInterface|\Symfony\Component\Serializer\Normalizer\DenormalizerInterface> $additionalNormalizers
+     */
+    public static function create(?\Symfony\Contracts\HttpClient\HttpClientInterface $httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
     {
         if (null === $httpClient) {
-            $httpClient = \Http\Discovery\Psr18ClientDiscovery::find();
-            $plugins = [];
-            if (count($additionalPlugins) > 0) {
-                $plugins = array_merge($plugins, $additionalPlugins);
-            }
-            $httpClient = new \Http\Client\Common\PluginClient($httpClient, $plugins);
+            $httpClient = \Symfony\Component\HttpClient\HttpClient::create();
         }
-        $requestFactory = \Http\Discovery\Psr17FactoryDiscovery::findRequestFactory();
-        $streamFactory = \Http\Discovery\Psr17FactoryDiscovery::findStreamFactory();
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer()];
+        $plugins = [];
+        if (count($additionalPlugins) > 0) {
+            $plugins = array_merge($plugins, $additionalPlugins);
+        }
+        foreach ($plugins as $plugin) {
+            $httpClient = $plugin($httpClient);
+        }
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }
-        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true]))]);
+        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true])), new Runtime\Client\FormEncoder()]);
 
-        return new static($httpClient, $requestFactory, $serializer, $streamFactory);
+        return new static($httpClient, $serializer);
     }
 }

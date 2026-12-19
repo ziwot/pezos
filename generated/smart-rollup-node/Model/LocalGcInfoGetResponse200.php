@@ -10,115 +10,31 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class LocalGcInfoGetResponse200 extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class LocalGcInfoGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * First level where data is guaranteed to be available in the rollup node.
-     *
-     * @var int
-     */
-    protected $firstAvailableLevel;
-    /**
-     * The level at which the last GC was triggered.
-     *
-     * @var int
-     */
-    protected $lastGcLevel;
-    /**
-     * The level at which the context was split for the last time. Commits before this level are in other chunks.
-     *
-     * @var int
-     */
-    protected $lastContextSplitLevel;
-    /**
-     * The level which was the target of the last successful GC.
-     *
-     * @var int
-     */
-    protected $lastSuccessfulGcTarget;
-
+    use AdditionalAndPatternProperties;
     /**
      * First level where data is guaranteed to be available in the rollup node.
      */
-    public function getFirstAvailableLevel(): int
-    {
-        return $this->firstAvailableLevel;
-    }
-
-    /**
-     * First level where data is guaranteed to be available in the rollup node.
-     */
-    public function setFirstAvailableLevel(int $firstAvailableLevel): self
-    {
-        $this->initialized['firstAvailableLevel'] = true;
-        $this->firstAvailableLevel = $firstAvailableLevel;
-
-        return $this;
-    }
-
+    public int $firstAvailableLevel;
     /**
      * The level at which the last GC was triggered.
      */
-    public function getLastGcLevel(): int
-    {
-        return $this->lastGcLevel;
-    }
-
-    /**
-     * The level at which the last GC was triggered.
-     */
-    public function setLastGcLevel(int $lastGcLevel): self
-    {
-        $this->initialized['lastGcLevel'] = true;
-        $this->lastGcLevel = $lastGcLevel;
-
-        return $this;
-    }
-
+    public int $lastGcLevel;
     /**
      * The level at which the context was split for the last time. Commits before this level are in other chunks.
      */
-    public function getLastContextSplitLevel(): int
-    {
-        return $this->lastContextSplitLevel;
-    }
-
-    /**
-     * The level at which the context was split for the last time. Commits before this level are in other chunks.
-     */
-    public function setLastContextSplitLevel(int $lastContextSplitLevel): self
-    {
-        $this->initialized['lastContextSplitLevel'] = true;
-        $this->lastContextSplitLevel = $lastContextSplitLevel;
-
-        return $this;
-    }
-
+    public int $lastContextSplitLevel;
     /**
      * The level which was the target of the last successful GC.
      */
-    public function getLastSuccessfulGcTarget(): int
-    {
-        return $this->lastSuccessfulGcTarget;
-    }
+    public int $lastSuccessfulGcTarget;
 
-    /**
-     * The level which was the target of the last successful GC.
-     */
-    public function setLastSuccessfulGcTarget(int $lastSuccessfulGcTarget): self
+    public function definedProperties(): array
     {
-        $this->initialized['lastSuccessfulGcTarget'] = true;
-        $this->lastSuccessfulGcTarget = $lastSuccessfulGcTarget;
-
-        return $this;
+        return ['firstAvailableLevel' => 'first_available_level', 'lastGcLevel' => 'last_gc_level', 'lastContextSplitLevel' => 'last_context_split_level', 'lastSuccessfulGcTarget' => 'last_successful_gc_target'];
     }
 }

@@ -10,85 +10,28 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsScriptSizePostBody extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsScriptSizePostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $program;
-    protected $storage;
+    public $program;
     /**
-     * Decimal representation of a big number.
-     *
-     * @var string
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    protected $gas;
-    /**
-     * @var bool
-     */
-    protected $legacy;
-
-    public function getProgram()
-    {
-        return $this->program;
-    }
-
-    public function setProgram($program): self
-    {
-        $this->initialized['program'] = true;
-        $this->program = $program;
-
-        return $this;
-    }
-
-    public function getStorage()
-    {
-        return $this->storage;
-    }
-
-    public function setStorage($storage): self
-    {
-        $this->initialized['storage'] = true;
-        $this->storage = $storage;
-
-        return $this;
-    }
-
+    public $storage;
     /**
      * Decimal representation of a big number.
      */
-    public function getGas(): string
+    public string $gas;
+    public bool $legacy;
+
+    public function definedProperties(): array
     {
-        return $this->gas;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setGas(string $gas): self
-    {
-        $this->initialized['gas'] = true;
-        $this->gas = $gas;
-
-        return $this;
-    }
-
-    public function getLegacy(): bool
-    {
-        return $this->legacy;
-    }
-
-    public function setLegacy(bool $legacy): self
-    {
-        $this->initialized['legacy'] = true;
-        $this->legacy = $legacy;
-
-        return $this;
+        return ['program' => 'program', 'storage' => 'storage', 'gas' => 'gas', 'legacy' => 'legacy'];
     }
 }

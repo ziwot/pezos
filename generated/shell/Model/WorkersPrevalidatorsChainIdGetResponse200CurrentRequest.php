@@ -10,75 +10,31 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class WorkersPrevalidatorsChainIdGetResponse200CurrentRequest extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class WorkersPrevalidatorsChainIdGetResponse200CurrentRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $pushed;
+    public $pushed;
     /**
      * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $treated;
-    protected $request;
-
+    public $treated;
     /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
+     * @var WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf0|WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf1|WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf2|WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf3|WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf4|WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf5|WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf6
      */
-    public function getPushed()
+    public $request;
+
+    public function definedProperties(): array
     {
-        return $this->pushed;
-    }
-
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    public function setPushed($pushed): self
-    {
-        $this->initialized['pushed'] = true;
-        $this->pushed = $pushed;
-
-        return $this;
-    }
-
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    public function getTreated()
-    {
-        return $this->treated;
-    }
-
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    public function setTreated($treated): self
-    {
-        $this->initialized['treated'] = true;
-        $this->treated = $treated;
-
-        return $this;
-    }
-
-    public function getRequest()
-    {
-        return $this->request;
-    }
-
-    public function setRequest($request): self
-    {
-        $this->initialized['request'] = true;
-        $this->request = $request;
-
-        return $this;
+        return ['pushed' => 'pushed', 'treated' => 'treated', 'request' => 'request'];
     }
 }

@@ -41,24 +41,27 @@ class NetworkPeersPeerIdGetResponse200PeerMetadataUnadvertisedNormalizer impleme
     {
         $object = new \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataUnadvertised();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataUnadvertised::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('block', $data)) {
-            $object->setBlock($data['block']);
+            $object->block = $data['block'];
             unset($data['block']);
         }
         if (\array_key_exists('operations', $data)) {
-            $object->setOperations($data['operations']);
+            $object->operations = $data['operations'];
             unset($data['operations']);
         }
         if (\array_key_exists('protocol', $data)) {
-            $object->setProtocol($data['protocol']);
+            $object->protocol = $data['protocol'];
             unset($data['protocol']);
         }
         foreach ($data as $key => $value) {
@@ -73,10 +76,19 @@ class NetworkPeersPeerIdGetResponse200PeerMetadataUnadvertisedNormalizer impleme
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['block'] = $data->getBlock();
-        $dataArray['operations'] = $data->getOperations();
-        $dataArray['protocol'] = $data->getProtocol();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('block', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataUnadvertised::class, 'block');
+        }
+        $dataArray['block'] = $data->block;
+        if (!array_key_exists('operations', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataUnadvertised::class, 'operations');
+        }
+        $dataArray['operations'] = $data->operations;
+        if (!array_key_exists('protocol', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataUnadvertised::class, 'protocol');
+        }
+        $dataArray['protocol'] = $data->protocol;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

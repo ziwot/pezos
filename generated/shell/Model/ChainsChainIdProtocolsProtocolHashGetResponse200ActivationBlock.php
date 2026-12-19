@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ChainsChainIdProtocolsProtocolHashGetResponse200ActivationBlock extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ChainsChainIdProtocolsProtocolHashGetResponse200ActivationBlock implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $blockHash;
+    public int $level;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $blockHash;
-    /**
-     * @var int
-     */
-    protected $level;
-
-    public function getBlockHash()
-    {
-        return $this->blockHash;
-    }
-
-    public function setBlockHash($blockHash): self
-    {
-        $this->initialized['blockHash'] = true;
-        $this->blockHash = $blockHash;
-
-        return $this;
-    }
-
-    public function getLevel(): int
-    {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
+        return ['blockHash' => 'block_hash', 'level' => 'level'];
     }
 }

@@ -10,89 +10,22 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class HealthGetResponse200 extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class HealthGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public bool $healthy;
+    public bool $degraded;
+    public HealthGetResponse200L1 $l1;
     /**
-     * @var array
+     * @var list<list<string|UnistringOneOf1|object>>
      */
-    protected $initialized = [];
+    public array $activeWorkers;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $healthy;
-    /**
-     * @var bool
-     */
-    protected $degraded;
-    /**
-     * @var HealthGetResponse200L1
-     */
-    protected $l1;
-    /**
-     * @var list<list<mixed>>
-     */
-    protected $activeWorkers;
-
-    public function getHealthy(): bool
-    {
-        return $this->healthy;
-    }
-
-    public function setHealthy(bool $healthy): self
-    {
-        $this->initialized['healthy'] = true;
-        $this->healthy = $healthy;
-
-        return $this;
-    }
-
-    public function getDegraded(): bool
-    {
-        return $this->degraded;
-    }
-
-    public function setDegraded(bool $degraded): self
-    {
-        $this->initialized['degraded'] = true;
-        $this->degraded = $degraded;
-
-        return $this;
-    }
-
-    public function getL1(): HealthGetResponse200L1
-    {
-        return $this->l1;
-    }
-
-    public function setL1(HealthGetResponse200L1 $l1): self
-    {
-        $this->initialized['l1'] = true;
-        $this->l1 = $l1;
-
-        return $this;
-    }
-
-    /**
-     * @return list<list<mixed>>
-     */
-    public function getActiveWorkers(): array
-    {
-        return $this->activeWorkers;
-    }
-
-    /**
-     * @param list<list<mixed>> $activeWorkers
-     */
-    public function setActiveWorkers(array $activeWorkers): self
-    {
-        $this->initialized['activeWorkers'] = true;
-        $this->activeWorkers = $activeWorkers;
-
-        return $this;
+        return ['healthy' => 'healthy', 'degraded' => 'degraded', 'l1' => 'l1', 'activeWorkers' => 'active_workers'];
     }
 }

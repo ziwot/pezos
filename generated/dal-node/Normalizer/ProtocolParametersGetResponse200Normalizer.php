@@ -41,12 +41,15 @@ class ProtocolParametersGetResponse200Normalizer implements DenormalizerInterfac
     {
         $object = new \Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('feature_enable', $data) && \is_int($data['feature_enable'])) {
@@ -55,57 +58,72 @@ class ProtocolParametersGetResponse200Normalizer implements DenormalizerInterfac
         if (\array_key_exists('incentives_enable', $data) && \is_int($data['incentives_enable'])) {
             $data['incentives_enable'] = (bool) $data['incentives_enable'];
         }
+        if (\array_key_exists('dynamic_lag_enable', $data) && \is_int($data['dynamic_lag_enable'])) {
+            $data['dynamic_lag_enable'] = (bool) $data['dynamic_lag_enable'];
+        }
         if (\array_key_exists('feature_enable', $data)) {
-            $object->setFeatureEnable($data['feature_enable']);
+            $object->featureEnable = $data['feature_enable'];
             unset($data['feature_enable']);
         }
         if (\array_key_exists('incentives_enable', $data)) {
-            $object->setIncentivesEnable($data['incentives_enable']);
+            $object->incentivesEnable = $data['incentives_enable'];
             unset($data['incentives_enable']);
         }
+        if (\array_key_exists('dynamic_lag_enable', $data)) {
+            $object->dynamicLagEnable = $data['dynamic_lag_enable'];
+            unset($data['dynamic_lag_enable']);
+        }
         if (\array_key_exists('number_of_slots', $data)) {
-            $object->setNumberOfSlots($data['number_of_slots']);
+            $object->numberOfSlots = $data['number_of_slots'];
             unset($data['number_of_slots']);
         }
         if (\array_key_exists('attestation_lag', $data)) {
-            $object->setAttestationLag($data['attestation_lag']);
+            $object->attestationLag = $data['attestation_lag'];
             unset($data['attestation_lag']);
         }
+        if (\array_key_exists('attestation_lags', $data)) {
+            $values = [];
+            foreach ($data['attestation_lags'] as $value) {
+                $values[] = $value;
+            }
+            $object->attestationLags = $values;
+            unset($data['attestation_lags']);
+        }
         if (\array_key_exists('attestation_threshold', $data)) {
-            $object->setAttestationThreshold($data['attestation_threshold']);
+            $object->attestationThreshold = $data['attestation_threshold'];
             unset($data['attestation_threshold']);
         }
         if (\array_key_exists('traps_fraction', $data)) {
-            $object->setTrapsFraction($this->denormalizer->denormalize($data['traps_fraction'], \Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200TrapsFraction::class, 'json', $context));
+            $object->trapsFraction = $this->denormalizer->denormalize($data['traps_fraction'], \Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200TrapsFraction::class, 'json', $context);
             unset($data['traps_fraction']);
         }
         if (\array_key_exists('cryptobox_parameters', $data)) {
-            $object->setCryptoboxParameters($this->denormalizer->denormalize($data['cryptobox_parameters'], \Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200CryptoboxParameters::class, 'json', $context));
+            $object->cryptoboxParameters = $this->denormalizer->denormalize($data['cryptobox_parameters'], \Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200CryptoboxParameters::class, 'json', $context);
             unset($data['cryptobox_parameters']);
         }
         if (\array_key_exists('sc_rollup_challenge_window_in_blocks', $data)) {
-            $object->setScRollupChallengeWindowInBlocks($data['sc_rollup_challenge_window_in_blocks']);
+            $object->scRollupChallengeWindowInBlocks = $data['sc_rollup_challenge_window_in_blocks'];
             unset($data['sc_rollup_challenge_window_in_blocks']);
         }
         if (\array_key_exists('commitment_period_in_blocks', $data)) {
-            $object->setCommitmentPeriodInBlocks($data['commitment_period_in_blocks']);
+            $object->commitmentPeriodInBlocks = $data['commitment_period_in_blocks'];
             unset($data['commitment_period_in_blocks']);
         }
         if (\array_key_exists('dal_attested_slots_validity_lag', $data)) {
-            $object->setDalAttestedSlotsValidityLag($data['dal_attested_slots_validity_lag']);
+            $object->dalAttestedSlotsValidityLag = $data['dal_attested_slots_validity_lag'];
             unset($data['dal_attested_slots_validity_lag']);
         }
         if (\array_key_exists('blocks_per_cycle', $data)) {
-            $object->setBlocksPerCycle($data['blocks_per_cycle']);
+            $object->blocksPerCycle = $data['blocks_per_cycle'];
             unset($data['blocks_per_cycle']);
         }
         if (\array_key_exists('minimal_block_delay', $data)) {
-            $object->setMinimalBlockDelay($data['minimal_block_delay']);
+            $object->minimalBlockDelay = $data['minimal_block_delay'];
             unset($data['minimal_block_delay']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -115,21 +133,74 @@ class ProtocolParametersGetResponse200Normalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['feature_enable'] = $data->getFeatureEnable();
-        $dataArray['incentives_enable'] = $data->getIncentivesEnable();
-        $dataArray['number_of_slots'] = $data->getNumberOfSlots();
-        $dataArray['attestation_lag'] = $data->getAttestationLag();
-        $dataArray['attestation_threshold'] = $data->getAttestationThreshold();
-        $dataArray['traps_fraction'] = $this->normalizer->normalize($data->getTrapsFraction(), 'json', $context);
-        $dataArray['cryptobox_parameters'] = $this->normalizer->normalize($data->getCryptoboxParameters(), 'json', $context);
-        $dataArray['sc_rollup_challenge_window_in_blocks'] = $data->getScRollupChallengeWindowInBlocks();
-        $dataArray['commitment_period_in_blocks'] = $data->getCommitmentPeriodInBlocks();
-        $dataArray['dal_attested_slots_validity_lag'] = $data->getDalAttestedSlotsValidityLag();
-        $dataArray['blocks_per_cycle'] = $data->getBlocksPerCycle();
-        $dataArray['minimal_block_delay'] = $data->getMinimalBlockDelay();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('featureEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'featureEnable');
+        }
+        $dataArray['feature_enable'] = $data->featureEnable;
+        if (!array_key_exists('incentivesEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'incentivesEnable');
+        }
+        $dataArray['incentives_enable'] = $data->incentivesEnable;
+        if (!array_key_exists('dynamicLagEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'dynamicLagEnable');
+        }
+        $dataArray['dynamic_lag_enable'] = $data->dynamicLagEnable;
+        if (!array_key_exists('numberOfSlots', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'numberOfSlots');
+        }
+        $dataArray['number_of_slots'] = $data->numberOfSlots;
+        if (!array_key_exists('attestationLag', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'attestationLag');
+        }
+        $dataArray['attestation_lag'] = $data->attestationLag;
+        if (!array_key_exists('attestationLags', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'attestationLags');
+        }
+        $values = null;
+        if (null !== $data->attestationLags) {
+            $values = [];
+            foreach ($data->attestationLags as $value) {
+                $values[] = $value;
+            }
+        }
+        $dataArray['attestation_lags'] = $values;
+        if (!array_key_exists('attestationThreshold', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'attestationThreshold');
+        }
+        $dataArray['attestation_threshold'] = $data->attestationThreshold;
+        if (!array_key_exists('trapsFraction', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'trapsFraction');
+        }
+        $normalized = $data->trapsFraction === null ? null : $this->normalizer->normalize($data->trapsFraction, 'json', $context);
+        $dataArray['traps_fraction'] = \is_iterable($normalized) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('cryptoboxParameters', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'cryptoboxParameters');
+        }
+        $normalized_1 = $data->cryptoboxParameters === null ? null : $this->normalizer->normalize($data->cryptoboxParameters, 'json', $context);
+        $dataArray['cryptobox_parameters'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (!array_key_exists('scRollupChallengeWindowInBlocks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'scRollupChallengeWindowInBlocks');
+        }
+        $dataArray['sc_rollup_challenge_window_in_blocks'] = $data->scRollupChallengeWindowInBlocks;
+        if (!array_key_exists('commitmentPeriodInBlocks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'commitmentPeriodInBlocks');
+        }
+        $dataArray['commitment_period_in_blocks'] = $data->commitmentPeriodInBlocks;
+        if (!array_key_exists('dalAttestedSlotsValidityLag', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'dalAttestedSlotsValidityLag');
+        }
+        $dataArray['dal_attested_slots_validity_lag'] = $data->dalAttestedSlotsValidityLag;
+        if (!array_key_exists('blocksPerCycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'blocksPerCycle');
+        }
+        $dataArray['blocks_per_cycle'] = $data->blocksPerCycle;
+        if (!array_key_exists('minimalBlockDelay', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class, 'minimalBlockDelay');
+        }
+        $dataArray['minimal_block_delay'] = $data->minimalBlockDelay;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

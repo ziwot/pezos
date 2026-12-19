@@ -41,40 +41,43 @@ class ContextIssuanceExpectedIssuanceGetResponse200ItemNormalizer implements Den
     {
         $object = new \Pezos\Generated\Proto\Model\ContextIssuanceExpectedIssuanceGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextIssuanceExpectedIssuanceGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('cycle', $data)) {
-            $object->setCycle($data['cycle']);
+            $object->cycle = $data['cycle'];
             unset($data['cycle']);
         }
         if (\array_key_exists('baking_reward_fixed_portion', $data)) {
-            $object->setBakingRewardFixedPortion($data['baking_reward_fixed_portion']);
+            $object->bakingRewardFixedPortion = $data['baking_reward_fixed_portion'];
             unset($data['baking_reward_fixed_portion']);
         }
         if (\array_key_exists('baking_reward_bonus_per_block', $data)) {
-            $object->setBakingRewardBonusPerBlock($data['baking_reward_bonus_per_block']);
+            $object->bakingRewardBonusPerBlock = $data['baking_reward_bonus_per_block'];
             unset($data['baking_reward_bonus_per_block']);
         }
         if (\array_key_exists('attesting_reward_per_block', $data)) {
-            $object->setAttestingRewardPerBlock($data['attesting_reward_per_block']);
+            $object->attestingRewardPerBlock = $data['attesting_reward_per_block'];
             unset($data['attesting_reward_per_block']);
         }
         if (\array_key_exists('seed_nonce_revelation_tip', $data)) {
-            $object->setSeedNonceRevelationTip($data['seed_nonce_revelation_tip']);
+            $object->seedNonceRevelationTip = $data['seed_nonce_revelation_tip'];
             unset($data['seed_nonce_revelation_tip']);
         }
         if (\array_key_exists('vdf_revelation_tip', $data)) {
-            $object->setVdfRevelationTip($data['vdf_revelation_tip']);
+            $object->vdfRevelationTip = $data['vdf_revelation_tip'];
             unset($data['vdf_revelation_tip']);
         }
         if (\array_key_exists('dal_attesting_reward_per_shard', $data)) {
-            $object->setDalAttestingRewardPerShard($data['dal_attesting_reward_per_shard']);
+            $object->dalAttestingRewardPerShard = $data['dal_attesting_reward_per_shard'];
             unset($data['dal_attesting_reward_per_shard']);
         }
         foreach ($data as $key => $value) {
@@ -89,14 +92,35 @@ class ContextIssuanceExpectedIssuanceGetResponse200ItemNormalizer implements Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['cycle'] = $data->getCycle();
-        $dataArray['baking_reward_fixed_portion'] = $data->getBakingRewardFixedPortion();
-        $dataArray['baking_reward_bonus_per_block'] = $data->getBakingRewardBonusPerBlock();
-        $dataArray['attesting_reward_per_block'] = $data->getAttestingRewardPerBlock();
-        $dataArray['seed_nonce_revelation_tip'] = $data->getSeedNonceRevelationTip();
-        $dataArray['vdf_revelation_tip'] = $data->getVdfRevelationTip();
-        $dataArray['dal_attesting_reward_per_shard'] = $data->getDalAttestingRewardPerShard();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('cycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextIssuanceExpectedIssuanceGetResponse200Item::class, 'cycle');
+        }
+        $dataArray['cycle'] = $data->cycle;
+        if (!array_key_exists('bakingRewardFixedPortion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextIssuanceExpectedIssuanceGetResponse200Item::class, 'bakingRewardFixedPortion');
+        }
+        $dataArray['baking_reward_fixed_portion'] = $data->bakingRewardFixedPortion;
+        if (!array_key_exists('bakingRewardBonusPerBlock', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextIssuanceExpectedIssuanceGetResponse200Item::class, 'bakingRewardBonusPerBlock');
+        }
+        $dataArray['baking_reward_bonus_per_block'] = $data->bakingRewardBonusPerBlock;
+        if (!array_key_exists('attestingRewardPerBlock', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextIssuanceExpectedIssuanceGetResponse200Item::class, 'attestingRewardPerBlock');
+        }
+        $dataArray['attesting_reward_per_block'] = $data->attestingRewardPerBlock;
+        if (!array_key_exists('seedNonceRevelationTip', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextIssuanceExpectedIssuanceGetResponse200Item::class, 'seedNonceRevelationTip');
+        }
+        $dataArray['seed_nonce_revelation_tip'] = $data->seedNonceRevelationTip;
+        if (!array_key_exists('vdfRevelationTip', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextIssuanceExpectedIssuanceGetResponse200Item::class, 'vdfRevelationTip');
+        }
+        $dataArray['vdf_revelation_tip'] = $data->vdfRevelationTip;
+        if (!array_key_exists('dalAttestingRewardPerShard', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextIssuanceExpectedIssuanceGetResponse200Item::class, 'dalAttestingRewardPerShard');
+        }
+        $dataArray['dal_attesting_reward_per_shard'] = $data->dalAttestingRewardPerShard;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

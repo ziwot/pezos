@@ -10,88 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsSimulateOperationPostBody extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsSimulateOperationPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $blocksBeforeActivation;
-    /**
-     * An operation's shell header.
-     *
-     * @var HelpersScriptsSimulateOperationPostBodyOperation
-     */
-    protected $operation;
-    protected $chainId;
-    /**
-     * @var int
-     */
-    protected $latency;
-
-    public function getBlocksBeforeActivation(): int
-    {
-        return $this->blocksBeforeActivation;
-    }
-
-    public function setBlocksBeforeActivation(int $blocksBeforeActivation): self
-    {
-        $this->initialized['blocksBeforeActivation'] = true;
-        $this->blocksBeforeActivation = $blocksBeforeActivation;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public int $blocksBeforeActivation;
     /**
      * An operation's shell header.
      */
-    public function getOperation(): HelpersScriptsSimulateOperationPostBodyOperation
-    {
-        return $this->operation;
-    }
-
+    public HelpersScriptsSimulateOperationPostBodyOperation $operation;
     /**
-     * An operation's shell header.
+     * @var string|UnistringOneOf1
      */
-    public function setOperation(HelpersScriptsSimulateOperationPostBodyOperation $operation): self
+    public $chainId;
+    public int $latency;
+
+    public function definedProperties(): array
     {
-        $this->initialized['operation'] = true;
-        $this->operation = $operation;
-
-        return $this;
-    }
-
-    public function getChainId()
-    {
-        return $this->chainId;
-    }
-
-    public function setChainId($chainId): self
-    {
-        $this->initialized['chainId'] = true;
-        $this->chainId = $chainId;
-
-        return $this;
-    }
-
-    public function getLatency(): int
-    {
-        return $this->latency;
-    }
-
-    public function setLatency(int $latency): self
-    {
-        $this->initialized['latency'] = true;
-        $this->latency = $latency;
-
-        return $this;
+        return ['blocksBeforeActivation' => 'blocks_before_activation', 'operation' => 'operation', 'chainId' => 'chain_id', 'latency' => 'latency'];
     }
 }

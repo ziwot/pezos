@@ -10,68 +10,27 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsPackDataPostBody extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsPackDataPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $data;
-    protected $type;
+    public $data;
     /**
-     * Decimal representation of a big number.
-     *
-     * @var string
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    protected $gas;
-
-    public function getData()
-    {
-        return $this->data;
-    }
-
-    public function setData($data): self
-    {
-        $this->initialized['data'] = true;
-        $this->data = $data;
-
-        return $this;
-    }
-
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    public function setType($type): self
-    {
-        $this->initialized['type'] = true;
-        $this->type = $type;
-
-        return $this;
-    }
-
+    public $type;
     /**
      * Decimal representation of a big number.
      */
-    public function getGas(): string
-    {
-        return $this->gas;
-    }
+    public string $gas;
 
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setGas(string $gas): self
+    public function definedProperties(): array
     {
-        $this->initialized['gas'] = true;
-        $this->gas = $gas;
-
-        return $this;
+        return ['data' => 'data', 'type' => 'type', 'gas' => 'gas'];
     }
 }

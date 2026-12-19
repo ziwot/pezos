@@ -41,32 +41,35 @@ class ContextConstantsGetResponse200SmartRollupRevealActivationLevelNormalizer i
     {
         $object = new \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200SmartRollupRevealActivationLevel();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200SmartRollupRevealActivationLevel::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('raw_data', $data)) {
-            $object->setRawData($this->denormalizer->denormalize($data['raw_data'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200SmartRollupRevealActivationLevelRawData::class, 'json', $context));
+            $object->rawData = $this->denormalizer->denormalize($data['raw_data'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200SmartRollupRevealActivationLevelRawData::class, 'json', $context);
             unset($data['raw_data']);
         }
         if (\array_key_exists('metadata', $data)) {
-            $object->setMetadata($data['metadata']);
+            $object->metadata = $data['metadata'];
             unset($data['metadata']);
         }
         if (\array_key_exists('dal_page', $data)) {
-            $object->setDalPage($data['dal_page']);
+            $object->dalPage = $data['dal_page'];
             unset($data['dal_page']);
         }
         if (\array_key_exists('dal_parameters', $data)) {
-            $object->setDalParameters($data['dal_parameters']);
+            $object->dalParameters = $data['dal_parameters'];
             unset($data['dal_parameters']);
         }
         if (\array_key_exists('dal_attested_slots_validity_lag', $data)) {
-            $object->setDalAttestedSlotsValidityLag($data['dal_attested_slots_validity_lag']);
+            $object->dalAttestedSlotsValidityLag = $data['dal_attested_slots_validity_lag'];
             unset($data['dal_attested_slots_validity_lag']);
         }
         foreach ($data as $key => $value) {
@@ -81,12 +84,28 @@ class ContextConstantsGetResponse200SmartRollupRevealActivationLevelNormalizer i
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['raw_data'] = $this->normalizer->normalize($data->getRawData(), 'json', $context);
-        $dataArray['metadata'] = $data->getMetadata();
-        $dataArray['dal_page'] = $data->getDalPage();
-        $dataArray['dal_parameters'] = $data->getDalParameters();
-        $dataArray['dal_attested_slots_validity_lag'] = $data->getDalAttestedSlotsValidityLag();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('rawData', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200SmartRollupRevealActivationLevel::class, 'rawData');
+        }
+        $normalized = $data->rawData === null ? null : $this->normalizer->normalize($data->rawData, 'json', $context);
+        $dataArray['raw_data'] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('metadata', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200SmartRollupRevealActivationLevel::class, 'metadata');
+        }
+        $dataArray['metadata'] = $data->metadata;
+        if (!array_key_exists('dalPage', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200SmartRollupRevealActivationLevel::class, 'dalPage');
+        }
+        $dataArray['dal_page'] = $data->dalPage;
+        if (!array_key_exists('dalParameters', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200SmartRollupRevealActivationLevel::class, 'dalParameters');
+        }
+        $dataArray['dal_parameters'] = $data->dalParameters;
+        if (!array_key_exists('dalAttestedSlotsValidityLag', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200SmartRollupRevealActivationLevel::class, 'dalAttestedSlotsValidityLag');
+        }
+        $dataArray['dal_attested_slots_validity_lag'] = $data->dalAttestedSlotsValidityLag;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

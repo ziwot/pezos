@@ -10,61 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class ConfigGetResponse200Cors extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200Cors implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var list<string|UnistringOneOf1>
      */
-    protected $initialized = [];
+    public array $allowedHeaders;
+    /**
+     * @var list<string|UnistringOneOf1>
+     */
+    public array $allowedOrigins;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var list<mixed>
-     */
-    protected $allowedHeaders;
-    /**
-     * @var list<mixed>
-     */
-    protected $allowedOrigins;
-
-    /**
-     * @return list<mixed>
-     */
-    public function getAllowedHeaders(): array
-    {
-        return $this->allowedHeaders;
-    }
-
-    /**
-     * @param list<mixed> $allowedHeaders
-     */
-    public function setAllowedHeaders(array $allowedHeaders): self
-    {
-        $this->initialized['allowedHeaders'] = true;
-        $this->allowedHeaders = $allowedHeaders;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getAllowedOrigins(): array
-    {
-        return $this->allowedOrigins;
-    }
-
-    /**
-     * @param list<mixed> $allowedOrigins
-     */
-    public function setAllowedOrigins(array $allowedOrigins): self
-    {
-        $this->initialized['allowedOrigins'] = true;
-        $this->allowedOrigins = $allowedOrigins;
-
-        return $this;
+        return ['allowedHeaders' => 'allowed_headers', 'allowedOrigins' => 'allowed_origins'];
     }
 }

@@ -10,55 +10,22 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pGossipsubBackoffsGetResponse200ItemBackoffsItem extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class P2pGossipsubBackoffsGetResponse200ItemBackoffsItem implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var P2pGossipsubBackoffsGetResponse200ItemBackoffsItemPeer
-     */
-    protected $peer;
+    use AdditionalAndPatternProperties;
+    public P2pGossipsubBackoffsGetResponse200ItemBackoffsItemPeer $peer;
     /**
      * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $backoff;
+    public $backoff;
 
-    public function getPeer(): P2pGossipsubBackoffsGetResponse200ItemBackoffsItemPeer
+    public function definedProperties(): array
     {
-        return $this->peer;
-    }
-
-    public function setPeer(P2pGossipsubBackoffsGetResponse200ItemBackoffsItemPeer $peer): self
-    {
-        $this->initialized['peer'] = true;
-        $this->peer = $peer;
-
-        return $this;
-    }
-
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    public function getBackoff()
-    {
-        return $this->backoff;
-    }
-
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    public function setBackoff($backoff): self
-    {
-        $this->initialized['backoff'] = true;
-        $this->backoff = $backoff;
-
-        return $this;
+        return ['peer' => 'peer', 'backoff' => 'backoff'];
     }
 }

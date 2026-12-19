@@ -41,24 +41,27 @@ class ContextDelegatesPkhGetResponse200DenunciationsItemMisbehaviourNormalizer i
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DenunciationsItemMisbehaviour();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DenunciationsItemMisbehaviour::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('level', $data)) {
-            $object->setLevel($data['level']);
+            $object->level = $data['level'];
             unset($data['level']);
         }
         if (\array_key_exists('round', $data)) {
-            $object->setRound($data['round']);
+            $object->round = $data['round'];
             unset($data['round']);
         }
         if (\array_key_exists('kind', $data)) {
-            $object->setKind($data['kind']);
+            $object->kind = $data['kind'];
             unset($data['kind']);
         }
         foreach ($data as $key => $value) {
@@ -73,10 +76,19 @@ class ContextDelegatesPkhGetResponse200DenunciationsItemMisbehaviourNormalizer i
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['level'] = $data->getLevel();
-        $dataArray['round'] = $data->getRound();
-        $dataArray['kind'] = $data->getKind();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('level', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DenunciationsItemMisbehaviour::class, 'level');
+        }
+        $dataArray['level'] = $data->level;
+        if (!array_key_exists('round', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DenunciationsItemMisbehaviour::class, 'round');
+        }
+        $dataArray['round'] = $data->round;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DenunciationsItemMisbehaviour::class, 'kind');
+        }
+        $dataArray['kind'] = $data->kind;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkPeersPeerIdPatchBody extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkPeersPeerIdPatchBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $acl;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $acl;
-
-    public function getAcl(): string
-    {
-        return $this->acl;
-    }
-
-    public function setAcl(string $acl): self
-    {
-        $this->initialized['acl'] = true;
-        $this->acl = $acl;
-
-        return $this;
+        return ['acl' => 'acl'];
     }
 }

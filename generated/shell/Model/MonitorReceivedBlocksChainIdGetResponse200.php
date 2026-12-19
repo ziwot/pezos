@@ -10,29 +10,19 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class MonitorReceivedBlocksChainIdGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class MonitorReceivedBlocksChainIdGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $hash;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $hash;
-
-    public function getHash()
-    {
-        return $this->hash;
-    }
-
-    public function setHash($hash): self
-    {
-        $this->initialized['hash'] = true;
-        $this->hash = $hash;
-
-        return $this;
+        return ['hash' => 'hash'];
     }
 }

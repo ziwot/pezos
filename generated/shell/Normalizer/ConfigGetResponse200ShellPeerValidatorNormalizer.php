@@ -41,12 +41,15 @@ class ConfigGetResponse200ShellPeerValidatorNormalizer implements DenormalizerIn
     {
         $object = new \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellPeerValidator();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellPeerValidator::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('block_header_request_timeout', $data) && \is_int($data['block_header_request_timeout'])) {
@@ -62,19 +65,19 @@ class ConfigGetResponse200ShellPeerValidatorNormalizer implements DenormalizerIn
             $data['new_head_request_timeout'] = (float) $data['new_head_request_timeout'];
         }
         if (\array_key_exists('block_header_request_timeout', $data)) {
-            $object->setBlockHeaderRequestTimeout($data['block_header_request_timeout']);
+            $object->blockHeaderRequestTimeout = $data['block_header_request_timeout'];
             unset($data['block_header_request_timeout']);
         }
         if (\array_key_exists('block_operations_request_timeout', $data)) {
-            $object->setBlockOperationsRequestTimeout($data['block_operations_request_timeout']);
+            $object->blockOperationsRequestTimeout = $data['block_operations_request_timeout'];
             unset($data['block_operations_request_timeout']);
         }
         if (\array_key_exists('protocol_request_timeout', $data)) {
-            $object->setProtocolRequestTimeout($data['protocol_request_timeout']);
+            $object->protocolRequestTimeout = $data['protocol_request_timeout'];
             unset($data['protocol_request_timeout']);
         }
         if (\array_key_exists('new_head_request_timeout', $data)) {
-            $object->setNewHeadRequestTimeout($data['new_head_request_timeout']);
+            $object->newHeadRequestTimeout = $data['new_head_request_timeout'];
             unset($data['new_head_request_timeout']);
         }
         foreach ($data as $key => $value) {
@@ -89,19 +92,19 @@ class ConfigGetResponse200ShellPeerValidatorNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('blockHeaderRequestTimeout') && null !== $data->getBlockHeaderRequestTimeout()) {
-            $dataArray['block_header_request_timeout'] = $data->getBlockHeaderRequestTimeout();
+        if (array_key_exists('blockHeaderRequestTimeout', get_object_vars($data)) && null !== ($data->blockHeaderRequestTimeout ?? null)) {
+            $dataArray['block_header_request_timeout'] = $data->blockHeaderRequestTimeout;
         }
-        if ($data->isInitialized('blockOperationsRequestTimeout') && null !== $data->getBlockOperationsRequestTimeout()) {
-            $dataArray['block_operations_request_timeout'] = $data->getBlockOperationsRequestTimeout();
+        if (array_key_exists('blockOperationsRequestTimeout', get_object_vars($data)) && null !== ($data->blockOperationsRequestTimeout ?? null)) {
+            $dataArray['block_operations_request_timeout'] = $data->blockOperationsRequestTimeout;
         }
-        if ($data->isInitialized('protocolRequestTimeout') && null !== $data->getProtocolRequestTimeout()) {
-            $dataArray['protocol_request_timeout'] = $data->getProtocolRequestTimeout();
+        if (array_key_exists('protocolRequestTimeout', get_object_vars($data)) && null !== ($data->protocolRequestTimeout ?? null)) {
+            $dataArray['protocol_request_timeout'] = $data->protocolRequestTimeout;
         }
-        if ($data->isInitialized('newHeadRequestTimeout') && null !== $data->getNewHeadRequestTimeout()) {
-            $dataArray['new_head_request_timeout'] = $data->getNewHeadRequestTimeout();
+        if (array_key_exists('newHeadRequestTimeout', get_object_vars($data)) && null !== ($data->newHeadRequestTimeout ?? null)) {
+            $dataArray['new_head_request_timeout'] = $data->newHeadRequestTimeout;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

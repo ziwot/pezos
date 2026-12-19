@@ -41,12 +41,15 @@ class HelpersScriptsNormalizeStackPostResponse200Normalizer implements Denormali
     {
         $object = new \Pezos\Generated\Proto\Model\HelpersScriptsNormalizeStackPostResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HelpersScriptsNormalizeStackPostResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('output', $data)) {
@@ -54,7 +57,7 @@ class HelpersScriptsNormalizeStackPostResponse200Normalizer implements Denormali
             foreach ($data['output'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Proto\Model\HelpersScriptsNormalizeStackPostResponse200OutputItem::class, 'json', $context);
             }
-            $object->setOutput($values);
+            $object->output = $values;
             unset($data['output']);
         }
         foreach ($data as $key => $value_1) {
@@ -69,12 +72,19 @@ class HelpersScriptsNormalizeStackPostResponse200Normalizer implements Denormali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getOutput() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        if (!array_key_exists('output', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersScriptsNormalizeStackPostResponse200::class, 'output');
+        }
+        $values = null;
+        if (null !== $data->output) {
+            $values = [];
+            foreach ($data->output as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['output'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

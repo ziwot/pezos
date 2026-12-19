@@ -41,12 +41,15 @@ class StatsGcGetResponse200Normalizer implements DenormalizerInterface, Normaliz
     {
         $object = new \Pezos\Generated\Shell\Model\StatsGcGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('minor_words', $data) && \is_int($data['minor_words'])) {
@@ -59,71 +62,71 @@ class StatsGcGetResponse200Normalizer implements DenormalizerInterface, Normaliz
             $data['major_words'] = (float) $data['major_words'];
         }
         if (\array_key_exists('minor_words', $data)) {
-            $object->setMinorWords($data['minor_words']);
+            $object->minorWords = $data['minor_words'];
             unset($data['minor_words']);
         }
         if (\array_key_exists('promoted_words', $data)) {
-            $object->setPromotedWords($data['promoted_words']);
+            $object->promotedWords = $data['promoted_words'];
             unset($data['promoted_words']);
         }
         if (\array_key_exists('major_words', $data)) {
-            $object->setMajorWords($data['major_words']);
+            $object->majorWords = $data['major_words'];
             unset($data['major_words']);
         }
         if (\array_key_exists('minor_collections', $data)) {
-            $object->setMinorCollections($data['minor_collections']);
+            $object->minorCollections = $data['minor_collections'];
             unset($data['minor_collections']);
         }
         if (\array_key_exists('major_collections', $data)) {
-            $object->setMajorCollections($data['major_collections']);
+            $object->majorCollections = $data['major_collections'];
             unset($data['major_collections']);
         }
         if (\array_key_exists('forced_major_collections', $data)) {
-            $object->setForcedMajorCollections($data['forced_major_collections']);
+            $object->forcedMajorCollections = $data['forced_major_collections'];
             unset($data['forced_major_collections']);
         }
         if (\array_key_exists('heap_words', $data)) {
-            $object->setHeapWords($data['heap_words']);
+            $object->heapWords = $data['heap_words'];
             unset($data['heap_words']);
         }
         if (\array_key_exists('heap_chunks', $data)) {
-            $object->setHeapChunks($data['heap_chunks']);
+            $object->heapChunks = $data['heap_chunks'];
             unset($data['heap_chunks']);
         }
         if (\array_key_exists('live_words', $data)) {
-            $object->setLiveWords($data['live_words']);
+            $object->liveWords = $data['live_words'];
             unset($data['live_words']);
         }
         if (\array_key_exists('live_blocks', $data)) {
-            $object->setLiveBlocks($data['live_blocks']);
+            $object->liveBlocks = $data['live_blocks'];
             unset($data['live_blocks']);
         }
         if (\array_key_exists('free_words', $data)) {
-            $object->setFreeWords($data['free_words']);
+            $object->freeWords = $data['free_words'];
             unset($data['free_words']);
         }
         if (\array_key_exists('free_blocks', $data)) {
-            $object->setFreeBlocks($data['free_blocks']);
+            $object->freeBlocks = $data['free_blocks'];
             unset($data['free_blocks']);
         }
         if (\array_key_exists('largest_free', $data)) {
-            $object->setLargestFree($data['largest_free']);
+            $object->largestFree = $data['largest_free'];
             unset($data['largest_free']);
         }
         if (\array_key_exists('fragments', $data)) {
-            $object->setFragments($data['fragments']);
+            $object->fragments = $data['fragments'];
             unset($data['fragments']);
         }
         if (\array_key_exists('compactions', $data)) {
-            $object->setCompactions($data['compactions']);
+            $object->compactions = $data['compactions'];
             unset($data['compactions']);
         }
         if (\array_key_exists('top_heap_words', $data)) {
-            $object->setTopHeapWords($data['top_heap_words']);
+            $object->topHeapWords = $data['top_heap_words'];
             unset($data['top_heap_words']);
         }
         if (\array_key_exists('stack_size', $data)) {
-            $object->setStackSize($data['stack_size']);
+            $object->stackSize = $data['stack_size'];
             unset($data['stack_size']);
         }
         foreach ($data as $key => $value) {
@@ -138,24 +141,75 @@ class StatsGcGetResponse200Normalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['minor_words'] = $data->getMinorWords();
-        $dataArray['promoted_words'] = $data->getPromotedWords();
-        $dataArray['major_words'] = $data->getMajorWords();
-        $dataArray['minor_collections'] = $data->getMinorCollections();
-        $dataArray['major_collections'] = $data->getMajorCollections();
-        $dataArray['forced_major_collections'] = $data->getForcedMajorCollections();
-        $dataArray['heap_words'] = $data->getHeapWords();
-        $dataArray['heap_chunks'] = $data->getHeapChunks();
-        $dataArray['live_words'] = $data->getLiveWords();
-        $dataArray['live_blocks'] = $data->getLiveBlocks();
-        $dataArray['free_words'] = $data->getFreeWords();
-        $dataArray['free_blocks'] = $data->getFreeBlocks();
-        $dataArray['largest_free'] = $data->getLargestFree();
-        $dataArray['fragments'] = $data->getFragments();
-        $dataArray['compactions'] = $data->getCompactions();
-        $dataArray['top_heap_words'] = $data->getTopHeapWords();
-        $dataArray['stack_size'] = $data->getStackSize();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('minorWords', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'minorWords');
+        }
+        $dataArray['minor_words'] = $data->minorWords;
+        if (!array_key_exists('promotedWords', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'promotedWords');
+        }
+        $dataArray['promoted_words'] = $data->promotedWords;
+        if (!array_key_exists('majorWords', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'majorWords');
+        }
+        $dataArray['major_words'] = $data->majorWords;
+        if (!array_key_exists('minorCollections', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'minorCollections');
+        }
+        $dataArray['minor_collections'] = $data->minorCollections;
+        if (!array_key_exists('majorCollections', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'majorCollections');
+        }
+        $dataArray['major_collections'] = $data->majorCollections;
+        if (!array_key_exists('forcedMajorCollections', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'forcedMajorCollections');
+        }
+        $dataArray['forced_major_collections'] = $data->forcedMajorCollections;
+        if (!array_key_exists('heapWords', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'heapWords');
+        }
+        $dataArray['heap_words'] = $data->heapWords;
+        if (!array_key_exists('heapChunks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'heapChunks');
+        }
+        $dataArray['heap_chunks'] = $data->heapChunks;
+        if (!array_key_exists('liveWords', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'liveWords');
+        }
+        $dataArray['live_words'] = $data->liveWords;
+        if (!array_key_exists('liveBlocks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'liveBlocks');
+        }
+        $dataArray['live_blocks'] = $data->liveBlocks;
+        if (!array_key_exists('freeWords', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'freeWords');
+        }
+        $dataArray['free_words'] = $data->freeWords;
+        if (!array_key_exists('freeBlocks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'freeBlocks');
+        }
+        $dataArray['free_blocks'] = $data->freeBlocks;
+        if (!array_key_exists('largestFree', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'largestFree');
+        }
+        $dataArray['largest_free'] = $data->largestFree;
+        if (!array_key_exists('fragments', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'fragments');
+        }
+        $dataArray['fragments'] = $data->fragments;
+        if (!array_key_exists('compactions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'compactions');
+        }
+        $dataArray['compactions'] = $data->compactions;
+        if (!array_key_exists('topHeapWords', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'topHeapWords');
+        }
+        $dataArray['top_heap_words'] = $data->topHeapWords;
+        if (!array_key_exists('stackSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\StatsGcGetResponse200::class, 'stackSize');
+        }
+        $dataArray['stack_size'] = $data->stackSize;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

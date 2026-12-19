@@ -41,33 +41,42 @@ class ContextDalPublishedSlotHeadersGetResponse200ItemNormalizer implements Deno
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDalPublishedSlotHeadersGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDalPublishedSlotHeadersGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('version', $data)) {
-            $object->setVersion($data['version']);
+            $object->version = $data['version'];
             unset($data['version']);
         }
         if (\array_key_exists('level', $data)) {
-            $object->setLevel($data['level']);
+            $object->level = $data['level'];
             unset($data['level']);
         }
         if (\array_key_exists('index', $data)) {
-            $object->setIndex($data['index']);
+            $object->index = $data['index'];
             unset($data['index']);
         }
         if (\array_key_exists('commitment', $data)) {
-            $object->setCommitment($data['commitment']);
+            $value = $data['commitment'];
+            if (is_string($data['commitment'])) {
+                $value = $data['commitment'];
+            } elseif (is_array($data['commitment']) and \array_key_exists('invalid_utf8_string', $data['commitment'])) {
+                $value = $this->denormalizer->denormalize($data['commitment'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->commitment = $value;
             unset($data['commitment']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -77,13 +86,29 @@ class ContextDalPublishedSlotHeadersGetResponse200ItemNormalizer implements Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['version'] = $data->getVersion();
-        $dataArray['level'] = $data->getLevel();
-        $dataArray['index'] = $data->getIndex();
-        $dataArray['commitment'] = $data->getCommitment();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('version', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDalPublishedSlotHeadersGetResponse200Item::class, 'version');
+        }
+        $dataArray['version'] = $data->version;
+        if (!array_key_exists('level', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDalPublishedSlotHeadersGetResponse200Item::class, 'level');
+        }
+        $dataArray['level'] = $data->level;
+        if (!array_key_exists('index', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDalPublishedSlotHeadersGetResponse200Item::class, 'index');
+        }
+        $dataArray['index'] = $data->index;
+        $value = $data->commitment;
+        if (is_string($data->commitment)) {
+            $value = $data->commitment;
+        } elseif (is_object($data->commitment)) {
+            $normalized = $this->normalizer->normalize($data->commitment, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['commitment'] = $value;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

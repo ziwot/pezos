@@ -10,43 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ConfigNetworkUserActivatedProtocolOverridesGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ConfigNetworkUserActivatedProtocolOverridesGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $replacedProtocol;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $replacementProtocol;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $replacedProtocol;
-    protected $replacementProtocol;
-
-    public function getReplacedProtocol()
-    {
-        return $this->replacedProtocol;
-    }
-
-    public function setReplacedProtocol($replacedProtocol): self
-    {
-        $this->initialized['replacedProtocol'] = true;
-        $this->replacedProtocol = $replacedProtocol;
-
-        return $this;
-    }
-
-    public function getReplacementProtocol()
-    {
-        return $this->replacementProtocol;
-    }
-
-    public function setReplacementProtocol($replacementProtocol): self
-    {
-        $this->initialized['replacementProtocol'] = true;
-        $this->replacementProtocol = $replacementProtocol;
-
-        return $this;
+        return ['replacedProtocol' => 'replaced_protocol', 'replacementProtocol' => 'replacement_protocol'];
     }
 }

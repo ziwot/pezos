@@ -41,48 +41,77 @@ class ConfigGetResponse200ShellNormalizer implements DenormalizerInterface, Norm
     {
         $object = new \Pezos\Generated\Shell\Model\ConfigGetResponse200Shell();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ConfigGetResponse200Shell::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('disable_context_pruning', $data) && \is_int($data['disable_context_pruning'])) {
             $data['disable_context_pruning'] = (bool) $data['disable_context_pruning'];
         }
         if (\array_key_exists('peer_validator', $data)) {
-            $object->setPeerValidator($this->denormalizer->denormalize($data['peer_validator'], \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellPeerValidator::class, 'json', $context));
+            $object->peerValidator = $this->denormalizer->denormalize($data['peer_validator'], \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellPeerValidator::class, 'json', $context);
             unset($data['peer_validator']);
         }
         if (\array_key_exists('block_validator', $data)) {
-            $object->setBlockValidator($this->denormalizer->denormalize($data['block_validator'], \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellBlockValidator::class, 'json', $context));
+            $object->blockValidator = $this->denormalizer->denormalize($data['block_validator'], \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellBlockValidator::class, 'json', $context);
             unset($data['block_validator']);
         }
         if (\array_key_exists('prevalidator', $data)) {
-            $object->setPrevalidator($this->denormalizer->denormalize($data['prevalidator'], \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellPrevalidator::class, 'json', $context));
+            $object->prevalidator = $this->denormalizer->denormalize($data['prevalidator'], \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellPrevalidator::class, 'json', $context);
             unset($data['prevalidator']);
         }
         if (\array_key_exists('chain_validator', $data)) {
-            $object->setChainValidator($data['chain_validator']);
+            $value = $data['chain_validator'];
+            if (is_array($data['chain_validator']) && ([] !== \array_intersect_key($data['chain_validator'], ['latency' => true, 'synchronisation_threshold' => true]) && [] === \array_intersect_key($data['chain_validator'], ['bootstrap_threshold' => true]))) {
+                $value = $this->denormalizer->denormalize($data['chain_validator'], \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellChainValidatorOneOf0::class, 'json', $context);
+            } elseif (is_array($data['chain_validator']) && ([] !== \array_intersect_key($data['chain_validator'], ['bootstrap_threshold' => true]) && [] === \array_intersect_key($data['chain_validator'], ['latency' => true, 'synchronisation_threshold' => true]))) {
+                $value = $this->denormalizer->denormalize($data['chain_validator'], \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellChainValidatorOneOf1::class, 'json', $context);
+            }
+            $object->chainValidator = $value;
             unset($data['chain_validator']);
         }
         if (\array_key_exists('history_mode', $data)) {
-            $object->setHistoryMode($data['history_mode']);
+            $value_1 = $data['history_mode'];
+            if (is_string($data['history_mode'])) {
+                $value_1 = $data['history_mode'];
+            } elseif ((is_array($data['history_mode']) and \array_key_exists('full', $data['history_mode'])) && ([] !== \array_intersect_key($data['history_mode'], ['full' => true]) && [] === \array_intersect_key($data['history_mode'], ['rolling' => true]))) {
+                $value_1 = $this->denormalizer->denormalize($data['history_mode'], \Pezos\Generated\Shell\Model\HistoryModeOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['history_mode']) and \array_key_exists('rolling', $data['history_mode'])) && ([] !== \array_intersect_key($data['history_mode'], ['rolling' => true]) && [] === \array_intersect_key($data['history_mode'], ['full' => true]))) {
+                $value_1 = $this->denormalizer->denormalize($data['history_mode'], \Pezos\Generated\Shell\Model\HistoryModeOneOf2::class, 'json', $context);
+            } elseif (is_string($data['history_mode'])) {
+                $value_1 = $data['history_mode'];
+            } elseif (is_string($data['history_mode'])) {
+                $value_1 = $data['history_mode'];
+            }
+            $object->historyMode = $value_1;
             unset($data['history_mode']);
         }
         if (\array_key_exists('disable_context_pruning', $data)) {
-            $object->setDisableContextPruning($data['disable_context_pruning']);
+            $object->disableContextPruning = $data['disable_context_pruning'];
             unset($data['disable_context_pruning']);
         }
         if (\array_key_exists('storage_maintenance_delay', $data)) {
-            $object->setStorageMaintenanceDelay($data['storage_maintenance_delay']);
+            $value_2 = $data['storage_maintenance_delay'];
+            if (is_string($data['storage_maintenance_delay'])) {
+                $value_2 = $data['storage_maintenance_delay'];
+            } elseif (is_array($data['storage_maintenance_delay']) and \array_key_exists('custom', $data['storage_maintenance_delay'])) {
+                $value_2 = $this->denormalizer->denormalize($data['storage_maintenance_delay'], \Pezos\Generated\Shell\Model\StorageMaintenanceDelayOneOf1::class, 'json', $context);
+            } elseif (is_string($data['storage_maintenance_delay'])) {
+                $value_2 = $data['storage_maintenance_delay'];
+            }
+            $object->storageMaintenanceDelay = $value_2;
             unset($data['storage_maintenance_delay']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_3;
             }
         }
 
@@ -92,30 +121,64 @@ class ConfigGetResponse200ShellNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('peerValidator') && null !== $data->getPeerValidator()) {
-            $dataArray['peer_validator'] = $this->normalizer->normalize($data->getPeerValidator(), 'json', $context);
+        if (array_key_exists('peerValidator', get_object_vars($data)) && null !== ($data->peerValidator ?? null)) {
+            $normalized = $this->normalizer->normalize($data->peerValidator, 'json', $context);
+            $dataArray['peer_validator'] = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('blockValidator') && null !== $data->getBlockValidator()) {
-            $dataArray['block_validator'] = $this->normalizer->normalize($data->getBlockValidator(), 'json', $context);
+        if (array_key_exists('blockValidator', get_object_vars($data)) && null !== ($data->blockValidator ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->blockValidator, 'json', $context);
+            $dataArray['block_validator'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('prevalidator') && null !== $data->getPrevalidator()) {
-            $dataArray['prevalidator'] = $this->normalizer->normalize($data->getPrevalidator(), 'json', $context);
+        if (array_key_exists('prevalidator', get_object_vars($data)) && null !== ($data->prevalidator ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->prevalidator, 'json', $context);
+            $dataArray['prevalidator'] = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('chainValidator') && null !== $data->getChainValidator()) {
-            $dataArray['chain_validator'] = $data->getChainValidator();
+        if (array_key_exists('chainValidator', get_object_vars($data)) && null !== ($data->chainValidator ?? null)) {
+            $value = $data->chainValidator;
+            if (is_object($data->chainValidator)) {
+                $normalized_3 = $this->normalizer->normalize($data->chainValidator, 'json', $context);
+                $value = \is_iterable($normalized_3) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_3) : $normalized_3;
+            } elseif (is_object($data->chainValidator)) {
+                $normalized_4 = $this->normalizer->normalize($data->chainValidator, 'json', $context);
+                $value = \is_iterable($normalized_4) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_4) : $normalized_4;
+            }
+            $dataArray['chain_validator'] = $value;
         }
-        if ($data->isInitialized('historyMode') && null !== $data->getHistoryMode()) {
-            $dataArray['history_mode'] = $data->getHistoryMode();
+        if (array_key_exists('historyMode', get_object_vars($data)) && null !== ($data->historyMode ?? null)) {
+            $value_1 = $data->historyMode;
+            if (is_string($data->historyMode)) {
+                $value_1 = $data->historyMode;
+            } elseif (is_object($data->historyMode)) {
+                $normalized_5 = $this->normalizer->normalize($data->historyMode, 'json', $context);
+                $value_1 = \is_iterable($normalized_5) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_5) : $normalized_5;
+            } elseif (is_object($data->historyMode)) {
+                $normalized_6 = $this->normalizer->normalize($data->historyMode, 'json', $context);
+                $value_1 = \is_iterable($normalized_6) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_6) : $normalized_6;
+            } elseif (is_string($data->historyMode)) {
+                $value_1 = $data->historyMode;
+            } elseif (is_string($data->historyMode)) {
+                $value_1 = $data->historyMode;
+            }
+            $dataArray['history_mode'] = $value_1;
         }
-        if ($data->isInitialized('disableContextPruning') && null !== $data->getDisableContextPruning()) {
-            $dataArray['disable_context_pruning'] = $data->getDisableContextPruning();
+        if (array_key_exists('disableContextPruning', get_object_vars($data)) && null !== ($data->disableContextPruning ?? null)) {
+            $dataArray['disable_context_pruning'] = $data->disableContextPruning;
         }
-        if ($data->isInitialized('storageMaintenanceDelay') && null !== $data->getStorageMaintenanceDelay()) {
-            $dataArray['storage_maintenance_delay'] = $data->getStorageMaintenanceDelay();
+        if (array_key_exists('storageMaintenanceDelay', get_object_vars($data)) && null !== ($data->storageMaintenanceDelay ?? null)) {
+            $value_2 = $data->storageMaintenanceDelay;
+            if (is_string($data->storageMaintenanceDelay)) {
+                $value_2 = $data->storageMaintenanceDelay;
+            } elseif (is_object($data->storageMaintenanceDelay)) {
+                $normalized_7 = $this->normalizer->normalize($data->storageMaintenanceDelay, 'json', $context);
+                $value_2 = \is_iterable($normalized_7) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_7) : $normalized_7;
+            } elseif (is_string($data->storageMaintenanceDelay)) {
+                $value_2 = $data->storageMaintenanceDelay;
+            }
+            $dataArray['storage_maintenance_delay'] = $value_2;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_3;
             }
         }
 

@@ -10,43 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhGetResponse200ConsensusKeyActive extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDelegatesPkhGetResponse200ConsensusKeyActive implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $pkh;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $pk;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $pkh;
-    protected $pk;
-
-    public function getPkh()
-    {
-        return $this->pkh;
-    }
-
-    public function setPkh($pkh): self
-    {
-        $this->initialized['pkh'] = true;
-        $this->pkh = $pkh;
-
-        return $this;
-    }
-
-    public function getPk()
-    {
-        return $this->pk;
-    }
-
-    public function setPk($pk): self
-    {
-        $this->initialized['pk'] = true;
-        $this->pk = $pk;
-
-        return $this;
+        return ['pkh' => 'pkh', 'pk' => 'pk'];
     }
 }

@@ -10,55 +10,22 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class P2pConnectionId extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class P2pConnectionId implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * An address for locating peers.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $addr;
-    /**
-     * @var int
-     */
-    protected $port;
+    public $addr;
+    public int $port;
 
-    /**
-     * An address for locating peers.
-     */
-    public function getAddr()
+    public function definedProperties(): array
     {
-        return $this->addr;
-    }
-
-    /**
-     * An address for locating peers.
-     */
-    public function setAddr($addr): self
-    {
-        $this->initialized['addr'] = true;
-        $this->addr = $addr;
-
-        return $this;
-    }
-
-    public function getPort(): int
-    {
-        return $this->port;
-    }
-
-    public function setPort(int $port): self
-    {
-        $this->initialized['port'] = true;
-        $this->port = $port;
-
-        return $this;
+        return ['addr' => 'addr', 'port' => 'port'];
     }
 }

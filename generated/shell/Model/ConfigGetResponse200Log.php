@@ -10,136 +10,39 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ConfigGetResponse200Log extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200Log implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Output for the logging function. Either 'stdout', 'stderr' or the name of a log file .
-     */
-    protected $output;
-    /**
-     * Verbosity level: one of 'fatal', 'error', 'warn','notice', 'info', 'debug'.
      *
-     * @var string
+     * @var string|UnistringOneOf1
      */
-    protected $level;
-    /**
-     * Enables light coloring in logs.
-     *
-     * @var bool
-     */
-    protected $colors;
-    /**
-     * Fine-grained logging instructions. Same format as described in `octez-node run --help`, DEBUG section. In the example below, sections 'p2p' and all sections starting by 'client' will have their messages logged up to the debug level, whereas the rest of log sections will be logged up to the notice level.
-     */
-    protected $rules;
-    /**
-     * When `true`, advertises the level of an event in addition to its contents.
-     *
-     * @var bool
-     */
-    protected $advertisesLevel;
-
-    /**
-     * Output for the logging function. Either 'stdout', 'stderr' or the name of a log file .
-     */
-    public function getOutput()
-    {
-        return $this->output;
-    }
-
-    /**
-     * Output for the logging function. Either 'stdout', 'stderr' or the name of a log file .
-     */
-    public function setOutput($output): self
-    {
-        $this->initialized['output'] = true;
-        $this->output = $output;
-
-        return $this;
-    }
-
+    public $output;
     /**
      * Verbosity level: one of 'fatal', 'error', 'warn','notice', 'info', 'debug'.
      */
-    public function getLevel(): string
-    {
-        return $this->level;
-    }
-
-    /**
-     * Verbosity level: one of 'fatal', 'error', 'warn','notice', 'info', 'debug'.
-     */
-    public function setLevel(string $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
+    public string $level;
     /**
      * Enables light coloring in logs.
      */
-    public function getColors(): bool
-    {
-        return $this->colors;
-    }
-
-    /**
-     * Enables light coloring in logs.
-     */
-    public function setColors(bool $colors): self
-    {
-        $this->initialized['colors'] = true;
-        $this->colors = $colors;
-
-        return $this;
-    }
-
+    public bool $colors;
     /**
      * Fine-grained logging instructions. Same format as described in `octez-node run --help`, DEBUG section. In the example below, sections 'p2p' and all sections starting by 'client' will have their messages logged up to the debug level, whereas the rest of log sections will be logged up to the notice level.
+     *
+     * @var string|UnistringOneOf1
      */
-    public function getRules()
-    {
-        return $this->rules;
-    }
-
-    /**
-     * Fine-grained logging instructions. Same format as described in `octez-node run --help`, DEBUG section. In the example below, sections 'p2p' and all sections starting by 'client' will have their messages logged up to the debug level, whereas the rest of log sections will be logged up to the notice level.
-     */
-    public function setRules($rules): self
-    {
-        $this->initialized['rules'] = true;
-        $this->rules = $rules;
-
-        return $this;
-    }
-
+    public $rules;
     /**
      * When `true`, advertises the level of an event in addition to its contents.
      */
-    public function getAdvertisesLevel(): bool
-    {
-        return $this->advertisesLevel;
-    }
+    public bool $advertisesLevel;
 
-    /**
-     * When `true`, advertises the level of an event in addition to its contents.
-     */
-    public function setAdvertisesLevel(bool $advertisesLevel): self
+    public function definedProperties(): array
     {
-        $this->initialized['advertisesLevel'] = true;
-        $this->advertisesLevel = $advertisesLevel;
-
-        return $this;
+        return ['output' => 'output', 'level' => 'level', 'colors' => 'colors', 'rules' => 'rules', 'advertisesLevel' => 'advertises_level'];
     }
 }

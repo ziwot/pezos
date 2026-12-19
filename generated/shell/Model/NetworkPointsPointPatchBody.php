@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkPointsPointPatchBody extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkPointsPointPatchBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public string $acl;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $peerId;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $acl;
-    protected $peerId;
-
-    public function getAcl(): string
-    {
-        return $this->acl;
-    }
-
-    public function setAcl(string $acl): self
-    {
-        $this->initialized['acl'] = true;
-        $this->acl = $acl;
-
-        return $this;
-    }
-
-    public function getPeerId()
-    {
-        return $this->peerId;
-    }
-
-    public function setPeerId($peerId): self
-    {
-        $this->initialized['peerId'] = true;
-        $this->peerId = $peerId;
-
-        return $this;
+        return ['acl' => 'acl', 'peerId' => 'peer_id'];
     }
 }

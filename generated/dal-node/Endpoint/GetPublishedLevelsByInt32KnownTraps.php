@@ -36,10 +36,10 @@ class GetPublishedLevelsByInt32KnownTraps extends \Pezos\Generated\Dal\Runtime\C
 
     public function getUri(): string
     {
-        return str_replace(['{int32}'], [$this->int32], '/published_levels/{int32}/known_traps');
+        return str_replace(['{int32}'], [rawurlencode($this->int32)], '/published_levels/{int32}/known_traps');
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -61,23 +61,40 @@ class GetPublishedLevelsByInt32KnownTraps extends \Pezos\Generated\Dal\Runtime\C
         return $optionsResolver;
     }
 
-    /**
-     * @return \Pezos\Generated\Dal\Model\PublishedLevelsInt32KnownTrapsGetResponse200Item[]|null
-     */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Pezos\Generated\Dal\Model\PublishedLevelsInt32KnownTrapsGetResponse200Item[]', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeListResponse($serializer, $body, 'Pezos\Generated\Dal\Model\PublishedLevelsInt32KnownTrapsGetResponse200Item[]', 'json');
         }
-        if (mb_strpos(strtolower($contentType), 'application/json') !== false) {
-            return json_decode($body);
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                try {
+                    $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+
+                    return $decodedBody;
+                } catch (\JsonException $jsonException) {
+                    throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+                }
+            }
         }
+
+        return null;
     }
 
     public function getAuthenticationScopes(): array
     {
         return [];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

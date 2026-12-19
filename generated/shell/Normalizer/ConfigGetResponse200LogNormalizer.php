@@ -41,12 +41,15 @@ class ConfigGetResponse200LogNormalizer implements DenormalizerInterface, Normal
     {
         $object = new \Pezos\Generated\Shell\Model\ConfigGetResponse200Log();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ConfigGetResponse200Log::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('colors', $data) && \is_int($data['colors'])) {
@@ -56,28 +59,40 @@ class ConfigGetResponse200LogNormalizer implements DenormalizerInterface, Normal
             $data['advertises_level'] = (bool) $data['advertises_level'];
         }
         if (\array_key_exists('output', $data)) {
-            $object->setOutput($data['output']);
+            $value = $data['output'];
+            if (is_string($data['output'])) {
+                $value = $data['output'];
+            } elseif (is_array($data['output']) and \array_key_exists('invalid_utf8_string', $data['output'])) {
+                $value = $this->denormalizer->denormalize($data['output'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->output = $value;
             unset($data['output']);
         }
         if (\array_key_exists('level', $data)) {
-            $object->setLevel($data['level']);
+            $object->level = $data['level'];
             unset($data['level']);
         }
         if (\array_key_exists('colors', $data)) {
-            $object->setColors($data['colors']);
+            $object->colors = $data['colors'];
             unset($data['colors']);
         }
         if (\array_key_exists('rules', $data)) {
-            $object->setRules($data['rules']);
+            $value_1 = $data['rules'];
+            if (is_string($data['rules'])) {
+                $value_1 = $data['rules'];
+            } elseif (is_array($data['rules']) and \array_key_exists('invalid_utf8_string', $data['rules'])) {
+                $value_1 = $this->denormalizer->denormalize($data['rules'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->rules = $value_1;
             unset($data['rules']);
         }
         if (\array_key_exists('advertises_level', $data)) {
-            $object->setAdvertisesLevel($data['advertises_level']);
+            $object->advertisesLevel = $data['advertises_level'];
             unset($data['advertises_level']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -87,24 +102,38 @@ class ConfigGetResponse200LogNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('output') && null !== $data->getOutput()) {
-            $dataArray['output'] = $data->getOutput();
+        if (array_key_exists('output', get_object_vars($data)) && null !== ($data->output ?? null)) {
+            $value = $data->output;
+            if (is_string($data->output)) {
+                $value = $data->output;
+            } elseif (is_object($data->output)) {
+                $normalized = $this->normalizer->normalize($data->output, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['output'] = $value;
         }
-        if ($data->isInitialized('level') && null !== $data->getLevel()) {
-            $dataArray['level'] = $data->getLevel();
+        if (array_key_exists('level', get_object_vars($data)) && null !== ($data->level ?? null)) {
+            $dataArray['level'] = $data->level;
         }
-        if ($data->isInitialized('colors') && null !== $data->getColors()) {
-            $dataArray['colors'] = $data->getColors();
+        if (array_key_exists('colors', get_object_vars($data)) && null !== ($data->colors ?? null)) {
+            $dataArray['colors'] = $data->colors;
         }
-        if ($data->isInitialized('rules') && null !== $data->getRules()) {
-            $dataArray['rules'] = $data->getRules();
+        if (array_key_exists('rules', get_object_vars($data)) && null !== ($data->rules ?? null)) {
+            $value_1 = $data->rules;
+            if (is_string($data->rules)) {
+                $value_1 = $data->rules;
+            } elseif (is_object($data->rules)) {
+                $normalized_1 = $this->normalizer->normalize($data->rules, 'json', $context);
+                $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
+            $dataArray['rules'] = $value_1;
         }
-        if ($data->isInitialized('advertisesLevel') && null !== $data->getAdvertisesLevel()) {
-            $dataArray['advertises_level'] = $data->getAdvertisesLevel();
+        if (array_key_exists('advertisesLevel', get_object_vars($data)) && null !== ($data->advertisesLevel ?? null)) {
+            $dataArray['advertises_level'] = $data->advertisesLevel;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

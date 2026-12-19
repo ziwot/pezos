@@ -10,63 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegatorsItem extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegatorsItem implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    protected $delegatorContractHash;
-    /**
-     * Decimal representation of 64 bit integers.
      *
-     * @var string
+     * @var string|UnistringOneOf1
      */
-    protected $contribution;
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function getDelegatorContractHash()
-    {
-        return $this->delegatorContractHash;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function setDelegatorContractHash($delegatorContractHash): self
-    {
-        $this->initialized['delegatorContractHash'] = true;
-        $this->delegatorContractHash = $delegatorContractHash;
-
-        return $this;
-    }
-
+    public $delegatorContractHash;
     /**
      * Decimal representation of 64 bit integers.
      */
-    public function getContribution(): string
-    {
-        return $this->contribution;
-    }
+    public string $contribution;
 
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setContribution(string $contribution): self
+    public function definedProperties(): array
     {
-        $this->initialized['contribution'] = true;
-        $this->contribution = $contribution;
-
-        return $this;
+        return ['delegatorContractHash' => 'delegator_contract_hash', 'contribution' => 'contribution'];
     }
 }

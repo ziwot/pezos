@@ -41,20 +41,23 @@ class BlockHeaderMetadataMaxOperationListLengthItemNormalizer implements Denorma
     {
         $object = new \Pezos\Generated\Proto\Model\BlockHeaderMetadataMaxOperationListLengthItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\BlockHeaderMetadataMaxOperationListLengthItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('max_size', $data)) {
-            $object->setMaxSize($data['max_size']);
+            $object->maxSize = $data['max_size'];
             unset($data['max_size']);
         }
         if (\array_key_exists('max_op', $data)) {
-            $object->setMaxOp($data['max_op']);
+            $object->maxOp = $data['max_op'];
             unset($data['max_op']);
         }
         foreach ($data as $key => $value) {
@@ -69,11 +72,14 @@ class BlockHeaderMetadataMaxOperationListLengthItemNormalizer implements Denorma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['max_size'] = $data->getMaxSize();
-        if ($data->isInitialized('maxOp') && null !== $data->getMaxOp()) {
-            $dataArray['max_op'] = $data->getMaxOp();
+        if (!array_key_exists('maxSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\BlockHeaderMetadataMaxOperationListLengthItem::class, 'maxSize');
         }
-        foreach ($data as $key => $value) {
+        $dataArray['max_size'] = $data->maxSize;
+        if (array_key_exists('maxOp', get_object_vars($data)) && null !== ($data->maxOp ?? null)) {
+            $dataArray['max_op'] = $data->maxOp;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

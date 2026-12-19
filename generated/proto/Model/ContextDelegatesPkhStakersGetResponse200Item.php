@@ -10,63 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhStakersGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDelegatesPkhStakersGetResponse200Item implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash.
-     */
-    protected $staker;
-    /**
-     * Decimal representation of a positive big number.
      *
-     * @var string
+     * @var string|UnistringOneOf1
      */
-    protected $frozenDeposits;
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash.
-     */
-    public function getStaker()
-    {
-        return $this->staker;
-    }
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash.
-     */
-    public function setStaker($staker): self
-    {
-        $this->initialized['staker'] = true;
-        $this->staker = $staker;
-
-        return $this;
-    }
-
+    public $staker;
     /**
      * Decimal representation of a positive big number.
      */
-    public function getFrozenDeposits(): string
-    {
-        return $this->frozenDeposits;
-    }
+    public string $frozenDeposits;
 
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setFrozenDeposits(string $frozenDeposits): self
+    public function definedProperties(): array
     {
-        $this->initialized['frozenDeposits'] = true;
-        $this->frozenDeposits = $frozenDeposits;
-
-        return $this;
+        return ['staker' => 'staker', 'frozenDeposits' => 'frozen_deposits'];
     }
 }

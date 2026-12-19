@@ -41,25 +41,40 @@ class ConfigHistoryModeGetResponse200Normalizer implements DenormalizerInterface
     {
         $object = new \Pezos\Generated\Shell\Model\ConfigHistoryModeGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ConfigHistoryModeGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('history_mode', $data)) {
-            $object->setHistoryMode($data['history_mode']);
+            $value = $data['history_mode'];
+            if (is_string($data['history_mode'])) {
+                $value = $data['history_mode'];
+            } elseif ((is_array($data['history_mode']) and \array_key_exists('full', $data['history_mode'])) && ([] !== \array_intersect_key($data['history_mode'], ['full' => true]) && [] === \array_intersect_key($data['history_mode'], ['rolling' => true]))) {
+                $value = $this->denormalizer->denormalize($data['history_mode'], \Pezos\Generated\Shell\Model\HistoryModeOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['history_mode']) and \array_key_exists('rolling', $data['history_mode'])) && ([] !== \array_intersect_key($data['history_mode'], ['rolling' => true]) && [] === \array_intersect_key($data['history_mode'], ['full' => true]))) {
+                $value = $this->denormalizer->denormalize($data['history_mode'], \Pezos\Generated\Shell\Model\HistoryModeOneOf2::class, 'json', $context);
+            } elseif (is_string($data['history_mode'])) {
+                $value = $data['history_mode'];
+            } elseif (is_string($data['history_mode'])) {
+                $value = $data['history_mode'];
+            }
+            $object->historyMode = $value;
             unset($data['history_mode']);
         }
         if (\array_key_exists('blocks_preservation_cycles', $data)) {
-            $object->setBlocksPreservationCycles($data['blocks_preservation_cycles']);
+            $object->blocksPreservationCycles = $data['blocks_preservation_cycles'];
             unset($data['blocks_preservation_cycles']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -69,13 +84,27 @@ class ConfigHistoryModeGetResponse200Normalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['history_mode'] = $data->getHistoryMode();
-        if ($data->isInitialized('blocksPreservationCycles') && null !== $data->getBlocksPreservationCycles()) {
-            $dataArray['blocks_preservation_cycles'] = $data->getBlocksPreservationCycles();
+        $value = $data->historyMode;
+        if (is_string($data->historyMode)) {
+            $value = $data->historyMode;
+        } elseif (is_object($data->historyMode)) {
+            $normalized = $this->normalizer->normalize($data->historyMode, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        } elseif (is_object($data->historyMode)) {
+            $normalized_1 = $this->normalizer->normalize($data->historyMode, 'json', $context);
+            $value = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        } elseif (is_string($data->historyMode)) {
+            $value = $data->historyMode;
+        } elseif (is_string($data->historyMode)) {
+            $value = $data->historyMode;
         }
-        foreach ($data as $key => $value) {
+        $dataArray['history_mode'] = $value;
+        if (array_key_exists('blocksPreservationCycles', get_object_vars($data)) && null !== ($data->blocksPreservationCycles ?? null)) {
+            $dataArray['blocks_preservation_cycles'] = $data->blocksPreservationCycles;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

@@ -10,79 +10,27 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ChainsChainIdProtocolsGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ChainsChainIdProtocolsGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $protocol;
-    /**
-     * Level of protocol in the sequence of protocol activations.
-     *
-     * @var int
-     */
-    protected $protoLevel;
-    /**
-     * The activation block for a protocol is the migration block, i.e. the last level of the previous protocol.
-     *
-     * @var ChainsChainIdProtocolsGetResponse200ItemActivationBlock
-     */
-    protected $activationBlock;
-
-    public function getProtocol()
-    {
-        return $this->protocol;
-    }
-
-    public function setProtocol($protocol): self
-    {
-        $this->initialized['protocol'] = true;
-        $this->protocol = $protocol;
-
-        return $this;
-    }
-
+    public $protocol;
     /**
      * Level of protocol in the sequence of protocol activations.
      */
-    public function getProtoLevel(): int
-    {
-        return $this->protoLevel;
-    }
-
-    /**
-     * Level of protocol in the sequence of protocol activations.
-     */
-    public function setProtoLevel(int $protoLevel): self
-    {
-        $this->initialized['protoLevel'] = true;
-        $this->protoLevel = $protoLevel;
-
-        return $this;
-    }
-
+    public int $protoLevel;
     /**
      * The activation block for a protocol is the migration block, i.e. the last level of the previous protocol.
      */
-    public function getActivationBlock(): ChainsChainIdProtocolsGetResponse200ItemActivationBlock
-    {
-        return $this->activationBlock;
-    }
+    public ChainsChainIdProtocolsGetResponse200ItemActivationBlock $activationBlock;
 
-    /**
-     * The activation block for a protocol is the migration block, i.e. the last level of the previous protocol.
-     */
-    public function setActivationBlock(ChainsChainIdProtocolsGetResponse200ItemActivationBlock $activationBlock): self
+    public function definedProperties(): array
     {
-        $this->initialized['activationBlock'] = true;
-        $this->activationBlock = $activationBlock;
-
-        return $this;
+        return ['protocol' => 'protocol', 'protoLevel' => 'proto_level', 'activationBlock' => 'activation_block'];
     }
 }

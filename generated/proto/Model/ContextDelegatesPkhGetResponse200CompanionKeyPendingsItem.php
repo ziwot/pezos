@@ -10,60 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhGetResponse200CompanionKeyPendingsItem extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDelegatesPkhGetResponse200CompanionKeyPendingsItem implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public int $cycle;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    public $pkh;
     /**
-     * @var int
+     * @var string|UnistringOneOf1
      */
-    protected $cycle;
-    protected $pkh;
-    protected $pk;
+    public $pk;
 
-    public function getCycle(): int
+    public function definedProperties(): array
     {
-        return $this->cycle;
-    }
-
-    public function setCycle(int $cycle): self
-    {
-        $this->initialized['cycle'] = true;
-        $this->cycle = $cycle;
-
-        return $this;
-    }
-
-    public function getPkh()
-    {
-        return $this->pkh;
-    }
-
-    public function setPkh($pkh): self
-    {
-        $this->initialized['pkh'] = true;
-        $this->pkh = $pkh;
-
-        return $this;
-    }
-
-    public function getPk()
-    {
-        return $this->pk;
-    }
-
-    public function setPk($pk): self
-    {
-        $this->initialized['pk'] = true;
-        $this->pk = $pk;
-
-        return $this;
+        return ['cycle' => 'cycle', 'pkh' => 'pkh', 'pk' => 'pk'];
     }
 }

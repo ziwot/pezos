@@ -41,135 +41,201 @@ class ConfigGetResponse200P2pLimitsNormalizer implements DenormalizerInterface, 
     {
         $object = new \Pezos\Generated\Shell\Model\ConfigGetResponse200P2pLimits();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ConfigGetResponse200P2pLimits::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('connection-timeout', $data)) {
-            $object->setConnectionTimeout($data['connection-timeout']);
+            $value = $data['connection-timeout'];
+            if (is_float($data['connection-timeout'])) {
+                $value = $data['connection-timeout'];
+            }
+            $object->connectionTimeout = $value;
             unset($data['connection-timeout']);
         }
         if (\array_key_exists('authentication-timeout', $data)) {
-            $object->setAuthenticationTimeout($data['authentication-timeout']);
+            $value_1 = $data['authentication-timeout'];
+            if (is_float($data['authentication-timeout'])) {
+                $value_1 = $data['authentication-timeout'];
+            }
+            $object->authenticationTimeout = $value_1;
             unset($data['authentication-timeout']);
         }
         if (\array_key_exists('min-connections', $data)) {
-            $object->setMinConnections($data['min-connections']);
+            $object->minConnections = $data['min-connections'];
             unset($data['min-connections']);
         }
         if (\array_key_exists('expected-connections', $data)) {
-            $object->setExpectedConnections($data['expected-connections']);
+            $object->expectedConnections = $data['expected-connections'];
             unset($data['expected-connections']);
         }
         if (\array_key_exists('max-connections', $data)) {
-            $object->setMaxConnections($data['max-connections']);
+            $object->maxConnections = $data['max-connections'];
             unset($data['max-connections']);
         }
         if (\array_key_exists('backlog', $data)) {
-            $object->setBacklog($data['backlog']);
+            $object->backlog = $data['backlog'];
             unset($data['backlog']);
         }
         if (\array_key_exists('max-incoming-connections', $data)) {
-            $object->setMaxIncomingConnections($data['max-incoming-connections']);
+            $object->maxIncomingConnections = $data['max-incoming-connections'];
             unset($data['max-incoming-connections']);
         }
         if (\array_key_exists('max-download-speed', $data)) {
-            $object->setMaxDownloadSpeed($data['max-download-speed']);
+            $object->maxDownloadSpeed = $data['max-download-speed'];
             unset($data['max-download-speed']);
         }
         if (\array_key_exists('max-upload-speed', $data)) {
-            $object->setMaxUploadSpeed($data['max-upload-speed']);
+            $object->maxUploadSpeed = $data['max-upload-speed'];
             unset($data['max-upload-speed']);
         }
         if (\array_key_exists('swap-linger', $data) && $data['swap-linger'] !== null) {
-            $object->setSwapLinger($data['swap-linger']);
+            $value_2 = $data['swap-linger'];
+            if (is_float($data['swap-linger'])) {
+                $value_2 = $data['swap-linger'];
+            }
+            $object->swapLinger = $value_2;
             unset($data['swap-linger']);
-        } elseif (\array_key_exists('swap-linger', $data) && $data['swap-linger'] === null) {
-            $object->setSwapLinger(null);
+        } elseif (\array_key_exists('swap-linger', $data)) {
+            $object->swapLinger = null;
+            unset($data['swap-linger']);
         }
         if (\array_key_exists('binary-chunks-size', $data)) {
-            $object->setBinaryChunksSize($data['binary-chunks-size']);
+            $object->binaryChunksSize = $data['binary-chunks-size'];
             unset($data['binary-chunks-size']);
         }
         if (\array_key_exists('read-buffer-size', $data)) {
-            $object->setReadBufferSize($data['read-buffer-size']);
+            $object->readBufferSize = $data['read-buffer-size'];
             unset($data['read-buffer-size']);
         }
         if (\array_key_exists('read-queue-size', $data) && $data['read-queue-size'] !== null) {
-            $object->setReadQueueSize($data['read-queue-size']);
+            $value_3 = $data['read-queue-size'];
+            if (is_int($data['read-queue-size'])) {
+                $value_3 = $data['read-queue-size'];
+            }
+            $object->readQueueSize = $value_3;
             unset($data['read-queue-size']);
-        } elseif (\array_key_exists('read-queue-size', $data) && $data['read-queue-size'] === null) {
-            $object->setReadQueueSize(null);
+        } elseif (\array_key_exists('read-queue-size', $data)) {
+            $object->readQueueSize = null;
+            unset($data['read-queue-size']);
         }
         if (\array_key_exists('write-queue-size', $data) && $data['write-queue-size'] !== null) {
-            $object->setWriteQueueSize($data['write-queue-size']);
+            $value_4 = $data['write-queue-size'];
+            if (is_int($data['write-queue-size'])) {
+                $value_4 = $data['write-queue-size'];
+            }
+            $object->writeQueueSize = $value_4;
             unset($data['write-queue-size']);
-        } elseif (\array_key_exists('write-queue-size', $data) && $data['write-queue-size'] === null) {
-            $object->setWriteQueueSize(null);
+        } elseif (\array_key_exists('write-queue-size', $data)) {
+            $object->writeQueueSize = null;
+            unset($data['write-queue-size']);
         }
         if (\array_key_exists('incoming-app-message-queue-size', $data) && $data['incoming-app-message-queue-size'] !== null) {
-            $object->setIncomingAppMessageQueueSize($data['incoming-app-message-queue-size']);
+            $value_5 = $data['incoming-app-message-queue-size'];
+            if (is_int($data['incoming-app-message-queue-size'])) {
+                $value_5 = $data['incoming-app-message-queue-size'];
+            }
+            $object->incomingAppMessageQueueSize = $value_5;
             unset($data['incoming-app-message-queue-size']);
-        } elseif (\array_key_exists('incoming-app-message-queue-size', $data) && $data['incoming-app-message-queue-size'] === null) {
-            $object->setIncomingAppMessageQueueSize(null);
+        } elseif (\array_key_exists('incoming-app-message-queue-size', $data)) {
+            $object->incomingAppMessageQueueSize = null;
+            unset($data['incoming-app-message-queue-size']);
         }
         if (\array_key_exists('incoming-message-queue-size', $data) && $data['incoming-message-queue-size'] !== null) {
-            $object->setIncomingMessageQueueSize($data['incoming-message-queue-size']);
+            $value_6 = $data['incoming-message-queue-size'];
+            if (is_int($data['incoming-message-queue-size'])) {
+                $value_6 = $data['incoming-message-queue-size'];
+            }
+            $object->incomingMessageQueueSize = $value_6;
             unset($data['incoming-message-queue-size']);
-        } elseif (\array_key_exists('incoming-message-queue-size', $data) && $data['incoming-message-queue-size'] === null) {
-            $object->setIncomingMessageQueueSize(null);
+        } elseif (\array_key_exists('incoming-message-queue-size', $data)) {
+            $object->incomingMessageQueueSize = null;
+            unset($data['incoming-message-queue-size']);
         }
         if (\array_key_exists('outgoing-message-queue-size', $data) && $data['outgoing-message-queue-size'] !== null) {
-            $object->setOutgoingMessageQueueSize($data['outgoing-message-queue-size']);
+            $value_7 = $data['outgoing-message-queue-size'];
+            if (is_int($data['outgoing-message-queue-size'])) {
+                $value_7 = $data['outgoing-message-queue-size'];
+            }
+            $object->outgoingMessageQueueSize = $value_7;
             unset($data['outgoing-message-queue-size']);
-        } elseif (\array_key_exists('outgoing-message-queue-size', $data) && $data['outgoing-message-queue-size'] === null) {
-            $object->setOutgoingMessageQueueSize(null);
+        } elseif (\array_key_exists('outgoing-message-queue-size', $data)) {
+            $object->outgoingMessageQueueSize = null;
+            unset($data['outgoing-message-queue-size']);
         }
         if (\array_key_exists('max_known_points', $data)) {
             $values = [];
-            foreach ($data['max_known_points'] as $value) {
-                $values[] = $value;
+            foreach ($data['max_known_points'] as $value_8) {
+                $value_9 = $value_8;
+                if (is_int($value_8)) {
+                    $value_9 = $value_8;
+                } elseif (is_int($value_8)) {
+                    $value_9 = $value_8;
+                }
+                $values[] = $value_9;
             }
-            $object->setMaxKnownPoints($values);
+            $object->maxKnownPoints = $values;
             unset($data['max_known_points']);
         }
         if (\array_key_exists('max_known_peer_ids', $data)) {
             $values_1 = [];
-            foreach ($data['max_known_peer_ids'] as $value_1) {
-                $values_1[] = $value_1;
+            foreach ($data['max_known_peer_ids'] as $value_10) {
+                $value_11 = $value_10;
+                if (is_int($value_10)) {
+                    $value_11 = $value_10;
+                } elseif (is_int($value_10)) {
+                    $value_11 = $value_10;
+                }
+                $values_1[] = $value_11;
             }
-            $object->setMaxKnownPeerIds($values_1);
+            $object->maxKnownPeerIds = $values_1;
             unset($data['max_known_peer_ids']);
         }
         if (\array_key_exists('peer_greylist_size', $data)) {
-            $object->setPeerGreylistSize($data['peer_greylist_size']);
+            $object->peerGreylistSize = $data['peer_greylist_size'];
             unset($data['peer_greylist_size']);
         }
         if (\array_key_exists('ip_greylist_size_in_kilobytes', $data)) {
-            $object->setIpGreylistSizeInKilobytes($data['ip_greylist_size_in_kilobytes']);
+            $object->ipGreylistSizeInKilobytes = $data['ip_greylist_size_in_kilobytes'];
             unset($data['ip_greylist_size_in_kilobytes']);
         }
         if (\array_key_exists('ip_greylist_cleanup_delay', $data)) {
-            $object->setIpGreylistCleanupDelay($data['ip_greylist_cleanup_delay']);
+            $value_12 = $data['ip_greylist_cleanup_delay'];
+            if (is_float($data['ip_greylist_cleanup_delay'])) {
+                $value_12 = $data['ip_greylist_cleanup_delay'];
+            }
+            $object->ipGreylistCleanupDelay = $value_12;
             unset($data['ip_greylist_cleanup_delay']);
         }
         if (\array_key_exists('greylist-timeout', $data)) {
-            $object->setGreylistTimeout($data['greylist-timeout']);
+            $value_13 = $data['greylist-timeout'];
+            if (is_float($data['greylist-timeout'])) {
+                $value_13 = $data['greylist-timeout'];
+            }
+            $object->greylistTimeout = $value_13;
             unset($data['greylist-timeout']);
         }
         if (\array_key_exists('maintenance-idle-time', $data) && $data['maintenance-idle-time'] !== null) {
-            $object->setMaintenanceIdleTime($data['maintenance-idle-time']);
+            $value_14 = $data['maintenance-idle-time'];
+            if (is_float($data['maintenance-idle-time'])) {
+                $value_14 = $data['maintenance-idle-time'];
+            }
+            $object->maintenanceIdleTime = $value_14;
             unset($data['maintenance-idle-time']);
-        } elseif (\array_key_exists('maintenance-idle-time', $data) && $data['maintenance-idle-time'] === null) {
-            $object->setMaintenanceIdleTime(null);
+        } elseif (\array_key_exists('maintenance-idle-time', $data)) {
+            $object->maintenanceIdleTime = null;
+            unset($data['maintenance-idle-time']);
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data as $key => $value_15) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_2;
+                $object[$key] = $value_15;
             }
         }
 
@@ -179,89 +245,145 @@ class ConfigGetResponse200P2pLimitsNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('connectionTimeout') && null !== $data->getConnectionTimeout()) {
-            $dataArray['connection-timeout'] = $data->getConnectionTimeout();
+        if (array_key_exists('connectionTimeout', get_object_vars($data)) && null !== ($data->connectionTimeout ?? null)) {
+            $value = $data->connectionTimeout;
+            if (is_float($data->connectionTimeout)) {
+                $value = $data->connectionTimeout;
+            }
+            $dataArray['connection-timeout'] = $value;
         }
-        if ($data->isInitialized('authenticationTimeout') && null !== $data->getAuthenticationTimeout()) {
-            $dataArray['authentication-timeout'] = $data->getAuthenticationTimeout();
+        if (array_key_exists('authenticationTimeout', get_object_vars($data)) && null !== ($data->authenticationTimeout ?? null)) {
+            $value_1 = $data->authenticationTimeout;
+            if (is_float($data->authenticationTimeout)) {
+                $value_1 = $data->authenticationTimeout;
+            }
+            $dataArray['authentication-timeout'] = $value_1;
         }
-        if ($data->isInitialized('minConnections') && null !== $data->getMinConnections()) {
-            $dataArray['min-connections'] = $data->getMinConnections();
+        if (array_key_exists('minConnections', get_object_vars($data)) && null !== ($data->minConnections ?? null)) {
+            $dataArray['min-connections'] = $data->minConnections;
         }
-        if ($data->isInitialized('expectedConnections') && null !== $data->getExpectedConnections()) {
-            $dataArray['expected-connections'] = $data->getExpectedConnections();
+        if (array_key_exists('expectedConnections', get_object_vars($data)) && null !== ($data->expectedConnections ?? null)) {
+            $dataArray['expected-connections'] = $data->expectedConnections;
         }
-        if ($data->isInitialized('maxConnections') && null !== $data->getMaxConnections()) {
-            $dataArray['max-connections'] = $data->getMaxConnections();
+        if (array_key_exists('maxConnections', get_object_vars($data)) && null !== ($data->maxConnections ?? null)) {
+            $dataArray['max-connections'] = $data->maxConnections;
         }
-        if ($data->isInitialized('backlog') && null !== $data->getBacklog()) {
-            $dataArray['backlog'] = $data->getBacklog();
+        if (array_key_exists('backlog', get_object_vars($data)) && null !== ($data->backlog ?? null)) {
+            $dataArray['backlog'] = $data->backlog;
         }
-        if ($data->isInitialized('maxIncomingConnections') && null !== $data->getMaxIncomingConnections()) {
-            $dataArray['max-incoming-connections'] = $data->getMaxIncomingConnections();
+        if (array_key_exists('maxIncomingConnections', get_object_vars($data)) && null !== ($data->maxIncomingConnections ?? null)) {
+            $dataArray['max-incoming-connections'] = $data->maxIncomingConnections;
         }
-        if ($data->isInitialized('maxDownloadSpeed') && null !== $data->getMaxDownloadSpeed()) {
-            $dataArray['max-download-speed'] = $data->getMaxDownloadSpeed();
+        if (array_key_exists('maxDownloadSpeed', get_object_vars($data)) && null !== ($data->maxDownloadSpeed ?? null)) {
+            $dataArray['max-download-speed'] = $data->maxDownloadSpeed;
         }
-        if ($data->isInitialized('maxUploadSpeed') && null !== $data->getMaxUploadSpeed()) {
-            $dataArray['max-upload-speed'] = $data->getMaxUploadSpeed();
+        if (array_key_exists('maxUploadSpeed', get_object_vars($data)) && null !== ($data->maxUploadSpeed ?? null)) {
+            $dataArray['max-upload-speed'] = $data->maxUploadSpeed;
         }
-        if ($data->isInitialized('swapLinger')) {
-            $dataArray['swap-linger'] = $data->getSwapLinger();
+        if (array_key_exists('swapLinger', get_object_vars($data)) && null !== ($data->swapLinger ?? null)) {
+            $value_2 = $data->swapLinger;
+            if (is_float($data->swapLinger)) {
+                $value_2 = $data->swapLinger;
+            }
+            $dataArray['swap-linger'] = $value_2;
         }
-        if ($data->isInitialized('binaryChunksSize') && null !== $data->getBinaryChunksSize()) {
-            $dataArray['binary-chunks-size'] = $data->getBinaryChunksSize();
+        if (array_key_exists('binaryChunksSize', get_object_vars($data)) && null !== ($data->binaryChunksSize ?? null)) {
+            $dataArray['binary-chunks-size'] = $data->binaryChunksSize;
         }
-        if ($data->isInitialized('readBufferSize') && null !== $data->getReadBufferSize()) {
-            $dataArray['read-buffer-size'] = $data->getReadBufferSize();
+        if (array_key_exists('readBufferSize', get_object_vars($data)) && null !== ($data->readBufferSize ?? null)) {
+            $dataArray['read-buffer-size'] = $data->readBufferSize;
         }
-        if ($data->isInitialized('readQueueSize')) {
-            $dataArray['read-queue-size'] = $data->getReadQueueSize();
+        if (array_key_exists('readQueueSize', get_object_vars($data)) && null !== ($data->readQueueSize ?? null)) {
+            $value_3 = $data->readQueueSize;
+            if (is_int($data->readQueueSize)) {
+                $value_3 = $data->readQueueSize;
+            }
+            $dataArray['read-queue-size'] = $value_3;
         }
-        if ($data->isInitialized('writeQueueSize')) {
-            $dataArray['write-queue-size'] = $data->getWriteQueueSize();
+        if (array_key_exists('writeQueueSize', get_object_vars($data)) && null !== ($data->writeQueueSize ?? null)) {
+            $value_4 = $data->writeQueueSize;
+            if (is_int($data->writeQueueSize)) {
+                $value_4 = $data->writeQueueSize;
+            }
+            $dataArray['write-queue-size'] = $value_4;
         }
-        if ($data->isInitialized('incomingAppMessageQueueSize')) {
-            $dataArray['incoming-app-message-queue-size'] = $data->getIncomingAppMessageQueueSize();
+        if (array_key_exists('incomingAppMessageQueueSize', get_object_vars($data)) && null !== ($data->incomingAppMessageQueueSize ?? null)) {
+            $value_5 = $data->incomingAppMessageQueueSize;
+            if (is_int($data->incomingAppMessageQueueSize)) {
+                $value_5 = $data->incomingAppMessageQueueSize;
+            }
+            $dataArray['incoming-app-message-queue-size'] = $value_5;
         }
-        if ($data->isInitialized('incomingMessageQueueSize')) {
-            $dataArray['incoming-message-queue-size'] = $data->getIncomingMessageQueueSize();
+        if (array_key_exists('incomingMessageQueueSize', get_object_vars($data)) && null !== ($data->incomingMessageQueueSize ?? null)) {
+            $value_6 = $data->incomingMessageQueueSize;
+            if (is_int($data->incomingMessageQueueSize)) {
+                $value_6 = $data->incomingMessageQueueSize;
+            }
+            $dataArray['incoming-message-queue-size'] = $value_6;
         }
-        if ($data->isInitialized('outgoingMessageQueueSize')) {
-            $dataArray['outgoing-message-queue-size'] = $data->getOutgoingMessageQueueSize();
+        if (array_key_exists('outgoingMessageQueueSize', get_object_vars($data)) && null !== ($data->outgoingMessageQueueSize ?? null)) {
+            $value_7 = $data->outgoingMessageQueueSize;
+            if (is_int($data->outgoingMessageQueueSize)) {
+                $value_7 = $data->outgoingMessageQueueSize;
+            }
+            $dataArray['outgoing-message-queue-size'] = $value_7;
         }
-        if ($data->isInitialized('maxKnownPoints') && null !== $data->getMaxKnownPoints()) {
+        if (array_key_exists('maxKnownPoints', get_object_vars($data)) && null !== ($data->maxKnownPoints ?? null)) {
             $values = [];
-            foreach ($data->getMaxKnownPoints() as $value) {
-                $values[] = $value;
+            foreach ($data->maxKnownPoints as $value_8) {
+                $value_9 = $value_8;
+                if (is_int($value_8)) {
+                    $value_9 = $value_8;
+                } elseif (is_int($value_8)) {
+                    $value_9 = $value_8;
+                }
+                $values[] = $value_9;
             }
             $dataArray['max_known_points'] = $values;
         }
-        if ($data->isInitialized('maxKnownPeerIds') && null !== $data->getMaxKnownPeerIds()) {
+        if (array_key_exists('maxKnownPeerIds', get_object_vars($data)) && null !== ($data->maxKnownPeerIds ?? null)) {
             $values_1 = [];
-            foreach ($data->getMaxKnownPeerIds() as $value_1) {
-                $values_1[] = $value_1;
+            foreach ($data->maxKnownPeerIds as $value_10) {
+                $value_11 = $value_10;
+                if (is_int($value_10)) {
+                    $value_11 = $value_10;
+                } elseif (is_int($value_10)) {
+                    $value_11 = $value_10;
+                }
+                $values_1[] = $value_11;
             }
             $dataArray['max_known_peer_ids'] = $values_1;
         }
-        if ($data->isInitialized('peerGreylistSize') && null !== $data->getPeerGreylistSize()) {
-            $dataArray['peer_greylist_size'] = $data->getPeerGreylistSize();
+        if (array_key_exists('peerGreylistSize', get_object_vars($data)) && null !== ($data->peerGreylistSize ?? null)) {
+            $dataArray['peer_greylist_size'] = $data->peerGreylistSize;
         }
-        if ($data->isInitialized('ipGreylistSizeInKilobytes') && null !== $data->getIpGreylistSizeInKilobytes()) {
-            $dataArray['ip_greylist_size_in_kilobytes'] = $data->getIpGreylistSizeInKilobytes();
+        if (array_key_exists('ipGreylistSizeInKilobytes', get_object_vars($data)) && null !== ($data->ipGreylistSizeInKilobytes ?? null)) {
+            $dataArray['ip_greylist_size_in_kilobytes'] = $data->ipGreylistSizeInKilobytes;
         }
-        if ($data->isInitialized('ipGreylistCleanupDelay') && null !== $data->getIpGreylistCleanupDelay()) {
-            $dataArray['ip_greylist_cleanup_delay'] = $data->getIpGreylistCleanupDelay();
+        if (array_key_exists('ipGreylistCleanupDelay', get_object_vars($data)) && null !== ($data->ipGreylistCleanupDelay ?? null)) {
+            $value_12 = $data->ipGreylistCleanupDelay;
+            if (is_float($data->ipGreylistCleanupDelay)) {
+                $value_12 = $data->ipGreylistCleanupDelay;
+            }
+            $dataArray['ip_greylist_cleanup_delay'] = $value_12;
         }
-        if ($data->isInitialized('greylistTimeout') && null !== $data->getGreylistTimeout()) {
-            $dataArray['greylist-timeout'] = $data->getGreylistTimeout();
+        if (array_key_exists('greylistTimeout', get_object_vars($data)) && null !== ($data->greylistTimeout ?? null)) {
+            $value_13 = $data->greylistTimeout;
+            if (is_float($data->greylistTimeout)) {
+                $value_13 = $data->greylistTimeout;
+            }
+            $dataArray['greylist-timeout'] = $value_13;
         }
-        if ($data->isInitialized('maintenanceIdleTime')) {
-            $dataArray['maintenance-idle-time'] = $data->getMaintenanceIdleTime();
+        if (array_key_exists('maintenanceIdleTime', get_object_vars($data)) && null !== ($data->maintenanceIdleTime ?? null)) {
+            $value_14 = $data->maintenanceIdleTime;
+            if (is_float($data->maintenanceIdleTime)) {
+                $value_14 = $data->maintenanceIdleTime;
+            }
+            $dataArray['maintenance-idle-time'] = $value_14;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_15) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_2;
+                $dataArray[$key] = $value_15;
             }
         }
 

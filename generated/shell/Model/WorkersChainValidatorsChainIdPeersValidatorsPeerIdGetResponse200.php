@@ -10,69 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $status;
+class WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    /**
+     * @var WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf0|WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf1|WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf2|WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf3|WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf4
+     */
+    public $status;
     /**
      * @var list<WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItem>
      */
-    protected $pendingRequests;
-    /**
-     * @var WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequest
-     */
-    protected $currentRequest;
+    public array $pendingRequests;
+    public WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequest $currentRequest;
 
-    public function getStatus()
+    public function definedProperties(): array
     {
-        return $this->status;
-    }
-
-    public function setStatus($status): self
-    {
-        $this->initialized['status'] = true;
-        $this->status = $status;
-
-        return $this;
-    }
-
-    /**
-     * @return list<WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItem>
-     */
-    public function getPendingRequests(): array
-    {
-        return $this->pendingRequests;
-    }
-
-    /**
-     * @param list<WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItem> $pendingRequests
-     */
-    public function setPendingRequests(array $pendingRequests): self
-    {
-        $this->initialized['pendingRequests'] = true;
-        $this->pendingRequests = $pendingRequests;
-
-        return $this;
-    }
-
-    public function getCurrentRequest(): WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequest
-    {
-        return $this->currentRequest;
-    }
-
-    public function setCurrentRequest(WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequest $currentRequest): self
-    {
-        $this->initialized['currentRequest'] = true;
-        $this->currentRequest = $currentRequest;
-
-        return $this;
+        return ['status' => 'status', 'pendingRequests' => 'pending_requests', 'currentRequest' => 'current_request'];
     }
 }

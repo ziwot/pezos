@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pGossipsubScoresGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class P2pGossipsubScoresGetResponse200Item implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public P2pGossipsubScoresGetResponse200ItemPeer $peer;
+    public float $score;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var P2pGossipsubScoresGetResponse200ItemPeer
-     */
-    protected $peer;
-    /**
-     * @var float
-     */
-    protected $score;
-
-    public function getPeer(): P2pGossipsubScoresGetResponse200ItemPeer
-    {
-        return $this->peer;
-    }
-
-    public function setPeer(P2pGossipsubScoresGetResponse200ItemPeer $peer): self
-    {
-        $this->initialized['peer'] = true;
-        $this->peer = $peer;
-
-        return $this;
-    }
-
-    public function getScore(): float
-    {
-        return $this->score;
-    }
-
-    public function setScore(float $score): self
-    {
-        $this->initialized['score'] = true;
-        $this->score = $score;
-
-        return $this;
+        return ['peer' => 'peer', 'score' => 'score'];
     }
 }

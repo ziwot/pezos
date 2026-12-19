@@ -36,13 +36,13 @@ class PostContextBigMapsByBigMapIdByScriptExprNormalized extends \Pezos\Generate
 
     public function getUri(): string
     {
-        return str_replace(['{big_map_id}', '{script_expr}'], [$this->big_map_id, $this->script_expr], '/context/big_maps/{big_map_id}/{script_expr}/normalized');
+        return str_replace(['{big_map_id}', '{script_expr}'], [rawurlencode($this->big_map_id), rawurlencode($this->script_expr)], '/context/big_maps/{big_map_id}/{script_expr}/normalized');
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \Pezos\Generated\Proto\Model\ContextBigMapsBigMapIdScriptExprNormalizedPostBody) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], \Pezos\Generated\Proto\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
 
         return [[], null];
@@ -53,23 +53,46 @@ class PostContextBigMapsByBigMapIdByScriptExprNormalized extends \Pezos\Generate
         return ['Accept' => ['application/json']];
     }
 
-    /**
-     * @return null
-     */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
-            return json_decode($body);
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+
+                return $decodedBody;
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (mb_strpos(strtolower($contentType), 'application/json') !== false) {
-            return json_decode($body);
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                try {
+                    $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+
+                    return $decodedBody;
+                } catch (\JsonException $jsonException) {
+                    throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+                }
+            }
         }
+
+        return null;
     }
 
     public function getAuthenticationScopes(): array
     {
         return [];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

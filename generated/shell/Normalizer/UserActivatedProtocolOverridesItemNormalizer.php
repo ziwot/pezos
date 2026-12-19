@@ -41,25 +41,40 @@ class UserActivatedProtocolOverridesItemNormalizer implements DenormalizerInterf
     {
         $object = new \Pezos\Generated\Shell\Model\UserActivatedProtocolOverridesItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\UserActivatedProtocolOverridesItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('replaced_protocol', $data)) {
-            $object->setReplacedProtocol($data['replaced_protocol']);
+            $value = $data['replaced_protocol'];
+            if (is_string($data['replaced_protocol'])) {
+                $value = $data['replaced_protocol'];
+            } elseif (is_array($data['replaced_protocol']) and \array_key_exists('invalid_utf8_string', $data['replaced_protocol'])) {
+                $value = $this->denormalizer->denormalize($data['replaced_protocol'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->replacedProtocol = $value;
             unset($data['replaced_protocol']);
         }
         if (\array_key_exists('replacement_protocol', $data)) {
-            $object->setReplacementProtocol($data['replacement_protocol']);
+            $value_1 = $data['replacement_protocol'];
+            if (is_string($data['replacement_protocol'])) {
+                $value_1 = $data['replacement_protocol'];
+            } elseif (is_array($data['replacement_protocol']) and \array_key_exists('invalid_utf8_string', $data['replacement_protocol'])) {
+                $value_1 = $this->denormalizer->denormalize($data['replacement_protocol'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->replacementProtocol = $value_1;
             unset($data['replacement_protocol']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -69,11 +84,25 @@ class UserActivatedProtocolOverridesItemNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['replaced_protocol'] = $data->getReplacedProtocol();
-        $dataArray['replacement_protocol'] = $data->getReplacementProtocol();
-        foreach ($data as $key => $value) {
+        $value = $data->replacedProtocol;
+        if (is_string($data->replacedProtocol)) {
+            $value = $data->replacedProtocol;
+        } elseif (is_object($data->replacedProtocol)) {
+            $normalized = $this->normalizer->normalize($data->replacedProtocol, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['replaced_protocol'] = $value;
+        $value_1 = $data->replacementProtocol;
+        if (is_string($data->replacementProtocol)) {
+            $value_1 = $data->replacementProtocol;
+        } elseif (is_object($data->replacementProtocol)) {
+            $normalized_1 = $this->normalizer->normalize($data->replacementProtocol, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['replacement_protocol'] = $value_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

@@ -35,10 +35,10 @@ class GetChainsByChainIdInvalidBlockByBlockHash extends \Pezos\Generated\Shell\R
 
     public function getUri(): string
     {
-        return str_replace(['{chain_id}', '{block_hash}'], [$this->chain_id, $this->block_hash], '/chains/{chain_id}/invalid_blocks/{block_hash}');
+        return str_replace(['{chain_id}', '{block_hash}'], [rawurlencode($this->chain_id), rawurlencode($this->block_hash)], '/chains/{chain_id}/invalid_blocks/{block_hash}');
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -48,23 +48,40 @@ class GetChainsByChainIdInvalidBlockByBlockHash extends \Pezos\Generated\Shell\R
         return ['Accept' => ['application/json']];
     }
 
-    /**
-     * @return \Pezos\Generated\Shell\Model\ChainsChainIdInvalidBlocksBlockHashGetResponse200|null
-     */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Pezos\Generated\Shell\Model\ChainsChainIdInvalidBlocksBlockHashGetResponse200', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\ChainsChainIdInvalidBlocksBlockHashGetResponse200', 'json');
         }
-        if (mb_strpos(strtolower($contentType), 'application/json') !== false) {
-            return json_decode($body);
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                try {
+                    $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+
+                    return $decodedBody;
+                } catch (\JsonException $jsonException) {
+                    throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+                }
+            }
         }
+
+        return null;
     }
 
     public function getAuthenticationScopes(): array
     {
         return [];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

@@ -10,71 +10,31 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkPeersPeerIdGetResponse200PeerMetadataRequests extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkPeersPeerIdGetResponse200PeerMetadataRequests implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var NetworkPeersPeerIdGetResponse200PeerMetadataRequestsSentOneOf0|NetworkPeersPeerIdGetResponse200PeerMetadataRequestsSentOneOf1
      */
-    protected $initialized = [];
+    public $sent;
+    /**
+     * @var NetworkPeersPeerIdGetResponse200PeerMetadataRequestsReceivedOneOf0|NetworkPeersPeerIdGetResponse200PeerMetadataRequestsReceivedOneOf1
+     */
+    public $received;
+    /**
+     * @var NetworkPeersPeerIdGetResponse200PeerMetadataRequestsFailedOneOf0|NetworkPeersPeerIdGetResponse200PeerMetadataRequestsFailedOneOf1
+     */
+    public $failed;
+    /**
+     * @var NetworkPeersPeerIdGetResponse200PeerMetadataRequestsScheduledOneOf0|NetworkPeersPeerIdGetResponse200PeerMetadataRequestsScheduledOneOf1
+     */
+    public $scheduled;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $sent;
-    protected $received;
-    protected $failed;
-    protected $scheduled;
-
-    public function getSent()
-    {
-        return $this->sent;
-    }
-
-    public function setSent($sent): self
-    {
-        $this->initialized['sent'] = true;
-        $this->sent = $sent;
-
-        return $this;
-    }
-
-    public function getReceived()
-    {
-        return $this->received;
-    }
-
-    public function setReceived($received): self
-    {
-        $this->initialized['received'] = true;
-        $this->received = $received;
-
-        return $this;
-    }
-
-    public function getFailed()
-    {
-        return $this->failed;
-    }
-
-    public function setFailed($failed): self
-    {
-        $this->initialized['failed'] = true;
-        $this->failed = $failed;
-
-        return $this;
-    }
-
-    public function getScheduled()
-    {
-        return $this->scheduled;
-    }
-
-    public function setScheduled($scheduled): self
-    {
-        $this->initialized['scheduled'] = true;
-        $this->scheduled = $scheduled;
-
-        return $this;
+        return ['sent' => 'sent', 'received' => 'received', 'failed' => 'failed', 'scheduled' => 'scheduled'];
     }
 }

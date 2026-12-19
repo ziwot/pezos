@@ -41,16 +41,19 @@ class VersionGetResponse200Normalizer implements DenormalizerInterface, Normaliz
     {
         $object = new \Pezos\Generated\Dal\Model\VersionGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\VersionGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('network_version', $data)) {
-            $object->setNetworkVersion($this->denormalizer->denormalize($data['network_version'], \Pezos\Generated\Dal\Model\VersionGetResponse200NetworkVersion::class, 'json', $context));
+            $object->networkVersion = $this->denormalizer->denormalize($data['network_version'], \Pezos\Generated\Dal\Model\VersionGetResponse200NetworkVersion::class, 'json', $context);
             unset($data['network_version']);
         }
         foreach ($data as $key => $value) {
@@ -65,8 +68,12 @@ class VersionGetResponse200Normalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['network_version'] = $this->normalizer->normalize($data->getNetworkVersion(), 'json', $context);
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('networkVersion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\VersionGetResponse200::class, 'networkVersion');
+        }
+        $normalized = $data->networkVersion === null ? null : $this->normalizer->normalize($data->networkVersion, 'json', $context);
+        $dataArray['network_version'] = \is_iterable($normalized) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

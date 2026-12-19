@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGameInboxSnapshotContent extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGameInboxSnapshotContent implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $hash;
+    public int $level;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $hash;
-    /**
-     * @var int
-     */
-    protected $level;
-
-    public function getHash()
-    {
-        return $this->hash;
-    }
-
-    public function setHash($hash): self
-    {
-        $this->initialized['hash'] = true;
-        $this->hash = $hash;
-
-        return $this;
-    }
-
-    public function getLevel(): int
-    {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
+        return ['hash' => 'hash', 'level' => 'level'];
     }
 }

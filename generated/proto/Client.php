@@ -20,23 +20,18 @@ class Client extends Runtime\Client\Client
      *    "force_metadata"?: string, //DEPRECATED: Forces to recompute the operations metadata if it was considered as too large.
      *    "metadata"?: string, //defines the way metadata are queried Specifies whether or not if the operations metadata should be returned. To get the metadata, even if it is needed to recompute them, use "always". To avoid getting the metadata, use "never". By default, the metadata will be returned depending on the node's metadata size limit policy.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\GetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function get(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function get(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\Get($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\Get($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the cycle at which the launch of the Adaptive Issuance feature is set to happen. A result of None means that the feature is not yet set to launch.
      */
-    public function getContextAdaptiveIssuanceLaunchCycle(string $fetch = self::FETCH_OBJECT)
+    public function getContextAdaptiveIssuanceLaunchCycle()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextAdaptiveIssuanceLaunchCycle(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextAdaptiveIssuanceLaunchCycle());
     }
 
     /**
@@ -47,13 +42,10 @@ class Client extends Runtime\Client\Client
      *    "offset"?: string, //A non-negative integer (greater than or equal to 0). Skip the first [offset] values. Useful in combination with [length] for pagination.
      *    "length"?: string, //A non-negative integer (greater than or equal to 0). Only retrieve [length] values. Useful in combination with [offset] for pagination.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextBigMapsByBigMapId(string $bigMapId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContextBigMapsByBigMapId(string $bigMapId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContextBigMapsByBigMapId($bigMapId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextBigMapsByBigMapId($bigMapId, $queryParameters));
     }
 
     /**
@@ -61,13 +53,10 @@ class Client extends Runtime\Client\Client
      *
      * @param string $bigMapId   A big map identifier
      * @param string $scriptExpr script_expr (Base58Check-encoded)
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextBigMapByBigMapIdByScriptExpr(string $bigMapId, string $scriptExpr, string $fetch = self::FETCH_OBJECT)
+    public function getContextBigMapByBigMapIdByScriptExpr(string $bigMapId, string $scriptExpr)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextBigMapByBigMapIdByScriptExpr($bigMapId, $scriptExpr), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextBigMapByBigMapIdByScriptExpr($bigMapId, $scriptExpr));
     }
 
     /**
@@ -75,96 +64,76 @@ class Client extends Runtime\Client\Client
      *
      * @param string $bigMapId   A big map identifier
      * @param string $scriptExpr script_expr (Base58Check-encoded)
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postContextBigMapsByBigMapIdByScriptExprNormalized(string $bigMapId, string $scriptExpr, ?Model\ContextBigMapsBigMapIdScriptExprNormalizedPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postContextBigMapsByBigMapIdByScriptExprNormalized(string $bigMapId, string $scriptExpr, ?Model\ContextBigMapsBigMapIdScriptExprNormalizedPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostContextBigMapsByBigMapIdByScriptExprNormalized($bigMapId, $scriptExpr, $requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostContextBigMapsByBigMapIdByScriptExprNormalized($bigMapId, $scriptExpr, $requestBody));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Return the list of cached contracts.
      */
-    public function getContextCacheContractsAll(string $fetch = self::FETCH_OBJECT)
+    public function getContextCacheContractsAll()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextCacheContractsAll(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextCacheContractsAll());
     }
 
     /**
      * Return the number of cached contracts older than the provided contract.
      *
      * @param mixed|null $requestBody
-     * @param string     $fetch       Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postContextCacheContractsRank($requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postContextCacheContractsRank($requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostContextCacheContractsRank($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostContextCacheContractsRank($requestBody));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Return the size of the contract cache.
      */
-    public function getContextCacheContractsSize(string $fetch = self::FETCH_OBJECT)
+    public function getContextCacheContractsSize()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextCacheContractsSize(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextCacheContractsSize());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Return the size limit of the contract cache.
      */
-    public function getContextCacheContractsSizeLimit(string $fetch = self::FETCH_OBJECT)
+    public function getContextCacheContractsSizeLimit()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextCacheContractsSizeLimit(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextCacheContractsSizeLimit());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextConstantsGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * All constants.
      */
-    public function getContextConstant(string $fetch = self::FETCH_OBJECT)
+    public function getContextConstant()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextConstant(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextConstant());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Schema for all the RPC errors from this protocol version.
      */
-    public function getContextConstantsError(string $fetch = self::FETCH_OBJECT)
+    public function getContextConstantsError()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextConstantsError(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextConstantsError());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextConstantsParametricGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Parametric constants.
      */
-    public function getContextConstantsParametric(string $fetch = self::FETCH_OBJECT)
+    public function getContextConstantsParametric()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextConstantsParametric(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextConstantsParametric());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * All existing contracts (excluding empty implicit contracts).
      */
-    public function getContextContracts(string $fetch = self::FETCH_OBJECT)
+    public function getContextContracts()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContracts(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContracts());
     }
 
     /**
@@ -174,91 +143,70 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "normalize_types"?: string, //Whether types should be normalized (annotations removed, combs flattened) or kept as they appeared in the original script.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextContractsContractIdGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractByContractId(string $contractId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContextContractByContractId(string $contractId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractByContractId($contractId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractByContractId($contractId, $queryParameters));
     }
 
     /**
      * Access the complete list of tickets owned by the given contract by scanning the contract's storage.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextContractsContractIdAllTicketBalancesGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdAllTicketBalances(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdAllTicketBalances(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdAllTicketBalances($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdAllTicketBalances($contractId));
     }
 
     /**
      * The spendable balance of a contract (in mutez), also known as liquid balance. Corresponds to tez owned by the contract that are neither staked, nor in unstaked requests, nor in frozen bonds. Identical to the 'spendable' RPC.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdBalance(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdBalance(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdBalance($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdBalance($contractId));
     }
 
     /**
      * The sum (in mutez) of the spendable balance and frozen bonds of a contract. Corresponds to the contract's full balance from which staked funds and unstake requests have been excluded. Identical to the 'spendable_and_frozen_bonds' RPC.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdBalanceAndFrozenBond(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdBalanceAndFrozenBond(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdBalanceAndFrozenBond($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdBalanceAndFrozenBond($contractId));
     }
 
     /**
      * Access the value associated with a key in a big map of the contract (deprecated).
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postContextContractsByContractIdBigMapGet(string $contractId, ?Model\ContextContractsContractIdBigMapGetPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postContextContractsByContractIdBigMapGet(string $contractId, ?Model\ContextContractsContractIdBigMapGetPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostContextContractsByContractIdBigMapGet($contractId, $requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostContextContractsByContractIdBigMapGet($contractId, $requestBody));
     }
 
     /**
      * Access the counter of a contract, if any.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdCounter(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdCounter(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdCounter($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdCounter($contractId));
     }
 
     /**
      * Access the delegate of a contract, if any.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdDelegate(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdDelegate(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdDelegate($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdDelegate($contractId));
     }
 
     /**
@@ -268,13 +216,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "normalize_types"?: string, //Whether types should be normalized (annotations removed, combs flattened) or kept as they appeared in the original script.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextContractsContractIdEntrypointsGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdEntrypoint(string $contractId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdEntrypoint(string $contractId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdEntrypoint($contractId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdEntrypoint($contractId, $queryParameters));
     }
 
     /**
@@ -285,91 +230,70 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "normalize_types"?: string, //Whether types should be normalized (annotations removed, combs flattened) or kept as they appeared in the original script.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdEntrypointByEntrypoint(string $contractId, string $entrypoint, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdEntrypointByEntrypoint(string $contractId, string $entrypoint, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdEntrypointByEntrypoint($contractId, $entrypoint, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdEntrypointByEntrypoint($contractId, $entrypoint, $queryParameters));
     }
 
     /**
      * Returns the estimated own pending slashed amount (in mutez) of a given contract.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdEstimatedOwnPendingSlashedAmount(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdEstimatedOwnPendingSlashedAmount(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdEstimatedOwnPendingSlashedAmount($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdEstimatedOwnPendingSlashedAmount($contractId));
     }
 
     /**
      * Access the frozen bonds of a contract.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdFrozenBond(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdFrozenBond(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdFrozenBond($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdFrozenBond($contractId));
     }
 
     /**
      * The full balance (in mutez) of the contract. Includes its spendable balance, staked tez, unstake requests, and frozen bonds. Even if the contract is a delegate, it does not include any staked or delegated tez owned by external delegators.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdFullBalance(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdFullBalance(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdFullBalance($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdFullBalance($contractId));
     }
 
     /**
      * Access the manager of an implicit contract.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdManagerKey(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdManagerKey(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdManagerKey($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdManagerKey($contractId));
     }
 
     /**
      * Access the code and data of the contract.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextContractsContractIdScriptGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdScript(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdScript(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdScript($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdScript($contractId));
     }
 
     /**
      * Access the script of the contract and normalize it using the requested unparsing mode.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postContextContractsByContractIdScriptNormalized(string $contractId, ?Model\ContextContractsContractIdScriptNormalizedPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postContextContractsByContractIdScriptNormalized(string $contractId, ?Model\ContextContractsContractIdScriptNormalizedPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostContextContractsByContractIdScriptNormalized($contractId, $requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostContextContractsByContractIdScriptNormalized($contractId, $requestBody));
     }
 
     /**
@@ -380,179 +304,188 @@ class Client extends Runtime\Client\Client
      *    "offset_commitment"?: string, //Commitments and ciphertexts are returned from the specified offset up to the most recent.
      *    "offset_nullifier"?: string, //Nullifiers are returned from the specified offset up to the most recent.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextContractsContractIdSingleSaplingGetDiffGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdSingleSaplingGetDiff(string $contractId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdSingleSaplingGetDiff(string $contractId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdSingleSaplingGetDiff($contractId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdSingleSaplingGetDiff($contractId, $queryParameters));
     }
 
     /**
      * The spendable balance of a contract (in mutez), also known as liquid balance. Corresponds to tez owned by the contract that are neither staked, nor in unstaked requests, nor in frozen bonds. Identical to the 'balance' RPC.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdSpendable(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdSpendable(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdSpendable($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdSpendable($contractId));
     }
 
     /**
      * The sum (in mutez) of the spendable balance and frozen bonds of a contract. Corresponds to the contract's full balance from which staked funds and unstake requests have been excluded. Identical to the 'balance_and_frozen_bonds' RPC.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdSpendableAndFrozenBond(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdSpendableAndFrozenBond(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdSpendableAndFrozenBond($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdSpendableAndFrozenBond($contractId));
     }
 
     /**
      * Access the staked balance of a contract (in mutez). Returns None if the contract is originated, or neither delegated nor a delegate.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdStakedBalance(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdStakedBalance(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStakedBalance($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStakedBalance($contractId));
     }
 
     /**
      * Returns an abstract representation of the contract's total_delegated_stake.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdStakingNumerator(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdStakingNumerator(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStakingNumerator($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStakingNumerator($contractId));
+    }
+
+    /**
+     * Returns the sTEZ token balance of the contract. Returns 0 if the contract is originated or does not hold any sTEZ tokens.
+     *
+     * @param string $contractId a contract identifier encoded in b58check
+     */
+    public function getContextContractsByContractIdStezBalance(string $contractId)
+    {
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStezBalance($contractId));
+    }
+
+    /**
+     * Returns the balance (in mutez) of funds that were requested for a redeem operation and are no longer frozen. These can be transferred to the contract's spendable balance with any deposit, redeem, or finalize_redeem operation. Returns null if the contract is originated.
+     *
+     * @param string $contractId a contract identifier encoded in b58check
+     */
+    public function getContextContractsByContractIdStezRedeemedFinalizableBalance(string $contractId)
+    {
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStezRedeemedFinalizableBalance($contractId));
+    }
+
+    /**
+     * Returns the balance (in mutez) of funds that were requested for a redeem operation but are still frozen for the standard unstake finalization delay. Returns null if the contract is originated.
+     *
+     * @param string $contractId a contract identifier encoded in b58check
+     */
+    public function getContextContractsByContractIdStezRedeemedFrozenBalance(string $contractId)
+    {
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStezRedeemedFrozenBalance($contractId));
+    }
+
+    /**
+     * Returns the sTEZ ticket balance of the contract (for tokens exported as tickets). Returns 0 if the contract does not hold any sTEZ tickets.
+     *
+     * @param string $contractId a contract identifier encoded in b58check
+     */
+    public function getContextContractsByContractIdStezTicketBalance(string $contractId)
+    {
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStezTicketBalance($contractId));
     }
 
     /**
      * Access the data of the contract.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdStorage(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdStorage(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStorage($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStorage($contractId));
     }
 
     /**
      * Access the data of the contract and normalize it using the requested unparsing mode.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postContextContractsByContractIdStorageNormalized(string $contractId, ?Model\ContextContractsContractIdStorageNormalizedPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postContextContractsByContractIdStorageNormalized(string $contractId, ?Model\ContextContractsContractIdStorageNormalizedPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostContextContractsByContractIdStorageNormalized($contractId, $requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostContextContractsByContractIdStorageNormalized($contractId, $requestBody));
     }
 
     /**
      * Access the paid storage space of the contract.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdStoragePaidSpace(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdStoragePaidSpace(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStoragePaidSpace($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStoragePaidSpace($contractId));
     }
 
     /**
      * Access the used storage space of the contract.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdStorageUsedSpace(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdStorageUsedSpace(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStorageUsedSpace($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdStorageUsedSpace($contractId));
     }
 
     /**
      * Access the contract's balance of ticket with specified ticketer, content type, and content.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postContextContractsByContractIdTicketBalance(string $contractId, ?Model\ContextContractsContractIdTicketBalancePostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postContextContractsByContractIdTicketBalance(string $contractId, ?Model\ContextContractsContractIdTicketBalancePostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostContextContractsByContractIdTicketBalance($contractId, $requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostContextContractsByContractIdTicketBalance($contractId, $requestBody));
     }
 
     /**
      * Access the unstake requests of the contract. The requests that appear in the finalizable field can be finalized, which means that the contract can transfer these (no longer frozen) funds to their spendable balance with a [finalize_unstake] operation call. Returns None if there is no unstake request pending.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdUnstakeRequest(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdUnstakeRequest(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdUnstakeRequest($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdUnstakeRequest($contractId));
     }
 
     /**
      * Access the balance of a contract that was requested for an unstake operation, and is no longer frozen, which means it will appear in the spendable balance of the contract after any stake/unstake/finalize_unstake operation. Returns None if the contract is originated.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdUnstakedFinalizableBalance(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdUnstakedFinalizableBalance(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdUnstakedFinalizableBalance($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdUnstakedFinalizableBalance($contractId));
     }
 
     /**
      * Access the balance of a contract that was requested for an unstake operation, but is still frozen for the duration of the slashing period. Returns None if the contract is originated.
      *
      * @param string $contractId a contract identifier encoded in b58check
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextContractsByContractIdUnstakedFrozenBalance(string $contractId, string $fetch = self::FETCH_OBJECT)
+    public function getContextContractsByContractIdUnstakedFrozenBalance(string $contractId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdUnstakedFrozenBalance($contractId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextContractsByContractIdUnstakedFrozenBalance($contractId));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the (currently last) DAL skip list cell if DAL is enabled, or [None] otherwise.
      */
-    public function getContextDalCommitmentsHistory(string $fetch = self::FETCH_OBJECT)
+    public function getContextDalCommitmentsHistory()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDalCommitmentsHistory(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDalCommitmentsHistory());
+    }
+
+    /**
+     * Get the DAL parameters to use for a given level.
+     *
+     * @param string $blockLevel A level integer
+     */
+    public function getContextDalPastParameterByBlockLevel(string $blockLevel)
+    {
+        return $this->executeEndpoint(new Endpoint\GetContextDalPastParameterByBlockLevel($blockLevel));
     }
 
     /**
@@ -561,13 +494,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "level"?: string, //A level integer
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDalPublishedSlotHeadersGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextDalPublishedSlotHeaders(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContextDalPublishedSlotHeaders(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDalPublishedSlotHeaders($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDalPublishedSlotHeaders($queryParameters));
     }
 
     /**
@@ -577,23 +507,18 @@ class Client extends Runtime\Client\Client
      *    "level"?: string, //A level integer
      *    "delegates"?: string, //A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDalShardsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextDalShards(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContextDalShards(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDalShards($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDalShards($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the cells of the DAL skip list constructed during this targeted block and stored in the context. The cells ordering in the list is not specified (not relevant). The list is expected to be empty if the entry is not initialized in the context (yet), or to have a size that coincides with the number of DAL slots otherwise.
      */
-    public function getContextDalSkipListCellsOfLevel(string $fetch = self::FETCH_OBJECT)
+    public function getContextDalSkipListCellsOfLevel()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDalSkipListCellsOfLevel(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDalSkipListCellsOfLevel());
     }
 
     /**
@@ -605,590 +530,496 @@ class Client extends Runtime\Client\Client
      *    "with_minimal_stake"?: string,
      *    "without_minimal_stake"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextDelegates(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegates(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegates($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegates($queryParameters));
     }
 
     /**
      * Everything about a delegate. Gathers the outputs of all RPCs with the ../delegates/<pkh> prefix.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegateByPkh(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegateByPkh(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegateByPkh($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegateByPkh($pkh));
     }
 
     /**
      * Returns the currently active staking parameters for the given delegate.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhActiveStakingParametersGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhActiveStakingParameter(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhActiveStakingParameter(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhActiveStakingParameter($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhActiveStakingParameter($pkh));
+    }
+
+    /**
+     * Returns the currently active delegate's parameters for the sTEZ contract.
+     *
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
+     */
+    public function getContextDelegatesByPkhActiveStezParameter(string $pkh)
+    {
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhActiveStezParameter($pkh));
     }
 
     /**
      * The current baking power of a delegate, using the current staked and delegated balances of the baker and its delegators. In other words, the baking rights that the baker would get for a future cycle if the current cycle ended right at the current block.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhBakingPower(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhBakingPower(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhBakingPower($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhBakingPower($pkh));
     }
 
     /**
      * The active companion key (if set) for a given delegate and the pending companion keys.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhCompanionKeyGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhCompanionKey(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhCompanionKey(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhCompanionKey($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhCompanionKey($pkh));
     }
 
     /**
      * The active consensus key for a given delegate and the pending consensus keys.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhConsensusKeyGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhConsensusKey(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhConsensusKey(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhConsensusKey($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhConsensusKey($pkh));
     }
 
     /**
      * DEPRECATED; use baking_power instead.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhCurrentBakingPower(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhCurrentBakingPower(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhCurrentBakingPower($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhCurrentBakingPower($pkh));
     }
 
     /**
      * DEPRECATED; use total_staked instead.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhCurrentFrozenDeposit(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhCurrentFrozenDeposit(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhCurrentFrozenDeposit($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhCurrentFrozenDeposit($pkh));
     }
 
     /**
      * The voting power of a given delegate, as computed from its current stake.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhCurrentVotingPower(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhCurrentVotingPower(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhCurrentVotingPower($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhCurrentVotingPower($pkh));
     }
 
     /**
      * Returns information about the delegate's participation in the attestation of slots published into the Data Availability Layer (DAL) during the current cycle. The field 'expected_assigned_shards_per_slot' indicates the expected number of shards assigned to the delegate in the cycle per DAL slot. The field 'delegate_attested_dal_slots' represents the number of attested DAL slots which are also attested by the delegate, while 'delegate_attestable_dal_slots' provides the total number of DAL slots attested during the cycle for which the delegate had shards assigned. The 'expected_dal_rewards' field specifies the expected amount of rewards for the delegate based on DAL participation, provided the delegate meets the required participation. Whether this threshold is currently met is determined by the 'sufficient_dal_participation' flag, which is true if currently the delegate has sufficiently participated in attesting DAL slots declared to be attested by the protocol. Note that this flag may evolve during the cycle. Also note, in particular, that if no DAL slots have been globally attested during the cycle (i.e., when 'delegate_attestable_dal_slots' is zero), the flag is true; receipt of the DAL rewards is conditioned however on the receipt of the attestation rewards. The 'denounced' field specifies whether the delegate was denounced for not detecting traps during the current cycle.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhDalParticipationGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhDalParticipation(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhDalParticipation(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhDalParticipation($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhDalParticipation($pkh));
     }
 
     /**
      * Tells whether the delegate is currently tagged as deactivated or not.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhDeactivated(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhDeactivated(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhDeactivated($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhDeactivated($pkh));
     }
 
     /**
      * DEPRECATED; to get this value, you can call RPCs external_staked and external_delegated, and add their outputs together.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhDelegatedBalance(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhDelegatedBalance(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhDelegatedBalance($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhDelegatedBalance($pkh));
     }
 
     /**
      * DEPRECATED; use delegators instead.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhDelegatedContracts(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhDelegatedContracts(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhDelegatedContracts($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhDelegatedContracts($pkh));
     }
 
     /**
      * The list of all contracts that are currently delegating to the delegate. Includes both user accounts and smart contracts. Includes the delegate itself.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhDelegators(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhDelegators(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhDelegators($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhDelegators($pkh));
     }
 
     /**
      * Returns the pending denunciations for the given delegate.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhDenunciationsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhDenunciations(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhDenunciations(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhDenunciations($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhDenunciations($pkh));
     }
 
     /**
      * Returns the estimated shared pending slashed amount (in mutez) of a given delegate.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhEstimatedSharedPendingSlashedAmount(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhEstimatedSharedPendingSlashedAmount(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhEstimatedSharedPendingSlashedAmount($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhEstimatedSharedPendingSlashedAmount($pkh));
     }
 
     /**
      * The sum (in mutez) of non-staked tokens that currently count as delegated to the baker, excluding those owned by the baker iself. Does not take limits such as overstaking or overdelegation into account. This includes the spendable balances and frozen bonds of all the baker's external delegators. It also includes unstake requests of contracts other than the baker, on the condition that the contract was delegating to the baker at the time of the unstake operation. So this includes most but not all unstake requests from current delegators, and might include some unstake requests from old delegators. Limits such as overstaking and overdelegation have not been applied yet.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhExternalDelegated(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhExternalDelegated(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhExternalDelegated($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhExternalDelegated($pkh));
     }
 
     /**
      * The sum (in mutez) of all tokens currently staked by the baker's external delegators. This excludes the baker's own staked tokens.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhExternalStaked(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhExternalStaked(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhExternalStaked($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhExternalStaked($pkh));
     }
 
     /**
      * DEPRECATED; call RPC total_staked on the last block of (current_cycle - 3) instead. Returns the total amount (in mutez) that was staked for the baker by all stakers (including the baker itself) at the time the staking rights for the current cycle were computed.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhFrozenDeposit(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhFrozenDeposit(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhFrozenDeposit($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhFrozenDeposit($pkh));
     }
 
     /**
      * DEPRECATED; the frozen deposits limit has no effects since the activation of Adaptive Issuance and Staking during the Paris protocol.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhFrozenDepositsLimit(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhFrozenDepositsLimit(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhFrozenDepositsLimit($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhFrozenDepositsLimit($pkh));
     }
 
     /**
      * DEPRECATED; use own_full_balance instead.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhFullBalance(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhFullBalance(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhFullBalance($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhFullBalance($pkh));
     }
 
     /**
      * Returns the cycle by the end of which the delegate might be deactivated if she fails to execute any delegate action. A deactivated delegate might be reactivated (without loosing any stake) by simply re-registering as a delegate. For deactivated delegates, this value contains the cycle at which they were deactivated.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhGracePeriod(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhGracePeriod(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhGracePeriod($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhGracePeriod($pkh));
     }
 
     /**
      * Returns true if the delegate is forbidden to participate in consensus.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhIsForbidden(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhIsForbidden(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhIsForbidden($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhIsForbidden($pkh));
     }
 
     /**
      * Returns the minimum of delegated tez (in mutez) during the current cycle and the block level at the end of which the minimum was reached. This only takes into account the value of `total_delegated` at the end of each block, not in the middle of applying operations. This is the delegated amount that would be used to compute the delegate's future baking rights if the cycle ended at the current block. If the minimum was reached multiple times, the returned level is the earliest level of the current cycle that reached this minimum. For instance, if `total_delegated` hasn't changed at all since the beginning of the current cycle, returns the first level of the current cycle. (If the contract is not registered as a delegate, returns 0 mutez and omits the level.).
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhMinDelegatedInCurrentCycleGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhMinDelegatedInCurrentCycle(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhMinDelegatedInCurrentCycle(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhMinDelegatedInCurrentCycle($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhMinDelegatedInCurrentCycle($pkh));
     }
 
     /**
      * The amount (in mutez) currently owned by the baker itself and counting as delegated for the purpose of baking rights. This corresponds to all non-staked tokens owned by the baker: spendable balance, frozen bonds, and unstake requests. (Note: There is one exception: if the baker still has unstake requests created at a time when it was delegating to a different delegate, then these unstake requests still count as delegated to the former delegate. Any such unstake requests are excluded from the amount returned by the present RPC, despite being non-staked tokens owned by the baker.).
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhOwnDelegated(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhOwnDelegated(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhOwnDelegated($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhOwnDelegated($pkh));
     }
 
     /**
      * The full balance (in mutez) of tokens owned by the delegate itself. Includes its spendable balance, staked tez, unstake requests, and frozen bonds. Does not include any tokens owned by external delegators. This RPC fails when the pkh is not a delegate. When it is a delegate, this RPC outputs the same amount as ../<block_id>/context/contracts/<delegate_contract_id>/full_balance.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhOwnFullBalance(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhOwnFullBalance(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhOwnFullBalance($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhOwnFullBalance($pkh));
     }
 
     /**
      * The amount (in mutez) currently owned and staked by the baker itself. Returns the same value as ../<block_id>/context/contracts/<delegate_contract_id>/staked_balance (except for the fact that the present RPC fails if the public_key_hash in the path is not a delegate).
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhOwnStaked(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhOwnStaked(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhOwnStaked($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhOwnStaked($pkh));
     }
 
     /**
      * Returns cycle and level participation information. In particular this indicates, in the field 'expected_cycle_activity', the number of slots the delegate is expected to have in the cycle based on its active stake. The field 'minimal_cycle_activity' indicates the minimal attesting slots in the cycle required to get attesting rewards. It is computed based on 'expected_cycle_activity. The fields 'missed_slots' and 'missed_levels' indicate the number of missed attesting slots and missed levels (for attesting) in the cycle so far. 'missed_slots' indicates the number of missed attesting slots in the cycle so far. The field 'remaining_allowed_missed_slots' indicates the remaining amount of attesting slots that can be missed in the cycle before forfeiting the rewards. Finally, 'expected_attesting_rewards' indicates the attesting rewards that will be distributed at the end of the cycle if activity at that point will be greater than the minimal required; if the activity is already known to be below the required minimum, then the rewards are zero.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhParticipationGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhParticipation(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhParticipation(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhParticipation($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhParticipation($pkh));
     }
 
     /**
      * Returns the pending values for the given delegate's staking parameters.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhPendingStakingParametersGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhPendingStakingParameters(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhPendingStakingParameters(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhPendingStakingParameters($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhPendingStakingParameters($pkh));
+    }
+
+    /**
+     * Returns the currently pending delegate's parameters for the sTEZ contract.
+     *
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
+     */
+    public function getContextDelegatesByPkhPendingStezParameters(string $pkh)
+    {
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhPendingStezParameters($pkh));
     }
 
     /**
      * Returns the list of accounts that stake to a given delegate together with their share of the frozen deposits.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhStakersGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhStakers(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhStakers(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhStakers($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhStakers($pkh));
     }
 
     /**
      * DEPRECATED; to get this value, you can call RPCs total_staked and total_delegated, and add their outputs together.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhStakingBalance(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhStakingBalance(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhStakingBalance($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhStakingBalance($pkh));
     }
 
     /**
      * Returns an abstract representation of the total delegated stake.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhStakingDenominator(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhStakingDenominator(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhStakingDenominator($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhStakingDenominator($pkh));
+    }
+
+    /**
+     * Returns true if the delegate is registered with the sTEZ contract. Otherwise, returns false.
+     *
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
+     */
+    public function getContextDelegatesByPkhStezRegistered(string $pkh)
+    {
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhStezRegistered($pkh));
+    }
+
+    /**
+     * Returns the current staking power from sTEZ allocated to this delegate.
+     *
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
+     */
+    public function getContextDelegatesByPkhStezStakingPower(string $pkh)
+    {
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhStezStakingPower($pkh));
     }
 
     /**
      * All tokens (in mutez) that currently count as delegated for the purpose of computing the baker's rights; they weigh half as much as staked tez in the rights. Limits such as overstaking and overdelegation have not been applied yet. This corresponds to all non-staked tez owned by the baker's delegators (including the baker itself): spendable balances, frozen bonds, and unstaked requests, except for any unstake requests that have been created before the delegator changed its delegate to the current baker (because they still count as delegated for the old delegate instead).
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhTotalDelegated(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhTotalDelegated(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhTotalDelegated($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhTotalDelegated($pkh));
     }
 
     /**
      * DEPRECATED; use external_staked instead.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhTotalDelegatedStake(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhTotalDelegatedStake(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhTotalDelegatedStake($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhTotalDelegatedStake($pkh));
     }
 
     /**
      * The total amount (in mutez) currently staked for the baker, both by the baker itself and by external stakers. This is the staked amount before applying the baker's 'limit_of_staking_over_baking'; in other words, it includes overstaked tez if there are any.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhTotalStaked(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhTotalStaked(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhTotalStaked($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhTotalStaked($pkh));
     }
 
     /**
      * For each cycle, returns the total amount (in mutez) contained in all unstake requests created during this cycle by all delegators, including the baker itself. Note that these tokens count as delegated to the baker for the purpose of computing baking rights, and are included in the amount returned by the total_delegated RPC.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhTotalUnstakedPerCycleGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhTotalUnstakedPerCycle(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhTotalUnstakedPerCycle(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhTotalUnstakedPerCycle($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhTotalUnstakedPerCycle($pkh));
     }
 
     /**
      * DEPRECATED; use total_unstaked_per_cycle instead.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhUnstakedFrozenDepositsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhUnstakedFrozenDeposits(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhUnstakedFrozenDeposits(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhUnstakedFrozenDeposits($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhUnstakedFrozenDeposits($pkh));
     }
 
     /**
      * Returns the delegate info (e.g. voting power) found in the listings of the current voting period.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDelegatesPkhVotingInfoGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhVotingInfo(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhVotingInfo(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhVotingInfo($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhVotingInfo($pkh));
     }
 
     /**
      * The voting power in the vote listings for a given delegate.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getContextDelegatesByPkhVotingPower(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextDelegatesByPkhVotingPower(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhVotingPower($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDelegatesByPkhVotingPower($pkh));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextDenunciationsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the denunciations for misbehavior in the current cycle.
      */
-    public function getContextDenunciations(string $fetch = self::FETCH_OBJECT)
+    public function getContextDenunciations()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDenunciations(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDenunciations());
     }
 
     /**
      * Returns the index assigned to the address if it was indexed by the opcode INDEX_ADDRESS, otherwise returns null.
      *
      * @param string $destinationId a destination identifier encoded in b58check
-     * @param string $fetch         Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextDestinationByDestinationIdIndex(string $destinationId, string $fetch = self::FETCH_OBJECT)
+    public function getContextDestinationByDestinationIdIndex(string $destinationId)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextDestinationByDestinationIdIndex($destinationId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextDestinationByDestinationIdIndex($destinationId));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the current expected maximum yearly issuance rate (in %). The value only includes participation rewards (and does not include liquidity baking).
      */
-    public function getContextIssuanceCurrentYearlyRate(string $fetch = self::FETCH_OBJECT)
+    public function getContextIssuanceCurrentYearlyRate()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextIssuanceCurrentYearlyRate(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextIssuanceCurrentYearlyRate());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextIssuanceCurrentYearlyRateDetailsGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the static and dynamic parts of the current expected maximum yearly issuance rate (in %). The value only includes participation rewards (and does not include liquidity baking).
      */
-    public function getContextIssuanceCurrentYearlyRateDetail(string $fetch = self::FETCH_OBJECT)
+    public function getContextIssuanceCurrentYearlyRateDetail()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextIssuanceCurrentYearlyRateDetail(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextIssuanceCurrentYearlyRateDetail());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextIssuanceCurrentYearlyRateExactGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the current expected maximum yearly issuance rate (exact quotient) (in %). The value only includes participation rewards (and does not include liquidity baking).
      */
-    public function getContextIssuanceCurrentYearlyRateExact(string $fetch = self::FETCH_OBJECT)
+    public function getContextIssuanceCurrentYearlyRateExact()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextIssuanceCurrentYearlyRateExact(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextIssuanceCurrentYearlyRateExact());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextIssuanceExpectedIssuanceGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the expected issued tez for the provided block and the next 'consensus_rights_delay' cycles (in mutez).
      */
-    public function getContextIssuanceExpectedIssuance(string $fetch = self::FETCH_OBJECT)
+    public function getContextIssuanceExpectedIssuance()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextIssuanceExpectedIssuance(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextIssuanceExpectedIssuance());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the current expected maximum issuance per minute (in mutez). The value only includes participation rewards (and does not include liquidity baking).
      */
-    public function getContextIssuanceIssuancePerMinute(string $fetch = self::FETCH_OBJECT)
+    public function getContextIssuanceIssuancePerMinute()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextIssuanceIssuancePerMinute(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextIssuanceIssuancePerMinute());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Liquidity baking CPMM address.
      */
-    public function getContextLiquidityBakingCpmmAddress(string $fetch = self::FETCH_OBJECT)
+    public function getContextLiquidityBakingCpmmAddress()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextLiquidityBakingCpmmAddress(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextLiquidityBakingCpmmAddress());
     }
 
     /**
@@ -1197,13 +1028,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "holey"?: string, //Send only hashes, omit data of key
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextMerkleTree(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContextMerkleTree(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContextMerkleTree($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextMerkleTree($queryParameters));
     }
 
     /**
@@ -1212,36 +1040,28 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "holey"?: string, //Send only hashes, omit data of key
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextMerkleTreeV2(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContextMerkleTreeV2(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContextMerkleTreeV2($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextMerkleTreeV2($queryParameters));
     }
 
     /**
      * Info about the nonce of a previous block.
      *
      * @param string $blockLevel A level integer
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextNonceByBlockLevel(string $blockLevel, string $fetch = self::FETCH_OBJECT)
+    public function getContextNonceByBlockLevel(string $blockLevel)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextNonceByBlockLevel($blockLevel), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextNonceByBlockLevel($blockLevel));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the level at which the current protocol was activated.
      */
-    public function getContextProtocolFirstLevel(string $fetch = self::FETCH_OBJECT)
+    public function getContextProtocolFirstLevel()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextProtocolFirstLevel(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextProtocolFirstLevel());
     }
 
     /**
@@ -1250,13 +1070,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "depth"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextRawByte(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContextRawByte(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContextRawByte($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextRawByte($queryParameters));
     }
 
     /**
@@ -1267,55 +1084,50 @@ class Client extends Runtime\Client\Client
      *    "offset_commitment"?: string, //Commitments and ciphertexts are returned from the specified offset up to the most recent.
      *    "offset_nullifier"?: string, //Nullifiers are returned from the specified offset up to the most recent.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextSaplingSaplingStateIdGetDiffGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSaplingBySaplingStateIdGetDiff(string $saplingStateId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContextSaplingBySaplingStateIdGetDiff(string $saplingStateId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSaplingBySaplingStateIdGetDiff($saplingStateId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSaplingBySaplingStateIdGetDiff($saplingStateId, $queryParameters));
     }
 
     /**
      * Seed of the cycle to which the block belongs.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postContextSeed(?Model\ContextSeedPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postContextSeed(?Model\ContextSeedPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostContextSeed($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostContextSeed($requestBody));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Seed computation status.
      */
-    public function getContextSeedComputation(string $fetch = self::FETCH_OBJECT)
+    public function getContextSeedComputation()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSeedComputation(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSeedComputation());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * List of all originated smart rollups.
      */
-    public function getContextSmartRollupsAll(string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsAll()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsAll(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsAll());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextSmartRollupsAllInboxGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Inbox for the smart rollups.
      */
-    public function getContextSmartRollupsAllInbox(string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsAllInbox()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsAllInbox(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsAllInbox());
+    }
+
+    /**
+     * Signals recorded by the protocol when the canonical smart rollup executed a canonical_rollup_signal outbox message, each with the level of the block that recorded it. The list is not ordered: look signals up by name.
+     */
+    public function getContextSmartRollupsAllSignals()
+    {
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsAllSignals());
     }
 
     /**
@@ -1323,13 +1135,10 @@ class Client extends Runtime\Client\Client
      *
      * @param string $smartRollupAddress        smart_rollup_address (Base58Check-encoded)
      * @param string $smartRollupCommitmentHash smart_rollup_commitment_hash (Base58Check-encoded)
-     * @param string $fetch                     Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextSmartRollupsSmartRollupSmartRollupAddressCommitmentSmartRollupCommitmentHashGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressCommitmentBySmartRollupCommitmentHash(string $smartRollupAddress, string $smartRollupCommitmentHash, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressCommitmentBySmartRollupCommitmentHash(string $smartRollupAddress, string $smartRollupCommitmentHash)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressCommitmentBySmartRollupCommitmentHash($smartRollupAddress, $smartRollupCommitmentHash), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressCommitmentBySmartRollupCommitmentHash($smartRollupAddress, $smartRollupCommitmentHash));
     }
 
     /**
@@ -1337,13 +1146,10 @@ class Client extends Runtime\Client\Client
      *
      * @param string $smartRollupAddress        smart_rollup_address (Base58Check-encoded)
      * @param string $smartRollupCommitmentHash smart_rollup_commitment_hash (Base58Check-encoded)
-     * @param string $fetch                     Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressCommitmentBySmartRollupCommitmentHashCanBeCemented(string $smartRollupAddress, string $smartRollupCommitmentHash, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressCommitmentBySmartRollupCommitmentHashCanBeCemented(string $smartRollupAddress, string $smartRollupCommitmentHash)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressCommitmentBySmartRollupCommitmentHashCanBeCemented($smartRollupAddress, $smartRollupCommitmentHash), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressCommitmentBySmartRollupCommitmentHashCanBeCemented($smartRollupAddress, $smartRollupCommitmentHash));
     }
 
     /**
@@ -1351,13 +1157,10 @@ class Client extends Runtime\Client\Client
      *
      * @param string $smartRollupAddress        smart_rollup_address (Base58Check-encoded)
      * @param string $smartRollupCommitmentHash smart_rollup_commitment_hash (Base58Check-encoded)
-     * @param string $fetch                     Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressCommitmentBySmartRollupCommitmentHashStakersIndexes(string $smartRollupAddress, string $smartRollupCommitmentHash, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressCommitmentBySmartRollupCommitmentHashStakersIndexes(string $smartRollupAddress, string $smartRollupCommitmentHash)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressCommitmentBySmartRollupCommitmentHashStakersIndexes($smartRollupAddress, $smartRollupCommitmentHash), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressCommitmentBySmartRollupCommitmentHashStakersIndexes($smartRollupAddress, $smartRollupCommitmentHash));
     }
 
     /**
@@ -1365,26 +1168,20 @@ class Client extends Runtime\Client\Client
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
      * @param string $blockLevel         A level integer
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressConsumedOutputsByBlockLevel(string $smartRollupAddress, string $blockLevel, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressConsumedOutputsByBlockLevel(string $smartRollupAddress, string $blockLevel)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressConsumedOutputsByBlockLevel($smartRollupAddress, $blockLevel), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressConsumedOutputsByBlockLevel($smartRollupAddress, $blockLevel));
     }
 
     /**
      * Genesis information (level and commitment hash) for a smart rollup.
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextSmartRollupsSmartRollupSmartRollupAddressGenesisInfoGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressGenesisInfo(string $smartRollupAddress, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressGenesisInfo(string $smartRollupAddress)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressGenesisInfo($smartRollupAddress), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressGenesisInfo($smartRollupAddress));
     }
 
     /**
@@ -1392,52 +1189,40 @@ class Client extends Runtime\Client\Client
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
      * @param string $blockLevel         A level integer
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressInboxLevelByBlockLevelCommitment(string $smartRollupAddress, string $blockLevel, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressInboxLevelByBlockLevelCommitment(string $smartRollupAddress, string $blockLevel)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressInboxLevelByBlockLevelCommitment($smartRollupAddress, $blockLevel), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressInboxLevelByBlockLevelCommitment($smartRollupAddress, $blockLevel));
     }
 
     /**
      * Kind of smart rollup.
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressKind(string $smartRollupAddress, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressKind(string $smartRollupAddress)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressKind($smartRollupAddress), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressKind($smartRollupAddress));
     }
 
     /**
      * Level and hash of the last cemented commitment for a smart rollup.
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextSmartRollupsSmartRollupSmartRollupAddressLastCementedCommitmentHashWithLevelGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressLastCementedCommitmentHashWithLevel(string $smartRollupAddress, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressLastCementedCommitmentHashWithLevel(string $smartRollupAddress)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressLastCementedCommitmentHashWithLevel($smartRollupAddress), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressLastCementedCommitmentHashWithLevel($smartRollupAddress));
     }
 
     /**
      * Last whitelist update for private smart rollups. If the output is None then the rollup is public.
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressLastWhitelistUpdate(string $smartRollupAddress, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressLastWhitelistUpdate(string $smartRollupAddress)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressLastWhitelistUpdate($smartRollupAddress), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressLastWhitelistUpdate($smartRollupAddress));
     }
 
     /**
@@ -1445,13 +1230,10 @@ class Client extends Runtime\Client\Client
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
      * @param string $pkh                A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhConflicts(string $smartRollupAddress, string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhConflicts(string $smartRollupAddress, string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhConflicts($smartRollupAddress, $pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhConflicts($smartRollupAddress, $pkh));
     }
 
     /**
@@ -1459,13 +1241,10 @@ class Client extends Runtime\Client\Client
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
      * @param string $pkh                A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhGames(string $smartRollupAddress, string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhGames(string $smartRollupAddress, string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhGames($smartRollupAddress, $pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhGames($smartRollupAddress, $pkh));
     }
 
     /**
@@ -1473,13 +1252,10 @@ class Client extends Runtime\Client\Client
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
      * @param string $pkh                A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhIndex(string $smartRollupAddress, string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhIndex(string $smartRollupAddress, string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhIndex($smartRollupAddress, $pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhIndex($smartRollupAddress, $pkh));
     }
 
     /**
@@ -1487,13 +1263,10 @@ class Client extends Runtime\Client\Client
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
      * @param string $pkh                A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhStakedOnCommitment(string $smartRollupAddress, string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhStakedOnCommitment(string $smartRollupAddress, string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhStakedOnCommitment($smartRollupAddress, $pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStakerByPkhStakedOnCommitment($smartRollupAddress, $pkh));
     }
 
     /**
@@ -1502,13 +1275,10 @@ class Client extends Runtime\Client\Client
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
      * @param string $staker1Pkh         A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      * @param string $staker2Pkh         A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStaker1ByStaker1PkhStaker2ByStaker2PkhTimeout(string $smartRollupAddress, string $staker1Pkh, string $staker2Pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStaker1ByStaker1PkhStaker2ByStaker2PkhTimeout(string $smartRollupAddress, string $staker1Pkh, string $staker2Pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStaker1ByStaker1PkhStaker2ByStaker2PkhTimeout($smartRollupAddress, $staker1Pkh, $staker2Pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStaker1ByStaker1PkhStaker2ByStaker2PkhTimeout($smartRollupAddress, $staker1Pkh, $staker2Pkh));
     }
 
     /**
@@ -1517,152 +1287,168 @@ class Client extends Runtime\Client\Client
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
      * @param string $staker1Pkh         A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      * @param string $staker2Pkh         A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStaker1ByStaker1PkhStaker2ByStaker2PkhTimeoutReached(string $smartRollupAddress, string $staker1Pkh, string $staker2Pkh, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStaker1ByStaker1PkhStaker2ByStaker2PkhTimeoutReached(string $smartRollupAddress, string $staker1Pkh, string $staker2Pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStaker1ByStaker1PkhStaker2ByStaker2PkhTimeoutReached($smartRollupAddress, $staker1Pkh, $staker2Pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStaker1ByStaker1PkhStaker2ByStaker2PkhTimeoutReached($smartRollupAddress, $staker1Pkh, $staker2Pkh));
     }
 
     /**
      * List of active stakers' public key hashes of a rollup.
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStakers(string $smartRollupAddress, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressStakers(string $smartRollupAddress)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStakers($smartRollupAddress), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressStakers($smartRollupAddress));
     }
 
     /**
      * Access the smart rollup's balance of ticket with specified ticketer, content type, and content.
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postContextSmartRollupsSmartRollupBySmartRollupAddressTicketBalance(string $smartRollupAddress, ?Model\ContextSmartRollupsSmartRollupSmartRollupAddressTicketBalancePostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postContextSmartRollupsSmartRollupBySmartRollupAddressTicketBalance(string $smartRollupAddress, ?Model\ContextSmartRollupsSmartRollupSmartRollupAddressTicketBalancePostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostContextSmartRollupsSmartRollupBySmartRollupAddressTicketBalance($smartRollupAddress, $requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostContextSmartRollupsSmartRollupBySmartRollupAddressTicketBalance($smartRollupAddress, $requestBody));
     }
 
     /**
      * Whitelist for private smart rollups. If the output is None then the rollup is public.
      *
      * @param string $smartRollupAddress smart_rollup_address (Base58Check-encoded)
-     * @param string $fetch              Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getContextSmartRollupsSmartRollupBySmartRollupAddressWhitelist(string $smartRollupAddress, string $fetch = self::FETCH_OBJECT)
+    public function getContextSmartRollupsSmartRollupBySmartRollupAddressWhitelist(string $smartRollupAddress)
     {
-        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressWhitelist($smartRollupAddress), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextSmartRollupsSmartRollupBySmartRollupAddressWhitelist($smartRollupAddress));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ContextTotalCurrentlyStakedGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * List of delegates registered with sTEZ together with their fee and capacity.
      */
-    public function getContextTotalCurrentlyStaked(string $fetch = self::FETCH_OBJECT)
+    public function getContextStezBakers()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextTotalCurrentlyStaked(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextStezBakers());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the sTEZ contract hash.
      */
-    public function getContextTotalFrozenStake(string $fetch = self::FETCH_OBJECT)
+    public function getContextStezContractHash()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextTotalFrozenStake(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextStezContractHash());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the exchange rate between sTEZ token and tez calculated as the ratio of total_amount_of_tez to total_supply. Returns {1, 1} if total_supply is 0.
      */
-    public function getContextTotalSupply(string $fetch = self::FETCH_OBJECT)
+    public function getContextStezExchangeRate()
     {
-        return $this->executeEndpoint(new Endpoint\GetContextTotalSupply(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextStezExchangeRate());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * List of delegates with their staking power from sTEZ for the current cycle.
      */
-    public function getHash(string $fetch = self::FETCH_OBJECT)
+    public function getContextStezStakingPower()
     {
-        return $this->executeEndpoint(new Endpoint\GetHash(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextStezStakingPower());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HeaderGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the total amount of tez in the sTEZ staking ledger (in mutez).
      */
-    public function getHeader(string $fetch = self::FETCH_OBJECT)
+    public function getContextStezTotalAmountOfTez()
     {
-        return $this->executeEndpoint(new Endpoint\GetHeader(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextStezTotalAmountOfTez());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HeaderProtocolDataGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the total supply of sTEZ tokens.
      */
-    public function getHeaderProtocolDatum(string $fetch = self::FETCH_OBJECT)
+    public function getContextStezTotalSupply()
     {
-        return $this->executeEndpoint(new Endpoint\GetHeaderProtocolDatum(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextStezTotalSupply());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the amount of staked tez by delegates, delegators or overstaked.
      */
-    public function getHeaderProtocolDataRaw(string $fetch = self::FETCH_OBJECT)
+    public function getContextTotalCurrentlyStaked()
     {
-        return $this->executeEndpoint(new Endpoint\GetHeaderProtocolDataRaw(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextTotalCurrentlyStaked());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the total stake (in mutez) frozen on the chain.
      */
-    public function getHeaderRaw(string $fetch = self::FETCH_OBJECT)
+    public function getContextTotalFrozenStake()
     {
-        return $this->executeEndpoint(new Endpoint\GetHeaderRaw(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextTotalFrozenStake());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HeaderShellGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the total supply (in mutez) available on the chain.
      */
-    public function getHeaderShell(string $fetch = self::FETCH_OBJECT)
+    public function getContextTotalSupply()
     {
-        return $this->executeEndpoint(new Endpoint\GetHeaderShell(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContextTotalSupply());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * The block's hash, its unique identifier.
      */
-    public function getHelpersAllBakersAttestActivationLevel(string $fetch = self::FETCH_OBJECT)
+    public function getHash()
     {
-        return $this->executeEndpoint(new Endpoint\GetHelpersAllBakersAttestActivationLevel(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHash());
+    }
+
+    /**
+     * The whole block header.
+     */
+    public function getHeader()
+    {
+        return $this->executeEndpoint(new Endpoint\GetHeader());
+    }
+
+    /**
+     * The version-specific fragment of the block header.
+     */
+    public function getHeaderProtocolDatum()
+    {
+        return $this->executeEndpoint(new Endpoint\GetHeaderProtocolDatum());
+    }
+
+    /**
+     * The version-specific fragment of the block header (unparsed).
+     */
+    public function getHeaderProtocolDataRaw()
+    {
+        return $this->executeEndpoint(new Endpoint\GetHeaderProtocolDataRaw());
+    }
+
+    /**
+     * The whole block header (unparsed).
+     */
+    public function getHeaderRaw()
+    {
+        return $this->executeEndpoint(new Endpoint\GetHeaderRaw());
+    }
+
+    /**
+     * The shell-specific fragment of the block header.
+     */
+    public function getHeaderShell()
+    {
+        return $this->executeEndpoint(new Endpoint\GetHeaderShell());
+    }
+
+    /**
+     * Returns the activation level of All Bakers Attest. If the level is not set, returns `null`.
+     */
+    public function getHelpersAllBakersAttestActivationLevel()
+    {
+        return $this->executeEndpoint(new Endpoint\GetHelpersAllBakersAttestActivationLevel());
     }
 
     /**
@@ -1678,23 +1464,18 @@ class Client extends Runtime\Client\Client
      *    "delegate"?: string, //A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      *    "consensus_key"?: string, //A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersAttestationRightsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getHelpersAttestationRights(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getHelpersAttestationRights(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetHelpersAttestationRights($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHelpersAttestationRights($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the total baking power and the list of active delegates with their respective baking power, used to determine consensus rights for the current cycle. Note that these baking powers correspond to the staked and delegated balances that were held by bakers at the end of (current_cycle - CONSENSUS_RIGHTS_DELAY - 1).
      */
-    public function getHelpersBakingPowerDistributionForCurrentCycle(string $fetch = self::FETCH_OBJECT)
+    public function getHelpersBakingPowerDistributionForCurrentCycle()
     {
-        return $this->executeEndpoint(new Endpoint\GetHelpersBakingPowerDistributionForCurrentCycle(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHelpersBakingPowerDistributionForCurrentCycle());
     }
 
     /**
@@ -1712,35 +1493,26 @@ class Client extends Runtime\Client\Client
      *    "max_round"?: string,
      *    "all"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersBakingRightsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getHelpersBakingRights(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getHelpersBakingRights(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetHelpersBakingRights($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHelpersBakingRights($queryParameters));
     }
 
     /**
      * Try to complete a prefix of a Base58Check-encoded data. This RPC is actually able to complete hashes of block, operations, public_keys and contracts.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getHelpersCompleteByPrefix(string $prefix, string $fetch = self::FETCH_OBJECT)
+    public function getHelpersCompleteByPrefix(string $prefix)
     {
-        return $this->executeEndpoint(new Endpoint\GetHelpersCompleteByPrefix($prefix), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHelpersCompleteByPrefix($prefix));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the number of blocks consecutively baked at round zero.
      */
-    public function getHelpersConsecutiveRoundZero(string $fetch = self::FETCH_OBJECT)
+    public function getHelpersConsecutiveRoundZero()
     {
-        return $this->executeEndpoint(new Endpoint\GetHelpersConsecutiveRoundZero(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHelpersConsecutiveRoundZero());
     }
 
     /**
@@ -1749,73 +1521,70 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "offset": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersCurrentLevelGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getHelpersCurrentLevel(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getHelpersCurrentLevel(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetHelpersCurrentLevel($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHelpersCurrentLevel($queryParameters));
+    }
+
+    /**
+     * Decodes a DAL attestation bitset into an explicit representation of attested slots per lag, using the current protocol parameters (number_of_slots and number_of_lags).
+     *
+     * @param string $dalAttestationBitset A DAL attestation bitset as a decimal integer
+     */
+    public function getHelpersDecodeDalAttestationByDalAttestationBitset(string $dalAttestationBitset)
+    {
+        return $this->executeEndpoint(new Endpoint\GetHelpersDecodeDalAttestationByDalAttestationBitset($dalAttestationBitset));
+    }
+
+    /**
+     * Encodes an explicit representation of attested slots per lag into a DAL attestation bitset, using the current protocol parameters (number_of_slots and number_of_lags).
+     *
+     * @param Model\HelpersEncodeDalAttestationPostBodyItem[]|null $requestBody
+     */
+    public function postHelpersEncodeDalAttestation(?array $requestBody = null)
+    {
+        return $this->executeEndpoint(new Endpoint\PostHelpersEncodeDalAttestation($requestBody));
     }
 
     /**
      * Forge a consensus operation in BLS mode.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersForgeBlsConsensusOperationsPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersForgeBlsConsensusOperation(?Model\HelpersForgeBlsConsensusOperationsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersForgeBlsConsensusOperation(?Model\HelpersForgeBlsConsensusOperationsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersForgeBlsConsensusOperation($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersForgeBlsConsensusOperation($requestBody));
     }
 
     /**
      * Forge an operation.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersForgeOperation(?Model\HelpersForgeOperationsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersForgeOperation(?Model\HelpersForgeOperationsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersForgeOperation($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersForgeOperation($requestBody));
     }
 
     /**
      * Forge the protocol-specific part of a block header.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersForgeProtocolDataPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersForgeProtocolDatum(?Model\HelpersForgeProtocolDataPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersForgeProtocolDatum(?Model\HelpersForgeProtocolDataPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersForgeProtocolDatum($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersForgeProtocolDatum($requestBody));
     }
 
     /**
      * Forge a signed operation.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersForgeSignedOperation(?Model\HelpersForgeSignedOperationsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersForgeSignedOperation(?Model\HelpersForgeSignedOperationsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersForgeSignedOperation($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersForgeSignedOperation($requestBody));
     }
 
     /**
      * Forge a block header.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersForgeBlockHeaderPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersForgeBlockHeader(?Model\HelpersForgeBlockHeaderPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersForgeBlockHeader(?Model\HelpersForgeBlockHeaderPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersForgeBlockHeader($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersForgeBlockHeader($requestBody));
     }
 
     /**
@@ -1824,25 +1593,18 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "offset": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersLevelsInCurrentCycleGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getHelpersLevelsInCurrentCycle(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getHelpersLevelsInCurrentCycle(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetHelpersLevelsInCurrentCycle($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHelpersLevelsInCurrentCycle($queryParameters));
     }
 
     /**
      * Parse a block.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersParseBlockPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersParseBlock(?Model\HelpersParseBlockPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersParseBlock(?Model\HelpersParseBlockPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersParseBlock($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersParseBlock($requestBody));
     }
 
     /**
@@ -1851,13 +1613,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "version"?: string, //Supported RPC version is version '1'
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersParseOperationsPostResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersParseOperations(?Model\HelpersParseOperationsPostBody $requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function postHelpersParseOperations(?Model\HelpersParseOperationsPostBody $requestBody = null, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersParseOperations($requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersParseOperations($requestBody, $queryParameters));
     }
 
     /**
@@ -1867,13 +1626,10 @@ class Client extends Runtime\Client\Client
      *    "sort"?: string,
      *    "timestamp"?: string, //A date in seconds from epoch
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersPreapplyBlockPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersPreapplyBlock(?Model\HelpersPreapplyBlockPostBody $requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function postHelpersPreapplyBlock(?Model\HelpersPreapplyBlockPostBody $requestBody = null, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersPreapplyBlock($requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersPreapplyBlock($requestBody, $queryParameters));
     }
 
     /**
@@ -1883,119 +1639,90 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "version": string, //Supported RPC versions are version "1" (default)
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersPreapplyOperations(?array $requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function postHelpersPreapplyOperations(?array $requestBody, array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersPreapplyOperations($requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersPreapplyOperations($requestBody, $queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the round of the interrogated block, or the one of a block located `offset` blocks after in the chain (or before when negative). For instance, the next block if `offset` is 1.
      */
-    public function getHelpersRound(string $fetch = self::FETCH_OBJECT)
+    public function getHelpersRound()
     {
-        return $this->executeEndpoint(new Endpoint\GetHelpersRound(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHelpersRound());
     }
 
     /**
      * Return the type of the given entrypoint.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsEntrypointPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsEntrypoint(?Model\HelpersScriptsEntrypointPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsEntrypoint(?Model\HelpersScriptsEntrypointPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsEntrypoint($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsEntrypoint($requestBody));
     }
 
     /**
-     * Normalizes some data expression using the requested unparsing mode.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsNormalizeDataPostResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Return the list of entrypoints of the given script.
      */
-    public function postHelpersScriptsNormalizeDatum(?Model\HelpersScriptsNormalizeDataPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsEntrypoint2(?Model\HelpersScriptsEntrypointsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsNormalizeDatum($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsEntrypoint2($requestBody));
+    }
+
+    /**
+     * Normalizes some data expression using the requested unparsing mode, input data does not need to be well-typed.
+     */
+    public function postHelpersScriptsNormalizeDatum(?Model\HelpersScriptsNormalizeDataPostBody $requestBody = null)
+    {
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsNormalizeDatum($requestBody));
     }
 
     /**
      * Normalizes a Michelson script using the requested unparsing mode.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsNormalizeScriptPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsNormalizeScript(?Model\HelpersScriptsNormalizeScriptPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsNormalizeScript(?Model\HelpersScriptsNormalizeScriptPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsNormalizeScript($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsNormalizeScript($requestBody));
     }
 
     /**
-     * Normalize a Michelson stack using the requested unparsing mode.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsNormalizeStackPostResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Normalize a Michelson stack using the requested unparsing mode, input stack does not need to be well-typed.
      */
-    public function postHelpersScriptsNormalizeStack(?Model\HelpersScriptsNormalizeStackPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsNormalizeStack(?Model\HelpersScriptsNormalizeStackPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsNormalizeStack($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsNormalizeStack($requestBody));
     }
 
     /**
      * Normalizes some Michelson type by expanding `pair a b c` as `pair a (pair b c).
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsNormalizeTypePostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsNormalizeType(?Model\HelpersScriptsNormalizeTypePostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsNormalizeType(?Model\HelpersScriptsNormalizeTypePostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsNormalizeType($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsNormalizeType($requestBody));
     }
 
     /**
      * Computes the serialized version of some data expression using the same algorithm as script instruction PACK.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsPackDataPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsPackDatum(?Model\HelpersScriptsPackDataPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsPackDatum(?Model\HelpersScriptsPackDataPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsPackDatum($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsPackDatum($requestBody));
     }
 
     /**
      * Run a Michelson script in the current context. The gas used is bounded by the protocol's hard gas limit per operation.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsRunCodePostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsRunCode(?Model\HelpersScriptsRunCodePostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsRunCode(?Model\HelpersScriptsRunCodePostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsRunCode($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsRunCode($requestBody));
     }
 
     /**
      * Run a single Michelson instruction.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsRunInstructionPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsRunInstruction(?Model\HelpersScriptsRunInstructionPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsRunInstruction(?Model\HelpersScriptsRunInstructionPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsRunInstruction($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsRunInstruction($requestBody));
     }
 
     /**
@@ -2004,49 +1731,34 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "version"?: string, //Supported RPC version is version '1'
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsRunOperation(?Model\HelpersScriptsRunOperationPostBody $requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsRunOperation(?Model\HelpersScriptsRunOperationPostBody $requestBody = null, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsRunOperation($requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsRunOperation($requestBody, $queryParameters));
     }
 
     /**
      * Simulate a call to a michelson view.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsRunScriptViewPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsRunScriptView(?Model\HelpersScriptsRunScriptViewPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsRunScriptView(?Model\HelpersScriptsRunScriptViewPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsRunScriptView($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsRunScriptView($requestBody));
     }
 
     /**
      * Simulate a call to a view following the TZIP-4 standard. See https://gitlab.com/tezos/tzip/-/blob/master/proposals/tzip-4/tzip-4.md#view-entrypoints.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsRunViewPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsRunView(?Model\HelpersScriptsRunViewPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsRunView(?Model\HelpersScriptsRunViewPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsRunView($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsRunView($requestBody));
     }
 
     /**
      * Compute the size of a script in the current context.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsScriptSizePostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsScriptSize(?Model\HelpersScriptsScriptSizePostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsScriptSize(?Model\HelpersScriptsScriptSizePostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsScriptSize($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsScriptSize($requestBody));
     }
 
     /**
@@ -2056,59 +1768,62 @@ class Client extends Runtime\Client\Client
      *    "version"?: string, //Supported RPC version is version '1'
      *    "successor_level"?: string, //If true, the simulation is done on the successor level of the current context.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsSimulateOperation(?Model\HelpersScriptsSimulateOperationPostBody $requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsSimulateOperation(?Model\HelpersScriptsSimulateOperationPostBody $requestBody = null, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsSimulateOperation($requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsSimulateOperation($requestBody, $queryParameters));
     }
 
     /**
      * Run a Michelson script in the current context, keeping a trace.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsTraceCodePostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsTraceCode(?Model\HelpersScriptsTraceCodePostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsTraceCode(?Model\HelpersScriptsTraceCodePostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsTraceCode($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsTraceCode($requestBody));
     }
 
     /**
      * Typecheck a piece of code in the current context.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsTypecheckCodePostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsTypecheckCode(?Model\HelpersScriptsTypecheckCodePostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsTypecheckCode(?Model\HelpersScriptsTypecheckCodePostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsTypecheckCode($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsTypecheckCode($requestBody));
     }
 
     /**
      * Check that some data expression is well formed and of a given type in the current context.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersScriptsTypecheckDataPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postHelpersScriptsTypecheckDatum(?Model\HelpersScriptsTypecheckDataPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postHelpersScriptsTypecheckDatum(?Model\HelpersScriptsTypecheckDataPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsTypecheckDatum($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostHelpersScriptsTypecheckDatum($requestBody));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the current SWRR state which contains the remaining credits for all the active delegates. Delegates whose credits have not been initialized yet are returned with a credit of zero. Fails with a 'non_activated_feature' error if the 'swrr_new_baker_lottery_enable' feature flag is not enabled.
      */
-    public function getHelpersTotalBakingPower(string $fetch = self::FETCH_OBJECT)
+    public function getHelpersSwrrCredits()
     {
-        return $this->executeEndpoint(new Endpoint\GetHelpersTotalBakingPower(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHelpersSwrrCredits());
+    }
+
+    /**
+     * Returns the selected bakers for the round 0 of the cycle, selected via the SWRR algorithm. If the 'cycle' parameter is not provided, defaults to the current cycle. Returns 'null' if the baking rights for this cycle have not been computed yet or have already been cleaned from the context. Fails with a 'non_activated_feature' error if the 'swrr_new_baker_lottery_enable' feature flag is not enabled.
+     *
+     * @param array{
+     *    "cycle"?: string, //A cycle integer
+     * } $queryParameters
+     */
+    public function getHelpersSwrrSelectedBaker(array $queryParameters = [])
+    {
+        return $this->executeEndpoint(new Endpoint\GetHelpersSwrrSelectedBaker($queryParameters));
+    }
+
+    /**
+     * Returns the total baking power for the current cycle.
+     */
+    public function getHelpersTotalBakingPower()
+    {
+        return $this->executeEndpoint(new Endpoint\GetHelpersTotalBakingPower());
     }
 
     /**
@@ -2117,13 +1832,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "cycle"?: string, //A cycle integer
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getHelpersTz4BakerNumberRatio(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getHelpersTz4BakerNumberRatio(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetHelpersTz4BakerNumberRatio($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHelpersTz4BakerNumberRatio($queryParameters));
     }
 
     /**
@@ -2136,23 +1848,18 @@ class Client extends Runtime\Client\Client
      *    "delegate"?: string, //A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      *    "consensus_key"?: string, //A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HelpersValidatorsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getHelpersValidators(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getHelpersValidators(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetHelpersValidators($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHelpersValidators($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * List the ancestors of the given block which, if referred to as the branch in an operation header, are recent enough for that operation to be included in the current block.
      */
-    public function getLiveBlocks(string $fetch = self::FETCH_OBJECT)
+    public function getLiveBlocks()
     {
-        return $this->executeEndpoint(new Endpoint\GetLiveBlocks(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLiveBlocks());
     }
 
     /**
@@ -2161,46 +1868,36 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "version": string, //Supported RPC versions are version "1" (default)
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\BlockHeaderMetadata|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getMetadata(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getMetadata(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetMetadata($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetMetadata($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Hash of the metadata associated to the block. This is only set on blocks starting from environment V1.
      */
-    public function getMetadataHash(string $fetch = self::FETCH_OBJECT)
+    public function getMetadataHash()
     {
-        return $this->executeEndpoint(new Endpoint\GetMetadataHash(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetMetadataHash());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * The hashes of all the operations included in the block.
      */
-    public function getOperationHashes(string $fetch = self::FETCH_OBJECT)
+    public function getOperationHashes()
     {
-        return $this->executeEndpoint(new Endpoint\GetOperationHashes(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOperationHashes());
     }
 
     /**
      * All the operations included in `n-th` validation pass of the block.
      *
      * @param string $listOffset index `n` of the requested validation pass
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getOperationHashesByListOffset(string $listOffset, string $fetch = self::FETCH_OBJECT)
+    public function getOperationHashesByListOffset(string $listOffset)
     {
-        return $this->executeEndpoint(new Endpoint\GetOperationHashesByListOffset($listOffset), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOperationHashesByListOffset($listOffset));
     }
 
     /**
@@ -2208,36 +1905,28 @@ class Client extends Runtime\Client\Client
      *
      * @param string $listOffset      index `n` of the requested validation pass
      * @param string $operationOffset index `m` of the requested operation in its validation pass
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getOperationHashByListOffsetByOperationOffset(string $listOffset, string $operationOffset, string $fetch = self::FETCH_OBJECT)
+    public function getOperationHashByListOffsetByOperationOffset(string $listOffset, string $operationOffset)
     {
-        return $this->executeEndpoint(new Endpoint\GetOperationHashByListOffsetByOperationOffset($listOffset, $operationOffset), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOperationHashByListOffsetByOperationOffset($listOffset, $operationOffset));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * The hashes of all the operation metadata included in the block. This is only set on blocks starting from environment V1.
      */
-    public function getOperationMetadataHashes(string $fetch = self::FETCH_OBJECT)
+    public function getOperationMetadataHashes()
     {
-        return $this->executeEndpoint(new Endpoint\GetOperationMetadataHashes(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOperationMetadataHashes());
     }
 
     /**
      * All the operation metadata included in `n-th` validation pass of the block. This is only set on blocks starting from environment V1.
      *
      * @param string $listOffset index `n` of the requested validation pass
-     * @param string $fetch      Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getOperationMetadataHashesByListOffset(string $listOffset, string $fetch = self::FETCH_OBJECT)
+    public function getOperationMetadataHashesByListOffset(string $listOffset)
     {
-        return $this->executeEndpoint(new Endpoint\GetOperationMetadataHashesByListOffset($listOffset), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOperationMetadataHashesByListOffset($listOffset));
     }
 
     /**
@@ -2245,13 +1934,10 @@ class Client extends Runtime\Client\Client
      *
      * @param string $listOffset      index `n` of the requested validation pass
      * @param string $operationOffset index `m` of the requested operation in its validation pass
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getOperationMetadataHashByListOffsetByOperationOffset(string $listOffset, string $operationOffset, string $fetch = self::FETCH_OBJECT)
+    public function getOperationMetadataHashByListOffsetByOperationOffset(string $listOffset, string $operationOffset)
     {
-        return $this->executeEndpoint(new Endpoint\GetOperationMetadataHashByListOffsetByOperationOffset($listOffset, $operationOffset), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOperationMetadataHashByListOffsetByOperationOffset($listOffset, $operationOffset));
     }
 
     /**
@@ -2262,13 +1948,10 @@ class Client extends Runtime\Client\Client
      *    "force_metadata"?: string, //DEPRECATED: Forces to recompute the operations metadata if it was considered as too large.
      *    "metadata"?: string, //defines the way metadata are queried Specifies whether or not if the operations metadata should be returned. To get the metadata, even if it is needed to recompute them, use "always". To avoid getting the metadata, use "never". By default, the metadata will be returned depending on the node's metadata size limit policy.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getOperations(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOperations(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetOperations($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOperations($queryParameters));
     }
 
     /**
@@ -2280,13 +1963,10 @@ class Client extends Runtime\Client\Client
      *    "force_metadata"?: string, //DEPRECATED: Forces to recompute the operations metadata if it was considered as too large.
      *    "metadata"?: string, //defines the way metadata are queried Specifies whether or not if the operations metadata should be returned. To get the metadata, even if it is needed to recompute them, use "always". To avoid getting the metadata, use "never". By default, the metadata will be returned depending on the node's metadata size limit policy.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getOperationsByListOffset(string $listOffset, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOperationsByListOffset(string $listOffset, array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetOperationsByListOffset($listOffset, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOperationsByListOffset($listOffset, $queryParameters));
     }
 
     /**
@@ -2299,166 +1979,140 @@ class Client extends Runtime\Client\Client
      *    "force_metadata"?: string, //DEPRECATED: Forces to recompute the operations metadata if it was considered as too large.
      *    "metadata"?: string, //defines the way metadata are queried Specifies whether or not if the operations metadata should be returned. To get the metadata, even if it is needed to recompute them, use "always". To avoid getting the metadata, use "never". By default, the metadata will be returned depending on the node's metadata size limit policy.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getOperationByListOffsetByOperationOffset(string $listOffset, string $operationOffset, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOperationByListOffsetByOperationOffset(string $listOffset, string $operationOffset, array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetOperationByListOffsetByOperationOffset($listOffset, $operationOffset, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOperationByListOffsetByOperationOffset($listOffset, $operationOffset, $queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * The root hash of the operations metadata from the block. This is only set on blocks starting from environment V1.
      */
-    public function getOperationsMetadataHash(string $fetch = self::FETCH_OBJECT)
+    public function getOperationsMetadataHash()
     {
-        return $this->executeEndpoint(new Endpoint\GetOperationsMetadataHash(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOperationsMetadataHash());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ProtocolsGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Current and next protocol.
      */
-    public function getProtocol(string $fetch = self::FETCH_OBJECT)
+    public function getProtocol()
     {
-        return $this->executeEndpoint(new Endpoint\GetProtocol(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetProtocol());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Context hash resulting of the block application.
      */
-    public function getResultingContextHash(string $fetch = self::FETCH_OBJECT)
+    public function getResultingContextHash()
     {
-        return $this->executeEndpoint(new Endpoint\GetResultingContextHash(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetResultingContextHash());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\VotesBallotListGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * Ballots casted so far during a voting period.
      */
-    public function getVotesBallotList(string $fetch = self::FETCH_OBJECT)
+    public function getVotesBallotList()
     {
-        return $this->executeEndpoint(new Endpoint\GetVotesBallotList(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVotesBallotList());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\VotesBallotsGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Sum of ballots casted so far during a voting period.
      */
-    public function getVotesBallot(string $fetch = self::FETCH_OBJECT)
+    public function getVotesBallot()
     {
-        return $this->executeEndpoint(new Endpoint\GetVotesBallot(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVotesBallot());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\VotesCurrentPeriodGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the voting period (index, kind, starting position) and related information (position, remaining) of the interrogated block.
      */
-    public function getVotesCurrentPeriod(string $fetch = self::FETCH_OBJECT)
+    public function getVotesCurrentPeriod()
     {
-        return $this->executeEndpoint(new Endpoint\GetVotesCurrentPeriod(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVotesCurrentPeriod());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Current proposal under evaluation.
      */
-    public function getVotesCurrentProposal(string $fetch = self::FETCH_OBJECT)
+    public function getVotesCurrentProposal()
     {
-        return $this->executeEndpoint(new Endpoint\GetVotesCurrentProposal(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVotesCurrentProposal());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Current expected quorum.
      */
-    public function getVotesCurrentQuorum(string $fetch = self::FETCH_OBJECT)
+    public function getVotesCurrentQuorum()
     {
-        return $this->executeEndpoint(new Endpoint\GetVotesCurrentQuorum(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVotesCurrentQuorum());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\VotesListingsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * List of delegates with their voting power.
      */
-    public function getVotesListings(string $fetch = self::FETCH_OBJECT)
+    public function getVotesListings()
     {
-        return $this->executeEndpoint(new Endpoint\GetVotesListings(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVotesListings());
     }
 
     /**
      * Number of votes casted during the current period.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getVotesProposalCountByPkh(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getVotesProposalCountByPkh(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetVotesProposalCountByPkh($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVotesProposalCountByPkh($pkh));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * List of proposals with number of supporters.
      */
-    public function getVotesProposals(string $fetch = self::FETCH_OBJECT)
+    public function getVotesProposals()
     {
-        return $this->executeEndpoint(new Endpoint\GetVotesProposals(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVotesProposals());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\VotesSuccessorPeriodGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the voting period (index, kind, starting position) and related information (position, remaining) of the next block.Useful to craft operations that will be valid in the next block.
      */
-    public function getVotesSuccessorPeriod(string $fetch = self::FETCH_OBJECT)
+    public function getVotesSuccessorPeriod()
     {
-        return $this->executeEndpoint(new Endpoint\GetVotesSuccessorPeriod(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVotesSuccessorPeriod());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Total voting power in the voting listings.
      */
-    public function getVotesTotalVotingPower(string $fetch = self::FETCH_OBJECT)
+    public function getVotesTotalVotingPower()
     {
-        return $this->executeEndpoint(new Endpoint\GetVotesTotalVotingPower(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVotesTotalVotingPower());
     }
 
-    public static function create($httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
+    /**
+     * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface>              $additionalPlugins     HttpClientInterface decorator factories, applied left-to-right after the server URL decorator
+     * @param list<\Symfony\Component\Serializer\Normalizer\NormalizerInterface|\Symfony\Component\Serializer\Normalizer\DenormalizerInterface> $additionalNormalizers
+     */
+    public static function create(?\Symfony\Contracts\HttpClient\HttpClientInterface $httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
     {
         if (null === $httpClient) {
-            $httpClient = \Http\Discovery\Psr18ClientDiscovery::find();
-            $plugins = [];
-            if (count($additionalPlugins) > 0) {
-                $plugins = array_merge($plugins, $additionalPlugins);
-            }
-            $httpClient = new \Http\Client\Common\PluginClient($httpClient, $plugins);
+            $httpClient = \Symfony\Component\HttpClient\HttpClient::create();
         }
-        $requestFactory = \Http\Discovery\Psr17FactoryDiscovery::findRequestFactory();
-        $streamFactory = \Http\Discovery\Psr17FactoryDiscovery::findStreamFactory();
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer()];
+        $plugins = [];
+        if (count($additionalPlugins) > 0) {
+            $plugins = array_merge($plugins, $additionalPlugins);
+        }
+        foreach ($plugins as $plugin) {
+            $httpClient = $plugin($httpClient);
+        }
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }
-        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true]))]);
+        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true])), new Runtime\Client\FormEncoder()]);
 
-        return new static($httpClient, $requestFactory, $serializer, $streamFactory);
+        return new static($httpClient, $serializer);
     }
 }

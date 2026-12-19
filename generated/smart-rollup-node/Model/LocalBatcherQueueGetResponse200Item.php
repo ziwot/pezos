@@ -10,94 +10,30 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class LocalBatcherQueueGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class LocalBatcherQueueGetResponse200Item implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Decimal representation of a positive big number.
+     */
+    public string $order;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $id;
+    public LocalBatcherQueueGetResponse200ItemMessage $message;
+    /**
+     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
      *
-     * @var string
+     * @var string|UnistringOneOf1
      */
-    protected $order;
-    protected $id;
-    /**
-     * @var LocalBatcherQueueGetResponse200ItemMessage
-     */
-    protected $message;
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    protected $traceparent;
+    public $traceparent;
 
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getOrder(): string
+    public function definedProperties(): array
     {
-        return $this->order;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setOrder(string $order): self
-    {
-        $this->initialized['order'] = true;
-        $this->order = $order;
-
-        return $this;
-    }
-
-    public function getId()
-    {
-        return $this->id;
-    }
-
-    public function setId($id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getMessage(): LocalBatcherQueueGetResponse200ItemMessage
-    {
-        return $this->message;
-    }
-
-    public function setMessage(LocalBatcherQueueGetResponse200ItemMessage $message): self
-    {
-        $this->initialized['message'] = true;
-        $this->message = $message;
-
-        return $this;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function getTraceparent()
-    {
-        return $this->traceparent;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function setTraceparent($traceparent): self
-    {
-        $this->initialized['traceparent'] = true;
-        $this->traceparent = $traceparent;
-
-        return $this;
+        return ['order' => 'order', 'id' => 'id', 'message' => 'message', 'traceparent' => 'traceparent'];
     }
 }

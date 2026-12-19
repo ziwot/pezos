@@ -10,108 +10,30 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGame extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGame implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $turn;
+    public $turn;
+    public ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGameInboxSnapshot $inboxSnapshot;
     /**
-     * @var ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGameInboxSnapshot
+     * @var ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGameDalSnapshotOneOf0|ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGameDalSnapshotOneOf1
      */
-    protected $inboxSnapshot;
-    protected $dalSnapshot;
+    public $dalSnapshot;
+    public int $startLevel;
+    public int $inboxLevel;
     /**
-     * @var int
+     * @var ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGameGameStateOneOf0|ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGameGameStateOneOf1
      */
-    protected $startLevel;
-    /**
-     * @var int
-     */
-    protected $inboxLevel;
-    protected $gameState;
+    public $gameState;
 
-    public function getTurn()
+    public function definedProperties(): array
     {
-        return $this->turn;
-    }
-
-    public function setTurn($turn): self
-    {
-        $this->initialized['turn'] = true;
-        $this->turn = $turn;
-
-        return $this;
-    }
-
-    public function getInboxSnapshot(): ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGameInboxSnapshot
-    {
-        return $this->inboxSnapshot;
-    }
-
-    public function setInboxSnapshot(ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGameInboxSnapshot $inboxSnapshot): self
-    {
-        $this->initialized['inboxSnapshot'] = true;
-        $this->inboxSnapshot = $inboxSnapshot;
-
-        return $this;
-    }
-
-    public function getDalSnapshot()
-    {
-        return $this->dalSnapshot;
-    }
-
-    public function setDalSnapshot($dalSnapshot): self
-    {
-        $this->initialized['dalSnapshot'] = true;
-        $this->dalSnapshot = $dalSnapshot;
-
-        return $this;
-    }
-
-    public function getStartLevel(): int
-    {
-        return $this->startLevel;
-    }
-
-    public function setStartLevel(int $startLevel): self
-    {
-        $this->initialized['startLevel'] = true;
-        $this->startLevel = $startLevel;
-
-        return $this;
-    }
-
-    public function getInboxLevel(): int
-    {
-        return $this->inboxLevel;
-    }
-
-    public function setInboxLevel(int $inboxLevel): self
-    {
-        $this->initialized['inboxLevel'] = true;
-        $this->inboxLevel = $inboxLevel;
-
-        return $this;
-    }
-
-    public function getGameState()
-    {
-        return $this->gameState;
-    }
-
-    public function setGameState($gameState): self
-    {
-        $this->initialized['gameState'] = true;
-        $this->gameState = $gameState;
-
-        return $this;
+        return ['turn' => 'turn', 'inboxSnapshot' => 'inbox_snapshot', 'dalSnapshot' => 'dal_snapshot', 'startLevel' => 'start_level', 'inboxLevel' => 'inbox_level', 'gameState' => 'game_state'];
     }
 }

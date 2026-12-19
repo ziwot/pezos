@@ -10,292 +10,65 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ConfigGetResponse200P2p extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200P2p implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Floating point number between 0 and 256 that represents a difficulty, 24 signifies for example that at least 24 leading zeroes are expected in the hash.
-     *
-     * @var float
-     */
-    protected $expectedProofOfWork;
-    /**
-     * List of hosts. Tezos can connect to both IPv6 and IPv4 hosts. If the port is not specified, default port 9732 will be assumed.
-     *
-     * @var list<mixed>
-     */
-    protected $bootstrapPeers;
-    /**
-     * Host to listen to. If the port is not specified, the default port 9732 will be assumed.
-     */
-    protected $listenAddr;
-    /**
-     * Alternative port advertised to other peers to connect to. If the port is not specified, the port from listen-addr will be assumed.
-     *
-     * @var int
-     */
-    protected $advertisedNetPort;
-    /**
-     * Host for local peer discovery. If the port is not specified, the default port 10732 will be assumed.
-     *
-     * @var mixed|null
-     */
-    protected $discoveryAddr;
-    /**
-     * Specify if the node is in private mode or not. A node in private mode rejects incoming connections from untrusted peers and only opens outgoing connections to peers listed in 'bootstrap-peers' or provided with '--peer' option. Moreover, these peers will keep the identity and the address of the private node secret.
-     *
-     * @var bool
-     */
-    protected $privateMode;
-    /**
-     * Network limits.
-     *
-     * @var ConfigGetResponse200P2pLimits
-     */
-    protected $limits;
-    /**
-     * If set to [true], the node will not participate in the propagation of pending operations (mempool). Default value is [false]. It can be used to decrease the memory and computation footprints of the node.
-     *
-     * @var bool
-     */
-    protected $disableMempool;
-    /**
-     * DEPRECATED. If set to [true], the node will spawn a testchain during the protocol's testing voting period. Default value is [false]. It is disabled to decrease the node storage usage and computation by dropping the validation of the test network blocks.
-     *
-     * @var bool
-     */
-    protected $enableTestchain;
-    /**
-     * The reconnection policy regulates the frequency with which the node tries to reconnect to an old known peer.
-     *
-     * @var ConfigGetResponse200P2pGreylistingConfig
-     */
-    protected $greylistingConfig;
-    /**
-     * This field should be used for testing purpose only. If set to [true], the node will not participate to the peer discovery mechanism. The node will not be able to find new peers to connect with.
-     *
-     * @var bool
-     */
-    protected $disablePeerDiscovery;
-
+    use AdditionalAndPatternProperties;
     /**
      * Floating point number between 0 and 256 that represents a difficulty, 24 signifies for example that at least 24 leading zeroes are expected in the hash.
      */
-    public function getExpectedProofOfWork(): float
-    {
-        return $this->expectedProofOfWork;
-    }
-
-    /**
-     * Floating point number between 0 and 256 that represents a difficulty, 24 signifies for example that at least 24 leading zeroes are expected in the hash.
-     */
-    public function setExpectedProofOfWork(float $expectedProofOfWork): self
-    {
-        $this->initialized['expectedProofOfWork'] = true;
-        $this->expectedProofOfWork = $expectedProofOfWork;
-
-        return $this;
-    }
-
+    public float $expectedProofOfWork;
     /**
      * List of hosts. Tezos can connect to both IPv6 and IPv4 hosts. If the port is not specified, default port 9732 will be assumed.
      *
-     * @return list<mixed>
+     * @var list<string|UnistringOneOf1>
      */
-    public function getBootstrapPeers(): array
-    {
-        return $this->bootstrapPeers;
-    }
-
+    public array $bootstrapPeers;
     /**
-     * List of hosts. Tezos can connect to both IPv6 and IPv4 hosts. If the port is not specified, default port 9732 will be assumed.
+     * Host to listen to. If the port is not specified, the default port 9732 will be assumed.
      *
-     * @param list<mixed> $bootstrapPeers
+     * @var string|UnistringOneOf1
      */
-    public function setBootstrapPeers(array $bootstrapPeers): self
-    {
-        $this->initialized['bootstrapPeers'] = true;
-        $this->bootstrapPeers = $bootstrapPeers;
-
-        return $this;
-    }
-
-    /**
-     * Host to listen to. If the port is not specified, the default port 9732 will be assumed.
-     */
-    public function getListenAddr()
-    {
-        return $this->listenAddr;
-    }
-
-    /**
-     * Host to listen to. If the port is not specified, the default port 9732 will be assumed.
-     */
-    public function setListenAddr($listenAddr): self
-    {
-        $this->initialized['listenAddr'] = true;
-        $this->listenAddr = $listenAddr;
-
-        return $this;
-    }
-
+    public $listenAddr;
     /**
      * Alternative port advertised to other peers to connect to. If the port is not specified, the port from listen-addr will be assumed.
      */
-    public function getAdvertisedNetPort(): int
-    {
-        return $this->advertisedNetPort;
-    }
-
-    /**
-     * Alternative port advertised to other peers to connect to. If the port is not specified, the port from listen-addr will be assumed.
-     */
-    public function setAdvertisedNetPort(int $advertisedNetPort): self
-    {
-        $this->initialized['advertisedNetPort'] = true;
-        $this->advertisedNetPort = $advertisedNetPort;
-
-        return $this;
-    }
-
+    public int $advertisedNetPort;
     /**
      * Host for local peer discovery. If the port is not specified, the default port 10732 will be assumed.
+     *
+     * @var string|UnistringOneOf1|null
      */
-    public function getDiscoveryAddr()
-    {
-        return $this->discoveryAddr;
-    }
-
-    /**
-     * Host for local peer discovery. If the port is not specified, the default port 10732 will be assumed.
-     */
-    public function setDiscoveryAddr($discoveryAddr): self
-    {
-        $this->initialized['discoveryAddr'] = true;
-        $this->discoveryAddr = $discoveryAddr;
-
-        return $this;
-    }
-
+    public $discoveryAddr;
     /**
      * Specify if the node is in private mode or not. A node in private mode rejects incoming connections from untrusted peers and only opens outgoing connections to peers listed in 'bootstrap-peers' or provided with '--peer' option. Moreover, these peers will keep the identity and the address of the private node secret.
      */
-    public function getPrivateMode(): bool
-    {
-        return $this->privateMode;
-    }
-
-    /**
-     * Specify if the node is in private mode or not. A node in private mode rejects incoming connections from untrusted peers and only opens outgoing connections to peers listed in 'bootstrap-peers' or provided with '--peer' option. Moreover, these peers will keep the identity and the address of the private node secret.
-     */
-    public function setPrivateMode(bool $privateMode): self
-    {
-        $this->initialized['privateMode'] = true;
-        $this->privateMode = $privateMode;
-
-        return $this;
-    }
-
+    public bool $privateMode;
     /**
      * Network limits.
      */
-    public function getLimits(): ConfigGetResponse200P2pLimits
-    {
-        return $this->limits;
-    }
-
-    /**
-     * Network limits.
-     */
-    public function setLimits(ConfigGetResponse200P2pLimits $limits): self
-    {
-        $this->initialized['limits'] = true;
-        $this->limits = $limits;
-
-        return $this;
-    }
-
+    public ConfigGetResponse200P2pLimits $limits;
     /**
      * If set to [true], the node will not participate in the propagation of pending operations (mempool). Default value is [false]. It can be used to decrease the memory and computation footprints of the node.
      */
-    public function getDisableMempool(): bool
-    {
-        return $this->disableMempool;
-    }
-
-    /**
-     * If set to [true], the node will not participate in the propagation of pending operations (mempool). Default value is [false]. It can be used to decrease the memory and computation footprints of the node.
-     */
-    public function setDisableMempool(bool $disableMempool): self
-    {
-        $this->initialized['disableMempool'] = true;
-        $this->disableMempool = $disableMempool;
-
-        return $this;
-    }
-
+    public bool $disableMempool;
     /**
      * DEPRECATED. If set to [true], the node will spawn a testchain during the protocol's testing voting period. Default value is [false]. It is disabled to decrease the node storage usage and computation by dropping the validation of the test network blocks.
      */
-    public function getEnableTestchain(): bool
-    {
-        return $this->enableTestchain;
-    }
-
-    /**
-     * DEPRECATED. If set to [true], the node will spawn a testchain during the protocol's testing voting period. Default value is [false]. It is disabled to decrease the node storage usage and computation by dropping the validation of the test network blocks.
-     */
-    public function setEnableTestchain(bool $enableTestchain): self
-    {
-        $this->initialized['enableTestchain'] = true;
-        $this->enableTestchain = $enableTestchain;
-
-        return $this;
-    }
-
+    public bool $enableTestchain;
     /**
      * The reconnection policy regulates the frequency with which the node tries to reconnect to an old known peer.
      */
-    public function getGreylistingConfig(): ConfigGetResponse200P2pGreylistingConfig
-    {
-        return $this->greylistingConfig;
-    }
-
-    /**
-     * The reconnection policy regulates the frequency with which the node tries to reconnect to an old known peer.
-     */
-    public function setGreylistingConfig(ConfigGetResponse200P2pGreylistingConfig $greylistingConfig): self
-    {
-        $this->initialized['greylistingConfig'] = true;
-        $this->greylistingConfig = $greylistingConfig;
-
-        return $this;
-    }
-
+    public ConfigGetResponse200P2pGreylistingConfig $greylistingConfig;
     /**
      * This field should be used for testing purpose only. If set to [true], the node will not participate to the peer discovery mechanism. The node will not be able to find new peers to connect with.
      */
-    public function getDisablePeerDiscovery(): bool
-    {
-        return $this->disablePeerDiscovery;
-    }
+    public bool $disablePeerDiscovery;
 
-    /**
-     * This field should be used for testing purpose only. If set to [true], the node will not participate to the peer discovery mechanism. The node will not be able to find new peers to connect with.
-     */
-    public function setDisablePeerDiscovery(bool $disablePeerDiscovery): self
+    public function definedProperties(): array
     {
-        $this->initialized['disablePeerDiscovery'] = true;
-        $this->disablePeerDiscovery = $disablePeerDiscovery;
-
-        return $this;
+        return ['expectedProofOfWork' => 'expected-proof-of-work', 'bootstrapPeers' => 'bootstrap-peers', 'listenAddr' => 'listen-addr', 'advertisedNetPort' => 'advertised-net-port', 'discoveryAddr' => 'discovery-addr', 'privateMode' => 'private-mode', 'limits' => 'limits', 'disableMempool' => 'disable_mempool', 'enableTestchain' => 'enable_testchain', 'greylistingConfig' => 'greylisting_config', 'disablePeerDiscovery' => 'disable_peer_discovery'];
     }
 }

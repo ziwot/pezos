@@ -10,38 +10,19 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ChainsChainIdActivePeersHeadsGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class ChainsChainIdActivePeersHeadsGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<ChainsChainIdActivePeersHeadsGetResponse200ActivePeersHeadsItem>
      */
-    protected $activePeersHeads;
+    public array $activePeersHeads;
 
-    /**
-     * @return list<ChainsChainIdActivePeersHeadsGetResponse200ActivePeersHeadsItem>
-     */
-    public function getActivePeersHeads(): array
+    public function definedProperties(): array
     {
-        return $this->activePeersHeads;
-    }
-
-    /**
-     * @param list<ChainsChainIdActivePeersHeadsGetResponse200ActivePeersHeadsItem> $activePeersHeads
-     */
-    public function setActivePeersHeads(array $activePeersHeads): self
-    {
-        $this->initialized['activePeersHeads'] = true;
-        $this->activePeersHeads = $activePeersHeads;
-
-        return $this;
+        return ['activePeersHeads' => 'active_peers_heads'];
     }
 }

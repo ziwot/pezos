@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersParseOperationsPostBody extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersParseOperationsPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var list<OperationOneOf0|OperationOneOf1|OperationOneOf2>
      */
-    protected $initialized = [];
+    public array $operations;
+    public bool $checkSignature;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var list<mixed>
-     */
-    protected $operations;
-    /**
-     * @var bool
-     */
-    protected $checkSignature;
-
-    /**
-     * @return list<mixed>
-     */
-    public function getOperations(): array
-    {
-        return $this->operations;
-    }
-
-    /**
-     * @param list<mixed> $operations
-     */
-    public function setOperations(array $operations): self
-    {
-        $this->initialized['operations'] = true;
-        $this->operations = $operations;
-
-        return $this;
-    }
-
-    public function getCheckSignature(): bool
-    {
-        return $this->checkSignature;
-    }
-
-    public function setCheckSignature(bool $checkSignature): self
-    {
-        $this->initialized['checkSignature'] = true;
-        $this->checkSignature = $checkSignature;
-
-        return $this;
+        return ['operations' => 'operations', 'checkSignature' => 'check_signature'];
     }
 }

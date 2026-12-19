@@ -10,164 +10,32 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkFullStatGetResponse200OutgoingConnectionsItem extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkFullStatGetResponse200OutgoingConnectionsItem implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public bool $incoming;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $incoming;
-    protected $peerId;
-    /**
-     * The identifier for a p2p connection. It includes an address and a port number.
-     *
-     * @var P2pConnectionId
-     */
-    protected $idPoint;
-    /**
-     * @var int
-     */
-    protected $remoteSocketPort;
-    /**
-     * A version number for the network protocol (includes distributed DB version and p2p version).
-     *
-     * @var NetworkVersion
-     */
-    protected $announcedVersion;
-    /**
-     * @var bool
-     */
-    protected $private;
-    /**
-     * @var NetworkFullStatGetResponse200OutgoingConnectionsItemLocalMetadata
-     */
-    protected $localMetadata;
-    /**
-     * @var NetworkFullStatGetResponse200OutgoingConnectionsItemRemoteMetadata
-     */
-    protected $remoteMetadata;
-
-    public function getIncoming(): bool
-    {
-        return $this->incoming;
-    }
-
-    public function setIncoming(bool $incoming): self
-    {
-        $this->initialized['incoming'] = true;
-        $this->incoming = $incoming;
-
-        return $this;
-    }
-
-    public function getPeerId()
-    {
-        return $this->peerId;
-    }
-
-    public function setPeerId($peerId): self
-    {
-        $this->initialized['peerId'] = true;
-        $this->peerId = $peerId;
-
-        return $this;
-    }
-
+    public $peerId;
     /**
      * The identifier for a p2p connection. It includes an address and a port number.
      */
-    public function getIdPoint(): P2pConnectionId
-    {
-        return $this->idPoint;
-    }
-
-    /**
-     * The identifier for a p2p connection. It includes an address and a port number.
-     */
-    public function setIdPoint(P2pConnectionId $idPoint): self
-    {
-        $this->initialized['idPoint'] = true;
-        $this->idPoint = $idPoint;
-
-        return $this;
-    }
-
-    public function getRemoteSocketPort(): int
-    {
-        return $this->remoteSocketPort;
-    }
-
-    public function setRemoteSocketPort(int $remoteSocketPort): self
-    {
-        $this->initialized['remoteSocketPort'] = true;
-        $this->remoteSocketPort = $remoteSocketPort;
-
-        return $this;
-    }
-
+    public P2pConnectionId $idPoint;
+    public int $remoteSocketPort;
     /**
      * A version number for the network protocol (includes distributed DB version and p2p version).
      */
-    public function getAnnouncedVersion(): NetworkVersion
+    public NetworkVersion $announcedVersion;
+    public bool $private;
+    public NetworkFullStatGetResponse200OutgoingConnectionsItemLocalMetadata $localMetadata;
+    public NetworkFullStatGetResponse200OutgoingConnectionsItemRemoteMetadata $remoteMetadata;
+
+    public function definedProperties(): array
     {
-        return $this->announcedVersion;
-    }
-
-    /**
-     * A version number for the network protocol (includes distributed DB version and p2p version).
-     */
-    public function setAnnouncedVersion(NetworkVersion $announcedVersion): self
-    {
-        $this->initialized['announcedVersion'] = true;
-        $this->announcedVersion = $announcedVersion;
-
-        return $this;
-    }
-
-    public function getPrivate(): bool
-    {
-        return $this->private;
-    }
-
-    public function setPrivate(bool $private): self
-    {
-        $this->initialized['private'] = true;
-        $this->private = $private;
-
-        return $this;
-    }
-
-    public function getLocalMetadata(): NetworkFullStatGetResponse200OutgoingConnectionsItemLocalMetadata
-    {
-        return $this->localMetadata;
-    }
-
-    public function setLocalMetadata(NetworkFullStatGetResponse200OutgoingConnectionsItemLocalMetadata $localMetadata): self
-    {
-        $this->initialized['localMetadata'] = true;
-        $this->localMetadata = $localMetadata;
-
-        return $this;
-    }
-
-    public function getRemoteMetadata(): NetworkFullStatGetResponse200OutgoingConnectionsItemRemoteMetadata
-    {
-        return $this->remoteMetadata;
-    }
-
-    public function setRemoteMetadata(NetworkFullStatGetResponse200OutgoingConnectionsItemRemoteMetadata $remoteMetadata): self
-    {
-        $this->initialized['remoteMetadata'] = true;
-        $this->remoteMetadata = $remoteMetadata;
-
-        return $this;
+        return ['incoming' => 'incoming', 'peerId' => 'peer_id', 'idPoint' => 'id_point', 'remoteSocketPort' => 'remote_socket_port', 'announcedVersion' => 'announced_version', 'private' => 'private', 'localMetadata' => 'local_metadata', 'remoteMetadata' => 'remote_metadata'];
     }
 }

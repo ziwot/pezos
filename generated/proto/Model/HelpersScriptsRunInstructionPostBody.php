@@ -10,351 +10,82 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsRunInstructionPostBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class HelpersScriptsRunInstructionPostBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<HelpersScriptsRunInstructionPostBodyInputItem>
      */
-    protected $input;
-    protected $code;
-    protected $chainId;
+    public array $input;
+    /**
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
+     */
+    public $code;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $chainId;
     /**
      * Decimal representation of a big number.
-     *
-     * @var string
      */
-    protected $gas;
+    public string $gas;
     /**
      * Decimal representation of a big number.
-     *
-     * @var string
      */
-    protected $now;
+    public string $now;
     /**
      * Decimal representation of a positive big number.
-     *
-     * @var string
      */
-    protected $level;
+    public string $level;
     /**
      * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash or a base58 originated contract hash.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $sender;
+    public $sender;
     /**
      * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $source;
+    public $source;
     /**
      * A contract notation as given to an RPC or inside scripts. Can be a base58 originated contract hash.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $self;
-    protected $parameter;
+    public $self;
+    /**
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
+     */
+    public $parameter;
     /**
      * Decimal representation of a positive big number.
-     *
-     * @var string
      */
-    protected $amount;
+    public string $amount;
     /**
      * Decimal representation of a positive big number.
-     *
-     * @var string
      */
-    protected $balance;
+    public string $balance;
     /**
      * @var list<HelpersScriptsRunInstructionPostBodyOtherContractsItem>
      */
-    protected $otherContracts;
+    public array $otherContracts;
     /**
      * @var list<HelpersScriptsRunInstructionPostBodyBigMapsItem>
      */
-    protected $bigMaps;
-    protected $unparsingMode;
+    public array $bigMaps;
     /**
-     * @var bool
+     * @var string
      */
-    protected $legacy;
+    public $unparsingMode;
+    public bool $legacy;
 
-    /**
-     * @return list<HelpersScriptsRunInstructionPostBodyInputItem>
-     */
-    public function getInput(): array
+    public function definedProperties(): array
     {
-        return $this->input;
-    }
-
-    /**
-     * @param list<HelpersScriptsRunInstructionPostBodyInputItem> $input
-     */
-    public function setInput(array $input): self
-    {
-        $this->initialized['input'] = true;
-        $this->input = $input;
-
-        return $this;
-    }
-
-    public function getCode()
-    {
-        return $this->code;
-    }
-
-    public function setCode($code): self
-    {
-        $this->initialized['code'] = true;
-        $this->code = $code;
-
-        return $this;
-    }
-
-    public function getChainId()
-    {
-        return $this->chainId;
-    }
-
-    public function setChainId($chainId): self
-    {
-        $this->initialized['chainId'] = true;
-        $this->chainId = $chainId;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getGas(): string
-    {
-        return $this->gas;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setGas(string $gas): self
-    {
-        $this->initialized['gas'] = true;
-        $this->gas = $gas;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getNow(): string
-    {
-        return $this->now;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setNow(string $now): self
-    {
-        $this->initialized['now'] = true;
-        $this->now = $now;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getLevel(): string
-    {
-        return $this->level;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setLevel(string $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash or a base58 originated contract hash.
-     */
-    public function getSender()
-    {
-        return $this->sender;
-    }
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash or a base58 originated contract hash.
-     */
-    public function setSender($sender): self
-    {
-        $this->initialized['sender'] = true;
-        $this->sender = $sender;
-
-        return $this;
-    }
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash.
-     */
-    public function getSource()
-    {
-        return $this->source;
-    }
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash.
-     */
-    public function setSource($source): self
-    {
-        $this->initialized['source'] = true;
-        $this->source = $source;
-
-        return $this;
-    }
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 originated contract hash.
-     */
-    public function getSelf()
-    {
-        return $this->self;
-    }
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 originated contract hash.
-     */
-    public function setSelf($self): self
-    {
-        $this->initialized['self'] = true;
-        $this->self = $self;
-
-        return $this;
-    }
-
-    public function getParameter()
-    {
-        return $this->parameter;
-    }
-
-    public function setParameter($parameter): self
-    {
-        $this->initialized['parameter'] = true;
-        $this->parameter = $parameter;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getAmount(): string
-    {
-        return $this->amount;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setAmount(string $amount): self
-    {
-        $this->initialized['amount'] = true;
-        $this->amount = $amount;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getBalance(): string
-    {
-        return $this->balance;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setBalance(string $balance): self
-    {
-        $this->initialized['balance'] = true;
-        $this->balance = $balance;
-
-        return $this;
-    }
-
-    /**
-     * @return list<HelpersScriptsRunInstructionPostBodyOtherContractsItem>
-     */
-    public function getOtherContracts(): array
-    {
-        return $this->otherContracts;
-    }
-
-    /**
-     * @param list<HelpersScriptsRunInstructionPostBodyOtherContractsItem> $otherContracts
-     */
-    public function setOtherContracts(array $otherContracts): self
-    {
-        $this->initialized['otherContracts'] = true;
-        $this->otherContracts = $otherContracts;
-
-        return $this;
-    }
-
-    /**
-     * @return list<HelpersScriptsRunInstructionPostBodyBigMapsItem>
-     */
-    public function getBigMaps(): array
-    {
-        return $this->bigMaps;
-    }
-
-    /**
-     * @param list<HelpersScriptsRunInstructionPostBodyBigMapsItem> $bigMaps
-     */
-    public function setBigMaps(array $bigMaps): self
-    {
-        $this->initialized['bigMaps'] = true;
-        $this->bigMaps = $bigMaps;
-
-        return $this;
-    }
-
-    public function getUnparsingMode()
-    {
-        return $this->unparsingMode;
-    }
-
-    public function setUnparsingMode($unparsingMode): self
-    {
-        $this->initialized['unparsingMode'] = true;
-        $this->unparsingMode = $unparsingMode;
-
-        return $this;
-    }
-
-    public function getLegacy(): bool
-    {
-        return $this->legacy;
-    }
-
-    public function setLegacy(bool $legacy): self
-    {
-        $this->initialized['legacy'] = true;
-        $this->legacy = $legacy;
-
-        return $this;
+        return ['input' => 'input', 'code' => 'code', 'chainId' => 'chain_id', 'gas' => 'gas', 'now' => 'now', 'level' => 'level', 'sender' => 'sender', 'source' => 'source', 'self' => 'self', 'parameter' => 'parameter', 'amount' => 'amount', 'balance' => 'balance', 'otherContracts' => 'other_contracts', 'bigMaps' => 'big_maps', 'unparsingMode' => 'unparsing_mode', 'legacy' => 'legacy'];
     }
 }

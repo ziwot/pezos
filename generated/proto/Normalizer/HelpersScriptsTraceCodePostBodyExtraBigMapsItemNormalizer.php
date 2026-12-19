@@ -41,33 +41,88 @@ class HelpersScriptsTraceCodePostBodyExtraBigMapsItemNormalizer implements Denor
     {
         $object = new \Pezos\Generated\Proto\Model\HelpersScriptsTraceCodePostBodyExtraBigMapsItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HelpersScriptsTraceCodePostBodyExtraBigMapsItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $value = $data['id'];
+            if (is_string($data['id'])) {
+                $value = $data['id'];
+            }
+            $object->id = $value;
             unset($data['id']);
         }
         if (\array_key_exists('key_type', $data)) {
-            $object->setKeyType($data['key_type']);
+            $value_1 = $data['key_type'];
+            if (is_array($data['key_type']) && $this->isOnlyNumericKeys($data['key_type'])) {
+                $values = [];
+                foreach ($data['key_type'] as $value_2) {
+                    $values[] = $value_2;
+                }
+                $value_1 = $values;
+            } elseif ((is_array($data['key_type']) and \array_key_exists('int', $data['key_type'])) && ([] !== \array_intersect_key($data['key_type'], ['int' => true]) && [] === \array_intersect_key($data['key_type'], ['string' => true, 'bytes' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value_1 = $this->denormalizer->denormalize($data['key_type'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['key_type']) and \array_key_exists('string', $data['key_type'])) && ([] !== \array_intersect_key($data['key_type'], ['string' => true]) && [] === \array_intersect_key($data['key_type'], ['int' => true, 'bytes' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value_1 = $this->denormalizer->denormalize($data['key_type'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['key_type']) and \array_key_exists('bytes', $data['key_type'])) && ([] !== \array_intersect_key($data['key_type'], ['bytes' => true]) && [] === \array_intersect_key($data['key_type'], ['int' => true, 'string' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value_1 = $this->denormalizer->denormalize($data['key_type'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2::class, 'json', $context);
+            } elseif ((is_array($data['key_type']) and (\array_key_exists('prim', $data['key_type']) and ($data['key_type']['prim'] == 'SHA256' or $data['key_type']['prim'] == 'PUSH' or $data['key_type']['prim'] == 'GET_AND_UPDATE' or $data['key_type']['prim'] == 'RENAME' or $data['key_type']['prim'] == 'False' or $data['key_type']['prim'] == 'CAST' or $data['key_type']['prim'] == 'ISNAT' or $data['key_type']['prim'] == 'unit' or $data['key_type']['prim'] == 'PACK' or $data['key_type']['prim'] == 'EMIT' or $data['key_type']['prim'] == 'string' or $data['key_type']['prim'] == 'chain_id' or $data['key_type']['prim'] == 'Pair' or $data['key_type']['prim'] == 'constant' or $data['key_type']['prim'] == 'IF_CONS' or $data['key_type']['prim'] == 'INDEX_ADDRESS' or $data['key_type']['prim'] == 'signature' or $data['key_type']['prim'] == 'storage' or $data['key_type']['prim'] == 'OR' or $data['key_type']['prim'] == 'chest' or $data['key_type']['prim'] == 'view' or $data['key_type']['prim'] == 'UNPACK' or $data['key_type']['prim'] == 'ADD' or $data['key_type']['prim'] == 'DIP' or $data['key_type']['prim'] == 'lambda' or $data['key_type']['prim'] == 'MEM' or $data['key_type']['prim'] == 'BYTES' or $data['key_type']['prim'] == 'SENDER' or $data['key_type']['prim'] == 'ADDRESS' or $data['key_type']['prim'] == 'CDR' or $data['key_type']['prim'] == 'SAPLING_EMPTY_STATE' or $data['key_type']['prim'] == 'nat' or $data['key_type']['prim'] == 'LOOP' or $data['key_type']['prim'] == 'GET_ADDRESS_INDEX' or $data['key_type']['prim'] == 'mutez' or $data['key_type']['prim'] == 'SHA512' or $data['key_type']['prim'] == 'CREATE_ACCOUNT' or $data['key_type']['prim'] == 'BLAKE2B' or $data['key_type']['prim'] == 'READ_TICKET' or $data['key_type']['prim'] == 'LE' or $data['key_type']['prim'] == 'sapling_transaction_deprecated' or $data['key_type']['prim'] == 'bytes' or $data['key_type']['prim'] == 'timestamp' or $data['key_type']['prim'] == 'or' or $data['key_type']['prim'] == 'CHAIN_ID' or $data['key_type']['prim'] == 'ticket' or $data['key_type']['prim'] == 'SELF_ADDRESS' or $data['key_type']['prim'] == 'SOURCE' or $data['key_type']['prim'] == 'IMPLICIT_ACCOUNT' or $data['key_type']['prim'] == 'contract' or $data['key_type']['prim'] == 'AMOUNT' or $data['key_type']['prim'] == 'CHECK_SIGNATURE' or $data['key_type']['prim'] == 'tx_rollup_l2_address' or $data['key_type']['prim'] == 'LSR' or $data['key_type']['prim'] == 'EQ' or $data['key_type']['prim'] == 'Elt' or $data['key_type']['prim'] == 'OPEN_CHEST' or $data['key_type']['prim'] == 'NIL' or $data['key_type']['prim'] == 'CREATE_CONTRACT' or $data['key_type']['prim'] == 'LSL' or $data['key_type']['prim'] == 'TRANSFER_TOKENS' or $data['key_type']['prim'] == 'JOIN_TICKETS' or $data['key_type']['prim'] == 'SWAP' or $data['key_type']['prim'] == 'Some' or $data['key_type']['prim'] == 'parameter' or $data['key_type']['prim'] == 'option' or $data['key_type']['prim'] == 'never' or $data['key_type']['prim'] == 'VIEW' or $data['key_type']['prim'] == 'None' or $data['key_type']['prim'] == 'SLICE' or $data['key_type']['prim'] == 'bool' or $data['key_type']['prim'] == 'ABS' or $data['key_type']['prim'] == 'key' or $data['key_type']['prim'] == 'DUG' or $data['key_type']['prim'] == 'key_hash' or $data['key_type']['prim'] == 'CAR' or $data['key_type']['prim'] == 'GET' or $data['key_type']['prim'] == 'HASH_KEY' or $data['key_type']['prim'] == 'CONCAT' or $data['key_type']['prim'] == 'LEVEL' or $data['key_type']['prim'] == 'SAPLING_VERIFY_UPDATE' or $data['key_type']['prim'] == 'TOTAL_VOTING_POWER' or $data['key_type']['prim'] == 'Lambda_rec' or $data['key_type']['prim'] == 'SIZE' or $data['key_type']['prim'] == 'map' or $data['key_type']['prim'] == 'STEPS_TO_QUOTA' or $data['key_type']['prim'] == 'IF_NONE' or $data['key_type']['prim'] == 'UNPAIR' or $data['key_type']['prim'] == 'CONS' or $data['key_type']['prim'] == 'Unit' or $data['key_type']['prim'] == 'CONTRACT' or $data['key_type']['prim'] == 'MUL' or $data['key_type']['prim'] == 'UPDATE' or $data['key_type']['prim'] == 'EXEC' or $data['key_type']['prim'] == 'PAIR' or $data['key_type']['prim'] == 'SPLIT_TICKET' or $data['key_type']['prim'] == 'RIGHT' or $data['key_type']['prim'] == 'int' or $data['key_type']['prim'] == 'AND' or $data['key_type']['prim'] == 'NEG' or $data['key_type']['prim'] == 'big_map' or $data['key_type']['prim'] == 'BALANCE' or $data['key_type']['prim'] == 'SET_DELEGATE' or $data['key_type']['prim'] == 'NEVER' or $data['key_type']['prim'] == 'MIN_BLOCK_TIME' or $data['key_type']['prim'] == 'INT' or $data['key_type']['prim'] == 'bls12_381_fr' or $data['key_type']['prim'] == 'ITER' or $data['key_type']['prim'] == 'True' or $data['key_type']['prim'] == 'Right' or $data['key_type']['prim'] == 'Ticket' or $data['key_type']['prim'] == 'GT' or $data['key_type']['prim'] == 'DIG' or $data['key_type']['prim'] == 'operation' or $data['key_type']['prim'] == 'SUB' or $data['key_type']['prim'] == 'EDIV' or $data['key_type']['prim'] == 'MAP' or $data['key_type']['prim'] == 'IF_LEFT' or $data['key_type']['prim'] == 'list' or $data['key_type']['prim'] == 'VOTING_POWER' or $data['key_type']['prim'] == 'LAMBDA_REC' or $data['key_type']['prim'] == 'Left' or $data['key_type']['prim'] == 'bls12_381_g2' or $data['key_type']['prim'] == 'TICKET_DEPRECATED' or $data['key_type']['prim'] == 'bls12_381_g1' or $data['key_type']['prim'] == 'sapling_state' or $data['key_type']['prim'] == 'DUP' or $data['key_type']['prim'] == 'LEFT' or $data['key_type']['prim'] == 'chest_key' or $data['key_type']['prim'] == 'pair' or $data['key_type']['prim'] == 'SHA3' or $data['key_type']['prim'] == 'LAMBDA' or $data['key_type']['prim'] == 'NOT' or $data['key_type']['prim'] == 'KECCAK' or $data['key_type']['prim'] == 'NOW' or $data['key_type']['prim'] == 'NAT' or $data['key_type']['prim'] == 'GE' or $data['key_type']['prim'] == 'set' or $data['key_type']['prim'] == 'address' or $data['key_type']['prim'] == 'NEQ' or $data['key_type']['prim'] == 'IF' or $data['key_type']['prim'] == 'FAILWITH' or $data['key_type']['prim'] == 'NONE' or $data['key_type']['prim'] == 'SUB_MUTEZ' or $data['key_type']['prim'] == 'XOR' or $data['key_type']['prim'] == 'LOOP_LEFT' or $data['key_type']['prim'] == 'PAIRING_CHECK' or $data['key_type']['prim'] == 'DROP' or $data['key_type']['prim'] == 'EMPTY_BIG_MAP' or $data['key_type']['prim'] == 'UNIT' or $data['key_type']['prim'] == 'sapling_transaction' or $data['key_type']['prim'] == 'TICKET' or $data['key_type']['prim'] == 'EMPTY_MAP' or $data['key_type']['prim'] == 'APPLY' or $data['key_type']['prim'] == 'LT' or $data['key_type']['prim'] == 'SOME' or $data['key_type']['prim'] == 'IS_IMPLICIT_ACCOUNT' or $data['key_type']['prim'] == 'COMPARE' or $data['key_type']['prim'] == 'EMPTY_SET' or $data['key_type']['prim'] == 'SELF' or $data['key_type']['prim'] == 'code'))) && ([] !== \array_intersect_key($data['key_type'], ['prim' => true, 'args' => true, 'annots' => true]) && [] === \array_intersect_key($data['key_type'], ['int' => true, 'string' => true, 'bytes' => true]))) {
+                $value_1 = $this->denormalizer->denormalize($data['key_type'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4::class, 'json', $context);
+            }
+            $object->keyType = $value_1;
             unset($data['key_type']);
         }
         if (\array_key_exists('val_type', $data)) {
-            $object->setValType($data['val_type']);
+            $value_3 = $data['val_type'];
+            if (is_array($data['val_type']) && $this->isOnlyNumericKeys($data['val_type'])) {
+                $values_1 = [];
+                foreach ($data['val_type'] as $value_4) {
+                    $values_1[] = $value_4;
+                }
+                $value_3 = $values_1;
+            } elseif ((is_array($data['val_type']) and \array_key_exists('int', $data['val_type'])) && ([] !== \array_intersect_key($data['val_type'], ['int' => true]) && [] === \array_intersect_key($data['val_type'], ['string' => true, 'bytes' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value_3 = $this->denormalizer->denormalize($data['val_type'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['val_type']) and \array_key_exists('string', $data['val_type'])) && ([] !== \array_intersect_key($data['val_type'], ['string' => true]) && [] === \array_intersect_key($data['val_type'], ['int' => true, 'bytes' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value_3 = $this->denormalizer->denormalize($data['val_type'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['val_type']) and \array_key_exists('bytes', $data['val_type'])) && ([] !== \array_intersect_key($data['val_type'], ['bytes' => true]) && [] === \array_intersect_key($data['val_type'], ['int' => true, 'string' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value_3 = $this->denormalizer->denormalize($data['val_type'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2::class, 'json', $context);
+            } elseif ((is_array($data['val_type']) and (\array_key_exists('prim', $data['val_type']) and ($data['val_type']['prim'] == 'SHA256' or $data['val_type']['prim'] == 'PUSH' or $data['val_type']['prim'] == 'GET_AND_UPDATE' or $data['val_type']['prim'] == 'RENAME' or $data['val_type']['prim'] == 'False' or $data['val_type']['prim'] == 'CAST' or $data['val_type']['prim'] == 'ISNAT' or $data['val_type']['prim'] == 'unit' or $data['val_type']['prim'] == 'PACK' or $data['val_type']['prim'] == 'EMIT' or $data['val_type']['prim'] == 'string' or $data['val_type']['prim'] == 'chain_id' or $data['val_type']['prim'] == 'Pair' or $data['val_type']['prim'] == 'constant' or $data['val_type']['prim'] == 'IF_CONS' or $data['val_type']['prim'] == 'INDEX_ADDRESS' or $data['val_type']['prim'] == 'signature' or $data['val_type']['prim'] == 'storage' or $data['val_type']['prim'] == 'OR' or $data['val_type']['prim'] == 'chest' or $data['val_type']['prim'] == 'view' or $data['val_type']['prim'] == 'UNPACK' or $data['val_type']['prim'] == 'ADD' or $data['val_type']['prim'] == 'DIP' or $data['val_type']['prim'] == 'lambda' or $data['val_type']['prim'] == 'MEM' or $data['val_type']['prim'] == 'BYTES' or $data['val_type']['prim'] == 'SENDER' or $data['val_type']['prim'] == 'ADDRESS' or $data['val_type']['prim'] == 'CDR' or $data['val_type']['prim'] == 'SAPLING_EMPTY_STATE' or $data['val_type']['prim'] == 'nat' or $data['val_type']['prim'] == 'LOOP' or $data['val_type']['prim'] == 'GET_ADDRESS_INDEX' or $data['val_type']['prim'] == 'mutez' or $data['val_type']['prim'] == 'SHA512' or $data['val_type']['prim'] == 'CREATE_ACCOUNT' or $data['val_type']['prim'] == 'BLAKE2B' or $data['val_type']['prim'] == 'READ_TICKET' or $data['val_type']['prim'] == 'LE' or $data['val_type']['prim'] == 'sapling_transaction_deprecated' or $data['val_type']['prim'] == 'bytes' or $data['val_type']['prim'] == 'timestamp' or $data['val_type']['prim'] == 'or' or $data['val_type']['prim'] == 'CHAIN_ID' or $data['val_type']['prim'] == 'ticket' or $data['val_type']['prim'] == 'SELF_ADDRESS' or $data['val_type']['prim'] == 'SOURCE' or $data['val_type']['prim'] == 'IMPLICIT_ACCOUNT' or $data['val_type']['prim'] == 'contract' or $data['val_type']['prim'] == 'AMOUNT' or $data['val_type']['prim'] == 'CHECK_SIGNATURE' or $data['val_type']['prim'] == 'tx_rollup_l2_address' or $data['val_type']['prim'] == 'LSR' or $data['val_type']['prim'] == 'EQ' or $data['val_type']['prim'] == 'Elt' or $data['val_type']['prim'] == 'OPEN_CHEST' or $data['val_type']['prim'] == 'NIL' or $data['val_type']['prim'] == 'CREATE_CONTRACT' or $data['val_type']['prim'] == 'LSL' or $data['val_type']['prim'] == 'TRANSFER_TOKENS' or $data['val_type']['prim'] == 'JOIN_TICKETS' or $data['val_type']['prim'] == 'SWAP' or $data['val_type']['prim'] == 'Some' or $data['val_type']['prim'] == 'parameter' or $data['val_type']['prim'] == 'option' or $data['val_type']['prim'] == 'never' or $data['val_type']['prim'] == 'VIEW' or $data['val_type']['prim'] == 'None' or $data['val_type']['prim'] == 'SLICE' or $data['val_type']['prim'] == 'bool' or $data['val_type']['prim'] == 'ABS' or $data['val_type']['prim'] == 'key' or $data['val_type']['prim'] == 'DUG' or $data['val_type']['prim'] == 'key_hash' or $data['val_type']['prim'] == 'CAR' or $data['val_type']['prim'] == 'GET' or $data['val_type']['prim'] == 'HASH_KEY' or $data['val_type']['prim'] == 'CONCAT' or $data['val_type']['prim'] == 'LEVEL' or $data['val_type']['prim'] == 'SAPLING_VERIFY_UPDATE' or $data['val_type']['prim'] == 'TOTAL_VOTING_POWER' or $data['val_type']['prim'] == 'Lambda_rec' or $data['val_type']['prim'] == 'SIZE' or $data['val_type']['prim'] == 'map' or $data['val_type']['prim'] == 'STEPS_TO_QUOTA' or $data['val_type']['prim'] == 'IF_NONE' or $data['val_type']['prim'] == 'UNPAIR' or $data['val_type']['prim'] == 'CONS' or $data['val_type']['prim'] == 'Unit' or $data['val_type']['prim'] == 'CONTRACT' or $data['val_type']['prim'] == 'MUL' or $data['val_type']['prim'] == 'UPDATE' or $data['val_type']['prim'] == 'EXEC' or $data['val_type']['prim'] == 'PAIR' or $data['val_type']['prim'] == 'SPLIT_TICKET' or $data['val_type']['prim'] == 'RIGHT' or $data['val_type']['prim'] == 'int' or $data['val_type']['prim'] == 'AND' or $data['val_type']['prim'] == 'NEG' or $data['val_type']['prim'] == 'big_map' or $data['val_type']['prim'] == 'BALANCE' or $data['val_type']['prim'] == 'SET_DELEGATE' or $data['val_type']['prim'] == 'NEVER' or $data['val_type']['prim'] == 'MIN_BLOCK_TIME' or $data['val_type']['prim'] == 'INT' or $data['val_type']['prim'] == 'bls12_381_fr' or $data['val_type']['prim'] == 'ITER' or $data['val_type']['prim'] == 'True' or $data['val_type']['prim'] == 'Right' or $data['val_type']['prim'] == 'Ticket' or $data['val_type']['prim'] == 'GT' or $data['val_type']['prim'] == 'DIG' or $data['val_type']['prim'] == 'operation' or $data['val_type']['prim'] == 'SUB' or $data['val_type']['prim'] == 'EDIV' or $data['val_type']['prim'] == 'MAP' or $data['val_type']['prim'] == 'IF_LEFT' or $data['val_type']['prim'] == 'list' or $data['val_type']['prim'] == 'VOTING_POWER' or $data['val_type']['prim'] == 'LAMBDA_REC' or $data['val_type']['prim'] == 'Left' or $data['val_type']['prim'] == 'bls12_381_g2' or $data['val_type']['prim'] == 'TICKET_DEPRECATED' or $data['val_type']['prim'] == 'bls12_381_g1' or $data['val_type']['prim'] == 'sapling_state' or $data['val_type']['prim'] == 'DUP' or $data['val_type']['prim'] == 'LEFT' or $data['val_type']['prim'] == 'chest_key' or $data['val_type']['prim'] == 'pair' or $data['val_type']['prim'] == 'SHA3' or $data['val_type']['prim'] == 'LAMBDA' or $data['val_type']['prim'] == 'NOT' or $data['val_type']['prim'] == 'KECCAK' or $data['val_type']['prim'] == 'NOW' or $data['val_type']['prim'] == 'NAT' or $data['val_type']['prim'] == 'GE' or $data['val_type']['prim'] == 'set' or $data['val_type']['prim'] == 'address' or $data['val_type']['prim'] == 'NEQ' or $data['val_type']['prim'] == 'IF' or $data['val_type']['prim'] == 'FAILWITH' or $data['val_type']['prim'] == 'NONE' or $data['val_type']['prim'] == 'SUB_MUTEZ' or $data['val_type']['prim'] == 'XOR' or $data['val_type']['prim'] == 'LOOP_LEFT' or $data['val_type']['prim'] == 'PAIRING_CHECK' or $data['val_type']['prim'] == 'DROP' or $data['val_type']['prim'] == 'EMPTY_BIG_MAP' or $data['val_type']['prim'] == 'UNIT' or $data['val_type']['prim'] == 'sapling_transaction' or $data['val_type']['prim'] == 'TICKET' or $data['val_type']['prim'] == 'EMPTY_MAP' or $data['val_type']['prim'] == 'APPLY' or $data['val_type']['prim'] == 'LT' or $data['val_type']['prim'] == 'SOME' or $data['val_type']['prim'] == 'IS_IMPLICIT_ACCOUNT' or $data['val_type']['prim'] == 'COMPARE' or $data['val_type']['prim'] == 'EMPTY_SET' or $data['val_type']['prim'] == 'SELF' or $data['val_type']['prim'] == 'code'))) && ([] !== \array_intersect_key($data['val_type'], ['prim' => true, 'args' => true, 'annots' => true]) && [] === \array_intersect_key($data['val_type'], ['int' => true, 'string' => true, 'bytes' => true]))) {
+                $value_3 = $this->denormalizer->denormalize($data['val_type'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4::class, 'json', $context);
+            }
+            $object->valType = $value_3;
             unset($data['val_type']);
         }
         if (\array_key_exists('map_literal', $data)) {
-            $object->setMapLiteral($data['map_literal']);
+            $value_5 = $data['map_literal'];
+            if (is_array($data['map_literal']) && $this->isOnlyNumericKeys($data['map_literal'])) {
+                $values_2 = [];
+                foreach ($data['map_literal'] as $value_6) {
+                    $values_2[] = $value_6;
+                }
+                $value_5 = $values_2;
+            } elseif ((is_array($data['map_literal']) and \array_key_exists('int', $data['map_literal'])) && ([] !== \array_intersect_key($data['map_literal'], ['int' => true]) && [] === \array_intersect_key($data['map_literal'], ['string' => true, 'bytes' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value_5 = $this->denormalizer->denormalize($data['map_literal'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['map_literal']) and \array_key_exists('string', $data['map_literal'])) && ([] !== \array_intersect_key($data['map_literal'], ['string' => true]) && [] === \array_intersect_key($data['map_literal'], ['int' => true, 'bytes' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value_5 = $this->denormalizer->denormalize($data['map_literal'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['map_literal']) and \array_key_exists('bytes', $data['map_literal'])) && ([] !== \array_intersect_key($data['map_literal'], ['bytes' => true]) && [] === \array_intersect_key($data['map_literal'], ['int' => true, 'string' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value_5 = $this->denormalizer->denormalize($data['map_literal'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2::class, 'json', $context);
+            } elseif ((is_array($data['map_literal']) and (\array_key_exists('prim', $data['map_literal']) and ($data['map_literal']['prim'] == 'SHA256' or $data['map_literal']['prim'] == 'PUSH' or $data['map_literal']['prim'] == 'GET_AND_UPDATE' or $data['map_literal']['prim'] == 'RENAME' or $data['map_literal']['prim'] == 'False' or $data['map_literal']['prim'] == 'CAST' or $data['map_literal']['prim'] == 'ISNAT' or $data['map_literal']['prim'] == 'unit' or $data['map_literal']['prim'] == 'PACK' or $data['map_literal']['prim'] == 'EMIT' or $data['map_literal']['prim'] == 'string' or $data['map_literal']['prim'] == 'chain_id' or $data['map_literal']['prim'] == 'Pair' or $data['map_literal']['prim'] == 'constant' or $data['map_literal']['prim'] == 'IF_CONS' or $data['map_literal']['prim'] == 'INDEX_ADDRESS' or $data['map_literal']['prim'] == 'signature' or $data['map_literal']['prim'] == 'storage' or $data['map_literal']['prim'] == 'OR' or $data['map_literal']['prim'] == 'chest' or $data['map_literal']['prim'] == 'view' or $data['map_literal']['prim'] == 'UNPACK' or $data['map_literal']['prim'] == 'ADD' or $data['map_literal']['prim'] == 'DIP' or $data['map_literal']['prim'] == 'lambda' or $data['map_literal']['prim'] == 'MEM' or $data['map_literal']['prim'] == 'BYTES' or $data['map_literal']['prim'] == 'SENDER' or $data['map_literal']['prim'] == 'ADDRESS' or $data['map_literal']['prim'] == 'CDR' or $data['map_literal']['prim'] == 'SAPLING_EMPTY_STATE' or $data['map_literal']['prim'] == 'nat' or $data['map_literal']['prim'] == 'LOOP' or $data['map_literal']['prim'] == 'GET_ADDRESS_INDEX' or $data['map_literal']['prim'] == 'mutez' or $data['map_literal']['prim'] == 'SHA512' or $data['map_literal']['prim'] == 'CREATE_ACCOUNT' or $data['map_literal']['prim'] == 'BLAKE2B' or $data['map_literal']['prim'] == 'READ_TICKET' or $data['map_literal']['prim'] == 'LE' or $data['map_literal']['prim'] == 'sapling_transaction_deprecated' or $data['map_literal']['prim'] == 'bytes' or $data['map_literal']['prim'] == 'timestamp' or $data['map_literal']['prim'] == 'or' or $data['map_literal']['prim'] == 'CHAIN_ID' or $data['map_literal']['prim'] == 'ticket' or $data['map_literal']['prim'] == 'SELF_ADDRESS' or $data['map_literal']['prim'] == 'SOURCE' or $data['map_literal']['prim'] == 'IMPLICIT_ACCOUNT' or $data['map_literal']['prim'] == 'contract' or $data['map_literal']['prim'] == 'AMOUNT' or $data['map_literal']['prim'] == 'CHECK_SIGNATURE' or $data['map_literal']['prim'] == 'tx_rollup_l2_address' or $data['map_literal']['prim'] == 'LSR' or $data['map_literal']['prim'] == 'EQ' or $data['map_literal']['prim'] == 'Elt' or $data['map_literal']['prim'] == 'OPEN_CHEST' or $data['map_literal']['prim'] == 'NIL' or $data['map_literal']['prim'] == 'CREATE_CONTRACT' or $data['map_literal']['prim'] == 'LSL' or $data['map_literal']['prim'] == 'TRANSFER_TOKENS' or $data['map_literal']['prim'] == 'JOIN_TICKETS' or $data['map_literal']['prim'] == 'SWAP' or $data['map_literal']['prim'] == 'Some' or $data['map_literal']['prim'] == 'parameter' or $data['map_literal']['prim'] == 'option' or $data['map_literal']['prim'] == 'never' or $data['map_literal']['prim'] == 'VIEW' or $data['map_literal']['prim'] == 'None' or $data['map_literal']['prim'] == 'SLICE' or $data['map_literal']['prim'] == 'bool' or $data['map_literal']['prim'] == 'ABS' or $data['map_literal']['prim'] == 'key' or $data['map_literal']['prim'] == 'DUG' or $data['map_literal']['prim'] == 'key_hash' or $data['map_literal']['prim'] == 'CAR' or $data['map_literal']['prim'] == 'GET' or $data['map_literal']['prim'] == 'HASH_KEY' or $data['map_literal']['prim'] == 'CONCAT' or $data['map_literal']['prim'] == 'LEVEL' or $data['map_literal']['prim'] == 'SAPLING_VERIFY_UPDATE' or $data['map_literal']['prim'] == 'TOTAL_VOTING_POWER' or $data['map_literal']['prim'] == 'Lambda_rec' or $data['map_literal']['prim'] == 'SIZE' or $data['map_literal']['prim'] == 'map' or $data['map_literal']['prim'] == 'STEPS_TO_QUOTA' or $data['map_literal']['prim'] == 'IF_NONE' or $data['map_literal']['prim'] == 'UNPAIR' or $data['map_literal']['prim'] == 'CONS' or $data['map_literal']['prim'] == 'Unit' or $data['map_literal']['prim'] == 'CONTRACT' or $data['map_literal']['prim'] == 'MUL' or $data['map_literal']['prim'] == 'UPDATE' or $data['map_literal']['prim'] == 'EXEC' or $data['map_literal']['prim'] == 'PAIR' or $data['map_literal']['prim'] == 'SPLIT_TICKET' or $data['map_literal']['prim'] == 'RIGHT' or $data['map_literal']['prim'] == 'int' or $data['map_literal']['prim'] == 'AND' or $data['map_literal']['prim'] == 'NEG' or $data['map_literal']['prim'] == 'big_map' or $data['map_literal']['prim'] == 'BALANCE' or $data['map_literal']['prim'] == 'SET_DELEGATE' or $data['map_literal']['prim'] == 'NEVER' or $data['map_literal']['prim'] == 'MIN_BLOCK_TIME' or $data['map_literal']['prim'] == 'INT' or $data['map_literal']['prim'] == 'bls12_381_fr' or $data['map_literal']['prim'] == 'ITER' or $data['map_literal']['prim'] == 'True' or $data['map_literal']['prim'] == 'Right' or $data['map_literal']['prim'] == 'Ticket' or $data['map_literal']['prim'] == 'GT' or $data['map_literal']['prim'] == 'DIG' or $data['map_literal']['prim'] == 'operation' or $data['map_literal']['prim'] == 'SUB' or $data['map_literal']['prim'] == 'EDIV' or $data['map_literal']['prim'] == 'MAP' or $data['map_literal']['prim'] == 'IF_LEFT' or $data['map_literal']['prim'] == 'list' or $data['map_literal']['prim'] == 'VOTING_POWER' or $data['map_literal']['prim'] == 'LAMBDA_REC' or $data['map_literal']['prim'] == 'Left' or $data['map_literal']['prim'] == 'bls12_381_g2' or $data['map_literal']['prim'] == 'TICKET_DEPRECATED' or $data['map_literal']['prim'] == 'bls12_381_g1' or $data['map_literal']['prim'] == 'sapling_state' or $data['map_literal']['prim'] == 'DUP' or $data['map_literal']['prim'] == 'LEFT' or $data['map_literal']['prim'] == 'chest_key' or $data['map_literal']['prim'] == 'pair' or $data['map_literal']['prim'] == 'SHA3' or $data['map_literal']['prim'] == 'LAMBDA' or $data['map_literal']['prim'] == 'NOT' or $data['map_literal']['prim'] == 'KECCAK' or $data['map_literal']['prim'] == 'NOW' or $data['map_literal']['prim'] == 'NAT' or $data['map_literal']['prim'] == 'GE' or $data['map_literal']['prim'] == 'set' or $data['map_literal']['prim'] == 'address' or $data['map_literal']['prim'] == 'NEQ' or $data['map_literal']['prim'] == 'IF' or $data['map_literal']['prim'] == 'FAILWITH' or $data['map_literal']['prim'] == 'NONE' or $data['map_literal']['prim'] == 'SUB_MUTEZ' or $data['map_literal']['prim'] == 'XOR' or $data['map_literal']['prim'] == 'LOOP_LEFT' or $data['map_literal']['prim'] == 'PAIRING_CHECK' or $data['map_literal']['prim'] == 'DROP' or $data['map_literal']['prim'] == 'EMPTY_BIG_MAP' or $data['map_literal']['prim'] == 'UNIT' or $data['map_literal']['prim'] == 'sapling_transaction' or $data['map_literal']['prim'] == 'TICKET' or $data['map_literal']['prim'] == 'EMPTY_MAP' or $data['map_literal']['prim'] == 'APPLY' or $data['map_literal']['prim'] == 'LT' or $data['map_literal']['prim'] == 'SOME' or $data['map_literal']['prim'] == 'IS_IMPLICIT_ACCOUNT' or $data['map_literal']['prim'] == 'COMPARE' or $data['map_literal']['prim'] == 'EMPTY_SET' or $data['map_literal']['prim'] == 'SELF' or $data['map_literal']['prim'] == 'code'))) && ([] !== \array_intersect_key($data['map_literal'], ['prim' => true, 'args' => true, 'annots' => true]) && [] === \array_intersect_key($data['map_literal'], ['int' => true, 'string' => true, 'bytes' => true]))) {
+                $value_5 = $this->denormalizer->denormalize($data['map_literal'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4::class, 'json', $context);
+            }
+            $object->mapLiteral = $value_5;
             unset($data['map_literal']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_7) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_7;
             }
         }
 
@@ -77,13 +132,80 @@ class HelpersScriptsTraceCodePostBodyExtraBigMapsItemNormalizer implements Denor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['key_type'] = $data->getKeyType();
-        $dataArray['val_type'] = $data->getValType();
-        $dataArray['map_literal'] = $data->getMapLiteral();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersScriptsTraceCodePostBodyExtraBigMapsItem::class, 'id');
+        }
+        $value = $data->id;
+        if (is_string($data->id)) {
+            $value = $data->id;
+        }
+        $dataArray['id'] = $value;
+        $value_1 = $data->keyType;
+        if (is_array($data->keyType)) {
+            $values = [];
+            foreach ($data->keyType as $value_2) {
+                $values[] = $value_2;
+            }
+            $value_1 = $values;
+        } elseif (is_object($data->keyType)) {
+            $normalized = $this->normalizer->normalize($data->keyType, 'json', $context);
+            $value_1 = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        } elseif (is_object($data->keyType)) {
+            $normalized_1 = $this->normalizer->normalize($data->keyType, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        } elseif (is_object($data->keyType)) {
+            $normalized_2 = $this->normalizer->normalize($data->keyType, 'json', $context);
+            $value_1 = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        } elseif (is_object($data->keyType)) {
+            $normalized_3 = $this->normalizer->normalize($data->keyType, 'json', $context);
+            $value_1 = \is_iterable($normalized_3) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        $dataArray['key_type'] = $value_1;
+        $value_3 = $data->valType;
+        if (is_array($data->valType)) {
+            $values_1 = [];
+            foreach ($data->valType as $value_4) {
+                $values_1[] = $value_4;
+            }
+            $value_3 = $values_1;
+        } elseif (is_object($data->valType)) {
+            $normalized_4 = $this->normalizer->normalize($data->valType, 'json', $context);
+            $value_3 = \is_iterable($normalized_4) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_4) : $normalized_4;
+        } elseif (is_object($data->valType)) {
+            $normalized_5 = $this->normalizer->normalize($data->valType, 'json', $context);
+            $value_3 = \is_iterable($normalized_5) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_5) : $normalized_5;
+        } elseif (is_object($data->valType)) {
+            $normalized_6 = $this->normalizer->normalize($data->valType, 'json', $context);
+            $value_3 = \is_iterable($normalized_6) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_6) : $normalized_6;
+        } elseif (is_object($data->valType)) {
+            $normalized_7 = $this->normalizer->normalize($data->valType, 'json', $context);
+            $value_3 = \is_iterable($normalized_7) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_7) : $normalized_7;
+        }
+        $dataArray['val_type'] = $value_3;
+        $value_5 = $data->mapLiteral;
+        if (is_array($data->mapLiteral)) {
+            $values_2 = [];
+            foreach ($data->mapLiteral as $value_6) {
+                $values_2[] = $value_6;
+            }
+            $value_5 = $values_2;
+        } elseif (is_object($data->mapLiteral)) {
+            $normalized_8 = $this->normalizer->normalize($data->mapLiteral, 'json', $context);
+            $value_5 = \is_iterable($normalized_8) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_8) : $normalized_8;
+        } elseif (is_object($data->mapLiteral)) {
+            $normalized_9 = $this->normalizer->normalize($data->mapLiteral, 'json', $context);
+            $value_5 = \is_iterable($normalized_9) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_9) : $normalized_9;
+        } elseif (is_object($data->mapLiteral)) {
+            $normalized_10 = $this->normalizer->normalize($data->mapLiteral, 'json', $context);
+            $value_5 = \is_iterable($normalized_10) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_10) : $normalized_10;
+        } elseif (is_object($data->mapLiteral)) {
+            $normalized_11 = $this->normalizer->normalize($data->mapLiteral, 'json', $context);
+            $value_5 = \is_iterable($normalized_11) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_11) : $normalized_11;
+        }
+        $dataArray['map_literal'] = $value_5;
+        foreach ($data->additionalPropertyEntries() as $key => $value_7) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_7;
             }
         }
 

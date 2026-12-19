@@ -10,43 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsRunScriptViewPostBodyOtherContractsItem extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsRunScriptViewPostBodyOtherContractsItem implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $address;
+    /**
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
+     */
+    public $type;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $address;
-    protected $type;
-
-    public function getAddress()
-    {
-        return $this->address;
-    }
-
-    public function setAddress($address): self
-    {
-        $this->initialized['address'] = true;
-        $this->address = $address;
-
-        return $this;
-    }
-
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    public function setType($type): self
-    {
-        $this->initialized['type'] = true;
-        $this->type = $type;
-
-        return $this;
+        return ['address' => 'address', 'type' => 'type'];
     }
 }

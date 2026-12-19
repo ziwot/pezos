@@ -41,16 +41,19 @@ class InjectionBlockPostBodyNormalizer implements DenormalizerInterface, Normali
     {
         $object = new \Pezos\Generated\Shell\Model\InjectionBlockPostBody();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\InjectionBlockPostBody::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('data', $data)) {
-            $object->setData($data['data']);
+            $object->data = $data['data'];
             unset($data['data']);
         }
         if (\array_key_exists('operations', $data)) {
@@ -62,7 +65,7 @@ class InjectionBlockPostBodyNormalizer implements DenormalizerInterface, Normali
                 }
                 $values[] = $values_1;
             }
-            $object->setOperations($values);
+            $object->operations = $values;
             unset($data['operations']);
         }
         foreach ($data as $key => $value_2) {
@@ -77,17 +80,30 @@ class InjectionBlockPostBodyNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['data'] = $data->getData();
-        $values = [];
-        foreach ($data->getOperations() as $value) {
-            $values_1 = [];
-            foreach ($value as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+        if (!array_key_exists('data', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\InjectionBlockPostBody::class, 'data');
+        }
+        $dataArray['data'] = $data->data;
+        if (!array_key_exists('operations', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\InjectionBlockPostBody::class, 'operations');
+        }
+        $values = null;
+        if (null !== $data->operations) {
+            $values = [];
+            foreach ($data->operations as $value) {
+                $values_1 = null;
+                if (null !== $value) {
+                    $values_1 = [];
+                    foreach ($value as $value_1) {
+                        $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                        $values_1[] = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+                    }
+                }
+                $values[] = $values_1;
             }
-            $values[] = $values_1;
         }
         $dataArray['operations'] = $values;
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

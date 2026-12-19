@@ -10,15 +10,10 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Mempool\Model;
 
-class RequestOperationsPostBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Mempool\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Mempool\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class RequestOperationsPostBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
 }

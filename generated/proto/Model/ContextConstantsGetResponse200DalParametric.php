@@ -10,219 +10,32 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextConstantsGetResponse200DalParametric extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextConstantsGetResponse200DalParametric implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public bool $featureEnable;
+    public bool $incentivesEnable;
+    public bool $dynamicLagEnable;
+    public int $numberOfSlots;
+    public int $attestationLag;
     /**
-     * @var array
+     * @var list<int>
      */
-    protected $initialized = [];
+    public array $attestationLags;
+    public int $attestationThreshold;
+    public ContextConstantsGetResponse200DalParametricMinimalParticipationRatio $minimalParticipationRatio;
+    public ContextConstantsGetResponse200DalParametricRewardsRatio $rewardsRatio;
+    public ContextConstantsGetResponse200DalParametricTrapsFraction $trapsFraction;
+    public int $redundancyFactor;
+    public int $pageSize;
+    public int $slotSize;
+    public int $numberOfShards;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $featureEnable;
-    /**
-     * @var bool
-     */
-    protected $incentivesEnable;
-    /**
-     * @var int
-     */
-    protected $numberOfSlots;
-    /**
-     * @var int
-     */
-    protected $attestationLag;
-    /**
-     * @var int
-     */
-    protected $attestationThreshold;
-    /**
-     * @var ContextConstantsGetResponse200DalParametricMinimalParticipationRatio
-     */
-    protected $minimalParticipationRatio;
-    /**
-     * @var ContextConstantsGetResponse200DalParametricRewardsRatio
-     */
-    protected $rewardsRatio;
-    /**
-     * @var ContextConstantsGetResponse200DalParametricTrapsFraction
-     */
-    protected $trapsFraction;
-    /**
-     * @var int
-     */
-    protected $redundancyFactor;
-    /**
-     * @var int
-     */
-    protected $pageSize;
-    /**
-     * @var int
-     */
-    protected $slotSize;
-    /**
-     * @var int
-     */
-    protected $numberOfShards;
-
-    public function getFeatureEnable(): bool
-    {
-        return $this->featureEnable;
-    }
-
-    public function setFeatureEnable(bool $featureEnable): self
-    {
-        $this->initialized['featureEnable'] = true;
-        $this->featureEnable = $featureEnable;
-
-        return $this;
-    }
-
-    public function getIncentivesEnable(): bool
-    {
-        return $this->incentivesEnable;
-    }
-
-    public function setIncentivesEnable(bool $incentivesEnable): self
-    {
-        $this->initialized['incentivesEnable'] = true;
-        $this->incentivesEnable = $incentivesEnable;
-
-        return $this;
-    }
-
-    public function getNumberOfSlots(): int
-    {
-        return $this->numberOfSlots;
-    }
-
-    public function setNumberOfSlots(int $numberOfSlots): self
-    {
-        $this->initialized['numberOfSlots'] = true;
-        $this->numberOfSlots = $numberOfSlots;
-
-        return $this;
-    }
-
-    public function getAttestationLag(): int
-    {
-        return $this->attestationLag;
-    }
-
-    public function setAttestationLag(int $attestationLag): self
-    {
-        $this->initialized['attestationLag'] = true;
-        $this->attestationLag = $attestationLag;
-
-        return $this;
-    }
-
-    public function getAttestationThreshold(): int
-    {
-        return $this->attestationThreshold;
-    }
-
-    public function setAttestationThreshold(int $attestationThreshold): self
-    {
-        $this->initialized['attestationThreshold'] = true;
-        $this->attestationThreshold = $attestationThreshold;
-
-        return $this;
-    }
-
-    public function getMinimalParticipationRatio(): ContextConstantsGetResponse200DalParametricMinimalParticipationRatio
-    {
-        return $this->minimalParticipationRatio;
-    }
-
-    public function setMinimalParticipationRatio(ContextConstantsGetResponse200DalParametricMinimalParticipationRatio $minimalParticipationRatio): self
-    {
-        $this->initialized['minimalParticipationRatio'] = true;
-        $this->minimalParticipationRatio = $minimalParticipationRatio;
-
-        return $this;
-    }
-
-    public function getRewardsRatio(): ContextConstantsGetResponse200DalParametricRewardsRatio
-    {
-        return $this->rewardsRatio;
-    }
-
-    public function setRewardsRatio(ContextConstantsGetResponse200DalParametricRewardsRatio $rewardsRatio): self
-    {
-        $this->initialized['rewardsRatio'] = true;
-        $this->rewardsRatio = $rewardsRatio;
-
-        return $this;
-    }
-
-    public function getTrapsFraction(): ContextConstantsGetResponse200DalParametricTrapsFraction
-    {
-        return $this->trapsFraction;
-    }
-
-    public function setTrapsFraction(ContextConstantsGetResponse200DalParametricTrapsFraction $trapsFraction): self
-    {
-        $this->initialized['trapsFraction'] = true;
-        $this->trapsFraction = $trapsFraction;
-
-        return $this;
-    }
-
-    public function getRedundancyFactor(): int
-    {
-        return $this->redundancyFactor;
-    }
-
-    public function setRedundancyFactor(int $redundancyFactor): self
-    {
-        $this->initialized['redundancyFactor'] = true;
-        $this->redundancyFactor = $redundancyFactor;
-
-        return $this;
-    }
-
-    public function getPageSize(): int
-    {
-        return $this->pageSize;
-    }
-
-    public function setPageSize(int $pageSize): self
-    {
-        $this->initialized['pageSize'] = true;
-        $this->pageSize = $pageSize;
-
-        return $this;
-    }
-
-    public function getSlotSize(): int
-    {
-        return $this->slotSize;
-    }
-
-    public function setSlotSize(int $slotSize): self
-    {
-        $this->initialized['slotSize'] = true;
-        $this->slotSize = $slotSize;
-
-        return $this;
-    }
-
-    public function getNumberOfShards(): int
-    {
-        return $this->numberOfShards;
-    }
-
-    public function setNumberOfShards(int $numberOfShards): self
-    {
-        $this->initialized['numberOfShards'] = true;
-        $this->numberOfShards = $numberOfShards;
-
-        return $this;
+        return ['featureEnable' => 'feature_enable', 'incentivesEnable' => 'incentives_enable', 'dynamicLagEnable' => 'dynamic_lag_enable', 'numberOfSlots' => 'number_of_slots', 'attestationLag' => 'attestation_lag', 'attestationLags' => 'attestation_lags', 'attestationThreshold' => 'attestation_threshold', 'minimalParticipationRatio' => 'minimal_participation_ratio', 'rewardsRatio' => 'rewards_ratio', 'trapsFraction' => 'traps_fraction', 'redundancyFactor' => 'redundancy_factor', 'pageSize' => 'page_size', 'slotSize' => 'slot_size', 'numberOfShards' => 'number_of_shards'];
     }
 }

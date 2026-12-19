@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextContractsContractIdEntrypointsGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class ContextContractsContractIdEntrypointsGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<ContextContractsContractIdEntrypointsGetResponse200UnreachableItem>
      */
-    protected $unreachable;
-    /**
-     * @var ContextContractsContractIdEntrypointsGetResponse200Entrypoints
-     */
-    protected $entrypoints;
+    public array $unreachable;
+    public ContextContractsContractIdEntrypointsGetResponse200Entrypoints $entrypoints;
 
-    /**
-     * @return list<ContextContractsContractIdEntrypointsGetResponse200UnreachableItem>
-     */
-    public function getUnreachable(): array
+    public function definedProperties(): array
     {
-        return $this->unreachable;
-    }
-
-    /**
-     * @param list<ContextContractsContractIdEntrypointsGetResponse200UnreachableItem> $unreachable
-     */
-    public function setUnreachable(array $unreachable): self
-    {
-        $this->initialized['unreachable'] = true;
-        $this->unreachable = $unreachable;
-
-        return $this;
-    }
-
-    public function getEntrypoints(): ContextContractsContractIdEntrypointsGetResponse200Entrypoints
-    {
-        return $this->entrypoints;
-    }
-
-    public function setEntrypoints(ContextContractsContractIdEntrypointsGetResponse200Entrypoints $entrypoints): self
-    {
-        $this->initialized['entrypoints'] = true;
-        $this->entrypoints = $entrypoints;
-
-        return $this;
+        return ['unreachable' => 'unreachable', 'entrypoints' => 'entrypoints'];
     }
 }

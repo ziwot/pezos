@@ -10,142 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextConstantsGetResponse200IssuanceWeights extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextConstantsGetResponse200IssuanceWeights implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $baseTotalIssuedPerMinute;
-    /**
-     * @var int
-     */
-    protected $bakingRewardFixedPortionWeight;
-    /**
-     * @var int
-     */
-    protected $bakingRewardBonusWeight;
-    /**
-     * @var int
-     */
-    protected $attestingRewardWeight;
-    /**
-     * @var int
-     */
-    protected $seedNonceRevelationTipWeight;
-    /**
-     * @var int
-     */
-    protected $vdfRevelationTipWeight;
-    /**
-     * @var int
-     */
-    protected $dalRewardsWeight;
-
+    use AdditionalAndPatternProperties;
     /**
      * Decimal representation of a positive big number.
      */
-    public function getBaseTotalIssuedPerMinute(): string
+    public string $baseTotalIssuedPerMinute;
+    public int $bakingRewardFixedPortionWeight;
+    public int $bakingRewardBonusWeight;
+    public int $attestingRewardWeight;
+    public int $seedNonceRevelationTipWeight;
+    public int $vdfRevelationTipWeight;
+    public int $dalRewardsWeight;
+
+    public function definedProperties(): array
     {
-        return $this->baseTotalIssuedPerMinute;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setBaseTotalIssuedPerMinute(string $baseTotalIssuedPerMinute): self
-    {
-        $this->initialized['baseTotalIssuedPerMinute'] = true;
-        $this->baseTotalIssuedPerMinute = $baseTotalIssuedPerMinute;
-
-        return $this;
-    }
-
-    public function getBakingRewardFixedPortionWeight(): int
-    {
-        return $this->bakingRewardFixedPortionWeight;
-    }
-
-    public function setBakingRewardFixedPortionWeight(int $bakingRewardFixedPortionWeight): self
-    {
-        $this->initialized['bakingRewardFixedPortionWeight'] = true;
-        $this->bakingRewardFixedPortionWeight = $bakingRewardFixedPortionWeight;
-
-        return $this;
-    }
-
-    public function getBakingRewardBonusWeight(): int
-    {
-        return $this->bakingRewardBonusWeight;
-    }
-
-    public function setBakingRewardBonusWeight(int $bakingRewardBonusWeight): self
-    {
-        $this->initialized['bakingRewardBonusWeight'] = true;
-        $this->bakingRewardBonusWeight = $bakingRewardBonusWeight;
-
-        return $this;
-    }
-
-    public function getAttestingRewardWeight(): int
-    {
-        return $this->attestingRewardWeight;
-    }
-
-    public function setAttestingRewardWeight(int $attestingRewardWeight): self
-    {
-        $this->initialized['attestingRewardWeight'] = true;
-        $this->attestingRewardWeight = $attestingRewardWeight;
-
-        return $this;
-    }
-
-    public function getSeedNonceRevelationTipWeight(): int
-    {
-        return $this->seedNonceRevelationTipWeight;
-    }
-
-    public function setSeedNonceRevelationTipWeight(int $seedNonceRevelationTipWeight): self
-    {
-        $this->initialized['seedNonceRevelationTipWeight'] = true;
-        $this->seedNonceRevelationTipWeight = $seedNonceRevelationTipWeight;
-
-        return $this;
-    }
-
-    public function getVdfRevelationTipWeight(): int
-    {
-        return $this->vdfRevelationTipWeight;
-    }
-
-    public function setVdfRevelationTipWeight(int $vdfRevelationTipWeight): self
-    {
-        $this->initialized['vdfRevelationTipWeight'] = true;
-        $this->vdfRevelationTipWeight = $vdfRevelationTipWeight;
-
-        return $this;
-    }
-
-    public function getDalRewardsWeight(): int
-    {
-        return $this->dalRewardsWeight;
-    }
-
-    public function setDalRewardsWeight(int $dalRewardsWeight): self
-    {
-        $this->initialized['dalRewardsWeight'] = true;
-        $this->dalRewardsWeight = $dalRewardsWeight;
-
-        return $this;
+        return ['baseTotalIssuedPerMinute' => 'base_total_issued_per_minute', 'bakingRewardFixedPortionWeight' => 'baking_reward_fixed_portion_weight', 'bakingRewardBonusWeight' => 'baking_reward_bonus_weight', 'attestingRewardWeight' => 'attesting_reward_weight', 'seedNonceRevelationTipWeight' => 'seed_nonce_revelation_tip_weight', 'vdfRevelationTipWeight' => 'vdf_revelation_tip_weight', 'dalRewardsWeight' => 'dal_rewards_weight'];
     }
 }

@@ -15,7 +15,7 @@ class PostSlot extends \Pezos\Generated\Dal\Runtime\Client\BaseEndpoint implemen
     use \Pezos\Generated\Dal\Runtime\Client\EndpointTrait;
 
     /**
-     * Post a slot to the DAL node, computes its commitment and commitment proof, then computes the correspoding shards with their proof. The result of this RPC can be directly used to publish a slot header. If the sent data is smaller than the size of a DAL slot, it is padded with the character provided as padding query parameter (defaults to \000). If the slot_index query parameter is provided, the DAL node checks that its profile allows to publish data on the given slot index. However, slot_index is optional and has NO SEMANTIC EFFECT on the produced commitment. It exists solely to help reverse proxies route POST /slots requests to a DAL node subscribed to the corresponding topics.
+     * Post a slot to the DAL node, computes its commitment and commitment proof, then computes the corresponding shards with their proof. The result of this RPC can be directly used to publish a slot header. If the sent data is smaller than the size of a DAL slot, it is padded with the character provided as padding query parameter (defaults to \000). If the slot_index query parameter is provided, the DAL node checks that its profile allows to publish data on the given slot index. However, slot_index is optional and has NO SEMANTIC EFFECT on the produced commitment. It exists solely to help reverse proxies route POST /slots requests to a DAL node subscribed to the corresponding topics. The RPC will fail if publishing at the current level would cross the T to U protocol migration boundary (when the attestation lag changes between protocols), as such slots may not be properly attested.
      *
      * @param mixed|null $requestBody
      * @param array{
@@ -23,7 +23,7 @@ class PostSlot extends \Pezos\Generated\Dal\Runtime\Client\BaseEndpoint implemen
      *    "slot_index": string,
      * } $queryParameters
      */
-    public function __construct($requestBody = null, array $queryParameters = [])
+    public function __construct($requestBody, array $queryParameters)
     {
         $this->body = $requestBody;
         $this->queryParameters = $queryParameters;
@@ -39,7 +39,7 @@ class PostSlot extends \Pezos\Generated\Dal\Runtime\Client\BaseEndpoint implemen
         return '/slots';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if (isset($this->body)) {
             return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
@@ -65,23 +65,40 @@ class PostSlot extends \Pezos\Generated\Dal\Runtime\Client\BaseEndpoint implemen
         return $optionsResolver;
     }
 
-    /**
-     * @return \Pezos\Generated\Dal\Model\SlotsPostResponse200|null
-     */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Pezos\Generated\Dal\Model\SlotsPostResponse200', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Dal\Model\SlotsPostResponse200', 'json');
         }
-        if (mb_strpos(strtolower($contentType), 'application/json') !== false) {
-            return json_decode($body);
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                try {
+                    $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+
+                    return $decodedBody;
+                } catch (\JsonException $jsonException) {
+                    throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+                }
+            }
         }
+
+        return null;
     }
 
     public function getAuthenticationScopes(): array
     {
         return [];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

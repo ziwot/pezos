@@ -10,38 +10,21 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pPointsGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class P2pPointsGetResponse200Item implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Identifier for a peer point.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $point;
+    public $point;
 
-    /**
-     * Identifier for a peer point.
-     */
-    public function getPoint()
+    public function definedProperties(): array
     {
-        return $this->point;
-    }
-
-    /**
-     * Identifier for a peer point.
-     */
-    public function setPoint($point): self
-    {
-        $this->initialized['point'] = true;
-        $this->point = $point;
-
-        return $this;
+        return ['point' => 'point'];
     }
 }

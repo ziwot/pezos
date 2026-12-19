@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class ConfigGetResponse200GcParameters extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200GcParameters implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $frequency;
+    public int $contextSplittingPeriod;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $frequency;
-    /**
-     * @var int
-     */
-    protected $contextSplittingPeriod;
-
-    public function getFrequency(): int
-    {
-        return $this->frequency;
-    }
-
-    public function setFrequency(int $frequency): self
-    {
-        $this->initialized['frequency'] = true;
-        $this->frequency = $frequency;
-
-        return $this;
-    }
-
-    public function getContextSplittingPeriod(): int
-    {
-        return $this->contextSplittingPeriod;
-    }
-
-    public function setContextSplittingPeriod(int $contextSplittingPeriod): self
-    {
-        $this->initialized['contextSplittingPeriod'] = true;
-        $this->contextSplittingPeriod = $contextSplittingPeriod;
-
-        return $this;
+        return ['frequency' => 'frequency', 'contextSplittingPeriod' => 'context_splitting_period'];
     }
 }

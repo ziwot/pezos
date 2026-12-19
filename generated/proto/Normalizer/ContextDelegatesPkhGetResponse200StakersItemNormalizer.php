@@ -41,25 +41,34 @@ class ContextDelegatesPkhGetResponse200StakersItemNormalizer implements Denormal
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200StakersItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200StakersItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('staker', $data)) {
-            $object->setStaker($data['staker']);
+            $value = $data['staker'];
+            if (is_string($data['staker'])) {
+                $value = $data['staker'];
+            } elseif (is_array($data['staker']) and \array_key_exists('invalid_utf8_string', $data['staker'])) {
+                $value = $this->denormalizer->denormalize($data['staker'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->staker = $value;
             unset($data['staker']);
         }
         if (\array_key_exists('frozen_deposits', $data)) {
-            $object->setFrozenDeposits($data['frozen_deposits']);
+            $object->frozenDeposits = $data['frozen_deposits'];
             unset($data['frozen_deposits']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -69,11 +78,21 @@ class ContextDelegatesPkhGetResponse200StakersItemNormalizer implements Denormal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['staker'] = $data->getStaker();
-        $dataArray['frozen_deposits'] = $data->getFrozenDeposits();
-        foreach ($data as $key => $value) {
+        $value = $data->staker;
+        if (is_string($data->staker)) {
+            $value = $data->staker;
+        } elseif (is_object($data->staker)) {
+            $normalized = $this->normalizer->normalize($data->staker, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['staker'] = $value;
+        if (!array_key_exists('frozenDeposits', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200StakersItem::class, 'frozenDeposits');
+        }
+        $dataArray['frozen_deposits'] = $data->frozenDeposits;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

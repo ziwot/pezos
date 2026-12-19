@@ -10,61 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class AdminInjectorQueuesGetResponse200Item extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class AdminInjectorQueuesGetResponse200Item implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<string>
      */
-    protected $tags;
+    public array $tags;
     /**
-     * @var list<mixed>
+     * @var list<AdminInjectorQueuesGetResponse200ItemQueueItemOneOf0|AdminInjectorQueuesGetResponse200ItemQueueItemOneOf1|AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2|AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3|AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4|AdminInjectorQueuesGetResponse200ItemQueueItemOneOf5|AdminInjectorQueuesGetResponse200ItemQueueItemOneOf6|AdminInjectorQueuesGetResponse200ItemQueueItemOneOf7>
      */
-    protected $queue;
+    public array $queue;
 
-    /**
-     * @return list<string>
-     */
-    public function getTags(): array
+    public function definedProperties(): array
     {
-        return $this->tags;
-    }
-
-    /**
-     * @param list<string> $tags
-     */
-    public function setTags(array $tags): self
-    {
-        $this->initialized['tags'] = true;
-        $this->tags = $tags;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getQueue(): array
-    {
-        return $this->queue;
-    }
-
-    /**
-     * @param list<mixed> $queue
-     */
-    public function setQueue(array $queue): self
-    {
-        $this->initialized['queue'] = true;
-        $this->queue = $queue;
-
-        return $this;
+        return ['tags' => 'tags', 'queue' => 'queue'];
     }
 }

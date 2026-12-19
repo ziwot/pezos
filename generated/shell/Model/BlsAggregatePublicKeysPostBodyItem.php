@@ -10,43 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class BlsAggregatePublicKeysPostBodyItem extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class BlsAggregatePublicKeysPostBodyItem implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $publicKey;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $proof;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $publicKey;
-    protected $proof;
-
-    public function getPublicKey()
-    {
-        return $this->publicKey;
-    }
-
-    public function setPublicKey($publicKey): self
-    {
-        $this->initialized['publicKey'] = true;
-        $this->publicKey = $publicKey;
-
-        return $this;
-    }
-
-    public function getProof()
-    {
-        return $this->proof;
-    }
-
-    public function setProof($proof): self
-    {
-        $this->initialized['proof'] = true;
-        $this->proof = $proof;
-
-        return $this;
+        return ['publicKey' => 'public_key', 'proof' => 'proof'];
     }
 }

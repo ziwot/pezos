@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextContractsContractIdScriptNormalizedPostBody extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextContractsContractIdScriptNormalizedPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string
      */
-    protected $initialized = [];
+    public $unparsingMode;
+    public bool $normalizeTypes;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $unparsingMode;
-    /**
-     * @var bool
-     */
-    protected $normalizeTypes;
-
-    public function getUnparsingMode()
-    {
-        return $this->unparsingMode;
-    }
-
-    public function setUnparsingMode($unparsingMode): self
-    {
-        $this->initialized['unparsingMode'] = true;
-        $this->unparsingMode = $unparsingMode;
-
-        return $this;
-    }
-
-    public function getNormalizeTypes(): bool
-    {
-        return $this->normalizeTypes;
-    }
-
-    public function setNormalizeTypes(bool $normalizeTypes): self
-    {
-        $this->initialized['normalizeTypes'] = true;
-        $this->normalizeTypes = $normalizeTypes;
-
-        return $this;
+        return ['unparsingMode' => 'unparsing_mode', 'normalizeTypes' => 'normalize_types'];
     }
 }

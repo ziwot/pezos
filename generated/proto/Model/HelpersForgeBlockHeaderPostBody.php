@@ -10,177 +10,43 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersForgeBlockHeaderPostBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class HelpersForgeBlockHeaderPostBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public int $level;
+    public int $proto;
     /**
-     * @var int
+     * @var string|UnistringOneOf1
      */
-    protected $level;
-    /**
-     * @var int
-     */
-    protected $proto;
-    protected $predecessor;
+    public $predecessor;
     /**
      * A timestamp as seen by the protocol: second-level precision, epoch based.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $timestamp;
+    public $timestamp;
+    public int $validationPass;
     /**
-     * @var int
+     * @var string|UnistringOneOf1
      */
-    protected $validationPass;
-    protected $operationsHash;
+    public $operationsHash;
     /**
      * The fitness, or score, of a block, that allow the Tezos to decide which chain is the best. A fitness value is a list of byte sequences. They are compared as follows: shortest lists are smaller; lists of the same length are compared according to the lexicographical order.
      *
      * @var list<string>
      */
-    protected $fitness;
-    protected $context;
+    public array $fitness;
     /**
-     * @var string
+     * @var string|UnistringOneOf1
      */
-    protected $protocolData;
+    public $context;
+    public string $protocolData;
 
-    public function getLevel(): int
+    public function definedProperties(): array
     {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    public function getProto(): int
-    {
-        return $this->proto;
-    }
-
-    public function setProto(int $proto): self
-    {
-        $this->initialized['proto'] = true;
-        $this->proto = $proto;
-
-        return $this;
-    }
-
-    public function getPredecessor()
-    {
-        return $this->predecessor;
-    }
-
-    public function setPredecessor($predecessor): self
-    {
-        $this->initialized['predecessor'] = true;
-        $this->predecessor = $predecessor;
-
-        return $this;
-    }
-
-    /**
-     * A timestamp as seen by the protocol: second-level precision, epoch based.
-     */
-    public function getTimestamp()
-    {
-        return $this->timestamp;
-    }
-
-    /**
-     * A timestamp as seen by the protocol: second-level precision, epoch based.
-     */
-    public function setTimestamp($timestamp): self
-    {
-        $this->initialized['timestamp'] = true;
-        $this->timestamp = $timestamp;
-
-        return $this;
-    }
-
-    public function getValidationPass(): int
-    {
-        return $this->validationPass;
-    }
-
-    public function setValidationPass(int $validationPass): self
-    {
-        $this->initialized['validationPass'] = true;
-        $this->validationPass = $validationPass;
-
-        return $this;
-    }
-
-    public function getOperationsHash()
-    {
-        return $this->operationsHash;
-    }
-
-    public function setOperationsHash($operationsHash): self
-    {
-        $this->initialized['operationsHash'] = true;
-        $this->operationsHash = $operationsHash;
-
-        return $this;
-    }
-
-    /**
-     * The fitness, or score, of a block, that allow the Tezos to decide which chain is the best. A fitness value is a list of byte sequences. They are compared as follows: shortest lists are smaller; lists of the same length are compared according to the lexicographical order.
-     *
-     * @return list<string>
-     */
-    public function getFitness(): array
-    {
-        return $this->fitness;
-    }
-
-    /**
-     * The fitness, or score, of a block, that allow the Tezos to decide which chain is the best. A fitness value is a list of byte sequences. They are compared as follows: shortest lists are smaller; lists of the same length are compared according to the lexicographical order.
-     *
-     * @param list<string> $fitness
-     */
-    public function setFitness(array $fitness): self
-    {
-        $this->initialized['fitness'] = true;
-        $this->fitness = $fitness;
-
-        return $this;
-    }
-
-    public function getContext()
-    {
-        return $this->context;
-    }
-
-    public function setContext($context): self
-    {
-        $this->initialized['context'] = true;
-        $this->context = $context;
-
-        return $this;
-    }
-
-    public function getProtocolData(): string
-    {
-        return $this->protocolData;
-    }
-
-    public function setProtocolData(string $protocolData): self
-    {
-        $this->initialized['protocolData'] = true;
-        $this->protocolData = $protocolData;
-
-        return $this;
+        return ['level' => 'level', 'proto' => 'proto', 'predecessor' => 'predecessor', 'timestamp' => 'timestamp', 'validationPass' => 'validation_pass', 'operationsHash' => 'operations_hash', 'fitness' => 'fitness', 'context' => 'context', 'protocolData' => 'protocol_data'];
     }
 }

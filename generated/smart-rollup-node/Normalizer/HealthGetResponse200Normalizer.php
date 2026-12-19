@@ -41,12 +41,15 @@ class HealthGetResponse200Normalizer implements DenormalizerInterface, Normalize
     {
         $object = new \Pezos\Generated\Rollup\Model\HealthGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\HealthGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('healthy', $data) && \is_int($data['healthy'])) {
@@ -56,15 +59,15 @@ class HealthGetResponse200Normalizer implements DenormalizerInterface, Normalize
             $data['degraded'] = (bool) $data['degraded'];
         }
         if (\array_key_exists('healthy', $data)) {
-            $object->setHealthy($data['healthy']);
+            $object->healthy = $data['healthy'];
             unset($data['healthy']);
         }
         if (\array_key_exists('degraded', $data)) {
-            $object->setDegraded($data['degraded']);
+            $object->degraded = $data['degraded'];
             unset($data['degraded']);
         }
         if (\array_key_exists('l1', $data)) {
-            $object->setL1($this->denormalizer->denormalize($data['l1'], \Pezos\Generated\Rollup\Model\HealthGetResponse200L1::class, 'json', $context));
+            $object->l1 = $this->denormalizer->denormalize($data['l1'], \Pezos\Generated\Rollup\Model\HealthGetResponse200L1::class, 'json', $context);
             unset($data['l1']);
         }
         if (\array_key_exists('active_workers', $data)) {
@@ -72,16 +75,26 @@ class HealthGetResponse200Normalizer implements DenormalizerInterface, Normalize
             foreach ($data['active_workers'] as $value) {
                 $values_1 = [];
                 foreach ($value as $value_1) {
-                    $values_1[] = $value_1;
+                    $value_2 = $value_1;
+                    if (is_string($value_1)) {
+                        $value_2 = $value_1;
+                    } elseif (is_array($value_1) and \array_key_exists('invalid_utf8_string', $value_1)) {
+                        $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+                    } elseif (is_string($value_1)) {
+                        $value_2 = $value_1;
+                    } elseif (is_array($value_1)) {
+                        $value_2 = $value_1;
+                    }
+                    $values_1[] = $value_2;
                 }
                 $values[] = $values_1;
             }
-            $object->setActiveWorkers($values);
+            $object->activeWorkers = $values;
             unset($data['active_workers']);
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_2;
+                $object[$key] = $value_3;
             }
         }
 
@@ -91,21 +104,51 @@ class HealthGetResponse200Normalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['healthy'] = $data->getHealthy();
-        $dataArray['degraded'] = $data->getDegraded();
-        $dataArray['l1'] = $this->normalizer->normalize($data->getL1(), 'json', $context);
-        $values = [];
-        foreach ($data->getActiveWorkers() as $value) {
-            $values_1 = [];
-            foreach ($value as $value_1) {
-                $values_1[] = $value_1;
+        if (!array_key_exists('healthy', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\HealthGetResponse200::class, 'healthy');
+        }
+        $dataArray['healthy'] = $data->healthy;
+        if (!array_key_exists('degraded', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\HealthGetResponse200::class, 'degraded');
+        }
+        $dataArray['degraded'] = $data->degraded;
+        if (!array_key_exists('l1', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\HealthGetResponse200::class, 'l1');
+        }
+        $normalized = $data->l1 === null ? null : $this->normalizer->normalize($data->l1, 'json', $context);
+        $dataArray['l1'] = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('activeWorkers', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\HealthGetResponse200::class, 'activeWorkers');
+        }
+        $values = null;
+        if (null !== $data->activeWorkers) {
+            $values = [];
+            foreach ($data->activeWorkers as $value) {
+                $values_1 = null;
+                if (null !== $value) {
+                    $values_1 = [];
+                    foreach ($value as $value_1) {
+                        $value_2 = $value_1;
+                        if (is_string($value_1)) {
+                            $value_2 = $value_1;
+                        } elseif (is_object($value_1)) {
+                            $normalized_1 = $this->normalizer->normalize($value_1, 'json', $context);
+                            $value_2 = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+                        } elseif (is_string($value_1)) {
+                            $value_2 = $value_1;
+                        } elseif (is_object($value_1)) {
+                            $value_2 = $value_1;
+                        }
+                        $values_1[] = $value_2;
+                    }
+                }
+                $values[] = $values_1;
             }
-            $values[] = $values_1;
         }
         $dataArray['active_workers'] = $values;
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_2;
+                $dataArray[$key] = $value_3;
             }
         }
 

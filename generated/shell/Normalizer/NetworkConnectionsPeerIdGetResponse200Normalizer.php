@@ -41,12 +41,15 @@ class NetworkConnectionsPeerIdGetResponse200Normalizer implements DenormalizerIn
     {
         $object = new \Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('incoming', $data) && \is_int($data['incoming'])) {
@@ -56,40 +59,46 @@ class NetworkConnectionsPeerIdGetResponse200Normalizer implements DenormalizerIn
             $data['private'] = (bool) $data['private'];
         }
         if (\array_key_exists('incoming', $data)) {
-            $object->setIncoming($data['incoming']);
+            $object->incoming = $data['incoming'];
             unset($data['incoming']);
         }
         if (\array_key_exists('peer_id', $data)) {
-            $object->setPeerId($data['peer_id']);
+            $value = $data['peer_id'];
+            if (is_string($data['peer_id'])) {
+                $value = $data['peer_id'];
+            } elseif (is_array($data['peer_id']) and \array_key_exists('invalid_utf8_string', $data['peer_id'])) {
+                $value = $this->denormalizer->denormalize($data['peer_id'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->peerId = $value;
             unset($data['peer_id']);
         }
         if (\array_key_exists('id_point', $data)) {
-            $object->setIdPoint($this->denormalizer->denormalize($data['id_point'], \Pezos\Generated\Shell\Model\P2pConnectionId::class, 'json', $context));
+            $object->idPoint = $this->denormalizer->denormalize($data['id_point'], \Pezos\Generated\Shell\Model\P2pConnectionId::class, 'json', $context);
             unset($data['id_point']);
         }
         if (\array_key_exists('remote_socket_port', $data)) {
-            $object->setRemoteSocketPort($data['remote_socket_port']);
+            $object->remoteSocketPort = $data['remote_socket_port'];
             unset($data['remote_socket_port']);
         }
         if (\array_key_exists('announced_version', $data)) {
-            $object->setAnnouncedVersion($this->denormalizer->denormalize($data['announced_version'], \Pezos\Generated\Shell\Model\NetworkVersion::class, 'json', $context));
+            $object->announcedVersion = $this->denormalizer->denormalize($data['announced_version'], \Pezos\Generated\Shell\Model\NetworkVersion::class, 'json', $context);
             unset($data['announced_version']);
         }
         if (\array_key_exists('private', $data)) {
-            $object->setPrivate($data['private']);
+            $object->private = $data['private'];
             unset($data['private']);
         }
         if (\array_key_exists('local_metadata', $data)) {
-            $object->setLocalMetadata($this->denormalizer->denormalize($data['local_metadata'], \Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200LocalMetadata::class, 'json', $context));
+            $object->localMetadata = $this->denormalizer->denormalize($data['local_metadata'], \Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200LocalMetadata::class, 'json', $context);
             unset($data['local_metadata']);
         }
         if (\array_key_exists('remote_metadata', $data)) {
-            $object->setRemoteMetadata($this->denormalizer->denormalize($data['remote_metadata'], \Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200RemoteMetadata::class, 'json', $context));
+            $object->remoteMetadata = $this->denormalizer->denormalize($data['remote_metadata'], \Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200RemoteMetadata::class, 'json', $context);
             unset($data['remote_metadata']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -99,17 +108,49 @@ class NetworkConnectionsPeerIdGetResponse200Normalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['incoming'] = $data->getIncoming();
-        $dataArray['peer_id'] = $data->getPeerId();
-        $dataArray['id_point'] = $this->normalizer->normalize($data->getIdPoint(), 'json', $context);
-        $dataArray['remote_socket_port'] = $data->getRemoteSocketPort();
-        $dataArray['announced_version'] = $this->normalizer->normalize($data->getAnnouncedVersion(), 'json', $context);
-        $dataArray['private'] = $data->getPrivate();
-        $dataArray['local_metadata'] = $this->normalizer->normalize($data->getLocalMetadata(), 'json', $context);
-        $dataArray['remote_metadata'] = $this->normalizer->normalize($data->getRemoteMetadata(), 'json', $context);
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('incoming', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200::class, 'incoming');
+        }
+        $dataArray['incoming'] = $data->incoming;
+        $value = $data->peerId;
+        if (is_string($data->peerId)) {
+            $value = $data->peerId;
+        } elseif (is_object($data->peerId)) {
+            $normalized = $this->normalizer->normalize($data->peerId, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['peer_id'] = $value;
+        if (!array_key_exists('idPoint', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200::class, 'idPoint');
+        }
+        $normalized_1 = $data->idPoint === null ? null : $this->normalizer->normalize($data->idPoint, 'json', $context);
+        $dataArray['id_point'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (!array_key_exists('remoteSocketPort', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200::class, 'remoteSocketPort');
+        }
+        $dataArray['remote_socket_port'] = $data->remoteSocketPort;
+        if (!array_key_exists('announcedVersion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200::class, 'announcedVersion');
+        }
+        $normalized_2 = $data->announcedVersion === null ? null : $this->normalizer->normalize($data->announcedVersion, 'json', $context);
+        $dataArray['announced_version'] = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (!array_key_exists('private', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200::class, 'private');
+        }
+        $dataArray['private'] = $data->private;
+        if (!array_key_exists('localMetadata', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200::class, 'localMetadata');
+        }
+        $normalized_3 = $data->localMetadata === null ? null : $this->normalizer->normalize($data->localMetadata, 'json', $context);
+        $dataArray['local_metadata'] = \is_iterable($normalized_3) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_3) : $normalized_3;
+        if (!array_key_exists('remoteMetadata', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200::class, 'remoteMetadata');
+        }
+        $normalized_4 = $data->remoteMetadata === null ? null : $this->normalizer->normalize($data->remoteMetadata, 'json', $context);
+        $dataArray['remote_metadata'] = \is_iterable($normalized_4) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_4) : $normalized_4;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

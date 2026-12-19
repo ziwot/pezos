@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsScriptSizePostResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsScriptSizePostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $scriptSize;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $scriptSize;
-
-    public function getScriptSize(): int
-    {
-        return $this->scriptSize;
-    }
-
-    public function setScriptSize(int $scriptSize): self
-    {
-        $this->initialized['scriptSize'] = true;
-        $this->scriptSize = $scriptSize;
-
-        return $this;
+        return ['scriptSize' => 'script_size'];
     }
 }

@@ -10,52 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class MonitorBootstrappedGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class MonitorBootstrappedGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $block;
+    public $block;
     /**
      * A timestamp as seen by the protocol: second-level precision, epoch based.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $timestamp;
+    public $timestamp;
 
-    public function getBlock()
+    public function definedProperties(): array
     {
-        return $this->block;
-    }
-
-    public function setBlock($block): self
-    {
-        $this->initialized['block'] = true;
-        $this->block = $block;
-
-        return $this;
-    }
-
-    /**
-     * A timestamp as seen by the protocol: second-level precision, epoch based.
-     */
-    public function getTimestamp()
-    {
-        return $this->timestamp;
-    }
-
-    /**
-     * A timestamp as seen by the protocol: second-level precision, epoch based.
-     */
-    public function setTimestamp($timestamp): self
-    {
-        $this->initialized['timestamp'] = true;
-        $this->timestamp = $timestamp;
-
-        return $this;
+        return ['block' => 'block', 'timestamp' => 'timestamp'];
     }
 }

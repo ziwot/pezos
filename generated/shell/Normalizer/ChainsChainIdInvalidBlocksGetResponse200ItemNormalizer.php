@@ -41,29 +41,38 @@ class ChainsChainIdInvalidBlocksGetResponse200ItemNormalizer implements Denormal
     {
         $object = new \Pezos\Generated\Shell\Model\ChainsChainIdInvalidBlocksGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ChainsChainIdInvalidBlocksGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('block', $data)) {
-            $object->setBlock($data['block']);
+            $value = $data['block'];
+            if (is_string($data['block'])) {
+                $value = $data['block'];
+            } elseif (is_array($data['block']) and \array_key_exists('invalid_utf8_string', $data['block'])) {
+                $value = $this->denormalizer->denormalize($data['block'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->block = $value;
             unset($data['block']);
         }
         if (\array_key_exists('level', $data)) {
-            $object->setLevel($data['level']);
+            $object->level = $data['level'];
             unset($data['level']);
         }
         if (\array_key_exists('errors', $data)) {
-            $object->setErrors($data['errors']);
+            $object->errors = $data['errors'];
             unset($data['errors']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -73,12 +82,22 @@ class ChainsChainIdInvalidBlocksGetResponse200ItemNormalizer implements Denormal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['block'] = $data->getBlock();
-        $dataArray['level'] = $data->getLevel();
-        $dataArray['errors'] = $data->getErrors();
-        foreach ($data as $key => $value) {
+        $value = $data->block;
+        if (is_string($data->block)) {
+            $value = $data->block;
+        } elseif (is_object($data->block)) {
+            $normalized = $this->normalizer->normalize($data->block, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['block'] = $value;
+        if (!array_key_exists('level', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ChainsChainIdInvalidBlocksGetResponse200Item::class, 'level');
+        }
+        $dataArray['level'] = $data->level;
+        $dataArray['errors'] = $data->errors;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

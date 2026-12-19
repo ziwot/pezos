@@ -41,31 +41,39 @@ class ContextDelegatesPkhCompanionKeyGetResponse200Normalizer implements Denorma
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDelegatesPkhCompanionKeyGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDelegatesPkhCompanionKeyGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('active', $data) && $data['active'] !== null) {
-            $object->setActive($data['active']);
+            $value = $data['active'];
+            if (is_array($data['active']) and \array_key_exists('pkh', $data['active']) and \array_key_exists('pk', $data['active'])) {
+                $value = $this->denormalizer->denormalize($data['active'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhCompanionKeyGetResponse200ActiveOneOf0::class, 'json', $context);
+            }
+            $object->active = $value;
             unset($data['active']);
-        } elseif (\array_key_exists('active', $data) && $data['active'] === null) {
-            $object->setActive(null);
+        } elseif (\array_key_exists('active', $data)) {
+            $object->active = null;
+            unset($data['active']);
         }
         if (\array_key_exists('pendings', $data)) {
             $values = [];
-            foreach ($data['pendings'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Proto\Model\ContextDelegatesPkhCompanionKeyGetResponse200PendingsItem::class, 'json', $context);
+            foreach ($data['pendings'] as $value_1) {
+                $values[] = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Proto\Model\ContextDelegatesPkhCompanionKeyGetResponse200PendingsItem::class, 'json', $context);
             }
-            $object->setPendings($values);
+            $object->pendings = $values;
             unset($data['pendings']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_2;
             }
         }
 
@@ -75,17 +83,26 @@ class ContextDelegatesPkhCompanionKeyGetResponse200Normalizer implements Denorma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['active'] = $data->getActive();
-        if ($data->isInitialized('pendings') && null !== $data->getPendings()) {
+        if (!array_key_exists('active', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhCompanionKeyGetResponse200::class, 'active');
+        }
+        $value = $data->active;
+        if (is_object($data->active)) {
+            $normalized = $this->normalizer->normalize($data->active, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['active'] = $value;
+        if (array_key_exists('pendings', get_object_vars($data)) && null !== ($data->pendings ?? null)) {
             $values = [];
-            foreach ($data->getPendings() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->pendings as $value_1) {
+                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['pendings'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_2;
             }
         }
 

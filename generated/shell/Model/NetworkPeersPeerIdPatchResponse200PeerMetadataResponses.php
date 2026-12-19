@@ -10,107 +10,35 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkPeersPeerIdPatchResponse200PeerMetadataResponses extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkPeersPeerIdPatchResponse200PeerMetadataResponses implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesSentOneOf0|NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesSentOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $sent;
-    protected $failed;
-    protected $received;
+    public $sent;
     /**
-     * Decimal representation of a big number.
-     *
-     * @var string
+     * @var NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesFailedOneOf0|NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesFailedOneOf1
      */
-    protected $unexpected;
+    public $failed;
     /**
-     * Decimal representation of a big number.
-     *
-     * @var string
+     * @var NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesReceivedOneOf0|NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesReceivedOneOf1
      */
-    protected $outdated;
-
-    public function getSent()
-    {
-        return $this->sent;
-    }
-
-    public function setSent($sent): self
-    {
-        $this->initialized['sent'] = true;
-        $this->sent = $sent;
-
-        return $this;
-    }
-
-    public function getFailed()
-    {
-        return $this->failed;
-    }
-
-    public function setFailed($failed): self
-    {
-        $this->initialized['failed'] = true;
-        $this->failed = $failed;
-
-        return $this;
-    }
-
-    public function getReceived()
-    {
-        return $this->received;
-    }
-
-    public function setReceived($received): self
-    {
-        $this->initialized['received'] = true;
-        $this->received = $received;
-
-        return $this;
-    }
-
+    public $received;
     /**
      * Decimal representation of a big number.
      */
-    public function getUnexpected(): string
-    {
-        return $this->unexpected;
-    }
-
+    public string $unexpected;
     /**
      * Decimal representation of a big number.
      */
-    public function setUnexpected(string $unexpected): self
+    public string $outdated;
+
+    public function definedProperties(): array
     {
-        $this->initialized['unexpected'] = true;
-        $this->unexpected = $unexpected;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getOutdated(): string
-    {
-        return $this->outdated;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setOutdated(string $outdated): self
-    {
-        $this->initialized['outdated'] = true;
-        $this->outdated = $outdated;
-
-        return $this;
+        return ['sent' => 'sent', 'failed' => 'failed', 'received' => 'received', 'unexpected' => 'unexpected', 'outdated' => 'outdated'];
     }
 }

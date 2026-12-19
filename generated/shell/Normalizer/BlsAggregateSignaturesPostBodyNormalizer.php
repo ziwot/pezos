@@ -41,33 +41,48 @@ class BlsAggregateSignaturesPostBodyNormalizer implements DenormalizerInterface,
     {
         $object = new \Pezos\Generated\Shell\Model\BlsAggregateSignaturesPostBody();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\BlsAggregateSignaturesPostBody::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('public_key', $data)) {
-            $object->setPublicKey($data['public_key']);
+            $value = $data['public_key'];
+            if (is_string($data['public_key'])) {
+                $value = $data['public_key'];
+            } elseif (is_array($data['public_key']) and \array_key_exists('invalid_utf8_string', $data['public_key'])) {
+                $value = $this->denormalizer->denormalize($data['public_key'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->publicKey = $value;
             unset($data['public_key']);
         }
         if (\array_key_exists('message', $data)) {
-            $object->setMessage($data['message']);
+            $object->message = $data['message'];
             unset($data['message']);
         }
         if (\array_key_exists('signature_shares', $data)) {
             $values = [];
-            foreach ($data['signature_shares'] as $value) {
-                $values[] = $value;
+            foreach ($data['signature_shares'] as $value_1) {
+                $value_2 = $value_1;
+                if (is_string($value_1)) {
+                    $value_2 = $value_1;
+                } elseif (is_array($value_1) and \array_key_exists('invalid_utf8_string', $value_1)) {
+                    $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values[] = $value_2;
             }
-            $object->setSignatureShares($values);
+            $object->signatureShares = $values;
             unset($data['signature_shares']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_3;
             }
         }
 
@@ -77,16 +92,39 @@ class BlsAggregateSignaturesPostBodyNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['public_key'] = $data->getPublicKey();
-        $dataArray['message'] = $data->getMessage();
-        $values = [];
-        foreach ($data->getSignatureShares() as $value) {
-            $values[] = $value;
+        $value = $data->publicKey;
+        if (is_string($data->publicKey)) {
+            $value = $data->publicKey;
+        } elseif (is_object($data->publicKey)) {
+            $normalized = $this->normalizer->normalize($data->publicKey, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['public_key'] = $value;
+        if (!array_key_exists('message', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\BlsAggregateSignaturesPostBody::class, 'message');
+        }
+        $dataArray['message'] = $data->message;
+        if (!array_key_exists('signatureShares', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\BlsAggregateSignaturesPostBody::class, 'signatureShares');
+        }
+        $values = null;
+        if (null !== $data->signatureShares) {
+            $values = [];
+            foreach ($data->signatureShares as $value_1) {
+                $value_2 = $value_1;
+                if (is_string($value_1)) {
+                    $value_2 = $value_1;
+                } elseif (is_object($value_1)) {
+                    $normalized_1 = $this->normalizer->normalize($value_1, 'json', $context);
+                    $value_2 = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+                }
+                $values[] = $value_2;
+            }
         }
         $dataArray['signature_shares'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_3;
             }
         }
 

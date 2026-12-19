@@ -41,20 +41,23 @@ class LocalBatcherQueueGetResponse200ItemMessageNormalizer implements Denormaliz
     {
         $object = new \Pezos\Generated\Rollup\Model\LocalBatcherQueueGetResponse200ItemMessage();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\LocalBatcherQueueGetResponse200ItemMessage::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('content', $data)) {
-            $object->setContent($data['content']);
+            $object->content = $data['content'];
             unset($data['content']);
         }
         if (\array_key_exists('counter', $data)) {
-            $object->setCounter($data['counter']);
+            $object->counter = $data['counter'];
             unset($data['counter']);
         }
         foreach ($data as $key => $value) {
@@ -69,9 +72,15 @@ class LocalBatcherQueueGetResponse200ItemMessageNormalizer implements Denormaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['content'] = $data->getContent();
-        $dataArray['counter'] = $data->getCounter();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('content', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\LocalBatcherQueueGetResponse200ItemMessage::class, 'content');
+        }
+        $dataArray['content'] = $data->content;
+        if (!array_key_exists('counter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\LocalBatcherQueueGetResponse200ItemMessage::class, 'counter');
+        }
+        $dataArray['counter'] = $data->counter;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -41,24 +41,27 @@ class ContextTotalCurrentlyStakedGetResponse200Normalizer implements Denormalize
     {
         $object = new \Pezos\Generated\Proto\Model\ContextTotalCurrentlyStakedGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextTotalCurrentlyStakedGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('delegates', $data)) {
-            $object->setDelegates($data['delegates']);
+            $object->delegates = $data['delegates'];
             unset($data['delegates']);
         }
         if (\array_key_exists('delegators', $data)) {
-            $object->setDelegators($data['delegators']);
+            $object->delegators = $data['delegators'];
             unset($data['delegators']);
         }
         if (\array_key_exists('overstaked', $data)) {
-            $object->setOverstaked($data['overstaked']);
+            $object->overstaked = $data['overstaked'];
             unset($data['overstaked']);
         }
         foreach ($data as $key => $value) {
@@ -73,10 +76,19 @@ class ContextTotalCurrentlyStakedGetResponse200Normalizer implements Denormalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['delegates'] = $data->getDelegates();
-        $dataArray['delegators'] = $data->getDelegators();
-        $dataArray['overstaked'] = $data->getOverstaked();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('delegates', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextTotalCurrentlyStakedGetResponse200::class, 'delegates');
+        }
+        $dataArray['delegates'] = $data->delegates;
+        if (!array_key_exists('delegators', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextTotalCurrentlyStakedGetResponse200::class, 'delegators');
+        }
+        $dataArray['delegators'] = $data->delegators;
+        if (!array_key_exists('overstaked', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextTotalCurrentlyStakedGetResponse200::class, 'overstaked');
+        }
+        $dataArray['overstaked'] = $data->overstaked;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

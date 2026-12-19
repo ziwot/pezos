@@ -41,16 +41,19 @@ class LocalOutboxPendingGetResponse200ItemNormalizer implements DenormalizerInte
     {
         $object = new \Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('outbox_level', $data)) {
-            $object->setOutboxLevel($data['outbox_level']);
+            $object->outboxLevel = $data['outbox_level'];
             unset($data['outbox_level']);
         }
         if (\array_key_exists('messages', $data)) {
@@ -58,11 +61,11 @@ class LocalOutboxPendingGetResponse200ItemNormalizer implements DenormalizerInte
             foreach ($data['messages'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200ItemMessagesItem::class, 'json', $context);
             }
-            $object->setMessages($values);
+            $object->messages = $values;
             unset($data['messages']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
             unset($data['status']);
         }
         foreach ($data as $key => $value_1) {
@@ -77,14 +80,27 @@ class LocalOutboxPendingGetResponse200ItemNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['outbox_level'] = $data->getOutboxLevel();
-        $values = [];
-        foreach ($data->getMessages() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        if (!array_key_exists('outboxLevel', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200Item::class, 'outboxLevel');
+        }
+        $dataArray['outbox_level'] = $data->outboxLevel;
+        if (!array_key_exists('messages', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200Item::class, 'messages');
+        }
+        $values = null;
+        if (null !== $data->messages) {
+            $values = [];
+            foreach ($data->messages as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['messages'] = $values;
-        $dataArray['status'] = $data->getStatus();
-        foreach ($data as $key => $value_1) {
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\LocalOutboxPendingGetResponse200Item::class, 'status');
+        }
+        $dataArray['status'] = $data->status;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

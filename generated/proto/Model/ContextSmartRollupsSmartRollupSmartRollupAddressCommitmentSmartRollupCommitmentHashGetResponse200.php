@@ -10,85 +10,28 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextSmartRollupsSmartRollupSmartRollupAddressCommitmentSmartRollupCommitmentHashGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextSmartRollupsSmartRollupSmartRollupAddressCommitmentSmartRollupCommitmentHashGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $compressedState;
+    public $compressedState;
+    public int $inboxLevel;
     /**
-     * @var int
+     * @var string|UnistringOneOf1
      */
-    protected $inboxLevel;
-    protected $predecessor;
-    /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
-     */
-    protected $numberOfTicks;
-
-    public function getCompressedState()
-    {
-        return $this->compressedState;
-    }
-
-    public function setCompressedState($compressedState): self
-    {
-        $this->initialized['compressedState'] = true;
-        $this->compressedState = $compressedState;
-
-        return $this;
-    }
-
-    public function getInboxLevel(): int
-    {
-        return $this->inboxLevel;
-    }
-
-    public function setInboxLevel(int $inboxLevel): self
-    {
-        $this->initialized['inboxLevel'] = true;
-        $this->inboxLevel = $inboxLevel;
-
-        return $this;
-    }
-
-    public function getPredecessor()
-    {
-        return $this->predecessor;
-    }
-
-    public function setPredecessor($predecessor): self
-    {
-        $this->initialized['predecessor'] = true;
-        $this->predecessor = $predecessor;
-
-        return $this;
-    }
-
+    public $predecessor;
     /**
      * Decimal representation of 64 bit integers.
      */
-    public function getNumberOfTicks(): string
-    {
-        return $this->numberOfTicks;
-    }
+    public string $numberOfTicks;
 
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setNumberOfTicks(string $numberOfTicks): self
+    public function definedProperties(): array
     {
-        $this->initialized['numberOfTicks'] = true;
-        $this->numberOfTicks = $numberOfTicks;
-
-        return $this;
+        return ['compressedState' => 'compressed_state', 'inboxLevel' => 'inbox_level', 'predecessor' => 'predecessor', 'numberOfTicks' => 'number_of_ticks'];
     }
 }

@@ -41,52 +41,55 @@ class NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResultsNormalizer 
     {
         $object = new \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('cannot_download', $data)) {
-            $object->setCannotDownload($data['cannot_download']);
+            $object->cannotDownload = $data['cannot_download'];
             unset($data['cannot_download']);
         }
         if (\array_key_exists('cannot_parse', $data)) {
-            $object->setCannotParse($data['cannot_parse']);
+            $object->cannotParse = $data['cannot_parse'];
             unset($data['cannot_parse']);
         }
         if (\array_key_exists('refused_by_prefilter', $data)) {
-            $object->setRefusedByPrefilter($data['refused_by_prefilter']);
+            $object->refusedByPrefilter = $data['refused_by_prefilter'];
             unset($data['refused_by_prefilter']);
         }
         if (\array_key_exists('refused_by_postfilter', $data)) {
-            $object->setRefusedByPostfilter($data['refused_by_postfilter']);
+            $object->refusedByPostfilter = $data['refused_by_postfilter'];
             unset($data['refused_by_postfilter']);
         }
         if (\array_key_exists('applied', $data)) {
-            $object->setApplied($data['applied']);
+            $object->applied = $data['applied'];
             unset($data['applied']);
         }
         if (\array_key_exists('branch_delayed', $data)) {
-            $object->setBranchDelayed($data['branch_delayed']);
+            $object->branchDelayed = $data['branch_delayed'];
             unset($data['branch_delayed']);
         }
         if (\array_key_exists('branch_refused', $data)) {
-            $object->setBranchRefused($data['branch_refused']);
+            $object->branchRefused = $data['branch_refused'];
             unset($data['branch_refused']);
         }
         if (\array_key_exists('refused', $data)) {
-            $object->setRefused($data['refused']);
+            $object->refused = $data['refused'];
             unset($data['refused']);
         }
         if (\array_key_exists('duplicate', $data)) {
-            $object->setDuplicate($data['duplicate']);
+            $object->duplicate = $data['duplicate'];
             unset($data['duplicate']);
         }
         if (\array_key_exists('outdated', $data)) {
-            $object->setOutdated($data['outdated']);
+            $object->outdated = $data['outdated'];
             unset($data['outdated']);
         }
         foreach ($data as $key => $value) {
@@ -101,17 +104,47 @@ class NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResultsNormalizer 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['cannot_download'] = $data->getCannotDownload();
-        $dataArray['cannot_parse'] = $data->getCannotParse();
-        $dataArray['refused_by_prefilter'] = $data->getRefusedByPrefilter();
-        $dataArray['refused_by_postfilter'] = $data->getRefusedByPostfilter();
-        $dataArray['applied'] = $data->getApplied();
-        $dataArray['branch_delayed'] = $data->getBranchDelayed();
-        $dataArray['branch_refused'] = $data->getBranchRefused();
-        $dataArray['refused'] = $data->getRefused();
-        $dataArray['duplicate'] = $data->getDuplicate();
-        $dataArray['outdated'] = $data->getOutdated();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('cannotDownload', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, 'cannotDownload');
+        }
+        $dataArray['cannot_download'] = $data->cannotDownload;
+        if (!array_key_exists('cannotParse', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, 'cannotParse');
+        }
+        $dataArray['cannot_parse'] = $data->cannotParse;
+        if (!array_key_exists('refusedByPrefilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, 'refusedByPrefilter');
+        }
+        $dataArray['refused_by_prefilter'] = $data->refusedByPrefilter;
+        if (!array_key_exists('refusedByPostfilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, 'refusedByPostfilter');
+        }
+        $dataArray['refused_by_postfilter'] = $data->refusedByPostfilter;
+        if (!array_key_exists('applied', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, 'applied');
+        }
+        $dataArray['applied'] = $data->applied;
+        if (!array_key_exists('branchDelayed', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, 'branchDelayed');
+        }
+        $dataArray['branch_delayed'] = $data->branchDelayed;
+        if (!array_key_exists('branchRefused', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, 'branchRefused');
+        }
+        $dataArray['branch_refused'] = $data->branchRefused;
+        if (!array_key_exists('refused', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, 'refused');
+        }
+        $dataArray['refused'] = $data->refused;
+        if (!array_key_exists('duplicate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, 'duplicate');
+        }
+        $dataArray['duplicate'] = $data->duplicate;
+        if (!array_key_exists('outdated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, 'outdated');
+        }
+        $dataArray['outdated'] = $data->outdated;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

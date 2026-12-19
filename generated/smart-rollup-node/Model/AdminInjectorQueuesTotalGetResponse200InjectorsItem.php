@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class AdminInjectorQueuesTotalGetResponse200InjectorsItem extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class AdminInjectorQueuesTotalGetResponse200InjectorsItem implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<string>
      */
-    protected $tags;
-    /**
-     * @var int
-     */
-    protected $queueSize;
+    public array $tags;
+    public int $queueSize;
 
-    /**
-     * @return list<string>
-     */
-    public function getTags(): array
+    public function definedProperties(): array
     {
-        return $this->tags;
-    }
-
-    /**
-     * @param list<string> $tags
-     */
-    public function setTags(array $tags): self
-    {
-        $this->initialized['tags'] = true;
-        $this->tags = $tags;
-
-        return $this;
-    }
-
-    public function getQueueSize(): int
-    {
-        return $this->queueSize;
-    }
-
-    public function setQueueSize(int $queueSize): self
-    {
-        $this->initialized['queueSize'] = true;
-        $this->queueSize = $queueSize;
-
-        return $this;
+        return ['tags' => 'tags', 'queueSize' => 'queue_size'];
     }
 }

@@ -10,296 +10,55 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkPeersPeerIdPatchResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkPeersPeerIdPatchResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var float
-     */
-    protected $score;
-    /**
-     * @var bool
-     */
-    protected $trusted;
-    /**
-     * @var NetworkPeersPeerIdPatchResponse200ConnMetadata
-     */
-    protected $connMetadata;
-    /**
-     * @var NetworkPeersPeerIdPatchResponse200PeerMetadata
-     */
-    protected $peerMetadata;
-    /**
-     * The state a peer connection can be in: accepted (when the connection is being established), running (when the connection is already established), disconnected (otherwise).
-     *
-     * @var string
-     */
-    protected $state;
-    /**
-     * The identifier for a p2p connection. It includes an address and a port number.
-     *
-     * @var P2pConnectionId
-     */
-    protected $reachableAt;
-    /**
-     * Statistics about the p2p network.
-     *
-     * @var P2pStat
-     */
-    protected $stat;
-    /**
-     * @var list<mixed>
-     */
-    protected $lastFailedConnection;
-    /**
-     * @var list<mixed>
-     */
-    protected $lastRejectedConnection;
-    /**
-     * @var list<mixed>
-     */
-    protected $lastEstablishedConnection;
-    /**
-     * @var list<mixed>
-     */
-    protected $lastDisconnection;
-    /**
-     * @var list<mixed>
-     */
-    protected $lastSeen;
-    /**
-     * @var list<mixed>
-     */
-    protected $lastMiss;
-
-    public function getScore(): float
-    {
-        return $this->score;
-    }
-
-    public function setScore(float $score): self
-    {
-        $this->initialized['score'] = true;
-        $this->score = $score;
-
-        return $this;
-    }
-
-    public function getTrusted(): bool
-    {
-        return $this->trusted;
-    }
-
-    public function setTrusted(bool $trusted): self
-    {
-        $this->initialized['trusted'] = true;
-        $this->trusted = $trusted;
-
-        return $this;
-    }
-
-    public function getConnMetadata(): NetworkPeersPeerIdPatchResponse200ConnMetadata
-    {
-        return $this->connMetadata;
-    }
-
-    public function setConnMetadata(NetworkPeersPeerIdPatchResponse200ConnMetadata $connMetadata): self
-    {
-        $this->initialized['connMetadata'] = true;
-        $this->connMetadata = $connMetadata;
-
-        return $this;
-    }
-
-    public function getPeerMetadata(): NetworkPeersPeerIdPatchResponse200PeerMetadata
-    {
-        return $this->peerMetadata;
-    }
-
-    public function setPeerMetadata(NetworkPeersPeerIdPatchResponse200PeerMetadata $peerMetadata): self
-    {
-        $this->initialized['peerMetadata'] = true;
-        $this->peerMetadata = $peerMetadata;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public float $score;
+    public bool $trusted;
+    public NetworkPeersPeerIdPatchResponse200ConnMetadata $connMetadata;
+    public NetworkPeersPeerIdPatchResponse200PeerMetadata $peerMetadata;
     /**
      * The state a peer connection can be in: accepted (when the connection is being established), running (when the connection is already established), disconnected (otherwise).
      */
-    public function getState(): string
-    {
-        return $this->state;
-    }
-
-    /**
-     * The state a peer connection can be in: accepted (when the connection is being established), running (when the connection is already established), disconnected (otherwise).
-     */
-    public function setState(string $state): self
-    {
-        $this->initialized['state'] = true;
-        $this->state = $state;
-
-        return $this;
-    }
-
+    public string $state;
     /**
      * The identifier for a p2p connection. It includes an address and a port number.
      */
-    public function getReachableAt(): P2pConnectionId
-    {
-        return $this->reachableAt;
-    }
-
-    /**
-     * The identifier for a p2p connection. It includes an address and a port number.
-     */
-    public function setReachableAt(P2pConnectionId $reachableAt): self
-    {
-        $this->initialized['reachableAt'] = true;
-        $this->reachableAt = $reachableAt;
-
-        return $this;
-    }
-
+    public P2pConnectionId $reachableAt;
     /**
      * Statistics about the p2p network.
      */
-    public function getStat(): P2pStat
-    {
-        return $this->stat;
-    }
-
+    public P2pStat $stat;
     /**
-     * Statistics about the p2p network.
+     * @var list<P2pConnectionId|string|UnistringOneOf1>
      */
-    public function setStat(P2pStat $stat): self
-    {
-        $this->initialized['stat'] = true;
-        $this->stat = $stat;
-
-        return $this;
-    }
-
+    public array $lastFailedConnection;
     /**
-     * @return list<mixed>
+     * @var list<P2pConnectionId|string|UnistringOneOf1>
      */
-    public function getLastFailedConnection(): array
-    {
-        return $this->lastFailedConnection;
-    }
-
+    public array $lastRejectedConnection;
     /**
-     * @param list<mixed> $lastFailedConnection
+     * @var list<P2pConnectionId|string|UnistringOneOf1>
      */
-    public function setLastFailedConnection(array $lastFailedConnection): self
-    {
-        $this->initialized['lastFailedConnection'] = true;
-        $this->lastFailedConnection = $lastFailedConnection;
-
-        return $this;
-    }
-
+    public array $lastEstablishedConnection;
     /**
-     * @return list<mixed>
+     * @var list<P2pConnectionId|string|UnistringOneOf1>
      */
-    public function getLastRejectedConnection(): array
-    {
-        return $this->lastRejectedConnection;
-    }
-
+    public array $lastDisconnection;
     /**
-     * @param list<mixed> $lastRejectedConnection
+     * @var list<P2pConnectionId|string|UnistringOneOf1>
      */
-    public function setLastRejectedConnection(array $lastRejectedConnection): self
-    {
-        $this->initialized['lastRejectedConnection'] = true;
-        $this->lastRejectedConnection = $lastRejectedConnection;
-
-        return $this;
-    }
-
+    public array $lastSeen;
     /**
-     * @return list<mixed>
+     * @var list<P2pConnectionId|string|UnistringOneOf1>
      */
-    public function getLastEstablishedConnection(): array
+    public array $lastMiss;
+
+    public function definedProperties(): array
     {
-        return $this->lastEstablishedConnection;
-    }
-
-    /**
-     * @param list<mixed> $lastEstablishedConnection
-     */
-    public function setLastEstablishedConnection(array $lastEstablishedConnection): self
-    {
-        $this->initialized['lastEstablishedConnection'] = true;
-        $this->lastEstablishedConnection = $lastEstablishedConnection;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getLastDisconnection(): array
-    {
-        return $this->lastDisconnection;
-    }
-
-    /**
-     * @param list<mixed> $lastDisconnection
-     */
-    public function setLastDisconnection(array $lastDisconnection): self
-    {
-        $this->initialized['lastDisconnection'] = true;
-        $this->lastDisconnection = $lastDisconnection;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getLastSeen(): array
-    {
-        return $this->lastSeen;
-    }
-
-    /**
-     * @param list<mixed> $lastSeen
-     */
-    public function setLastSeen(array $lastSeen): self
-    {
-        $this->initialized['lastSeen'] = true;
-        $this->lastSeen = $lastSeen;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getLastMiss(): array
-    {
-        return $this->lastMiss;
-    }
-
-    /**
-     * @param list<mixed> $lastMiss
-     */
-    public function setLastMiss(array $lastMiss): self
-    {
-        $this->initialized['lastMiss'] = true;
-        $this->lastMiss = $lastMiss;
-
-        return $this;
+        return ['score' => 'score', 'trusted' => 'trusted', 'connMetadata' => 'conn_metadata', 'peerMetadata' => 'peer_metadata', 'state' => 'state', 'reachableAt' => 'reachable_at', 'stat' => 'stat', 'lastFailedConnection' => 'last_failed_connection', 'lastRejectedConnection' => 'last_rejected_connection', 'lastEstablishedConnection' => 'last_established_connection', 'lastDisconnection' => 'last_disconnection', 'lastSeen' => 'last_seen', 'lastMiss' => 'last_miss'];
     }
 }

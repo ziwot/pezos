@@ -10,52 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersForgeBlsConsensusOperationsPostBody extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersForgeBlsConsensusOperationsPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $branch;
+    public $branch;
     /**
-     * @var list<mixed>
+     * @var list<_026PtUSHuaiOperationAlphaContentsOneOf0|_026PtUSHuaiOperationAlphaContentsOneOf1|_026PtUSHuaiOperationAlphaContentsOneOf2|_026PtUSHuaiOperationAlphaContentsOneOf3|_026PtUSHuaiOperationAlphaContentsOneOf4|_026PtUSHuaiOperationAlphaContentsOneOf5|_026PtUSHuaiOperationAlphaContentsOneOf6|_026PtUSHuaiOperationAlphaContentsOneOf7|_026PtUSHuaiOperationAlphaContentsOneOf8|_026PtUSHuaiOperationAlphaContentsOneOf9|_026PtUSHuaiOperationAlphaContentsOneOf10|_026PtUSHuaiOperationAlphaContentsOneOf11|_026PtUSHuaiOperationAlphaContentsOneOf12|_026PtUSHuaiOperationAlphaContentsOneOf13|_026PtUSHuaiOperationAlphaContentsOneOf14|_026PtUSHuaiOperationAlphaContentsOneOf15|_026PtUSHuaiOperationAlphaContentsOneOf16|_026PtUSHuaiOperationAlphaContentsOneOf17|_026PtUSHuaiOperationAlphaContentsOneOf18|_026PtUSHuaiOperationAlphaContentsOneOf19|_026PtUSHuaiOperationAlphaContentsOneOf20|_026PtUSHuaiOperationAlphaContentsOneOf21|_026PtUSHuaiOperationAlphaContentsOneOf22|_026PtUSHuaiOperationAlphaContentsOneOf23|_026PtUSHuaiOperationAlphaContentsOneOf24|_026PtUSHuaiOperationAlphaContentsOneOf25|_026PtUSHuaiOperationAlphaContentsOneOf26|_026PtUSHuaiOperationAlphaContentsOneOf27|_026PtUSHuaiOperationAlphaContentsOneOf28|_026PtUSHuaiOperationAlphaContentsOneOf29|_026PtUSHuaiOperationAlphaContentsOneOf30|_026PtUSHuaiOperationAlphaContentsOneOf31|_026PtUSHuaiOperationAlphaContentsOneOf32|_026PtUSHuaiOperationAlphaContentsOneOf33|_026PtUSHuaiOperationAlphaContentsOneOf34|_026PtUSHuaiOperationAlphaContentsOneOf35|_026PtUSHuaiOperationAlphaContentsOneOf36>
      */
-    protected $contents;
+    public array $contents;
 
-    public function getBranch()
+    public function definedProperties(): array
     {
-        return $this->branch;
-    }
-
-    public function setBranch($branch): self
-    {
-        $this->initialized['branch'] = true;
-        $this->branch = $branch;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getContents(): array
-    {
-        return $this->contents;
-    }
-
-    /**
-     * @param list<mixed> $contents
-     */
-    public function setContents(array $contents): self
-    {
-        $this->initialized['contents'] = true;
-        $this->contents = $contents;
-
-        return $this;
+        return ['branch' => 'branch', 'contents' => 'contents'];
     }
 }

@@ -41,45 +41,66 @@ class HelpersValidatorsGetResponse200ItemDelegatesItemNormalizer implements Deno
     {
         $object = new \Pezos\Generated\Proto\Model\HelpersValidatorsGetResponse200ItemDelegatesItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HelpersValidatorsGetResponse200ItemDelegatesItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('delegate', $data)) {
-            $object->setDelegate($data['delegate']);
+            $value = $data['delegate'];
+            if (is_string($data['delegate'])) {
+                $value = $data['delegate'];
+            } elseif (is_array($data['delegate']) and \array_key_exists('invalid_utf8_string', $data['delegate'])) {
+                $value = $this->denormalizer->denormalize($data['delegate'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->delegate = $value;
             unset($data['delegate']);
         }
         if (\array_key_exists('rounds', $data)) {
             $values = [];
-            foreach ($data['rounds'] as $value) {
-                $values[] = $value;
+            foreach ($data['rounds'] as $value_1) {
+                $values[] = $value_1;
             }
-            $object->setRounds($values);
+            $object->rounds = $values;
             unset($data['rounds']);
         }
         if (\array_key_exists('consensus_key', $data)) {
-            $object->setConsensusKey($data['consensus_key']);
+            $value_2 = $data['consensus_key'];
+            if (is_string($data['consensus_key'])) {
+                $value_2 = $data['consensus_key'];
+            } elseif (is_array($data['consensus_key']) and \array_key_exists('invalid_utf8_string', $data['consensus_key'])) {
+                $value_2 = $this->denormalizer->denormalize($data['consensus_key'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->consensusKey = $value_2;
             unset($data['consensus_key']);
         }
         if (\array_key_exists('companion_key', $data)) {
-            $object->setCompanionKey($data['companion_key']);
+            $value_3 = $data['companion_key'];
+            if (is_string($data['companion_key'])) {
+                $value_3 = $data['companion_key'];
+            } elseif (is_array($data['companion_key']) and \array_key_exists('invalid_utf8_string', $data['companion_key'])) {
+                $value_3 = $this->denormalizer->denormalize($data['companion_key'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->companionKey = $value_3;
             unset($data['companion_key']);
         }
         if (\array_key_exists('attesting_power', $data)) {
-            $object->setAttestingPower($data['attesting_power']);
+            $object->attestingPower = $data['attesting_power'];
             unset($data['attesting_power']);
         }
         if (\array_key_exists('attestation_slot', $data)) {
-            $object->setAttestationSlot($data['attestation_slot']);
+            $object->attestationSlot = $data['attestation_slot'];
             unset($data['attestation_slot']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_4;
             }
         }
 
@@ -89,21 +110,54 @@ class HelpersValidatorsGetResponse200ItemDelegatesItemNormalizer implements Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['delegate'] = $data->getDelegate();
-        $values = [];
-        foreach ($data->getRounds() as $value) {
-            $values[] = $value;
+        $value = $data->delegate;
+        if (is_string($data->delegate)) {
+            $value = $data->delegate;
+        } elseif (is_object($data->delegate)) {
+            $normalized = $this->normalizer->normalize($data->delegate, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['delegate'] = $value;
+        if (!array_key_exists('rounds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersValidatorsGetResponse200ItemDelegatesItem::class, 'rounds');
+        }
+        $values = null;
+        if (null !== $data->rounds) {
+            $values = [];
+            foreach ($data->rounds as $value_1) {
+                $values[] = $value_1;
+            }
         }
         $dataArray['rounds'] = $values;
-        $dataArray['consensus_key'] = $data->getConsensusKey();
-        if ($data->isInitialized('companionKey') && null !== $data->getCompanionKey()) {
-            $dataArray['companion_key'] = $data->getCompanionKey();
+        $value_2 = $data->consensusKey;
+        if (is_string($data->consensusKey)) {
+            $value_2 = $data->consensusKey;
+        } elseif (is_object($data->consensusKey)) {
+            $normalized_1 = $this->normalizer->normalize($data->consensusKey, 'json', $context);
+            $value_2 = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        $dataArray['attesting_power'] = $data->getAttestingPower();
-        $dataArray['attestation_slot'] = $data->getAttestationSlot();
-        foreach ($data as $key => $value_1) {
+        $dataArray['consensus_key'] = $value_2;
+        if (array_key_exists('companionKey', get_object_vars($data)) && null !== ($data->companionKey ?? null)) {
+            $value_3 = $data->companionKey;
+            if (is_string($data->companionKey)) {
+                $value_3 = $data->companionKey;
+            } elseif (is_object($data->companionKey)) {
+                $normalized_2 = $this->normalizer->normalize($data->companionKey, 'json', $context);
+                $value_3 = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
+            $dataArray['companion_key'] = $value_3;
+        }
+        if (!array_key_exists('attestingPower', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersValidatorsGetResponse200ItemDelegatesItem::class, 'attestingPower');
+        }
+        $dataArray['attesting_power'] = $data->attestingPower;
+        if (!array_key_exists('attestationSlot', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersValidatorsGetResponse200ItemDelegatesItem::class, 'attestationSlot');
+        }
+        $dataArray['attestation_slot'] = $data->attestationSlot;
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_4;
             }
         }
 

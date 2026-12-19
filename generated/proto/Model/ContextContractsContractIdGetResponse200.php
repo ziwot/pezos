@@ -10,121 +10,35 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextContractsContractIdGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextContractsContractIdGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $balance;
-    protected $delegate;
-    /**
-     * @var _024PtTALLiNScriptedContracts
-     */
-    protected $script;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $counter;
-    /**
-     * field present for implicit account only: true means the manager pk has been revealed.
-     *
-     * @var bool
-     */
-    protected $revealed;
-
+    use AdditionalAndPatternProperties;
     /**
      * Decimal representation of a positive big number.
      */
-    public function getBalance(): string
-    {
-        return $this->balance;
-    }
-
+    public string $balance;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $delegate;
+    /**
+     * @var _026PtUSHuaiScriptedContracts|ContextContractsContractIdGetResponse200ScriptOneOf1
+     */
+    public $script;
     /**
      * Decimal representation of a positive big number.
      */
-    public function setBalance(string $balance): self
-    {
-        $this->initialized['balance'] = true;
-        $this->balance = $balance;
-
-        return $this;
-    }
-
-    public function getDelegate()
-    {
-        return $this->delegate;
-    }
-
-    public function setDelegate($delegate): self
-    {
-        $this->initialized['delegate'] = true;
-        $this->delegate = $delegate;
-
-        return $this;
-    }
-
-    public function getScript(): _024PtTALLiNScriptedContracts
-    {
-        return $this->script;
-    }
-
-    public function setScript(_024PtTALLiNScriptedContracts $script): self
-    {
-        $this->initialized['script'] = true;
-        $this->script = $script;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getCounter(): string
-    {
-        return $this->counter;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setCounter(string $counter): self
-    {
-        $this->initialized['counter'] = true;
-        $this->counter = $counter;
-
-        return $this;
-    }
-
+    public string $counter;
     /**
      * field present for implicit account only: true means the manager pk has been revealed.
      */
-    public function getRevealed(): bool
-    {
-        return $this->revealed;
-    }
+    public bool $revealed;
 
-    /**
-     * field present for implicit account only: true means the manager pk has been revealed.
-     */
-    public function setRevealed(bool $revealed): self
+    public function definedProperties(): array
     {
-        $this->initialized['revealed'] = true;
-        $this->revealed = $revealed;
-
-        return $this;
+        return ['balance' => 'balance', 'delegate' => 'delegate', 'script' => 'script', 'counter' => 'counter', 'revealed' => 'revealed'];
     }
 }

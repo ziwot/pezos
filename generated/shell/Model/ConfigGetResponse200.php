@@ -10,238 +10,63 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ConfigGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Location of the data dir on disk.
-     */
-    protected $dataDir;
-    /**
-     * Disable the node configuration validation.
      *
-     * @var bool
+     * @var string|UnistringOneOf1
      */
-    protected $disableConfigValidation;
-    /**
-     * Configuration of rpc parameters.
-     *
-     * @var ConfigGetResponse200Rpc
-     */
-    protected $rpc;
-    /**
-     * Configuration of network parameters.
-     *
-     * @var ConfigGetResponse200P2p
-     */
-    protected $p2p;
-    /**
-     * Configuration of the Lwt-log sink (part of the logging framework).
-     *
-     * @var ConfigGetResponse200Log
-     */
-    protected $log;
-    /**
-     * Configuration of the structured logging framework.
-     */
-    protected $internalEvents;
-    /**
-     * Configuration of network parameters.
-     *
-     * @var ConfigGetResponse200Shell
-     */
-    protected $shell;
-    /**
-     * Configuration of which network/blockchain to connect to.
-     */
-    protected $network;
-    /**
-     * Configuration of the Prometheus metrics endpoint.
-     *
-     * @var list<mixed>
-     */
-    protected $metricsAddr;
-
-    /**
-     * Location of the data dir on disk.
-     */
-    public function getDataDir()
-    {
-        return $this->dataDir;
-    }
-
-    /**
-     * Location of the data dir on disk.
-     */
-    public function setDataDir($dataDir): self
-    {
-        $this->initialized['dataDir'] = true;
-        $this->dataDir = $dataDir;
-
-        return $this;
-    }
-
+    public $dataDir;
     /**
      * Disable the node configuration validation.
      */
-    public function getDisableConfigValidation(): bool
-    {
-        return $this->disableConfigValidation;
-    }
-
-    /**
-     * Disable the node configuration validation.
-     */
-    public function setDisableConfigValidation(bool $disableConfigValidation): self
-    {
-        $this->initialized['disableConfigValidation'] = true;
-        $this->disableConfigValidation = $disableConfigValidation;
-
-        return $this;
-    }
-
+    public bool $disableConfigValidation;
     /**
      * Configuration of rpc parameters.
      */
-    public function getRpc(): ConfigGetResponse200Rpc
-    {
-        return $this->rpc;
-    }
-
-    /**
-     * Configuration of rpc parameters.
-     */
-    public function setRpc(ConfigGetResponse200Rpc $rpc): self
-    {
-        $this->initialized['rpc'] = true;
-        $this->rpc = $rpc;
-
-        return $this;
-    }
-
+    public ConfigGetResponse200Rpc $rpc;
     /**
      * Configuration of network parameters.
      */
-    public function getP2p(): ConfigGetResponse200P2p
-    {
-        return $this->p2p;
-    }
-
-    /**
-     * Configuration of network parameters.
-     */
-    public function setP2p(ConfigGetResponse200P2p $p2p): self
-    {
-        $this->initialized['p2p'] = true;
-        $this->p2p = $p2p;
-
-        return $this;
-    }
-
+    public ConfigGetResponse200P2p $p2p;
     /**
      * Configuration of the Lwt-log sink (part of the logging framework).
      */
-    public function getLog(): ConfigGetResponse200Log
-    {
-        return $this->log;
-    }
-
-    /**
-     * Configuration of the Lwt-log sink (part of the logging framework).
-     */
-    public function setLog(ConfigGetResponse200Log $log): self
-    {
-        $this->initialized['log'] = true;
-        $this->log = $log;
-
-        return $this;
-    }
-
+    public ConfigGetResponse200Log $log;
     /**
      * Configuration of the structured logging framework.
+     *
+     * @var ConfigGetResponse200InternalEventsOneOf0|ConfigGetResponse200InternalEventsOneOf1
      */
-    public function getInternalEvents()
-    {
-        return $this->internalEvents;
-    }
-
-    /**
-     * Configuration of the structured logging framework.
-     */
-    public function setInternalEvents($internalEvents): self
-    {
-        $this->initialized['internalEvents'] = true;
-        $this->internalEvents = $internalEvents;
-
-        return $this;
-    }
-
+    public $internalEvents;
     /**
      * Configuration of network parameters.
      */
-    public function getShell(): ConfigGetResponse200Shell
-    {
-        return $this->shell;
-    }
-
-    /**
-     * Configuration of network parameters.
-     */
-    public function setShell(ConfigGetResponse200Shell $shell): self
-    {
-        $this->initialized['shell'] = true;
-        $this->shell = $shell;
-
-        return $this;
-    }
-
+    public ConfigGetResponse200Shell $shell;
     /**
      * Configuration of which network/blockchain to connect to.
+     *
+     * @var string|ConfigGetResponse200NetworkOneOf4
      */
-    public function getNetwork()
-    {
-        return $this->network;
-    }
-
-    /**
-     * Configuration of which network/blockchain to connect to.
-     */
-    public function setNetwork($network): self
-    {
-        $this->initialized['network'] = true;
-        $this->network = $network;
-
-        return $this;
-    }
-
+    public $network;
     /**
      * Configuration of the Prometheus metrics endpoint.
      *
-     * @return list<mixed>
+     * @var list<string|UnistringOneOf1>
      */
-    public function getMetricsAddr(): array
-    {
-        return $this->metricsAddr;
-    }
-
+    public array $metricsAddr;
     /**
-     * Configuration of the Prometheus metrics endpoint.
-     *
-     * @param list<mixed> $metricsAddr
+     * Configuration of profiling output.
      */
-    public function setMetricsAddr(array $metricsAddr): self
-    {
-        $this->initialized['metricsAddr'] = true;
-        $this->metricsAddr = $metricsAddr;
+    public ConfigGetResponse200Profiling $profiling;
 
-        return $this;
+    public function definedProperties(): array
+    {
+        return ['dataDir' => 'data-dir', 'disableConfigValidation' => 'disable-config-validation', 'rpc' => 'rpc', 'p2p' => 'p2p', 'log' => 'log', 'internalEvents' => 'internal-events', 'shell' => 'shell', 'network' => 'network', 'metricsAddr' => 'metrics_addr', 'profiling' => 'profiling'];
     }
 }

@@ -41,29 +41,44 @@ class HealthGetResponse200L1LastSeenHeadNormalizer implements DenormalizerInterf
     {
         $object = new \Pezos\Generated\Rollup\Model\HealthGetResponse200L1LastSeenHead();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\HealthGetResponse200L1LastSeenHead::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('hash', $data)) {
-            $object->setHash($data['hash']);
+            $value = $data['hash'];
+            if (is_string($data['hash'])) {
+                $value = $data['hash'];
+            } elseif (is_array($data['hash']) and \array_key_exists('invalid_utf8_string', $data['hash'])) {
+                $value = $this->denormalizer->denormalize($data['hash'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->hash = $value;
             unset($data['hash']);
         }
         if (\array_key_exists('level', $data)) {
-            $object->setLevel($data['level']);
+            $object->level = $data['level'];
             unset($data['level']);
         }
         if (\array_key_exists('timestamp', $data)) {
-            $object->setTimestamp($data['timestamp']);
+            $value_1 = $data['timestamp'];
+            if (is_string($data['timestamp'])) {
+                $value_1 = $data['timestamp'];
+            } elseif (is_array($data['timestamp']) and \array_key_exists('invalid_utf8_string', $data['timestamp'])) {
+                $value_1 = $this->denormalizer->denormalize($data['timestamp'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->timestamp = $value_1;
             unset($data['timestamp']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -73,12 +88,29 @@ class HealthGetResponse200L1LastSeenHeadNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['hash'] = $data->getHash();
-        $dataArray['level'] = $data->getLevel();
-        $dataArray['timestamp'] = $data->getTimestamp();
-        foreach ($data as $key => $value) {
+        $value = $data->hash;
+        if (is_string($data->hash)) {
+            $value = $data->hash;
+        } elseif (is_object($data->hash)) {
+            $normalized = $this->normalizer->normalize($data->hash, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['hash'] = $value;
+        if (!array_key_exists('level', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\HealthGetResponse200L1LastSeenHead::class, 'level');
+        }
+        $dataArray['level'] = $data->level;
+        $value_1 = $data->timestamp;
+        if (is_string($data->timestamp)) {
+            $value_1 = $data->timestamp;
+        } elseif (is_object($data->timestamp)) {
+            $normalized_1 = $this->normalizer->normalize($data->timestamp, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['timestamp'] = $value_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

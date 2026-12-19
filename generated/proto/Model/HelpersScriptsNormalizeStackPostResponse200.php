@@ -10,38 +10,19 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsNormalizeStackPostResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class HelpersScriptsNormalizeStackPostResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<HelpersScriptsNormalizeStackPostResponse200OutputItem>
      */
-    protected $output;
+    public array $output;
 
-    /**
-     * @return list<HelpersScriptsNormalizeStackPostResponse200OutputItem>
-     */
-    public function getOutput(): array
+    public function definedProperties(): array
     {
-        return $this->output;
-    }
-
-    /**
-     * @param list<HelpersScriptsNormalizeStackPostResponse200OutputItem> $output
-     */
-    public function setOutput(array $output): self
-    {
-        $this->initialized['output'] = true;
-        $this->output = $output;
-
-        return $this;
+        return ['output' => 'output'];
     }
 }

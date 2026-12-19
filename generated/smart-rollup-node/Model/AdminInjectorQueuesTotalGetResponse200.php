@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class AdminInjectorQueuesTotalGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class AdminInjectorQueuesTotalGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<AdminInjectorQueuesTotalGetResponse200InjectorsItem>
      */
-    protected $injectors;
-    /**
-     * @var int
-     */
-    protected $total;
+    public array $injectors;
+    public int $total;
 
-    /**
-     * @return list<AdminInjectorQueuesTotalGetResponse200InjectorsItem>
-     */
-    public function getInjectors(): array
+    public function definedProperties(): array
     {
-        return $this->injectors;
-    }
-
-    /**
-     * @param list<AdminInjectorQueuesTotalGetResponse200InjectorsItem> $injectors
-     */
-    public function setInjectors(array $injectors): self
-    {
-        $this->initialized['injectors'] = true;
-        $this->injectors = $injectors;
-
-        return $this;
-    }
-
-    public function getTotal(): int
-    {
-        return $this->total;
-    }
-
-    public function setTotal(int $total): self
-    {
-        $this->initialized['total'] = true;
-        $this->total = $total;
-
-        return $this;
+        return ['injectors' => 'injectors', 'total' => 'total'];
     }
 }

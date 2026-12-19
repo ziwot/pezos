@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersForgeBlockHeaderPostResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersForgeBlockHeaderPostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $block;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $block;
-
-    public function getBlock(): string
-    {
-        return $this->block;
-    }
-
-    public function setBlock(string $block): self
-    {
-        $this->initialized['block'] = true;
-        $this->block = $block;
-
-        return $this;
+        return ['block' => 'block'];
     }
 }

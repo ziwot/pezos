@@ -41,33 +41,48 @@ class LocalBatcherQueueGetResponse200ItemNormalizer implements DenormalizerInter
     {
         $object = new \Pezos\Generated\Rollup\Model\LocalBatcherQueueGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\LocalBatcherQueueGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('order', $data)) {
-            $object->setOrder($data['order']);
+            $object->order = $data['order'];
             unset($data['order']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $value = $data['id'];
+            if (is_string($data['id'])) {
+                $value = $data['id'];
+            } elseif (is_array($data['id']) and \array_key_exists('invalid_utf8_string', $data['id'])) {
+                $value = $this->denormalizer->denormalize($data['id'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->id = $value;
             unset($data['id']);
         }
         if (\array_key_exists('message', $data)) {
-            $object->setMessage($this->denormalizer->denormalize($data['message'], \Pezos\Generated\Rollup\Model\LocalBatcherQueueGetResponse200ItemMessage::class, 'json', $context));
+            $object->message = $this->denormalizer->denormalize($data['message'], \Pezos\Generated\Rollup\Model\LocalBatcherQueueGetResponse200ItemMessage::class, 'json', $context);
             unset($data['message']);
         }
         if (\array_key_exists('traceparent', $data)) {
-            $object->setTraceparent($data['traceparent']);
+            $value_1 = $data['traceparent'];
+            if (is_string($data['traceparent'])) {
+                $value_1 = $data['traceparent'];
+            } elseif (is_array($data['traceparent']) and \array_key_exists('invalid_utf8_string', $data['traceparent'])) {
+                $value_1 = $this->denormalizer->denormalize($data['traceparent'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->traceparent = $value_1;
             unset($data['traceparent']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -77,17 +92,35 @@ class LocalBatcherQueueGetResponse200ItemNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('order') && null !== $data->getOrder()) {
-            $dataArray['order'] = $data->getOrder();
+        if (array_key_exists('order', get_object_vars($data)) && null !== ($data->order ?? null)) {
+            $dataArray['order'] = $data->order;
         }
-        $dataArray['id'] = $data->getId();
-        $dataArray['message'] = $this->normalizer->normalize($data->getMessage(), 'json', $context);
-        if ($data->isInitialized('traceparent') && null !== $data->getTraceparent()) {
-            $dataArray['traceparent'] = $data->getTraceparent();
+        $value = $data->id;
+        if (is_string($data->id)) {
+            $value = $data->id;
+        } elseif (is_object($data->id)) {
+            $normalized = $this->normalizer->normalize($data->id, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        $dataArray['id'] = $value;
+        if (!array_key_exists('message', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\LocalBatcherQueueGetResponse200Item::class, 'message');
+        }
+        $normalized_1 = $data->message === null ? null : $this->normalizer->normalize($data->message, 'json', $context);
+        $dataArray['message'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (array_key_exists('traceparent', get_object_vars($data)) && null !== ($data->traceparent ?? null)) {
+            $value_1 = $data->traceparent;
+            if (is_string($data->traceparent)) {
+                $value_1 = $data->traceparent;
+            } elseif (is_object($data->traceparent)) {
+                $normalized_2 = $this->normalizer->normalize($data->traceparent, 'json', $context);
+                $value_1 = \is_iterable($normalized_2) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
+            $dataArray['traceparent'] = $value_1;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

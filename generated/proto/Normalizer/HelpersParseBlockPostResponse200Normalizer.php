@@ -41,41 +41,70 @@ class HelpersParseBlockPostResponse200Normalizer implements DenormalizerInterfac
     {
         $object = new \Pezos\Generated\Proto\Model\HelpersParseBlockPostResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HelpersParseBlockPostResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('payload_hash', $data)) {
-            $object->setPayloadHash($data['payload_hash']);
+            $value = $data['payload_hash'];
+            if (is_string($data['payload_hash'])) {
+                $value = $data['payload_hash'];
+            } elseif (is_array($data['payload_hash']) and \array_key_exists('invalid_utf8_string', $data['payload_hash'])) {
+                $value = $this->denormalizer->denormalize($data['payload_hash'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->payloadHash = $value;
             unset($data['payload_hash']);
         }
         if (\array_key_exists('payload_round', $data)) {
-            $object->setPayloadRound($data['payload_round']);
+            $object->payloadRound = $data['payload_round'];
             unset($data['payload_round']);
         }
         if (\array_key_exists('proof_of_work_nonce', $data)) {
-            $object->setProofOfWorkNonce($data['proof_of_work_nonce']);
+            $object->proofOfWorkNonce = $data['proof_of_work_nonce'];
             unset($data['proof_of_work_nonce']);
         }
         if (\array_key_exists('seed_nonce_hash', $data)) {
-            $object->setSeedNonceHash($data['seed_nonce_hash']);
+            $value_1 = $data['seed_nonce_hash'];
+            if (is_string($data['seed_nonce_hash'])) {
+                $value_1 = $data['seed_nonce_hash'];
+            } elseif (is_array($data['seed_nonce_hash']) and \array_key_exists('invalid_utf8_string', $data['seed_nonce_hash'])) {
+                $value_1 = $this->denormalizer->denormalize($data['seed_nonce_hash'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->seedNonceHash = $value_1;
             unset($data['seed_nonce_hash']);
         }
         if (\array_key_exists('liquidity_baking_toggle_vote', $data)) {
-            $object->setLiquidityBakingToggleVote($data['liquidity_baking_toggle_vote']);
+            $value_2 = $data['liquidity_baking_toggle_vote'];
+            if (is_string($data['liquidity_baking_toggle_vote'])) {
+                $value_2 = $data['liquidity_baking_toggle_vote'];
+            } elseif (is_string($data['liquidity_baking_toggle_vote'])) {
+                $value_2 = $data['liquidity_baking_toggle_vote'];
+            } elseif (is_string($data['liquidity_baking_toggle_vote'])) {
+                $value_2 = $data['liquidity_baking_toggle_vote'];
+            }
+            $object->liquidityBakingToggleVote = $value_2;
             unset($data['liquidity_baking_toggle_vote']);
         }
         if (\array_key_exists('signature', $data)) {
-            $object->setSignature($data['signature']);
+            $value_3 = $data['signature'];
+            if (is_string($data['signature'])) {
+                $value_3 = $data['signature'];
+            } elseif (is_array($data['signature']) and \array_key_exists('invalid_utf8_string', $data['signature'])) {
+                $value_3 = $this->denormalizer->denormalize($data['signature'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->signature = $value_3;
             unset($data['signature']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_4;
             }
         }
 
@@ -85,17 +114,52 @@ class HelpersParseBlockPostResponse200Normalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['payload_hash'] = $data->getPayloadHash();
-        $dataArray['payload_round'] = $data->getPayloadRound();
-        $dataArray['proof_of_work_nonce'] = $data->getProofOfWorkNonce();
-        if ($data->isInitialized('seedNonceHash') && null !== $data->getSeedNonceHash()) {
-            $dataArray['seed_nonce_hash'] = $data->getSeedNonceHash();
+        $value = $data->payloadHash;
+        if (is_string($data->payloadHash)) {
+            $value = $data->payloadHash;
+        } elseif (is_object($data->payloadHash)) {
+            $normalized = $this->normalizer->normalize($data->payloadHash, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
         }
-        $dataArray['liquidity_baking_toggle_vote'] = $data->getLiquidityBakingToggleVote();
-        $dataArray['signature'] = $data->getSignature();
-        foreach ($data as $key => $value) {
+        $dataArray['payload_hash'] = $value;
+        if (!array_key_exists('payloadRound', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersParseBlockPostResponse200::class, 'payloadRound');
+        }
+        $dataArray['payload_round'] = $data->payloadRound;
+        if (!array_key_exists('proofOfWorkNonce', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersParseBlockPostResponse200::class, 'proofOfWorkNonce');
+        }
+        $dataArray['proof_of_work_nonce'] = $data->proofOfWorkNonce;
+        if (array_key_exists('seedNonceHash', get_object_vars($data)) && null !== ($data->seedNonceHash ?? null)) {
+            $value_1 = $data->seedNonceHash;
+            if (is_string($data->seedNonceHash)) {
+                $value_1 = $data->seedNonceHash;
+            } elseif (is_object($data->seedNonceHash)) {
+                $normalized_1 = $this->normalizer->normalize($data->seedNonceHash, 'json', $context);
+                $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
+            $dataArray['seed_nonce_hash'] = $value_1;
+        }
+        $value_2 = $data->liquidityBakingToggleVote;
+        if (is_string($data->liquidityBakingToggleVote)) {
+            $value_2 = $data->liquidityBakingToggleVote;
+        } elseif (is_string($data->liquidityBakingToggleVote)) {
+            $value_2 = $data->liquidityBakingToggleVote;
+        } elseif (is_string($data->liquidityBakingToggleVote)) {
+            $value_2 = $data->liquidityBakingToggleVote;
+        }
+        $dataArray['liquidity_baking_toggle_vote'] = $value_2;
+        $value_3 = $data->signature;
+        if (is_string($data->signature)) {
+            $value_3 = $data->signature;
+        } elseif (is_object($data->signature)) {
+            $normalized_2 = $this->normalizer->normalize($data->signature, 'json', $context);
+            $value_3 = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        $dataArray['signature'] = $value_3;
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_4;
             }
         }
 

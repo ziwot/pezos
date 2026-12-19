@@ -41,19 +41,22 @@ class HealthReadyGetResponse200Normalizer implements DenormalizerInterface, Norm
     {
         $object = new \Pezos\Generated\Shell\Model\HealthReadyGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\HealthReadyGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('ready', $data) && \is_int($data['ready'])) {
             $data['ready'] = (bool) $data['ready'];
         }
         if (\array_key_exists('ready', $data)) {
-            $object->setReady($data['ready']);
+            $object->ready = $data['ready'];
             unset($data['ready']);
         }
         foreach ($data as $key => $value) {
@@ -68,8 +71,11 @@ class HealthReadyGetResponse200Normalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ready'] = $data->getReady();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('ready', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\HealthReadyGetResponse200::class, 'ready');
+        }
+        $dataArray['ready'] = $data->ready;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

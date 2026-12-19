@@ -10,60 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersPreapplyBlockPostResponse200OperationsItemAppliedItem extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersPreapplyBlockPostResponse200OperationsItemAppliedItem implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $hash;
-    protected $branch;
+    public $hash;
     /**
-     * @var string
+     * @var string|UnistringOneOf1
      */
-    protected $data;
+    public $branch;
+    public string $data;
 
-    public function getHash()
+    public function definedProperties(): array
     {
-        return $this->hash;
-    }
-
-    public function setHash($hash): self
-    {
-        $this->initialized['hash'] = true;
-        $this->hash = $hash;
-
-        return $this;
-    }
-
-    public function getBranch()
-    {
-        return $this->branch;
-    }
-
-    public function setBranch($branch): self
-    {
-        $this->initialized['branch'] = true;
-        $this->branch = $branch;
-
-        return $this;
-    }
-
-    public function getData(): string
-    {
-        return $this->data;
-    }
-
-    public function setData(string $data): self
-    {
-        $this->initialized['data'] = true;
-        $this->data = $data;
-
-        return $this;
+        return ['hash' => 'hash', 'branch' => 'branch', 'data' => 'data'];
     }
 }

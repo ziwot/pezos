@@ -41,33 +41,50 @@ class P2pPeerPoolEventNormalizer implements DenormalizerInterface, NormalizerInt
     {
         $object = new \Pezos\Generated\Shell\Model\P2pPeerPoolEvent();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\P2pPeerPoolEvent::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('kind', $data)) {
-            $object->setKind($data['kind']);
+            $object->kind = $data['kind'];
             unset($data['kind']);
         }
         if (\array_key_exists('timestamp', $data)) {
-            $object->setTimestamp($data['timestamp']);
+            $value = $data['timestamp'];
+            if (is_string($data['timestamp'])) {
+                $value = $data['timestamp'];
+            } elseif (is_array($data['timestamp']) and \array_key_exists('invalid_utf8_string', $data['timestamp'])) {
+                $value = $this->denormalizer->denormalize($data['timestamp'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            } elseif (is_string($data['timestamp'])) {
+                $value = $data['timestamp'];
+            }
+            $object->timestamp = $value;
             unset($data['timestamp']);
         }
         if (\array_key_exists('addr', $data)) {
-            $object->setAddr($data['addr']);
+            $value_1 = $data['addr'];
+            if (is_string($data['addr'])) {
+                $value_1 = $data['addr'];
+            } elseif (is_array($data['addr']) and \array_key_exists('invalid_utf8_string', $data['addr'])) {
+                $value_1 = $this->denormalizer->denormalize($data['addr'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->addr = $value_1;
             unset($data['addr']);
         }
         if (\array_key_exists('port', $data)) {
-            $object->setPort($data['port']);
+            $object->port = $data['port'];
             unset($data['port']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -77,15 +94,34 @@ class P2pPeerPoolEventNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['kind'] = $data->getKind();
-        $dataArray['timestamp'] = $data->getTimestamp();
-        $dataArray['addr'] = $data->getAddr();
-        if ($data->isInitialized('port') && null !== $data->getPort()) {
-            $dataArray['port'] = $data->getPort();
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\P2pPeerPoolEvent::class, 'kind');
         }
-        foreach ($data as $key => $value) {
+        $dataArray['kind'] = $data->kind;
+        $value = $data->timestamp;
+        if (is_string($data->timestamp)) {
+            $value = $data->timestamp;
+        } elseif (is_object($data->timestamp)) {
+            $normalized = $this->normalizer->normalize($data->timestamp, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        } elseif (is_string($data->timestamp)) {
+            $value = $data->timestamp;
+        }
+        $dataArray['timestamp'] = $value;
+        $value_1 = $data->addr;
+        if (is_string($data->addr)) {
+            $value_1 = $data->addr;
+        } elseif (is_object($data->addr)) {
+            $normalized_1 = $this->normalizer->normalize($data->addr, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['addr'] = $value_1;
+        if (array_key_exists('port', get_object_vars($data)) && null !== ($data->port ?? null)) {
+            $dataArray['port'] = $data->port;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

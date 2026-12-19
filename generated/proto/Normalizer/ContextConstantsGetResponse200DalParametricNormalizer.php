@@ -41,12 +41,15 @@ class ContextConstantsGetResponse200DalParametricNormalizer implements Denormali
     {
         $object = new \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('feature_enable', $data) && \is_int($data['feature_enable'])) {
@@ -55,57 +58,72 @@ class ContextConstantsGetResponse200DalParametricNormalizer implements Denormali
         if (\array_key_exists('incentives_enable', $data) && \is_int($data['incentives_enable'])) {
             $data['incentives_enable'] = (bool) $data['incentives_enable'];
         }
+        if (\array_key_exists('dynamic_lag_enable', $data) && \is_int($data['dynamic_lag_enable'])) {
+            $data['dynamic_lag_enable'] = (bool) $data['dynamic_lag_enable'];
+        }
         if (\array_key_exists('feature_enable', $data)) {
-            $object->setFeatureEnable($data['feature_enable']);
+            $object->featureEnable = $data['feature_enable'];
             unset($data['feature_enable']);
         }
         if (\array_key_exists('incentives_enable', $data)) {
-            $object->setIncentivesEnable($data['incentives_enable']);
+            $object->incentivesEnable = $data['incentives_enable'];
             unset($data['incentives_enable']);
         }
+        if (\array_key_exists('dynamic_lag_enable', $data)) {
+            $object->dynamicLagEnable = $data['dynamic_lag_enable'];
+            unset($data['dynamic_lag_enable']);
+        }
         if (\array_key_exists('number_of_slots', $data)) {
-            $object->setNumberOfSlots($data['number_of_slots']);
+            $object->numberOfSlots = $data['number_of_slots'];
             unset($data['number_of_slots']);
         }
         if (\array_key_exists('attestation_lag', $data)) {
-            $object->setAttestationLag($data['attestation_lag']);
+            $object->attestationLag = $data['attestation_lag'];
             unset($data['attestation_lag']);
         }
+        if (\array_key_exists('attestation_lags', $data)) {
+            $values = [];
+            foreach ($data['attestation_lags'] as $value) {
+                $values[] = $value;
+            }
+            $object->attestationLags = $values;
+            unset($data['attestation_lags']);
+        }
         if (\array_key_exists('attestation_threshold', $data)) {
-            $object->setAttestationThreshold($data['attestation_threshold']);
+            $object->attestationThreshold = $data['attestation_threshold'];
             unset($data['attestation_threshold']);
         }
         if (\array_key_exists('minimal_participation_ratio', $data)) {
-            $object->setMinimalParticipationRatio($this->denormalizer->denormalize($data['minimal_participation_ratio'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametricMinimalParticipationRatio::class, 'json', $context));
+            $object->minimalParticipationRatio = $this->denormalizer->denormalize($data['minimal_participation_ratio'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametricMinimalParticipationRatio::class, 'json', $context);
             unset($data['minimal_participation_ratio']);
         }
         if (\array_key_exists('rewards_ratio', $data)) {
-            $object->setRewardsRatio($this->denormalizer->denormalize($data['rewards_ratio'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametricRewardsRatio::class, 'json', $context));
+            $object->rewardsRatio = $this->denormalizer->denormalize($data['rewards_ratio'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametricRewardsRatio::class, 'json', $context);
             unset($data['rewards_ratio']);
         }
         if (\array_key_exists('traps_fraction', $data)) {
-            $object->setTrapsFraction($this->denormalizer->denormalize($data['traps_fraction'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametricTrapsFraction::class, 'json', $context));
+            $object->trapsFraction = $this->denormalizer->denormalize($data['traps_fraction'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametricTrapsFraction::class, 'json', $context);
             unset($data['traps_fraction']);
         }
         if (\array_key_exists('redundancy_factor', $data)) {
-            $object->setRedundancyFactor($data['redundancy_factor']);
+            $object->redundancyFactor = $data['redundancy_factor'];
             unset($data['redundancy_factor']);
         }
         if (\array_key_exists('page_size', $data)) {
-            $object->setPageSize($data['page_size']);
+            $object->pageSize = $data['page_size'];
             unset($data['page_size']);
         }
         if (\array_key_exists('slot_size', $data)) {
-            $object->setSlotSize($data['slot_size']);
+            $object->slotSize = $data['slot_size'];
             unset($data['slot_size']);
         }
         if (\array_key_exists('number_of_shards', $data)) {
-            $object->setNumberOfShards($data['number_of_shards']);
+            $object->numberOfShards = $data['number_of_shards'];
             unset($data['number_of_shards']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -115,21 +133,75 @@ class ContextConstantsGetResponse200DalParametricNormalizer implements Denormali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['feature_enable'] = $data->getFeatureEnable();
-        $dataArray['incentives_enable'] = $data->getIncentivesEnable();
-        $dataArray['number_of_slots'] = $data->getNumberOfSlots();
-        $dataArray['attestation_lag'] = $data->getAttestationLag();
-        $dataArray['attestation_threshold'] = $data->getAttestationThreshold();
-        $dataArray['minimal_participation_ratio'] = $this->normalizer->normalize($data->getMinimalParticipationRatio(), 'json', $context);
-        $dataArray['rewards_ratio'] = $this->normalizer->normalize($data->getRewardsRatio(), 'json', $context);
-        $dataArray['traps_fraction'] = $this->normalizer->normalize($data->getTrapsFraction(), 'json', $context);
-        $dataArray['redundancy_factor'] = $data->getRedundancyFactor();
-        $dataArray['page_size'] = $data->getPageSize();
-        $dataArray['slot_size'] = $data->getSlotSize();
-        $dataArray['number_of_shards'] = $data->getNumberOfShards();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('featureEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'featureEnable');
+        }
+        $dataArray['feature_enable'] = $data->featureEnable;
+        if (!array_key_exists('incentivesEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'incentivesEnable');
+        }
+        $dataArray['incentives_enable'] = $data->incentivesEnable;
+        if (!array_key_exists('dynamicLagEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'dynamicLagEnable');
+        }
+        $dataArray['dynamic_lag_enable'] = $data->dynamicLagEnable;
+        if (!array_key_exists('numberOfSlots', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'numberOfSlots');
+        }
+        $dataArray['number_of_slots'] = $data->numberOfSlots;
+        if (!array_key_exists('attestationLag', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'attestationLag');
+        }
+        $dataArray['attestation_lag'] = $data->attestationLag;
+        if (!array_key_exists('attestationLags', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'attestationLags');
+        }
+        $values = null;
+        if (null !== $data->attestationLags) {
+            $values = [];
+            foreach ($data->attestationLags as $value) {
+                $values[] = $value;
+            }
+        }
+        $dataArray['attestation_lags'] = $values;
+        if (!array_key_exists('attestationThreshold', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'attestationThreshold');
+        }
+        $dataArray['attestation_threshold'] = $data->attestationThreshold;
+        if (!array_key_exists('minimalParticipationRatio', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'minimalParticipationRatio');
+        }
+        $normalized = $data->minimalParticipationRatio === null ? null : $this->normalizer->normalize($data->minimalParticipationRatio, 'json', $context);
+        $dataArray['minimal_participation_ratio'] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('rewardsRatio', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'rewardsRatio');
+        }
+        $normalized_1 = $data->rewardsRatio === null ? null : $this->normalizer->normalize($data->rewardsRatio, 'json', $context);
+        $dataArray['rewards_ratio'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (!array_key_exists('trapsFraction', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'trapsFraction');
+        }
+        $normalized_2 = $data->trapsFraction === null ? null : $this->normalizer->normalize($data->trapsFraction, 'json', $context);
+        $dataArray['traps_fraction'] = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (!array_key_exists('redundancyFactor', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'redundancyFactor');
+        }
+        $dataArray['redundancy_factor'] = $data->redundancyFactor;
+        if (!array_key_exists('pageSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'pageSize');
+        }
+        $dataArray['page_size'] = $data->pageSize;
+        if (!array_key_exists('slotSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'slotSize');
+        }
+        $dataArray['slot_size'] = $data->slotSize;
+        if (!array_key_exists('numberOfShards', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200DalParametric::class, 'numberOfShards');
+        }
+        $dataArray['number_of_shards'] = $data->numberOfShards;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

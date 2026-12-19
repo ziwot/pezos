@@ -41,12 +41,15 @@ class ProfilesPatchBodyNormalizer implements DenormalizerInterface, NormalizerIn
     {
         $object = new \Pezos\Generated\Dal\Model\ProfilesPatchBody();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\ProfilesPatchBody::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('operators', $data)) {
@@ -54,7 +57,7 @@ class ProfilesPatchBodyNormalizer implements DenormalizerInterface, NormalizerIn
             foreach ($data['operators'] as $value) {
                 $values[] = $value;
             }
-            $object->setOperators($values);
+            $object->operators = $values;
             unset($data['operators']);
         }
         if (\array_key_exists('observers', $data)) {
@@ -62,20 +65,26 @@ class ProfilesPatchBodyNormalizer implements DenormalizerInterface, NormalizerIn
             foreach ($data['observers'] as $value_1) {
                 $values_1[] = $value_1;
             }
-            $object->setObservers($values_1);
+            $object->observers = $values_1;
             unset($data['observers']);
         }
         if (\array_key_exists('attesters', $data)) {
             $values_2 = [];
             foreach ($data['attesters'] as $value_2) {
-                $values_2[] = $value_2;
+                $value_3 = $value_2;
+                if (is_string($value_2)) {
+                    $value_3 = $value_2;
+                } elseif (is_array($value_2) and \array_key_exists('invalid_utf8_string', $value_2)) {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Dal\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values_2[] = $value_3;
             }
-            $object->setAttesters($values_2);
+            $object->attesters = $values_2;
             unset($data['attesters']);
         }
-        foreach ($data as $key => $value_3) {
+        foreach ($data as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_3;
+                $object[$key] = $value_4;
             }
         }
 
@@ -85,30 +94,37 @@ class ProfilesPatchBodyNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('operators') && null !== $data->getOperators()) {
+        if (array_key_exists('operators', get_object_vars($data)) && null !== ($data->operators ?? null)) {
             $values = [];
-            foreach ($data->getOperators() as $value) {
+            foreach ($data->operators as $value) {
                 $values[] = $value;
             }
             $dataArray['operators'] = $values;
         }
-        if ($data->isInitialized('observers') && null !== $data->getObservers()) {
+        if (array_key_exists('observers', get_object_vars($data)) && null !== ($data->observers ?? null)) {
             $values_1 = [];
-            foreach ($data->getObservers() as $value_1) {
+            foreach ($data->observers as $value_1) {
                 $values_1[] = $value_1;
             }
             $dataArray['observers'] = $values_1;
         }
-        if ($data->isInitialized('attesters') && null !== $data->getAttesters()) {
+        if (array_key_exists('attesters', get_object_vars($data)) && null !== ($data->attesters ?? null)) {
             $values_2 = [];
-            foreach ($data->getAttesters() as $value_2) {
-                $values_2[] = $value_2;
+            foreach ($data->attesters as $value_2) {
+                $value_3 = $value_2;
+                if (is_string($value_2)) {
+                    $value_3 = $value_2;
+                } elseif (is_object($value_2)) {
+                    $normalized = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized) : $normalized;
+                }
+                $values_2[] = $value_3;
             }
             $dataArray['attesters'] = $values_2;
         }
-        foreach ($data as $key => $value_3) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_3;
+                $dataArray[$key] = $value_4;
             }
         }
 

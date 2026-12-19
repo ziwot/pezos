@@ -28,6 +28,14 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     protected $normalizers = [
         \Pezos\Generated\Shell\Model\BlockHeader::class => BlockHeaderNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\HistoryModeOneOf1::class => HistoryModeOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\HistoryModeOneOf1Full::class => HistoryModeOneOf1FullNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\HistoryModeOneOf2::class => HistoryModeOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\HistoryModeOneOf2Rolling::class => HistoryModeOneOf2RollingNormalizer::class,
+
         \Pezos\Generated\Shell\Model\Mempool::class => MempoolNormalizer::class,
 
         \Pezos\Generated\Shell\Model\NetworkVersion::class => NetworkVersionNormalizer::class,
@@ -40,7 +48,19 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Shell\Model\P2pPointInfo::class => P2pPointInfoNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\P2pPointStateOneOf0::class => P2pPointStateOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\P2pPointStateOneOf1::class => P2pPointStateOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\P2pPointStateOneOf2::class => P2pPointStateOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\P2pPointStateOneOf3::class => P2pPointStateOneOf3Normalizer::class,
+
         \Pezos\Generated\Shell\Model\P2pStat::class => P2pStatNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\StorageMaintenanceDelayOneOf1::class => StorageMaintenanceDelayOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\UnistringOneOf1::class => UnistringOneOf1Normalizer::class,
 
         \Pezos\Generated\Shell\Model\UserActivatedProtocolOverridesItem::class => UserActivatedProtocolOverridesItemNormalizer::class,
 
@@ -49,6 +69,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Pezos\Generated\Shell\Model\BlsAggregateProofsPostBody::class => BlsAggregateProofsPostBodyNormalizer::class,
 
         \Pezos\Generated\Shell\Model\BlsAggregatePublicKeysPostBodyItem::class => BlsAggregatePublicKeysPostBodyItemNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\BlsAggregatePublicKeysPostResponse200OneOf0::class => BlsAggregatePublicKeysPostResponse200OneOf0Normalizer::class,
 
         \Pezos\Generated\Shell\Model\BlsAggregateSignaturesPostBody::class => BlsAggregateSignaturesPostBodyNormalizer::class,
 
@@ -94,6 +116,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Shell\Model\ConfigGetResponse200Rpc::class => ConfigGetResponse200RpcNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\ConfigGetResponse200RpcAclItemOneOf0::class => ConfigGetResponse200RpcAclItemOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\ConfigGetResponse200RpcAclItemOneOf1::class => ConfigGetResponse200RpcAclItemOneOf1Normalizer::class,
+
         \Pezos\Generated\Shell\Model\ConfigGetResponse200P2p::class => ConfigGetResponse200P2pNormalizer::class,
 
         \Pezos\Generated\Shell\Model\ConfigGetResponse200P2pLimits::class => ConfigGetResponse200P2pLimitsNormalizer::class,
@@ -101,6 +127,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Pezos\Generated\Shell\Model\ConfigGetResponse200P2pGreylistingConfig::class => ConfigGetResponse200P2pGreylistingConfigNormalizer::class,
 
         \Pezos\Generated\Shell\Model\ConfigGetResponse200Log::class => ConfigGetResponse200LogNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\ConfigGetResponse200InternalEventsOneOf0::class => ConfigGetResponse200InternalEventsOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\ConfigGetResponse200InternalEventsOneOf1::class => ConfigGetResponse200InternalEventsOneOf1Normalizer::class,
 
         \Pezos\Generated\Shell\Model\ConfigGetResponse200Shell::class => ConfigGetResponse200ShellNormalizer::class,
 
@@ -110,7 +140,25 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellPrevalidator::class => ConfigGetResponse200ShellPrevalidatorNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellChainValidatorOneOf0::class => ConfigGetResponse200ShellChainValidatorOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellChainValidatorOneOf1::class => ConfigGetResponse200ShellChainValidatorOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\ConfigGetResponse200NetworkOneOf4::class => ConfigGetResponse200NetworkOneOf4Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\ConfigGetResponse200NetworkOneOf4Genesis::class => ConfigGetResponse200NetworkOneOf4GenesisNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\ConfigGetResponse200NetworkOneOf4GenesisParameters::class => ConfigGetResponse200NetworkOneOf4GenesisParametersNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\ConfigGetResponse200NetworkOneOf4DalConfig::class => ConfigGetResponse200NetworkOneOf4DalConfigNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\ConfigGetResponse200Profiling::class => ConfigGetResponse200ProfilingNormalizer::class,
+
         \Pezos\Generated\Shell\Model\ConfigHistoryModeGetResponse200::class => ConfigHistoryModeGetResponse200Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\ConfigLoggingPutBodyOneOf0::class => ConfigLoggingPutBodyOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\ConfigLoggingPutBodyOneOf1::class => ConfigLoggingPutBodyOneOf1Normalizer::class,
 
         \Pezos\Generated\Shell\Model\ConfigLoggingPutResponse200::class => ConfigLoggingPutResponse200Normalizer::class,
 
@@ -127,6 +175,12 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Pezos\Generated\Shell\Model\InjectionProtocolPostBody::class => InjectionProtocolPostBodyNormalizer::class,
 
         \Pezos\Generated\Shell\Model\InjectionProtocolPostBodyComponentsItem::class => InjectionProtocolPostBodyComponentsItemNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\MonitorActiveChainsGetResponse200ItemOneOf0::class => MonitorActiveChainsGetResponse200ItemOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\MonitorActiveChainsGetResponse200ItemOneOf1::class => MonitorActiveChainsGetResponse200ItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\MonitorActiveChainsGetResponse200ItemOneOf2::class => MonitorActiveChainsGetResponse200ItemOneOf2Normalizer::class,
 
         \Pezos\Generated\Shell\Model\MonitorAppliedBlocksGetResponse200::class => MonitorAppliedBlocksGetResponse200Normalizer::class,
 
@@ -166,9 +220,157 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200OutgoingConnectionsItemRemoteMetadata::class => NetworkFullStatGetResponse200OutgoingConnectionsItemRemoteMetadataNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1::class => NetworkFullStatGetResponse200PeersItemItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1ConnMetadata::class => NetworkFullStatGetResponse200PeersItemItemOneOf1ConnMetadataNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadata::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponses::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesSentOneOf0::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesSentOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesSentOneOf1::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesSentOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesFailedOneOf0::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesFailedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesFailedOneOf1::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesFailedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesReceivedOneOf0::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesReceivedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesReceivedOneOf1::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesReceivedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequests::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsSentOneOf0::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsSentOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsSentOneOf1::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsSentOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsReceivedOneOf0::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsReceivedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsReceivedOneOf1::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsReceivedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsFailedOneOf0::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsFailedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsFailedOneOf1::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsFailedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsScheduledOneOf0::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsScheduledOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsScheduledOneOf1::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsScheduledOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataPrevalidatorResults::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataPrevalidatorResultsNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataUnadvertised::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataUnadvertisedNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataAdvertisements::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataAdvertisementsNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataAdvertisementsSent::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataAdvertisementsSentNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataAdvertisementsReceived::class => NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataAdvertisementsReceivedNormalizer::class,
+
         \Pezos\Generated\Shell\Model\NetworkGreylistDeleteResponse200::class => NetworkGreylistDeleteResponse200Normalizer::class,
 
         \Pezos\Generated\Shell\Model\NetworkGreylistIpsGetResponse200::class => NetworkGreylistIpsGetResponse200Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf0::class => NetworkLogGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf1::class => NetworkLogGetResponse200OneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf2::class => NetworkLogGetResponse200OneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf3::class => NetworkLogGetResponse200OneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf4::class => NetworkLogGetResponse200OneOf4Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf5::class => NetworkLogGetResponse200OneOf5Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf6::class => NetworkLogGetResponse200OneOf6Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf7::class => NetworkLogGetResponse200OneOf7Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf8::class => NetworkLogGetResponse200OneOf8Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf9::class => NetworkLogGetResponse200OneOf9Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf10::class => NetworkLogGetResponse200OneOf10Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf11::class => NetworkLogGetResponse200OneOf11Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf12::class => NetworkLogGetResponse200OneOf12Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf13::class => NetworkLogGetResponse200OneOf13Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf14::class => NetworkLogGetResponse200OneOf14Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf15::class => NetworkLogGetResponse200OneOf15Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf16::class => NetworkLogGetResponse200OneOf16Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf17::class => NetworkLogGetResponse200OneOf17Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf18::class => NetworkLogGetResponse200OneOf18Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf19::class => NetworkLogGetResponse200OneOf19Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf20::class => NetworkLogGetResponse200OneOf20Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf21::class => NetworkLogGetResponse200OneOf21Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf22::class => NetworkLogGetResponse200OneOf22Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf23::class => NetworkLogGetResponse200OneOf23Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf24::class => NetworkLogGetResponse200OneOf24Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf25::class => NetworkLogGetResponse200OneOf25Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1::class => NetworkPeersGetResponse200ItemItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1ConnMetadata::class => NetworkPeersGetResponse200ItemItemOneOf1ConnMetadataNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadata::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponses::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesSentOneOf0::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesSentOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesSentOneOf1::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesSentOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesFailedOneOf0::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesFailedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesFailedOneOf1::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesFailedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesReceivedOneOf0::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesReceivedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesReceivedOneOf1::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesReceivedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequests::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsSentOneOf0::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsSentOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsSentOneOf1::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsSentOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsReceivedOneOf0::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsReceivedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsReceivedOneOf1::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsReceivedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsFailedOneOf0::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsFailedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsFailedOneOf1::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsFailedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsScheduledOneOf0::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsScheduledOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsScheduledOneOf1::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsScheduledOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataPrevalidatorResults::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataPrevalidatorResultsNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataUnadvertised::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataUnadvertisedNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataAdvertisements::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataAdvertisementsNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataAdvertisementsSent::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataAdvertisementsSentNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataAdvertisementsReceived::class => NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataAdvertisementsReceivedNormalizer::class,
 
         \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200::class => NetworkPeersPeerIdGetResponse200Normalizer::class,
 
@@ -178,7 +380,35 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataResponses::class => NetworkPeersPeerIdGetResponse200PeerMetadataResponsesNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataResponsesSentOneOf0::class => NetworkPeersPeerIdGetResponse200PeerMetadataResponsesSentOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataResponsesSentOneOf1::class => NetworkPeersPeerIdGetResponse200PeerMetadataResponsesSentOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataResponsesFailedOneOf0::class => NetworkPeersPeerIdGetResponse200PeerMetadataResponsesFailedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataResponsesFailedOneOf1::class => NetworkPeersPeerIdGetResponse200PeerMetadataResponsesFailedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataResponsesReceivedOneOf0::class => NetworkPeersPeerIdGetResponse200PeerMetadataResponsesReceivedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataResponsesReceivedOneOf1::class => NetworkPeersPeerIdGetResponse200PeerMetadataResponsesReceivedOneOf1Normalizer::class,
+
         \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataRequests::class => NetworkPeersPeerIdGetResponse200PeerMetadataRequestsNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataRequestsSentOneOf0::class => NetworkPeersPeerIdGetResponse200PeerMetadataRequestsSentOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataRequestsSentOneOf1::class => NetworkPeersPeerIdGetResponse200PeerMetadataRequestsSentOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataRequestsReceivedOneOf0::class => NetworkPeersPeerIdGetResponse200PeerMetadataRequestsReceivedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataRequestsReceivedOneOf1::class => NetworkPeersPeerIdGetResponse200PeerMetadataRequestsReceivedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataRequestsFailedOneOf0::class => NetworkPeersPeerIdGetResponse200PeerMetadataRequestsFailedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataRequestsFailedOneOf1::class => NetworkPeersPeerIdGetResponse200PeerMetadataRequestsFailedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataRequestsScheduledOneOf0::class => NetworkPeersPeerIdGetResponse200PeerMetadataRequestsScheduledOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataRequestsScheduledOneOf1::class => NetworkPeersPeerIdGetResponse200PeerMetadataRequestsScheduledOneOf1Normalizer::class,
 
         \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class => NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResultsNormalizer::class,
 
@@ -200,7 +430,35 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataResponses::class => NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesSentOneOf0::class => NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesSentOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesSentOneOf1::class => NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesSentOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesFailedOneOf0::class => NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesFailedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesFailedOneOf1::class => NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesFailedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesReceivedOneOf0::class => NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesReceivedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesReceivedOneOf1::class => NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesReceivedOneOf1Normalizer::class,
+
         \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequests::class => NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsSentOneOf0::class => NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsSentOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsSentOneOf1::class => NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsSentOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsReceivedOneOf0::class => NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsReceivedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsReceivedOneOf1::class => NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsReceivedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsFailedOneOf0::class => NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsFailedOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsFailedOneOf1::class => NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsFailedOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsScheduledOneOf0::class => NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsScheduledOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsScheduledOneOf1::class => NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsScheduledOneOf1Normalizer::class,
 
         \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataPrevalidatorResults::class => NetworkPeersPeerIdPatchResponse200PeerMetadataPrevalidatorResultsNormalizer::class,
 
@@ -232,25 +490,99 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Shell\Model\StatsGcGetResponse200::class => StatsGcGetResponse200Normalizer::class,
 
+        \Pezos\Generated\Shell\Model\StatsMemoryGetResponse200OneOf0::class => StatsMemoryGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\StatsMemoryGetResponse200OneOf1::class => StatsMemoryGetResponse200OneOf1Normalizer::class,
+
         \Pezos\Generated\Shell\Model\VersionGetResponse200::class => VersionGetResponse200Normalizer::class,
 
         \Pezos\Generated\Shell\Model\VersionGetResponse200Version::class => VersionGetResponse200VersionNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\VersionGetResponse200VersionAdditionalInfoOneOf1::class => VersionGetResponse200VersionAdditionalInfoOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\VersionGetResponse200VersionAdditionalInfoOneOf3::class => VersionGetResponse200VersionAdditionalInfoOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\VersionGetResponse200VersionAdditionalInfoOneOf4::class => VersionGetResponse200VersionAdditionalInfoOneOf4Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\VersionGetResponse200VersionAdditionalInfoOneOf5::class => VersionGetResponse200VersionAdditionalInfoOneOf5Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\VersionGetResponse200VersionAdditionalInfoOneOf6::class => VersionGetResponse200VersionAdditionalInfoOneOf6Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\VersionGetResponse200VersionAdditionalInfoOneOf7::class => VersionGetResponse200VersionAdditionalInfoOneOf7Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\VersionGetResponse200CommitInfoOneOf0::class => VersionGetResponse200CommitInfoOneOf0Normalizer::class,
+
         \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200::class => WorkersBlockValidatorGetResponse200Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200StatusOneOf0::class => WorkersBlockValidatorGetResponse200StatusOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200StatusOneOf1::class => WorkersBlockValidatorGetResponse200StatusOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200StatusOneOf2::class => WorkersBlockValidatorGetResponse200StatusOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200StatusOneOf3::class => WorkersBlockValidatorGetResponse200StatusOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200StatusOneOf4::class => WorkersBlockValidatorGetResponse200StatusOneOf4Normalizer::class,
 
         \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200PendingRequestsItem::class => WorkersBlockValidatorGetResponse200PendingRequestsItemNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200PendingRequestsItemRequestOneOf0::class => WorkersBlockValidatorGetResponse200PendingRequestsItemRequestOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200PendingRequestsItemRequestOneOf1::class => WorkersBlockValidatorGetResponse200PendingRequestsItemRequestOneOf1Normalizer::class,
+
         \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200CurrentRequest::class => WorkersBlockValidatorGetResponse200CurrentRequestNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200CurrentRequestRequestOneOf0::class => WorkersBlockValidatorGetResponse200CurrentRequestRequestOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200CurrentRequestRequestOneOf1::class => WorkersBlockValidatorGetResponse200CurrentRequestRequestOneOf1Normalizer::class,
 
         \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200Item::class => WorkersChainValidatorsGetResponse200ItemNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200ItemStatusOneOf0::class => WorkersChainValidatorsGetResponse200ItemStatusOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200ItemStatusOneOf1::class => WorkersChainValidatorsGetResponse200ItemStatusOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200ItemStatusOneOf2::class => WorkersChainValidatorsGetResponse200ItemStatusOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200ItemStatusOneOf3::class => WorkersChainValidatorsGetResponse200ItemStatusOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200ItemStatusOneOf4::class => WorkersChainValidatorsGetResponse200ItemStatusOneOf4Normalizer::class,
+
         \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200ItemInformation::class => WorkersChainValidatorsGetResponse200ItemInformationNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf0::class => WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf1::class => WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf2::class => WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf3::class => WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf4::class => WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf4Normalizer::class,
 
         \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200::class => WorkersChainValidatorsChainIdGetResponse200Normalizer::class,
 
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200StatusOneOf0::class => WorkersChainValidatorsChainIdGetResponse200StatusOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200StatusOneOf1::class => WorkersChainValidatorsChainIdGetResponse200StatusOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200StatusOneOf2::class => WorkersChainValidatorsChainIdGetResponse200StatusOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200StatusOneOf3::class => WorkersChainValidatorsChainIdGetResponse200StatusOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200StatusOneOf4::class => WorkersChainValidatorsChainIdGetResponse200StatusOneOf4Normalizer::class,
+
         \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200PendingRequestsItem::class => WorkersChainValidatorsChainIdGetResponse200PendingRequestsItemNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf0::class => WorkersChainValidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf1::class => WorkersChainValidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf1Normalizer::class,
+
         \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200CurrentRequest::class => WorkersChainValidatorsChainIdGetResponse200CurrentRequestNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200CurrentRequestRequestOneOf0::class => WorkersChainValidatorsChainIdGetResponse200CurrentRequestRequestOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200CurrentRequestRequestOneOf1::class => WorkersChainValidatorsChainIdGetResponse200CurrentRequestRequestOneOf1Normalizer::class,
 
         \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200::class => WorkersChainValidatorsChainIdDdbGetResponse200Normalizer::class,
 
@@ -262,29 +594,137 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200Item::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf0::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf1::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf2::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf3::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf4::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf4Normalizer::class,
+
         \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformation::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf0::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf1::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf2::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf3::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf4::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf4Normalizer::class,
 
         \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelines::class => WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelinesNormalizer::class,
 
         \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200::class => WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200Normalizer::class,
 
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf0::class => WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf1::class => WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf2::class => WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf3::class => WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf4::class => WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf4Normalizer::class,
+
         \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItem::class => WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItemNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItemRequestOneOf0::class => WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItemRequestOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItemRequestOneOf1::class => WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItemRequestOneOf1Normalizer::class,
 
         \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequest::class => WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequestNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequestRequestOneOf0::class => WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequestRequestOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequestRequestOneOf1::class => WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequestRequestOneOf1Normalizer::class,
+
         \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200Item::class => WorkersPrevalidatorsGetResponse200ItemNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200ItemStatusOneOf0::class => WorkersPrevalidatorsGetResponse200ItemStatusOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200ItemStatusOneOf1::class => WorkersPrevalidatorsGetResponse200ItemStatusOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200ItemStatusOneOf2::class => WorkersPrevalidatorsGetResponse200ItemStatusOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200ItemStatusOneOf3::class => WorkersPrevalidatorsGetResponse200ItemStatusOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200ItemStatusOneOf4::class => WorkersPrevalidatorsGetResponse200ItemStatusOneOf4Normalizer::class,
 
         \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200ItemInformation::class => WorkersPrevalidatorsGetResponse200ItemInformationNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf0::class => WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf1::class => WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf2::class => WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf3::class => WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf4::class => WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf4Normalizer::class,
+
         \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200::class => WorkersPrevalidatorsChainIdGetResponse200Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200StatusOneOf0::class => WorkersPrevalidatorsChainIdGetResponse200StatusOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200StatusOneOf1::class => WorkersPrevalidatorsChainIdGetResponse200StatusOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200StatusOneOf2::class => WorkersPrevalidatorsChainIdGetResponse200StatusOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200StatusOneOf3::class => WorkersPrevalidatorsChainIdGetResponse200StatusOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200StatusOneOf4::class => WorkersPrevalidatorsChainIdGetResponse200StatusOneOf4Normalizer::class,
 
         \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItem::class => WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemNormalizer::class,
 
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf0::class => WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf1::class => WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf2::class => WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf3::class => WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf4::class => WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf4Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf5::class => WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf5Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf6::class => WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf6Normalizer::class,
+
         \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequest::class => WorkersPrevalidatorsChainIdGetResponse200CurrentRequestNormalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf0::class => WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf0Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf1::class => WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf1Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf2::class => WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf2Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf3::class => WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf3Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf4::class => WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf4Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf5::class => WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf5Normalizer::class,
+
+        \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf6::class => WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf6Normalizer::class,
 
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Pezos\Generated\Shell\Runtime\Normalizer\ReferenceNormalizer::class,
     ];
     protected $normalizersCache = [];
+
+    public function setNormalizer(NormalizerInterface $normalizer): void
+    {
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
+    }
+
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
+    {
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
 
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
@@ -319,9 +759,358 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
     private function initNormalizer(string $normalizerClass)
     {
-        $normalizer = new $normalizerClass();
-        $normalizer->setNormalizer($this->normalizer);
-        $normalizer->setDenormalizer($this->denormalizer);
+        $normalizer = match ($normalizerClass) {
+            BlockHeaderNormalizer::class => new BlockHeaderNormalizer(),
+            HistoryModeOneOf1Normalizer::class => new HistoryModeOneOf1Normalizer(),
+            HistoryModeOneOf1FullNormalizer::class => new HistoryModeOneOf1FullNormalizer(),
+            HistoryModeOneOf2Normalizer::class => new HistoryModeOneOf2Normalizer(),
+            HistoryModeOneOf2RollingNormalizer::class => new HistoryModeOneOf2RollingNormalizer(),
+            MempoolNormalizer::class => new MempoolNormalizer(),
+            NetworkVersionNormalizer::class => new NetworkVersionNormalizer(),
+            OperationNormalizer::class => new OperationNormalizer(),
+            P2pConnectionIdNormalizer::class => new P2pConnectionIdNormalizer(),
+            P2pPeerPoolEventNormalizer::class => new P2pPeerPoolEventNormalizer(),
+            P2pPointInfoNormalizer::class => new P2pPointInfoNormalizer(),
+            P2pPointStateOneOf0Normalizer::class => new P2pPointStateOneOf0Normalizer(),
+            P2pPointStateOneOf1Normalizer::class => new P2pPointStateOneOf1Normalizer(),
+            P2pPointStateOneOf2Normalizer::class => new P2pPointStateOneOf2Normalizer(),
+            P2pPointStateOneOf3Normalizer::class => new P2pPointStateOneOf3Normalizer(),
+            P2pStatNormalizer::class => new P2pStatNormalizer(),
+            StorageMaintenanceDelayOneOf1Normalizer::class => new StorageMaintenanceDelayOneOf1Normalizer(),
+            UnistringOneOf1Normalizer::class => new UnistringOneOf1Normalizer(),
+            UserActivatedProtocolOverridesItemNormalizer::class => new UserActivatedProtocolOverridesItemNormalizer(),
+            UserActivatedUpgradesItemNormalizer::class => new UserActivatedUpgradesItemNormalizer(),
+            BlsAggregateProofsPostBodyNormalizer::class => new BlsAggregateProofsPostBodyNormalizer(),
+            BlsAggregatePublicKeysPostBodyItemNormalizer::class => new BlsAggregatePublicKeysPostBodyItemNormalizer(),
+            BlsAggregatePublicKeysPostResponse200OneOf0Normalizer::class => new BlsAggregatePublicKeysPostResponse200OneOf0Normalizer(),
+            BlsAggregateSignaturesPostBodyNormalizer::class => new BlsAggregateSignaturesPostBodyNormalizer(),
+            BlsCheckProofPostBodyNormalizer::class => new BlsCheckProofPostBodyNormalizer(),
+            BlsThresholdSignaturesPostBodyNormalizer::class => new BlsThresholdSignaturesPostBodyNormalizer(),
+            BlsThresholdSignaturesPostBodySignatureSharesItemNormalizer::class => new BlsThresholdSignaturesPostBodySignatureSharesItemNormalizer(),
+            ChainsChainIdPatchBodyNormalizer::class => new ChainsChainIdPatchBodyNormalizer(),
+            ChainsChainIdActivePeersHeadsGetResponse200Normalizer::class => new ChainsChainIdActivePeersHeadsGetResponse200Normalizer(),
+            ChainsChainIdActivePeersHeadsGetResponse200ActivePeersHeadsItemNormalizer::class => new ChainsChainIdActivePeersHeadsGetResponse200ActivePeersHeadsItemNormalizer(),
+            ChainsChainIdDelegatorsContributionInt32PkhGetResponse200Normalizer::class => new ChainsChainIdDelegatorsContributionInt32PkhGetResponse200Normalizer(),
+            ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegatorsItemNormalizer::class => new ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegatorsItemNormalizer(),
+            ChainsChainIdInvalidBlocksGetResponse200ItemNormalizer::class => new ChainsChainIdInvalidBlocksGetResponse200ItemNormalizer(),
+            ChainsChainIdInvalidBlocksBlockHashDeleteResponse200Normalizer::class => new ChainsChainIdInvalidBlocksBlockHashDeleteResponse200Normalizer(),
+            ChainsChainIdInvalidBlocksBlockHashGetResponse200Normalizer::class => new ChainsChainIdInvalidBlocksBlockHashGetResponse200Normalizer(),
+            ChainsChainIdIsBootstrappedGetResponse200Normalizer::class => new ChainsChainIdIsBootstrappedGetResponse200Normalizer(),
+            ChainsChainIdLevelsCabooseGetResponse200Normalizer::class => new ChainsChainIdLevelsCabooseGetResponse200Normalizer(),
+            ChainsChainIdLevelsCheckpointGetResponse200Normalizer::class => new ChainsChainIdLevelsCheckpointGetResponse200Normalizer(),
+            ChainsChainIdLevelsSavepointGetResponse200Normalizer::class => new ChainsChainIdLevelsSavepointGetResponse200Normalizer(),
+            ChainsChainIdProtocolsGetResponse200ItemNormalizer::class => new ChainsChainIdProtocolsGetResponse200ItemNormalizer(),
+            ChainsChainIdProtocolsGetResponse200ItemActivationBlockNormalizer::class => new ChainsChainIdProtocolsGetResponse200ItemActivationBlockNormalizer(),
+            ChainsChainIdProtocolsProtocolHashGetResponse200Normalizer::class => new ChainsChainIdProtocolsProtocolHashGetResponse200Normalizer(),
+            ChainsChainIdProtocolsProtocolHashGetResponse200ActivationBlockNormalizer::class => new ChainsChainIdProtocolsProtocolHashGetResponse200ActivationBlockNormalizer(),
+            ConfigGetResponse200Normalizer::class => new ConfigGetResponse200Normalizer(),
+            ConfigGetResponse200RpcNormalizer::class => new ConfigGetResponse200RpcNormalizer(),
+            ConfigGetResponse200RpcAclItemOneOf0Normalizer::class => new ConfigGetResponse200RpcAclItemOneOf0Normalizer(),
+            ConfigGetResponse200RpcAclItemOneOf1Normalizer::class => new ConfigGetResponse200RpcAclItemOneOf1Normalizer(),
+            ConfigGetResponse200P2pNormalizer::class => new ConfigGetResponse200P2pNormalizer(),
+            ConfigGetResponse200P2pLimitsNormalizer::class => new ConfigGetResponse200P2pLimitsNormalizer(),
+            ConfigGetResponse200P2pGreylistingConfigNormalizer::class => new ConfigGetResponse200P2pGreylistingConfigNormalizer(),
+            ConfigGetResponse200LogNormalizer::class => new ConfigGetResponse200LogNormalizer(),
+            ConfigGetResponse200InternalEventsOneOf0Normalizer::class => new ConfigGetResponse200InternalEventsOneOf0Normalizer(),
+            ConfigGetResponse200InternalEventsOneOf1Normalizer::class => new ConfigGetResponse200InternalEventsOneOf1Normalizer(),
+            ConfigGetResponse200ShellNormalizer::class => new ConfigGetResponse200ShellNormalizer(),
+            ConfigGetResponse200ShellPeerValidatorNormalizer::class => new ConfigGetResponse200ShellPeerValidatorNormalizer(),
+            ConfigGetResponse200ShellBlockValidatorNormalizer::class => new ConfigGetResponse200ShellBlockValidatorNormalizer(),
+            ConfigGetResponse200ShellPrevalidatorNormalizer::class => new ConfigGetResponse200ShellPrevalidatorNormalizer(),
+            ConfigGetResponse200ShellChainValidatorOneOf0Normalizer::class => new ConfigGetResponse200ShellChainValidatorOneOf0Normalizer(),
+            ConfigGetResponse200ShellChainValidatorOneOf1Normalizer::class => new ConfigGetResponse200ShellChainValidatorOneOf1Normalizer(),
+            ConfigGetResponse200NetworkOneOf4Normalizer::class => new ConfigGetResponse200NetworkOneOf4Normalizer(),
+            ConfigGetResponse200NetworkOneOf4GenesisNormalizer::class => new ConfigGetResponse200NetworkOneOf4GenesisNormalizer(),
+            ConfigGetResponse200NetworkOneOf4GenesisParametersNormalizer::class => new ConfigGetResponse200NetworkOneOf4GenesisParametersNormalizer(),
+            ConfigGetResponse200NetworkOneOf4DalConfigNormalizer::class => new ConfigGetResponse200NetworkOneOf4DalConfigNormalizer(),
+            ConfigGetResponse200ProfilingNormalizer::class => new ConfigGetResponse200ProfilingNormalizer(),
+            ConfigHistoryModeGetResponse200Normalizer::class => new ConfigHistoryModeGetResponse200Normalizer(),
+            ConfigLoggingPutBodyOneOf0Normalizer::class => new ConfigLoggingPutBodyOneOf0Normalizer(),
+            ConfigLoggingPutBodyOneOf1Normalizer::class => new ConfigLoggingPutBodyOneOf1Normalizer(),
+            ConfigLoggingPutResponse200Normalizer::class => new ConfigLoggingPutResponse200Normalizer(),
+            ConfigNetworkDalGetResponse200Normalizer::class => new ConfigNetworkDalGetResponse200Normalizer(),
+            ConfigNetworkUserActivatedProtocolOverridesGetResponse200ItemNormalizer::class => new ConfigNetworkUserActivatedProtocolOverridesGetResponse200ItemNormalizer(),
+            ConfigNetworkUserActivatedUpgradesGetResponse200ItemNormalizer::class => new ConfigNetworkUserActivatedUpgradesGetResponse200ItemNormalizer(),
+            HealthReadyGetResponse200Normalizer::class => new HealthReadyGetResponse200Normalizer(),
+            InjectionBlockPostBodyNormalizer::class => new InjectionBlockPostBodyNormalizer(),
+            InjectionProtocolPostBodyNormalizer::class => new InjectionProtocolPostBodyNormalizer(),
+            InjectionProtocolPostBodyComponentsItemNormalizer::class => new InjectionProtocolPostBodyComponentsItemNormalizer(),
+            MonitorActiveChainsGetResponse200ItemOneOf0Normalizer::class => new MonitorActiveChainsGetResponse200ItemOneOf0Normalizer(),
+            MonitorActiveChainsGetResponse200ItemOneOf1Normalizer::class => new MonitorActiveChainsGetResponse200ItemOneOf1Normalizer(),
+            MonitorActiveChainsGetResponse200ItemOneOf2Normalizer::class => new MonitorActiveChainsGetResponse200ItemOneOf2Normalizer(),
+            MonitorAppliedBlocksGetResponse200Normalizer::class => new MonitorAppliedBlocksGetResponse200Normalizer(),
+            MonitorBootstrappedGetResponse200Normalizer::class => new MonitorBootstrappedGetResponse200Normalizer(),
+            MonitorHeadsChainIdGetResponse200Normalizer::class => new MonitorHeadsChainIdGetResponse200Normalizer(),
+            MonitorReceivedBlocksChainIdGetResponse200Normalizer::class => new MonitorReceivedBlocksChainIdGetResponse200Normalizer(),
+            MonitorValidatedBlocksGetResponse200Normalizer::class => new MonitorValidatedBlocksGetResponse200Normalizer(),
+            NetworkConnectionsGetResponse200ItemNormalizer::class => new NetworkConnectionsGetResponse200ItemNormalizer(),
+            NetworkConnectionsGetResponse200ItemLocalMetadataNormalizer::class => new NetworkConnectionsGetResponse200ItemLocalMetadataNormalizer(),
+            NetworkConnectionsGetResponse200ItemRemoteMetadataNormalizer::class => new NetworkConnectionsGetResponse200ItemRemoteMetadataNormalizer(),
+            NetworkConnectionsPeerIdDeleteResponse200Normalizer::class => new NetworkConnectionsPeerIdDeleteResponse200Normalizer(),
+            NetworkConnectionsPeerIdGetResponse200Normalizer::class => new NetworkConnectionsPeerIdGetResponse200Normalizer(),
+            NetworkConnectionsPeerIdGetResponse200LocalMetadataNormalizer::class => new NetworkConnectionsPeerIdGetResponse200LocalMetadataNormalizer(),
+            NetworkConnectionsPeerIdGetResponse200RemoteMetadataNormalizer::class => new NetworkConnectionsPeerIdGetResponse200RemoteMetadataNormalizer(),
+            NetworkFullStatGetResponse200Normalizer::class => new NetworkFullStatGetResponse200Normalizer(),
+            NetworkFullStatGetResponse200IncomingConnectionsItemNormalizer::class => new NetworkFullStatGetResponse200IncomingConnectionsItemNormalizer(),
+            NetworkFullStatGetResponse200IncomingConnectionsItemLocalMetadataNormalizer::class => new NetworkFullStatGetResponse200IncomingConnectionsItemLocalMetadataNormalizer(),
+            NetworkFullStatGetResponse200IncomingConnectionsItemRemoteMetadataNormalizer::class => new NetworkFullStatGetResponse200IncomingConnectionsItemRemoteMetadataNormalizer(),
+            NetworkFullStatGetResponse200OutgoingConnectionsItemNormalizer::class => new NetworkFullStatGetResponse200OutgoingConnectionsItemNormalizer(),
+            NetworkFullStatGetResponse200OutgoingConnectionsItemLocalMetadataNormalizer::class => new NetworkFullStatGetResponse200OutgoingConnectionsItemLocalMetadataNormalizer(),
+            NetworkFullStatGetResponse200OutgoingConnectionsItemRemoteMetadataNormalizer::class => new NetworkFullStatGetResponse200OutgoingConnectionsItemRemoteMetadataNormalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1ConnMetadataNormalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1ConnMetadataNormalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataNormalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataNormalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesNormalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesNormalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesSentOneOf0Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesSentOneOf0Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesSentOneOf1Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesSentOneOf1Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesFailedOneOf0Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesFailedOneOf0Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesFailedOneOf1Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesFailedOneOf1Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesReceivedOneOf0Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesReceivedOneOf0Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesReceivedOneOf1Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataResponsesReceivedOneOf1Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsNormalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsNormalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsSentOneOf0Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsSentOneOf0Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsSentOneOf1Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsSentOneOf1Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsReceivedOneOf0Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsReceivedOneOf0Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsReceivedOneOf1Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsReceivedOneOf1Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsFailedOneOf0Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsFailedOneOf0Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsFailedOneOf1Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsFailedOneOf1Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsScheduledOneOf0Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsScheduledOneOf0Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsScheduledOneOf1Normalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataRequestsScheduledOneOf1Normalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataPrevalidatorResultsNormalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataPrevalidatorResultsNormalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataUnadvertisedNormalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataUnadvertisedNormalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataAdvertisementsNormalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataAdvertisementsNormalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataAdvertisementsSentNormalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataAdvertisementsSentNormalizer(),
+            NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataAdvertisementsReceivedNormalizer::class => new NetworkFullStatGetResponse200PeersItemItemOneOf1PeerMetadataAdvertisementsReceivedNormalizer(),
+            NetworkGreylistDeleteResponse200Normalizer::class => new NetworkGreylistDeleteResponse200Normalizer(),
+            NetworkGreylistIpsGetResponse200Normalizer::class => new NetworkGreylistIpsGetResponse200Normalizer(),
+            NetworkLogGetResponse200OneOf0Normalizer::class => new NetworkLogGetResponse200OneOf0Normalizer(),
+            NetworkLogGetResponse200OneOf1Normalizer::class => new NetworkLogGetResponse200OneOf1Normalizer(),
+            NetworkLogGetResponse200OneOf2Normalizer::class => new NetworkLogGetResponse200OneOf2Normalizer(),
+            NetworkLogGetResponse200OneOf3Normalizer::class => new NetworkLogGetResponse200OneOf3Normalizer(),
+            NetworkLogGetResponse200OneOf4Normalizer::class => new NetworkLogGetResponse200OneOf4Normalizer(),
+            NetworkLogGetResponse200OneOf5Normalizer::class => new NetworkLogGetResponse200OneOf5Normalizer(),
+            NetworkLogGetResponse200OneOf6Normalizer::class => new NetworkLogGetResponse200OneOf6Normalizer(),
+            NetworkLogGetResponse200OneOf7Normalizer::class => new NetworkLogGetResponse200OneOf7Normalizer(),
+            NetworkLogGetResponse200OneOf8Normalizer::class => new NetworkLogGetResponse200OneOf8Normalizer(),
+            NetworkLogGetResponse200OneOf9Normalizer::class => new NetworkLogGetResponse200OneOf9Normalizer(),
+            NetworkLogGetResponse200OneOf10Normalizer::class => new NetworkLogGetResponse200OneOf10Normalizer(),
+            NetworkLogGetResponse200OneOf11Normalizer::class => new NetworkLogGetResponse200OneOf11Normalizer(),
+            NetworkLogGetResponse200OneOf12Normalizer::class => new NetworkLogGetResponse200OneOf12Normalizer(),
+            NetworkLogGetResponse200OneOf13Normalizer::class => new NetworkLogGetResponse200OneOf13Normalizer(),
+            NetworkLogGetResponse200OneOf14Normalizer::class => new NetworkLogGetResponse200OneOf14Normalizer(),
+            NetworkLogGetResponse200OneOf15Normalizer::class => new NetworkLogGetResponse200OneOf15Normalizer(),
+            NetworkLogGetResponse200OneOf16Normalizer::class => new NetworkLogGetResponse200OneOf16Normalizer(),
+            NetworkLogGetResponse200OneOf17Normalizer::class => new NetworkLogGetResponse200OneOf17Normalizer(),
+            NetworkLogGetResponse200OneOf18Normalizer::class => new NetworkLogGetResponse200OneOf18Normalizer(),
+            NetworkLogGetResponse200OneOf19Normalizer::class => new NetworkLogGetResponse200OneOf19Normalizer(),
+            NetworkLogGetResponse200OneOf20Normalizer::class => new NetworkLogGetResponse200OneOf20Normalizer(),
+            NetworkLogGetResponse200OneOf21Normalizer::class => new NetworkLogGetResponse200OneOf21Normalizer(),
+            NetworkLogGetResponse200OneOf22Normalizer::class => new NetworkLogGetResponse200OneOf22Normalizer(),
+            NetworkLogGetResponse200OneOf23Normalizer::class => new NetworkLogGetResponse200OneOf23Normalizer(),
+            NetworkLogGetResponse200OneOf24Normalizer::class => new NetworkLogGetResponse200OneOf24Normalizer(),
+            NetworkLogGetResponse200OneOf25Normalizer::class => new NetworkLogGetResponse200OneOf25Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1ConnMetadataNormalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1ConnMetadataNormalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataNormalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataNormalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesNormalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesNormalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesSentOneOf0Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesSentOneOf0Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesSentOneOf1Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesSentOneOf1Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesFailedOneOf0Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesFailedOneOf0Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesFailedOneOf1Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesFailedOneOf1Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesReceivedOneOf0Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesReceivedOneOf0Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesReceivedOneOf1Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataResponsesReceivedOneOf1Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsNormalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsNormalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsSentOneOf0Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsSentOneOf0Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsSentOneOf1Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsSentOneOf1Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsReceivedOneOf0Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsReceivedOneOf0Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsReceivedOneOf1Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsReceivedOneOf1Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsFailedOneOf0Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsFailedOneOf0Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsFailedOneOf1Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsFailedOneOf1Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsScheduledOneOf0Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsScheduledOneOf0Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsScheduledOneOf1Normalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataRequestsScheduledOneOf1Normalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataPrevalidatorResultsNormalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataPrevalidatorResultsNormalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataUnadvertisedNormalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataUnadvertisedNormalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataAdvertisementsNormalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataAdvertisementsNormalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataAdvertisementsSentNormalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataAdvertisementsSentNormalizer(),
+            NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataAdvertisementsReceivedNormalizer::class => new NetworkPeersGetResponse200ItemItemOneOf1PeerMetadataAdvertisementsReceivedNormalizer(),
+            NetworkPeersPeerIdGetResponse200Normalizer::class => new NetworkPeersPeerIdGetResponse200Normalizer(),
+            NetworkPeersPeerIdGetResponse200ConnMetadataNormalizer::class => new NetworkPeersPeerIdGetResponse200ConnMetadataNormalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataNormalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataNormalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataResponsesNormalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataResponsesNormalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataResponsesSentOneOf0Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataResponsesSentOneOf0Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataResponsesSentOneOf1Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataResponsesSentOneOf1Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataResponsesFailedOneOf0Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataResponsesFailedOneOf0Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataResponsesFailedOneOf1Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataResponsesFailedOneOf1Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataResponsesReceivedOneOf0Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataResponsesReceivedOneOf0Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataResponsesReceivedOneOf1Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataResponsesReceivedOneOf1Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataRequestsNormalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataRequestsNormalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataRequestsSentOneOf0Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataRequestsSentOneOf0Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataRequestsSentOneOf1Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataRequestsSentOneOf1Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataRequestsReceivedOneOf0Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataRequestsReceivedOneOf0Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataRequestsReceivedOneOf1Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataRequestsReceivedOneOf1Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataRequestsFailedOneOf0Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataRequestsFailedOneOf0Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataRequestsFailedOneOf1Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataRequestsFailedOneOf1Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataRequestsScheduledOneOf0Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataRequestsScheduledOneOf0Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataRequestsScheduledOneOf1Normalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataRequestsScheduledOneOf1Normalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResultsNormalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResultsNormalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataUnadvertisedNormalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataUnadvertisedNormalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisementsNormalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisementsNormalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisementsSentNormalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisementsSentNormalizer(),
+            NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisementsReceivedNormalizer::class => new NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisementsReceivedNormalizer(),
+            NetworkPeersPeerIdPatchBodyNormalizer::class => new NetworkPeersPeerIdPatchBodyNormalizer(),
+            NetworkPeersPeerIdPatchResponse200Normalizer::class => new NetworkPeersPeerIdPatchResponse200Normalizer(),
+            NetworkPeersPeerIdPatchResponse200ConnMetadataNormalizer::class => new NetworkPeersPeerIdPatchResponse200ConnMetadataNormalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataNormalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataNormalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesNormalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesNormalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesSentOneOf0Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesSentOneOf0Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesSentOneOf1Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesSentOneOf1Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesFailedOneOf0Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesFailedOneOf0Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesFailedOneOf1Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesFailedOneOf1Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesReceivedOneOf0Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesReceivedOneOf0Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesReceivedOneOf1Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataResponsesReceivedOneOf1Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsNormalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsNormalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsSentOneOf0Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsSentOneOf0Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsSentOneOf1Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsSentOneOf1Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsReceivedOneOf0Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsReceivedOneOf0Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsReceivedOneOf1Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsReceivedOneOf1Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsFailedOneOf0Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsFailedOneOf0Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsFailedOneOf1Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsFailedOneOf1Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsScheduledOneOf0Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsScheduledOneOf0Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsScheduledOneOf1Normalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsScheduledOneOf1Normalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataPrevalidatorResultsNormalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataPrevalidatorResultsNormalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataUnadvertisedNormalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataUnadvertisedNormalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsNormalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsNormalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsSentNormalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsSentNormalizer(),
+            NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceivedNormalizer::class => new NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceivedNormalizer(),
+            NetworkPointsPointGetResponse200Normalizer::class => new NetworkPointsPointGetResponse200Normalizer(),
+            NetworkPointsPointPatchBodyNormalizer::class => new NetworkPointsPointPatchBodyNormalizer(),
+            NetworkPointsPointPatchResponse200Normalizer::class => new NetworkPointsPointPatchResponse200Normalizer(),
+            NetworkPointsPointPutBodyNormalizer::class => new NetworkPointsPointPutBodyNormalizer(),
+            NetworkPointsPointPutResponse200Normalizer::class => new NetworkPointsPointPutResponse200Normalizer(),
+            NetworkStatGetResponse200Normalizer::class => new NetworkStatGetResponse200Normalizer(),
+            ProfilerRegisteredBackendGetResponse200Normalizer::class => new ProfilerRegisteredBackendGetResponse200Normalizer(),
+            ProtocolsProtocolHashGetResponse200Normalizer::class => new ProtocolsProtocolHashGetResponse200Normalizer(),
+            ProtocolsProtocolHashGetResponse200ComponentsItemNormalizer::class => new ProtocolsProtocolHashGetResponse200ComponentsItemNormalizer(),
+            StatsGcGetResponse200Normalizer::class => new StatsGcGetResponse200Normalizer(),
+            StatsMemoryGetResponse200OneOf0Normalizer::class => new StatsMemoryGetResponse200OneOf0Normalizer(),
+            StatsMemoryGetResponse200OneOf1Normalizer::class => new StatsMemoryGetResponse200OneOf1Normalizer(),
+            VersionGetResponse200Normalizer::class => new VersionGetResponse200Normalizer(),
+            VersionGetResponse200VersionNormalizer::class => new VersionGetResponse200VersionNormalizer(),
+            VersionGetResponse200VersionAdditionalInfoOneOf1Normalizer::class => new VersionGetResponse200VersionAdditionalInfoOneOf1Normalizer(),
+            VersionGetResponse200VersionAdditionalInfoOneOf3Normalizer::class => new VersionGetResponse200VersionAdditionalInfoOneOf3Normalizer(),
+            VersionGetResponse200VersionAdditionalInfoOneOf4Normalizer::class => new VersionGetResponse200VersionAdditionalInfoOneOf4Normalizer(),
+            VersionGetResponse200VersionAdditionalInfoOneOf5Normalizer::class => new VersionGetResponse200VersionAdditionalInfoOneOf5Normalizer(),
+            VersionGetResponse200VersionAdditionalInfoOneOf6Normalizer::class => new VersionGetResponse200VersionAdditionalInfoOneOf6Normalizer(),
+            VersionGetResponse200VersionAdditionalInfoOneOf7Normalizer::class => new VersionGetResponse200VersionAdditionalInfoOneOf7Normalizer(),
+            VersionGetResponse200CommitInfoOneOf0Normalizer::class => new VersionGetResponse200CommitInfoOneOf0Normalizer(),
+            WorkersBlockValidatorGetResponse200Normalizer::class => new WorkersBlockValidatorGetResponse200Normalizer(),
+            WorkersBlockValidatorGetResponse200StatusOneOf0Normalizer::class => new WorkersBlockValidatorGetResponse200StatusOneOf0Normalizer(),
+            WorkersBlockValidatorGetResponse200StatusOneOf1Normalizer::class => new WorkersBlockValidatorGetResponse200StatusOneOf1Normalizer(),
+            WorkersBlockValidatorGetResponse200StatusOneOf2Normalizer::class => new WorkersBlockValidatorGetResponse200StatusOneOf2Normalizer(),
+            WorkersBlockValidatorGetResponse200StatusOneOf3Normalizer::class => new WorkersBlockValidatorGetResponse200StatusOneOf3Normalizer(),
+            WorkersBlockValidatorGetResponse200StatusOneOf4Normalizer::class => new WorkersBlockValidatorGetResponse200StatusOneOf4Normalizer(),
+            WorkersBlockValidatorGetResponse200PendingRequestsItemNormalizer::class => new WorkersBlockValidatorGetResponse200PendingRequestsItemNormalizer(),
+            WorkersBlockValidatorGetResponse200PendingRequestsItemRequestOneOf0Normalizer::class => new WorkersBlockValidatorGetResponse200PendingRequestsItemRequestOneOf0Normalizer(),
+            WorkersBlockValidatorGetResponse200PendingRequestsItemRequestOneOf1Normalizer::class => new WorkersBlockValidatorGetResponse200PendingRequestsItemRequestOneOf1Normalizer(),
+            WorkersBlockValidatorGetResponse200CurrentRequestNormalizer::class => new WorkersBlockValidatorGetResponse200CurrentRequestNormalizer(),
+            WorkersBlockValidatorGetResponse200CurrentRequestRequestOneOf0Normalizer::class => new WorkersBlockValidatorGetResponse200CurrentRequestRequestOneOf0Normalizer(),
+            WorkersBlockValidatorGetResponse200CurrentRequestRequestOneOf1Normalizer::class => new WorkersBlockValidatorGetResponse200CurrentRequestRequestOneOf1Normalizer(),
+            WorkersChainValidatorsGetResponse200ItemNormalizer::class => new WorkersChainValidatorsGetResponse200ItemNormalizer(),
+            WorkersChainValidatorsGetResponse200ItemStatusOneOf0Normalizer::class => new WorkersChainValidatorsGetResponse200ItemStatusOneOf0Normalizer(),
+            WorkersChainValidatorsGetResponse200ItemStatusOneOf1Normalizer::class => new WorkersChainValidatorsGetResponse200ItemStatusOneOf1Normalizer(),
+            WorkersChainValidatorsGetResponse200ItemStatusOneOf2Normalizer::class => new WorkersChainValidatorsGetResponse200ItemStatusOneOf2Normalizer(),
+            WorkersChainValidatorsGetResponse200ItemStatusOneOf3Normalizer::class => new WorkersChainValidatorsGetResponse200ItemStatusOneOf3Normalizer(),
+            WorkersChainValidatorsGetResponse200ItemStatusOneOf4Normalizer::class => new WorkersChainValidatorsGetResponse200ItemStatusOneOf4Normalizer(),
+            WorkersChainValidatorsGetResponse200ItemInformationNormalizer::class => new WorkersChainValidatorsGetResponse200ItemInformationNormalizer(),
+            WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf0Normalizer::class => new WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf0Normalizer(),
+            WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf1Normalizer::class => new WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf1Normalizer(),
+            WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf2Normalizer::class => new WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf2Normalizer(),
+            WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf3Normalizer::class => new WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf3Normalizer(),
+            WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf4Normalizer::class => new WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf4Normalizer(),
+            WorkersChainValidatorsChainIdGetResponse200Normalizer::class => new WorkersChainValidatorsChainIdGetResponse200Normalizer(),
+            WorkersChainValidatorsChainIdGetResponse200StatusOneOf0Normalizer::class => new WorkersChainValidatorsChainIdGetResponse200StatusOneOf0Normalizer(),
+            WorkersChainValidatorsChainIdGetResponse200StatusOneOf1Normalizer::class => new WorkersChainValidatorsChainIdGetResponse200StatusOneOf1Normalizer(),
+            WorkersChainValidatorsChainIdGetResponse200StatusOneOf2Normalizer::class => new WorkersChainValidatorsChainIdGetResponse200StatusOneOf2Normalizer(),
+            WorkersChainValidatorsChainIdGetResponse200StatusOneOf3Normalizer::class => new WorkersChainValidatorsChainIdGetResponse200StatusOneOf3Normalizer(),
+            WorkersChainValidatorsChainIdGetResponse200StatusOneOf4Normalizer::class => new WorkersChainValidatorsChainIdGetResponse200StatusOneOf4Normalizer(),
+            WorkersChainValidatorsChainIdGetResponse200PendingRequestsItemNormalizer::class => new WorkersChainValidatorsChainIdGetResponse200PendingRequestsItemNormalizer(),
+            WorkersChainValidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf0Normalizer::class => new WorkersChainValidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf0Normalizer(),
+            WorkersChainValidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf1Normalizer::class => new WorkersChainValidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf1Normalizer(),
+            WorkersChainValidatorsChainIdGetResponse200CurrentRequestNormalizer::class => new WorkersChainValidatorsChainIdGetResponse200CurrentRequestNormalizer(),
+            WorkersChainValidatorsChainIdGetResponse200CurrentRequestRequestOneOf0Normalizer::class => new WorkersChainValidatorsChainIdGetResponse200CurrentRequestRequestOneOf0Normalizer(),
+            WorkersChainValidatorsChainIdGetResponse200CurrentRequestRequestOneOf1Normalizer::class => new WorkersChainValidatorsChainIdGetResponse200CurrentRequestRequestOneOf1Normalizer(),
+            WorkersChainValidatorsChainIdDdbGetResponse200Normalizer::class => new WorkersChainValidatorsChainIdDdbGetResponse200Normalizer(),
+            WorkersChainValidatorsChainIdDdbGetResponse200OperationDbNormalizer::class => new WorkersChainValidatorsChainIdDdbGetResponse200OperationDbNormalizer(),
+            WorkersChainValidatorsChainIdDdbGetResponse200OperationsDbNormalizer::class => new WorkersChainValidatorsChainIdDdbGetResponse200OperationsDbNormalizer(),
+            WorkersChainValidatorsChainIdDdbGetResponse200BlockHeaderDbNormalizer::class => new WorkersChainValidatorsChainIdDdbGetResponse200BlockHeaderDbNormalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemNormalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemNormalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf0Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf0Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf1Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf1Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf2Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf2Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf3Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf3Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf4Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf4Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationNormalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationNormalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf0Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf0Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf1Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf1Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf2Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf2Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf3Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf3Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf4Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformationStatusOneOf4Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelinesNormalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelinesNormalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf0Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf0Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf1Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf1Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf2Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf2Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf3Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf3Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf4Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200StatusOneOf4Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItemNormalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItemNormalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItemRequestOneOf0Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItemRequestOneOf0Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItemRequestOneOf1Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItemRequestOneOf1Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequestNormalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequestNormalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequestRequestOneOf0Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequestRequestOneOf0Normalizer(),
+            WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequestRequestOneOf1Normalizer::class => new WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequestRequestOneOf1Normalizer(),
+            WorkersPrevalidatorsGetResponse200ItemNormalizer::class => new WorkersPrevalidatorsGetResponse200ItemNormalizer(),
+            WorkersPrevalidatorsGetResponse200ItemStatusOneOf0Normalizer::class => new WorkersPrevalidatorsGetResponse200ItemStatusOneOf0Normalizer(),
+            WorkersPrevalidatorsGetResponse200ItemStatusOneOf1Normalizer::class => new WorkersPrevalidatorsGetResponse200ItemStatusOneOf1Normalizer(),
+            WorkersPrevalidatorsGetResponse200ItemStatusOneOf2Normalizer::class => new WorkersPrevalidatorsGetResponse200ItemStatusOneOf2Normalizer(),
+            WorkersPrevalidatorsGetResponse200ItemStatusOneOf3Normalizer::class => new WorkersPrevalidatorsGetResponse200ItemStatusOneOf3Normalizer(),
+            WorkersPrevalidatorsGetResponse200ItemStatusOneOf4Normalizer::class => new WorkersPrevalidatorsGetResponse200ItemStatusOneOf4Normalizer(),
+            WorkersPrevalidatorsGetResponse200ItemInformationNormalizer::class => new WorkersPrevalidatorsGetResponse200ItemInformationNormalizer(),
+            WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf0Normalizer::class => new WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf0Normalizer(),
+            WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf1Normalizer::class => new WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf1Normalizer(),
+            WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf2Normalizer::class => new WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf2Normalizer(),
+            WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf3Normalizer::class => new WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf3Normalizer(),
+            WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf4Normalizer::class => new WorkersPrevalidatorsGetResponse200ItemInformationStatusOneOf4Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200StatusOneOf0Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200StatusOneOf0Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200StatusOneOf1Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200StatusOneOf1Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200StatusOneOf2Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200StatusOneOf2Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200StatusOneOf3Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200StatusOneOf3Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200StatusOneOf4Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200StatusOneOf4Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemNormalizer::class => new WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemNormalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf0Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf0Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf1Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf1Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf2Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf2Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf3Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf3Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf4Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf4Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf5Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf5Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf6Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItemRequestOneOf6Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200CurrentRequestNormalizer::class => new WorkersPrevalidatorsChainIdGetResponse200CurrentRequestNormalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf0Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf0Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf1Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf1Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf2Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf2Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf3Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf3Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf4Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf4Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf5Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf5Normalizer(),
+            WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf6Normalizer::class => new WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf6Normalizer(),
+            \Pezos\Generated\Shell\Runtime\Normalizer\ReferenceNormalizer::class => new \Pezos\Generated\Shell\Runtime\Normalizer\ReferenceNormalizer(),
+            default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),
+        };
+        if ($normalizer instanceof NormalizerAwareInterface) {
+            $normalizer->setNormalizer($this->normalizer);
+        }
+        if ($normalizer instanceof DenormalizerAwareInterface) {
+            $normalizer->setDenormalizer($this->denormalizer);
+        }
         $this->normalizersCache[$normalizerClass] = $normalizer;
 
         return $normalizer;
@@ -329,136 +1118,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
     public function getSupportedTypes(?string $format = null): array
     {
-        return [
-            \Pezos\Generated\Shell\Model\BlockHeader::class => false,
-            \Pezos\Generated\Shell\Model\Mempool::class => false,
-            \Pezos\Generated\Shell\Model\NetworkVersion::class => false,
-            \Pezos\Generated\Shell\Model\Operation::class => false,
-            \Pezos\Generated\Shell\Model\P2pConnectionId::class => false,
-            \Pezos\Generated\Shell\Model\P2pPeerPoolEvent::class => false,
-            \Pezos\Generated\Shell\Model\P2pPointInfo::class => false,
-            \Pezos\Generated\Shell\Model\P2pStat::class => false,
-            \Pezos\Generated\Shell\Model\UserActivatedProtocolOverridesItem::class => false,
-            \Pezos\Generated\Shell\Model\UserActivatedUpgradesItem::class => false,
-            \Pezos\Generated\Shell\Model\BlsAggregateProofsPostBody::class => false,
-            \Pezos\Generated\Shell\Model\BlsAggregatePublicKeysPostBodyItem::class => false,
-            \Pezos\Generated\Shell\Model\BlsAggregateSignaturesPostBody::class => false,
-            \Pezos\Generated\Shell\Model\BlsCheckProofPostBody::class => false,
-            \Pezos\Generated\Shell\Model\BlsThresholdSignaturesPostBody::class => false,
-            \Pezos\Generated\Shell\Model\BlsThresholdSignaturesPostBodySignatureSharesItem::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdPatchBody::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdActivePeersHeadsGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdActivePeersHeadsGetResponse200ActivePeersHeadsItem::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegatorsItem::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdInvalidBlocksGetResponse200Item::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdInvalidBlocksBlockHashDeleteResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdInvalidBlocksBlockHashGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdIsBootstrappedGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdLevelsCabooseGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdLevelsCheckpointGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdLevelsSavepointGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdProtocolsGetResponse200Item::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdProtocolsGetResponse200ItemActivationBlock::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdProtocolsProtocolHashGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ChainsChainIdProtocolsProtocolHashGetResponse200ActivationBlock::class => false,
-            \Pezos\Generated\Shell\Model\ConfigGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ConfigGetResponse200Rpc::class => false,
-            \Pezos\Generated\Shell\Model\ConfigGetResponse200P2p::class => false,
-            \Pezos\Generated\Shell\Model\ConfigGetResponse200P2pLimits::class => false,
-            \Pezos\Generated\Shell\Model\ConfigGetResponse200P2pGreylistingConfig::class => false,
-            \Pezos\Generated\Shell\Model\ConfigGetResponse200Log::class => false,
-            \Pezos\Generated\Shell\Model\ConfigGetResponse200Shell::class => false,
-            \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellPeerValidator::class => false,
-            \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellBlockValidator::class => false,
-            \Pezos\Generated\Shell\Model\ConfigGetResponse200ShellPrevalidator::class => false,
-            \Pezos\Generated\Shell\Model\ConfigHistoryModeGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ConfigLoggingPutResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ConfigNetworkDalGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ConfigNetworkUserActivatedProtocolOverridesGetResponse200Item::class => false,
-            \Pezos\Generated\Shell\Model\ConfigNetworkUserActivatedUpgradesGetResponse200Item::class => false,
-            \Pezos\Generated\Shell\Model\HealthReadyGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\InjectionBlockPostBody::class => false,
-            \Pezos\Generated\Shell\Model\InjectionProtocolPostBody::class => false,
-            \Pezos\Generated\Shell\Model\InjectionProtocolPostBodyComponentsItem::class => false,
-            \Pezos\Generated\Shell\Model\MonitorAppliedBlocksGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\MonitorBootstrappedGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\MonitorHeadsChainIdGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\MonitorReceivedBlocksChainIdGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\MonitorValidatedBlocksGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\NetworkConnectionsGetResponse200Item::class => false,
-            \Pezos\Generated\Shell\Model\NetworkConnectionsGetResponse200ItemLocalMetadata::class => false,
-            \Pezos\Generated\Shell\Model\NetworkConnectionsGetResponse200ItemRemoteMetadata::class => false,
-            \Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdDeleteResponse200::class => false,
-            \Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200LocalMetadata::class => false,
-            \Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200RemoteMetadata::class => false,
-            \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200IncomingConnectionsItem::class => false,
-            \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200IncomingConnectionsItemLocalMetadata::class => false,
-            \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200IncomingConnectionsItemRemoteMetadata::class => false,
-            \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200OutgoingConnectionsItem::class => false,
-            \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200OutgoingConnectionsItemLocalMetadata::class => false,
-            \Pezos\Generated\Shell\Model\NetworkFullStatGetResponse200OutgoingConnectionsItemRemoteMetadata::class => false,
-            \Pezos\Generated\Shell\Model\NetworkGreylistDeleteResponse200::class => false,
-            \Pezos\Generated\Shell\Model\NetworkGreylistIpsGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200ConnMetadata::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataResponses::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataRequests::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataUnadvertised::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisements::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisementsSent::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisementsReceived::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchBody::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200ConnMetadata::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadata::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataResponses::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequests::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataPrevalidatorResults::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataUnadvertised::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisements::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsSent::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataAdvertisementsReceived::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPointsPointGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPointsPointPatchBody::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPointsPointPatchResponse200::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPointsPointPutBody::class => false,
-            \Pezos\Generated\Shell\Model\NetworkPointsPointPutResponse200::class => false,
-            \Pezos\Generated\Shell\Model\NetworkStatGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ProfilerRegisteredBackendGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ProtocolsProtocolHashGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\ProtocolsProtocolHashGetResponse200ComponentsItem::class => false,
-            \Pezos\Generated\Shell\Model\StatsGcGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\VersionGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\VersionGetResponse200Version::class => false,
-            \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200PendingRequestsItem::class => false,
-            \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200CurrentRequest::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200Item::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsGetResponse200ItemInformation::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200PendingRequestsItem::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdGetResponse200CurrentRequest::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200OperationDb::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200OperationsDb::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200BlockHeaderDb::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200Item::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformation::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelines::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200PendingRequestsItem::class => false,
-            \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200CurrentRequest::class => false,
-            \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200Item::class => false,
-            \Pezos\Generated\Shell\Model\WorkersPrevalidatorsGetResponse200ItemInformation::class => false,
-            \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200::class => false,
-            \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItem::class => false,
-            \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequest::class => false,
-            \Jane\Component\JsonSchemaRuntime\Reference::class => false,
-        ];
+        return array_combine(array_keys($this->normalizers), array_fill(0, count($this->normalizers), false));
     }
 }

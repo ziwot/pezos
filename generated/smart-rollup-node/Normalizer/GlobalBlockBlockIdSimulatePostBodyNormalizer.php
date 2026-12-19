@@ -41,12 +41,15 @@ class GlobalBlockBlockIdSimulatePostBodyNormalizer implements DenormalizerInterf
     {
         $object = new \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostBody();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostBody::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('messages', $data)) {
@@ -54,7 +57,7 @@ class GlobalBlockBlockIdSimulatePostBodyNormalizer implements DenormalizerInterf
             foreach ($data['messages'] as $value) {
                 $values[] = $value;
             }
-            $object->setMessages($values);
+            $object->messages = $values;
             unset($data['messages']);
         }
         if (\array_key_exists('reveal_pages', $data)) {
@@ -62,24 +65,36 @@ class GlobalBlockBlockIdSimulatePostBodyNormalizer implements DenormalizerInterf
             foreach ($data['reveal_pages'] as $value_1) {
                 $values_1[] = $value_1;
             }
-            $object->setRevealPages($values_1);
+            $object->revealPages = $values_1;
             unset($data['reveal_pages']);
         }
         if (\array_key_exists('insight_requests', $data)) {
             $values_2 = [];
             foreach ($data['insight_requests'] as $value_2) {
-                $values_2[] = $value_2;
+                $value_3 = $value_2;
+                if ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'pvm_state') and \array_key_exists('key', $value_2)) && ($value_2['kind'] ?? null) === 'pvm_state') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostBodyInsightRequestsItemOneOf0::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'durable_storage') and \array_key_exists('key', $value_2)) && ($value_2['kind'] ?? null) === 'durable_storage') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostBodyInsightRequestsItemOneOf1::class, 'json', $context);
+                }
+                $values_2[] = $value_3;
             }
-            $object->setInsightRequests($values_2);
+            $object->insightRequests = $values_2;
             unset($data['insight_requests']);
         }
         if (\array_key_exists('log_kernel_debug_file', $data)) {
-            $object->setLogKernelDebugFile($data['log_kernel_debug_file']);
+            $value_4 = $data['log_kernel_debug_file'];
+            if (is_string($data['log_kernel_debug_file'])) {
+                $value_4 = $data['log_kernel_debug_file'];
+            } elseif (is_array($data['log_kernel_debug_file']) and \array_key_exists('invalid_utf8_string', $data['log_kernel_debug_file'])) {
+                $value_4 = $this->denormalizer->denormalize($data['log_kernel_debug_file'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->logKernelDebugFile = $value_4;
             unset($data['log_kernel_debug_file']);
         }
-        foreach ($data as $key => $value_3) {
+        foreach ($data as $key => $value_5) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_3;
+                $object[$key] = $value_5;
             }
         }
 
@@ -89,31 +104,52 @@ class GlobalBlockBlockIdSimulatePostBodyNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getMessages() as $value) {
-            $values[] = $value;
+        if (!array_key_exists('messages', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostBody::class, 'messages');
+        }
+        $values = null;
+        if (null !== $data->messages) {
+            $values = [];
+            foreach ($data->messages as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['messages'] = $values;
-        if ($data->isInitialized('revealPages') && null !== $data->getRevealPages()) {
+        if (array_key_exists('revealPages', get_object_vars($data)) && null !== ($data->revealPages ?? null)) {
             $values_1 = [];
-            foreach ($data->getRevealPages() as $value_1) {
+            foreach ($data->revealPages as $value_1) {
                 $values_1[] = $value_1;
             }
             $dataArray['reveal_pages'] = $values_1;
         }
-        if ($data->isInitialized('insightRequests') && null !== $data->getInsightRequests()) {
+        if (array_key_exists('insightRequests', get_object_vars($data)) && null !== ($data->insightRequests ?? null)) {
             $values_2 = [];
-            foreach ($data->getInsightRequests() as $value_2) {
-                $values_2[] = $value_2;
+            foreach ($data->insightRequests as $value_2) {
+                $value_3 = $value_2;
+                if (is_object($value_2)) {
+                    $normalized = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+                } elseif (is_object($value_2)) {
+                    $normalized_1 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+                }
+                $values_2[] = $value_3;
             }
             $dataArray['insight_requests'] = $values_2;
         }
-        if ($data->isInitialized('logKernelDebugFile') && null !== $data->getLogKernelDebugFile()) {
-            $dataArray['log_kernel_debug_file'] = $data->getLogKernelDebugFile();
+        if (array_key_exists('logKernelDebugFile', get_object_vars($data)) && null !== ($data->logKernelDebugFile ?? null)) {
+            $value_4 = $data->logKernelDebugFile;
+            if (is_string($data->logKernelDebugFile)) {
+                $value_4 = $data->logKernelDebugFile;
+            } elseif (is_object($data->logKernelDebugFile)) {
+                $normalized_2 = $this->normalizer->normalize($data->logKernelDebugFile, 'json', $context);
+                $value_4 = \is_iterable($normalized_2) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
+            $dataArray['log_kernel_debug_file'] = $value_4;
         }
-        foreach ($data as $key => $value_3) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_5) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_3;
+                $dataArray[$key] = $value_5;
             }
         }
 

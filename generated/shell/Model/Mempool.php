@@ -10,61 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class Mempool extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class Mempool implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var list<string|UnistringOneOf1>
      */
-    protected $initialized = [];
+    public array $knownValid;
+    /**
+     * @var list<string|UnistringOneOf1>
+     */
+    public array $pending;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var list<mixed>
-     */
-    protected $knownValid;
-    /**
-     * @var list<mixed>
-     */
-    protected $pending;
-
-    /**
-     * @return list<mixed>
-     */
-    public function getKnownValid(): array
-    {
-        return $this->knownValid;
-    }
-
-    /**
-     * @param list<mixed> $knownValid
-     */
-    public function setKnownValid(array $knownValid): self
-    {
-        $this->initialized['knownValid'] = true;
-        $this->knownValid = $knownValid;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getPending(): array
-    {
-        return $this->pending;
-    }
-
-    /**
-     * @param list<mixed> $pending
-     */
-    public function setPending(array $pending): self
-    {
-        $this->initialized['pending'] = true;
-        $this->pending = $pending;
-
-        return $this;
+        return ['knownValid' => 'known_valid', 'pending' => 'pending'];
     }
 }

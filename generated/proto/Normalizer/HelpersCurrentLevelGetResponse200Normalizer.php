@@ -41,35 +41,38 @@ class HelpersCurrentLevelGetResponse200Normalizer implements DenormalizerInterfa
     {
         $object = new \Pezos\Generated\Proto\Model\HelpersCurrentLevelGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HelpersCurrentLevelGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('expected_commitment', $data) && \is_int($data['expected_commitment'])) {
             $data['expected_commitment'] = (bool) $data['expected_commitment'];
         }
         if (\array_key_exists('level', $data)) {
-            $object->setLevel($data['level']);
+            $object->level = $data['level'];
             unset($data['level']);
         }
         if (\array_key_exists('level_position', $data)) {
-            $object->setLevelPosition($data['level_position']);
+            $object->levelPosition = $data['level_position'];
             unset($data['level_position']);
         }
         if (\array_key_exists('cycle', $data)) {
-            $object->setCycle($data['cycle']);
+            $object->cycle = $data['cycle'];
             unset($data['cycle']);
         }
         if (\array_key_exists('cycle_position', $data)) {
-            $object->setCyclePosition($data['cycle_position']);
+            $object->cyclePosition = $data['cycle_position'];
             unset($data['cycle_position']);
         }
         if (\array_key_exists('expected_commitment', $data)) {
-            $object->setExpectedCommitment($data['expected_commitment']);
+            $object->expectedCommitment = $data['expected_commitment'];
             unset($data['expected_commitment']);
         }
         foreach ($data as $key => $value) {
@@ -84,12 +87,27 @@ class HelpersCurrentLevelGetResponse200Normalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['level'] = $data->getLevel();
-        $dataArray['level_position'] = $data->getLevelPosition();
-        $dataArray['cycle'] = $data->getCycle();
-        $dataArray['cycle_position'] = $data->getCyclePosition();
-        $dataArray['expected_commitment'] = $data->getExpectedCommitment();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('level', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersCurrentLevelGetResponse200::class, 'level');
+        }
+        $dataArray['level'] = $data->level;
+        if (!array_key_exists('levelPosition', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersCurrentLevelGetResponse200::class, 'levelPosition');
+        }
+        $dataArray['level_position'] = $data->levelPosition;
+        if (!array_key_exists('cycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersCurrentLevelGetResponse200::class, 'cycle');
+        }
+        $dataArray['cycle'] = $data->cycle;
+        if (!array_key_exists('cyclePosition', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersCurrentLevelGetResponse200::class, 'cyclePosition');
+        }
+        $dataArray['cycle_position'] = $data->cyclePosition;
+        if (!array_key_exists('expectedCommitment', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersCurrentLevelGetResponse200::class, 'expectedCommitment');
+        }
+        $dataArray['expected_commitment'] = $data->expectedCommitment;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

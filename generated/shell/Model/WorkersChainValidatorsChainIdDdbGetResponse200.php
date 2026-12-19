@@ -10,134 +10,22 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class WorkersChainValidatorsChainIdDdbGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class WorkersChainValidatorsChainIdDdbGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $p2pReaders;
+    public int $activeChains;
+    public WorkersChainValidatorsChainIdDdbGetResponse200OperationDb $operationDb;
+    public WorkersChainValidatorsChainIdDdbGetResponse200OperationsDb $operationsDb;
+    public WorkersChainValidatorsChainIdDdbGetResponse200BlockHeaderDb $blockHeaderDb;
+    public int $activeConnections;
+    public int $activePeers;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $p2pReaders;
-    /**
-     * @var int
-     */
-    protected $activeChains;
-    /**
-     * @var WorkersChainValidatorsChainIdDdbGetResponse200OperationDb
-     */
-    protected $operationDb;
-    /**
-     * @var WorkersChainValidatorsChainIdDdbGetResponse200OperationsDb
-     */
-    protected $operationsDb;
-    /**
-     * @var WorkersChainValidatorsChainIdDdbGetResponse200BlockHeaderDb
-     */
-    protected $blockHeaderDb;
-    /**
-     * @var int
-     */
-    protected $activeConnections;
-    /**
-     * @var int
-     */
-    protected $activePeers;
-
-    public function getP2pReaders(): int
-    {
-        return $this->p2pReaders;
-    }
-
-    public function setP2pReaders(int $p2pReaders): self
-    {
-        $this->initialized['p2pReaders'] = true;
-        $this->p2pReaders = $p2pReaders;
-
-        return $this;
-    }
-
-    public function getActiveChains(): int
-    {
-        return $this->activeChains;
-    }
-
-    public function setActiveChains(int $activeChains): self
-    {
-        $this->initialized['activeChains'] = true;
-        $this->activeChains = $activeChains;
-
-        return $this;
-    }
-
-    public function getOperationDb(): WorkersChainValidatorsChainIdDdbGetResponse200OperationDb
-    {
-        return $this->operationDb;
-    }
-
-    public function setOperationDb(WorkersChainValidatorsChainIdDdbGetResponse200OperationDb $operationDb): self
-    {
-        $this->initialized['operationDb'] = true;
-        $this->operationDb = $operationDb;
-
-        return $this;
-    }
-
-    public function getOperationsDb(): WorkersChainValidatorsChainIdDdbGetResponse200OperationsDb
-    {
-        return $this->operationsDb;
-    }
-
-    public function setOperationsDb(WorkersChainValidatorsChainIdDdbGetResponse200OperationsDb $operationsDb): self
-    {
-        $this->initialized['operationsDb'] = true;
-        $this->operationsDb = $operationsDb;
-
-        return $this;
-    }
-
-    public function getBlockHeaderDb(): WorkersChainValidatorsChainIdDdbGetResponse200BlockHeaderDb
-    {
-        return $this->blockHeaderDb;
-    }
-
-    public function setBlockHeaderDb(WorkersChainValidatorsChainIdDdbGetResponse200BlockHeaderDb $blockHeaderDb): self
-    {
-        $this->initialized['blockHeaderDb'] = true;
-        $this->blockHeaderDb = $blockHeaderDb;
-
-        return $this;
-    }
-
-    public function getActiveConnections(): int
-    {
-        return $this->activeConnections;
-    }
-
-    public function setActiveConnections(int $activeConnections): self
-    {
-        $this->initialized['activeConnections'] = true;
-        $this->activeConnections = $activeConnections;
-
-        return $this;
-    }
-
-    public function getActivePeers(): int
-    {
-        return $this->activePeers;
-    }
-
-    public function setActivePeers(int $activePeers): self
-    {
-        $this->initialized['activePeers'] = true;
-        $this->activePeers = $activePeers;
-
-        return $this;
+        return ['p2pReaders' => 'p2p_readers', 'activeChains' => 'active_chains', 'operationDb' => 'operation_db', 'operationsDb' => 'operations_db', 'blockHeaderDb' => 'block_header_db', 'activeConnections' => 'active_connections', 'activePeers' => 'active_peers'];
     }
 }

@@ -41,24 +41,27 @@ class HealthGetResponse200L1Normalizer implements DenormalizerInterface, Normali
     {
         $object = new \Pezos\Generated\Rollup\Model\HealthGetResponse200L1();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\HealthGetResponse200L1::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('connection', $data)) {
-            $object->setConnection($data['connection']);
+            $object->connection = $data['connection'];
             unset($data['connection']);
         }
         if (\array_key_exists('blocks_late', $data)) {
-            $object->setBlocksLate($data['blocks_late']);
+            $object->blocksLate = $data['blocks_late'];
             unset($data['blocks_late']);
         }
         if (\array_key_exists('last_seen_head', $data)) {
-            $object->setLastSeenHead($this->denormalizer->denormalize($data['last_seen_head'], \Pezos\Generated\Rollup\Model\HealthGetResponse200L1LastSeenHead::class, 'json', $context));
+            $object->lastSeenHead = $this->denormalizer->denormalize($data['last_seen_head'], \Pezos\Generated\Rollup\Model\HealthGetResponse200L1LastSeenHead::class, 'json', $context);
             unset($data['last_seen_head']);
         }
         foreach ($data as $key => $value) {
@@ -73,12 +76,19 @@ class HealthGetResponse200L1Normalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['connection'] = $data->getConnection();
-        $dataArray['blocks_late'] = $data->getBlocksLate();
-        if ($data->isInitialized('lastSeenHead') && null !== $data->getLastSeenHead()) {
-            $dataArray['last_seen_head'] = $this->normalizer->normalize($data->getLastSeenHead(), 'json', $context);
+        if (!array_key_exists('connection', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\HealthGetResponse200L1::class, 'connection');
         }
-        foreach ($data as $key => $value) {
+        $dataArray['connection'] = $data->connection;
+        if (!array_key_exists('blocksLate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\HealthGetResponse200L1::class, 'blocksLate');
+        }
+        $dataArray['blocks_late'] = $data->blocksLate;
+        if (array_key_exists('lastSeenHead', get_object_vars($data)) && null !== ($data->lastSeenHead ?? null)) {
+            $normalized = $this->normalizer->normalize($data->lastSeenHead, 'json', $context);
+            $dataArray['last_seen_head'] = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

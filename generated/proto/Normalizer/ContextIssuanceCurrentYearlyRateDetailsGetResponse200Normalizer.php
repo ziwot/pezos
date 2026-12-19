@@ -41,20 +41,23 @@ class ContextIssuanceCurrentYearlyRateDetailsGetResponse200Normalizer implements
     {
         $object = new \Pezos\Generated\Proto\Model\ContextIssuanceCurrentYearlyRateDetailsGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextIssuanceCurrentYearlyRateDetailsGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('static', $data)) {
-            $object->setStatic($this->denormalizer->denormalize($data['static'], \Pezos\Generated\Proto\Model\ContextIssuanceCurrentYearlyRateDetailsGetResponse200Static::class, 'json', $context));
+            $object->static = $this->denormalizer->denormalize($data['static'], \Pezos\Generated\Proto\Model\ContextIssuanceCurrentYearlyRateDetailsGetResponse200Static::class, 'json', $context);
             unset($data['static']);
         }
         if (\array_key_exists('dynamic', $data)) {
-            $object->setDynamic($this->denormalizer->denormalize($data['dynamic'], \Pezos\Generated\Proto\Model\ContextIssuanceCurrentYearlyRateDetailsGetResponse200Dynamic::class, 'json', $context));
+            $object->dynamic = $this->denormalizer->denormalize($data['dynamic'], \Pezos\Generated\Proto\Model\ContextIssuanceCurrentYearlyRateDetailsGetResponse200Dynamic::class, 'json', $context);
             unset($data['dynamic']);
         }
         foreach ($data as $key => $value) {
@@ -69,9 +72,17 @@ class ContextIssuanceCurrentYearlyRateDetailsGetResponse200Normalizer implements
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['static'] = $this->normalizer->normalize($data->getStatic(), 'json', $context);
-        $dataArray['dynamic'] = $this->normalizer->normalize($data->getDynamic(), 'json', $context);
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('static', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextIssuanceCurrentYearlyRateDetailsGetResponse200::class, 'static');
+        }
+        $normalized = $data->static === null ? null : $this->normalizer->normalize($data->static, 'json', $context);
+        $dataArray['static'] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('dynamic', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextIssuanceCurrentYearlyRateDetailsGetResponse200::class, 'dynamic');
+        }
+        $normalized_1 = $data->dynamic === null ? null : $this->normalizer->normalize($data->dynamic, 'json', $context);
+        $dataArray['dynamic'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

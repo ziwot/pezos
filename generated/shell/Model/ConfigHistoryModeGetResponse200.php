@@ -10,55 +10,22 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ConfigHistoryModeGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ConfigHistoryModeGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Storage mode for the Tezos shell.
+     *
+     * @var string|HistoryModeOneOf1|HistoryModeOneOf2
      */
-    protected $historyMode;
-    /**
-     * @var int
-     */
-    protected $blocksPreservationCycles;
+    public $historyMode;
+    public int $blocksPreservationCycles;
 
-    /**
-     * Storage mode for the Tezos shell.
-     */
-    public function getHistoryMode()
+    public function definedProperties(): array
     {
-        return $this->historyMode;
-    }
-
-    /**
-     * Storage mode for the Tezos shell.
-     */
-    public function setHistoryMode($historyMode): self
-    {
-        $this->initialized['historyMode'] = true;
-        $this->historyMode = $historyMode;
-
-        return $this;
-    }
-
-    public function getBlocksPreservationCycles(): int
-    {
-        return $this->blocksPreservationCycles;
-    }
-
-    public function setBlocksPreservationCycles(int $blocksPreservationCycles): self
-    {
-        $this->initialized['blocksPreservationCycles'] = true;
-        $this->blocksPreservationCycles = $blocksPreservationCycles;
-
-        return $this;
+        return ['historyMode' => 'history_mode', 'blocksPreservationCycles' => 'blocks_preservation_cycles'];
     }
 }

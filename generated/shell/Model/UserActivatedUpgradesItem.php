@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class UserActivatedUpgradesItem extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class UserActivatedUpgradesItem implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public int $level;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $replacementProtocol;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $level;
-    protected $replacementProtocol;
-
-    public function getLevel(): int
-    {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    public function getReplacementProtocol()
-    {
-        return $this->replacementProtocol;
-    }
-
-    public function setReplacementProtocol($replacementProtocol): self
-    {
-        $this->initialized['replacementProtocol'] = true;
-        $this->replacementProtocol = $replacementProtocol;
-
-        return $this;
+        return ['level' => 'level', 'replacementProtocol' => 'replacement_protocol'];
     }
 }

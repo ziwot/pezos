@@ -24,7 +24,7 @@ class GetNetworkLog extends \Pezos\Generated\Shell\Runtime\Client\BaseEndpoint i
         return '/network/log';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -34,23 +34,102 @@ class GetNetworkLog extends \Pezos\Generated\Shell\Runtime\Client\BaseEndpoint i
         return ['Accept' => ['application/json']];
     }
 
-    /**
-     * @return null
-     */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
-            return json_decode($body);
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->event ?? null) {
+                        case 'too_few_connections':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf0', 'json');
+                        case 'too_many_connections':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf1', 'json');
+                        case 'new_point':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf2', 'json');
+                        case 'new_peer':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf3', 'json');
+                        case 'incoming_connection':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf4', 'json');
+                        case 'outgoing_connection':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf5', 'json');
+                        case 'authentication_failed':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf6', 'json');
+                        case 'accepting_request':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf7', 'json');
+                        case 'rejecting_request':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf8', 'json');
+                        case 'request_rejected':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf9', 'json');
+                        case 'connection_established':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf10', 'json');
+                        case 'disconnection':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf11', 'json');
+                        case 'external_disconnection':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf12', 'json');
+                        case 'gc_points':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf13', 'json');
+                        case 'gc_peer_ids':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf14', 'json');
+                        case 'swap_request_received':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf15', 'json');
+                        case 'swap_ack_received':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf16', 'json');
+                        case 'swap_request_sent':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf17', 'json');
+                        case 'swap_ack_sent':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf18', 'json');
+                        case 'swap_request_ignored':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf19', 'json');
+                        case 'swap_success':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf20', 'json');
+                        case 'swap_failure':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf21', 'json');
+                        case 'bootstrap_sent':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf22', 'json');
+                        case 'bootstrap_received':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf23', 'json');
+                        case 'advertise_sent':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf24', 'json');
+                        case 'advertise_received':
+                            return $this->deserializeResponse($serializer, $body, 'Pezos\Generated\Shell\Model\NetworkLogGetResponse200OneOf25', 'json');
+                    }
+                }
+
+                return $decodedBody;
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (mb_strpos(strtolower($contentType), 'application/json') !== false) {
-            return json_decode($body);
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                try {
+                    $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+
+                    return $decodedBody;
+                } catch (\JsonException $jsonException) {
+                    throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+                }
+            }
         }
+
+        return null;
     }
 
     public function getAuthenticationScopes(): array
     {
         return [];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

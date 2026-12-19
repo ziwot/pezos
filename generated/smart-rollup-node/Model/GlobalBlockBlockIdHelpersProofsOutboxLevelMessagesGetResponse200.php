@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class GlobalBlockBlockIdHelpersProofsOutboxLevelMessagesGetResponse200 extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class GlobalBlockBlockIdHelpersProofsOutboxLevelMessagesGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $commitment;
+    public string $proof;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $commitment;
-    /**
-     * @var string
-     */
-    protected $proof;
-
-    public function getCommitment()
-    {
-        return $this->commitment;
-    }
-
-    public function setCommitment($commitment): self
-    {
-        $this->initialized['commitment'] = true;
-        $this->commitment = $commitment;
-
-        return $this;
-    }
-
-    public function getProof(): string
-    {
-        return $this->proof;
-    }
-
-    public function setProof(string $proof): self
-    {
-        $this->initialized['proof'] = true;
-        $this->proof = $proof;
-
-        return $this;
+        return ['commitment' => 'commitment', 'proof' => 'proof'];
     }
 }

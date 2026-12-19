@@ -10,91 +10,31 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class MonitorValidatedBlocksGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $chainId;
-    protected $hash;
+class MonitorValidatedBlocksGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $chainId;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $hash;
     /**
      * Block header. It contains both shell and protocol specific data.
-     *
-     * @var BlockHeader
      */
-    protected $header;
+    public BlockHeader $header;
     /**
      * @var list<list<Operation>>
      */
-    protected $operations;
+    public array $operations;
 
-    public function getChainId()
+    public function definedProperties(): array
     {
-        return $this->chainId;
-    }
-
-    public function setChainId($chainId): self
-    {
-        $this->initialized['chainId'] = true;
-        $this->chainId = $chainId;
-
-        return $this;
-    }
-
-    public function getHash()
-    {
-        return $this->hash;
-    }
-
-    public function setHash($hash): self
-    {
-        $this->initialized['hash'] = true;
-        $this->hash = $hash;
-
-        return $this;
-    }
-
-    /**
-     * Block header. It contains both shell and protocol specific data.
-     */
-    public function getHeader(): BlockHeader
-    {
-        return $this->header;
-    }
-
-    /**
-     * Block header. It contains both shell and protocol specific data.
-     */
-    public function setHeader(BlockHeader $header): self
-    {
-        $this->initialized['header'] = true;
-        $this->header = $header;
-
-        return $this;
-    }
-
-    /**
-     * @return list<list<Operation>>
-     */
-    public function getOperations(): array
-    {
-        return $this->operations;
-    }
-
-    /**
-     * @param list<list<Operation>> $operations
-     */
-    public function setOperations(array $operations): self
-    {
-        $this->initialized['operations'] = true;
-        $this->operations = $operations;
-
-        return $this;
+        return ['chainId' => 'chain_id', 'hash' => 'hash', 'header' => 'header', 'operations' => 'operations'];
     }
 }

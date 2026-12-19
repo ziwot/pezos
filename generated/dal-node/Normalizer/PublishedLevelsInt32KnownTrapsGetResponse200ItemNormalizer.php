@@ -41,37 +41,62 @@ class PublishedLevelsInt32KnownTrapsGetResponse200ItemNormalizer implements Deno
     {
         $object = new \Pezos\Generated\Dal\Model\PublishedLevelsInt32KnownTrapsGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\PublishedLevelsInt32KnownTrapsGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('delegate', $data)) {
-            $object->setDelegate($data['delegate']);
+            $value = $data['delegate'];
+            if (is_string($data['delegate'])) {
+                $value = $data['delegate'];
+            } elseif (is_array($data['delegate']) and \array_key_exists('invalid_utf8_string', $data['delegate'])) {
+                $value = $this->denormalizer->denormalize($data['delegate'], \Pezos\Generated\Dal\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->delegate = $value;
             unset($data['delegate']);
         }
         if (\array_key_exists('slot_index', $data)) {
-            $object->setSlotIndex($data['slot_index']);
+            $object->slotIndex = $data['slot_index'];
             unset($data['slot_index']);
         }
         if (\array_key_exists('shard', $data)) {
             $values = [];
-            foreach ($data['shard'] as $value) {
-                $values[] = $value;
+            foreach ($data['shard'] as $value_1) {
+                $value_2 = $value_1;
+                if (is_array($value_1) && $this->isOnlyNumericKeys($value_1)) {
+                    $values_1 = [];
+                    foreach ($value_1 as $value_3) {
+                        $values_1[] = $value_3;
+                    }
+                    $value_2 = $values_1;
+                } elseif (is_int($value_1)) {
+                    $value_2 = $value_1;
+                }
+                $values[] = $value_2;
             }
-            $object->setShard($values);
+            $object->shard = $values;
             unset($data['shard']);
         }
         if (\array_key_exists('proof', $data)) {
-            $object->setProof($data['proof']);
+            $value_4 = $data['proof'];
+            if (is_string($data['proof'])) {
+                $value_4 = $data['proof'];
+            } elseif (is_array($data['proof']) and \array_key_exists('invalid_utf8_string', $data['proof'])) {
+                $value_4 = $this->denormalizer->denormalize($data['proof'], \Pezos\Generated\Dal\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->proof = $value_4;
             unset($data['proof']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_5) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_5;
             }
         }
 
@@ -81,17 +106,50 @@ class PublishedLevelsInt32KnownTrapsGetResponse200ItemNormalizer implements Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['delegate'] = $data->getDelegate();
-        $dataArray['slot_index'] = $data->getSlotIndex();
-        $values = [];
-        foreach ($data->getShard() as $value) {
-            $values[] = $value;
+        $value = $data->delegate;
+        if (is_string($data->delegate)) {
+            $value = $data->delegate;
+        } elseif (is_object($data->delegate)) {
+            $normalized = $this->normalizer->normalize($data->delegate, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['delegate'] = $value;
+        if (!array_key_exists('slotIndex', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\PublishedLevelsInt32KnownTrapsGetResponse200Item::class, 'slotIndex');
+        }
+        $dataArray['slot_index'] = $data->slotIndex;
+        if (!array_key_exists('shard', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\PublishedLevelsInt32KnownTrapsGetResponse200Item::class, 'shard');
+        }
+        $values = null;
+        if (null !== $data->shard) {
+            $values = [];
+            foreach ($data->shard as $value_1) {
+                $value_2 = $value_1;
+                if (is_array($value_1)) {
+                    $values_1 = [];
+                    foreach ($value_1 as $value_3) {
+                        $values_1[] = $value_3;
+                    }
+                    $value_2 = $values_1;
+                } elseif (is_int($value_1)) {
+                    $value_2 = $value_1;
+                }
+                $values[] = $value_2;
+            }
         }
         $dataArray['shard'] = $values;
-        $dataArray['proof'] = $data->getProof();
-        foreach ($data as $key => $value_1) {
+        $value_4 = $data->proof;
+        if (is_string($data->proof)) {
+            $value_4 = $data->proof;
+        } elseif (is_object($data->proof)) {
+            $normalized_1 = $this->normalizer->normalize($data->proof, 'json', $context);
+            $value_4 = \is_iterable($normalized_1) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['proof'] = $value_4;
+        foreach ($data->additionalPropertyEntries() as $key => $value_5) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_5;
             }
         }
 

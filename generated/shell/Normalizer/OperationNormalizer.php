@@ -41,25 +41,34 @@ class OperationNormalizer implements DenormalizerInterface, NormalizerInterface,
     {
         $object = new \Pezos\Generated\Shell\Model\Operation();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\Operation::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('branch', $data)) {
-            $object->setBranch($data['branch']);
+            $value = $data['branch'];
+            if (is_string($data['branch'])) {
+                $value = $data['branch'];
+            } elseif (is_array($data['branch']) and \array_key_exists('invalid_utf8_string', $data['branch'])) {
+                $value = $this->denormalizer->denormalize($data['branch'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->branch = $value;
             unset($data['branch']);
         }
         if (\array_key_exists('data', $data)) {
-            $object->setData($data['data']);
+            $object->data = $data['data'];
             unset($data['data']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -69,11 +78,21 @@ class OperationNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['branch'] = $data->getBranch();
-        $dataArray['data'] = $data->getData();
-        foreach ($data as $key => $value) {
+        $value = $data->branch;
+        if (is_string($data->branch)) {
+            $value = $data->branch;
+        } elseif (is_object($data->branch)) {
+            $normalized = $this->normalizer->normalize($data->branch, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['branch'] = $value;
+        if (!array_key_exists('data', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\Operation::class, 'data');
+        }
+        $dataArray['data'] = $data->data;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

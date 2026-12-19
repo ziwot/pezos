@@ -10,100 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextConstantsParametricGetResponse200SmartRollupRevealActivationLevel extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextConstantsParametricGetResponse200SmartRollupRevealActivationLevel implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ContextConstantsParametricGetResponse200SmartRollupRevealActivationLevelRawData $rawData;
+    public int $metadata;
+    public int $dalPage;
+    public int $dalParameters;
+    public int $dalAttestedSlotsValidityLag;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var ContextConstantsParametricGetResponse200SmartRollupRevealActivationLevelRawData
-     */
-    protected $rawData;
-    /**
-     * @var int
-     */
-    protected $metadata;
-    /**
-     * @var int
-     */
-    protected $dalPage;
-    /**
-     * @var int
-     */
-    protected $dalParameters;
-    /**
-     * @var int
-     */
-    protected $dalAttestedSlotsValidityLag;
-
-    public function getRawData(): ContextConstantsParametricGetResponse200SmartRollupRevealActivationLevelRawData
-    {
-        return $this->rawData;
-    }
-
-    public function setRawData(ContextConstantsParametricGetResponse200SmartRollupRevealActivationLevelRawData $rawData): self
-    {
-        $this->initialized['rawData'] = true;
-        $this->rawData = $rawData;
-
-        return $this;
-    }
-
-    public function getMetadata(): int
-    {
-        return $this->metadata;
-    }
-
-    public function setMetadata(int $metadata): self
-    {
-        $this->initialized['metadata'] = true;
-        $this->metadata = $metadata;
-
-        return $this;
-    }
-
-    public function getDalPage(): int
-    {
-        return $this->dalPage;
-    }
-
-    public function setDalPage(int $dalPage): self
-    {
-        $this->initialized['dalPage'] = true;
-        $this->dalPage = $dalPage;
-
-        return $this;
-    }
-
-    public function getDalParameters(): int
-    {
-        return $this->dalParameters;
-    }
-
-    public function setDalParameters(int $dalParameters): self
-    {
-        $this->initialized['dalParameters'] = true;
-        $this->dalParameters = $dalParameters;
-
-        return $this;
-    }
-
-    public function getDalAttestedSlotsValidityLag(): int
-    {
-        return $this->dalAttestedSlotsValidityLag;
-    }
-
-    public function setDalAttestedSlotsValidityLag(int $dalAttestedSlotsValidityLag): self
-    {
-        $this->initialized['dalAttestedSlotsValidityLag'] = true;
-        $this->dalAttestedSlotsValidityLag = $dalAttestedSlotsValidityLag;
-
-        return $this;
+        return ['rawData' => 'raw_data', 'metadata' => 'metadata', 'dalPage' => 'dal_page', 'dalParameters' => 'dal_parameters', 'dalAttestedSlotsValidityLag' => 'dal_attested_slots_validity_lag'];
     }
 }

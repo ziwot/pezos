@@ -41,12 +41,15 @@ class HelpersParseOperationsPostBodyNormalizer implements DenormalizerInterface,
     {
         $object = new \Pezos\Generated\Proto\Model\HelpersParseOperationsPostBody();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HelpersParseOperationsPostBody::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('check_signature', $data) && \is_int($data['check_signature'])) {
@@ -55,18 +58,26 @@ class HelpersParseOperationsPostBodyNormalizer implements DenormalizerInterface,
         if (\array_key_exists('operations', $data)) {
             $values = [];
             foreach ($data['operations'] as $value) {
-                $values[] = $value;
+                $value_1 = $value;
+                if ((is_array($value) and (\array_key_exists('protocol', $value) and $value['protocol'] == 'ProtoGenesisGenesisGenesisGenesisGenesisGenesk612im') and \array_key_exists('chain_id', $value) and \array_key_exists('hash', $value) and \array_key_exists('branch', $value) and (\array_key_exists('metadata', $value) and $value['metadata'] == 'too large')) && [] !== \array_intersect_key($value, ['metadata' => true])) {
+                    $value_1 = $this->denormalizer->denormalize($value, \Pezos\Generated\Proto\Model\OperationOneOf0::class, 'json', $context);
+                } elseif ((is_array($value) and (\array_key_exists('protocol', $value) and $value['protocol'] == 'ProtoGenesisGenesisGenesisGenesisGenesisGenesk612im') and \array_key_exists('chain_id', $value) and \array_key_exists('hash', $value) and \array_key_exists('branch', $value)) && [] === \array_intersect_key($value, ['metadata' => true])) {
+                    $value_1 = $this->denormalizer->denormalize($value, \Pezos\Generated\Proto\Model\OperationOneOf1::class, 'json', $context);
+                } elseif ((is_array($value) and (\array_key_exists('protocol', $value) and $value['protocol'] == 'ProtoGenesisGenesisGenesisGenesisGenesisGenesk612im') and \array_key_exists('chain_id', $value) and \array_key_exists('hash', $value) and \array_key_exists('branch', $value)) && [] === \array_intersect_key($value, ['metadata' => true])) {
+                    $value_1 = $this->denormalizer->denormalize($value, \Pezos\Generated\Proto\Model\OperationOneOf2::class, 'json', $context);
+                }
+                $values[] = $value_1;
             }
-            $object->setOperations($values);
+            $object->operations = $values;
             unset($data['operations']);
         }
         if (\array_key_exists('check_signature', $data)) {
-            $object->setCheckSignature($data['check_signature']);
+            $object->checkSignature = $data['check_signature'];
             unset($data['check_signature']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_2;
             }
         }
 
@@ -76,17 +87,34 @@ class HelpersParseOperationsPostBodyNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getOperations() as $value) {
-            $values[] = $value;
+        if (!array_key_exists('operations', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersParseOperationsPostBody::class, 'operations');
+        }
+        $values = null;
+        if (null !== $data->operations) {
+            $values = [];
+            foreach ($data->operations as $value) {
+                $value_1 = $value;
+                if (is_object($value)) {
+                    $normalized = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+                } elseif (is_object($value)) {
+                    $normalized_1 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+                } elseif (is_object($value)) {
+                    $normalized_2 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+                }
+                $values[] = $value_1;
+            }
         }
         $dataArray['operations'] = $values;
-        if ($data->isInitialized('checkSignature') && null !== $data->getCheckSignature()) {
-            $dataArray['check_signature'] = $data->getCheckSignature();
+        if (array_key_exists('checkSignature', get_object_vars($data)) && null !== ($data->checkSignature ?? null)) {
+            $dataArray['check_signature'] = $data->checkSignature;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_2;
             }
         }
 

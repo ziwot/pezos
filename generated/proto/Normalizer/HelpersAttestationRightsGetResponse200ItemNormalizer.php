@@ -41,16 +41,19 @@ class HelpersAttestationRightsGetResponse200ItemNormalizer implements Denormaliz
     {
         $object = new \Pezos\Generated\Proto\Model\HelpersAttestationRightsGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HelpersAttestationRightsGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('level', $data)) {
-            $object->setLevel($data['level']);
+            $object->level = $data['level'];
             unset($data['level']);
         }
         if (\array_key_exists('delegates', $data)) {
@@ -58,16 +61,22 @@ class HelpersAttestationRightsGetResponse200ItemNormalizer implements Denormaliz
             foreach ($data['delegates'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Proto\Model\HelpersAttestationRightsGetResponse200ItemDelegatesItem::class, 'json', $context);
             }
-            $object->setDelegates($values);
+            $object->delegates = $values;
             unset($data['delegates']);
         }
         if (\array_key_exists('estimated_time', $data)) {
-            $object->setEstimatedTime($data['estimated_time']);
+            $value_1 = $data['estimated_time'];
+            if (is_string($data['estimated_time'])) {
+                $value_1 = $data['estimated_time'];
+            } elseif (is_array($data['estimated_time']) and \array_key_exists('invalid_utf8_string', $data['estimated_time'])) {
+                $value_1 = $this->denormalizer->denormalize($data['estimated_time'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->estimatedTime = $value_1;
             unset($data['estimated_time']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_2;
             }
         }
 
@@ -77,18 +86,35 @@ class HelpersAttestationRightsGetResponse200ItemNormalizer implements Denormaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['level'] = $data->getLevel();
-        $values = [];
-        foreach ($data->getDelegates() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        if (!array_key_exists('level', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersAttestationRightsGetResponse200Item::class, 'level');
+        }
+        $dataArray['level'] = $data->level;
+        if (!array_key_exists('delegates', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersAttestationRightsGetResponse200Item::class, 'delegates');
+        }
+        $values = null;
+        if (null !== $data->delegates) {
+            $values = [];
+            foreach ($data->delegates as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['delegates'] = $values;
-        if ($data->isInitialized('estimatedTime') && null !== $data->getEstimatedTime()) {
-            $dataArray['estimated_time'] = $data->getEstimatedTime();
+        if (array_key_exists('estimatedTime', get_object_vars($data)) && null !== ($data->estimatedTime ?? null)) {
+            $value_1 = $data->estimatedTime;
+            if (is_string($data->estimatedTime)) {
+                $value_1 = $data->estimatedTime;
+            } elseif (is_object($data->estimatedTime)) {
+                $normalized_1 = $this->normalizer->normalize($data->estimatedTime, 'json', $context);
+                $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
+            $dataArray['estimated_time'] = $value_1;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_2;
             }
         }
 

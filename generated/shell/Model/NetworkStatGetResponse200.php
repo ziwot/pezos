@@ -10,99 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkStatGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkStatGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
-     */
-    protected $totalSent;
-    /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
-     */
-    protected $totalRecv;
-    /**
-     * @var int
-     */
-    protected $currentInflow;
-    /**
-     * @var int
-     */
-    protected $currentOutflow;
-
+    use AdditionalAndPatternProperties;
     /**
      * Decimal representation of 64 bit integers.
      */
-    public function getTotalSent(): string
-    {
-        return $this->totalSent;
-    }
-
+    public string $totalSent;
     /**
      * Decimal representation of 64 bit integers.
      */
-    public function setTotalSent(string $totalSent): self
+    public string $totalRecv;
+    public int $currentInflow;
+    public int $currentOutflow;
+
+    public function definedProperties(): array
     {
-        $this->initialized['totalSent'] = true;
-        $this->totalSent = $totalSent;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getTotalRecv(): string
-    {
-        return $this->totalRecv;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setTotalRecv(string $totalRecv): self
-    {
-        $this->initialized['totalRecv'] = true;
-        $this->totalRecv = $totalRecv;
-
-        return $this;
-    }
-
-    public function getCurrentInflow(): int
-    {
-        return $this->currentInflow;
-    }
-
-    public function setCurrentInflow(int $currentInflow): self
-    {
-        $this->initialized['currentInflow'] = true;
-        $this->currentInflow = $currentInflow;
-
-        return $this;
-    }
-
-    public function getCurrentOutflow(): int
-    {
-        return $this->currentOutflow;
-    }
-
-    public function setCurrentOutflow(int $currentOutflow): self
-    {
-        $this->initialized['currentOutflow'] = true;
-        $this->currentOutflow = $currentOutflow;
-
-        return $this;
+        return ['totalSent' => 'total_sent', 'totalRecv' => 'total_recv', 'currentInflow' => 'current_inflow', 'currentOutflow' => 'current_outflow'];
     }
 }

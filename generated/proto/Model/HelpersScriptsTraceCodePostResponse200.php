@@ -10,98 +10,31 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsTraceCodePostResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsTraceCodePostResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    protected $initialized = [];
+    public $storage;
+    /**
+     * @var list<_026PtUSHuaiApplyInternalResultsAlphaOperationResultOneOf0|_026PtUSHuaiApplyInternalResultsAlphaOperationResultOneOf1|_026PtUSHuaiApplyInternalResultsAlphaOperationResultOneOf2|_026PtUSHuaiApplyInternalResultsAlphaOperationResultOneOf3>
+     */
+    public array $operations;
+    /**
+     * @var list<_026PtUSHuaiScriptedTraceItem>
+     */
+    public array $trace;
+    /**
+     * @var list<_026PtUSHuaiLazyStorageDiffItemOneOf0|_026PtUSHuaiLazyStorageDiffItemOneOf1>
+     */
+    public array $lazyStorageDiff;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $storage;
-    /**
-     * @var list<mixed>
-     */
-    protected $operations;
-    /**
-     * @var list<_024PtTALLiNScriptedTraceItem>
-     */
-    protected $trace;
-    /**
-     * @var list<mixed>
-     */
-    protected $lazyStorageDiff;
-
-    public function getStorage()
-    {
-        return $this->storage;
-    }
-
-    public function setStorage($storage): self
-    {
-        $this->initialized['storage'] = true;
-        $this->storage = $storage;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getOperations(): array
-    {
-        return $this->operations;
-    }
-
-    /**
-     * @param list<mixed> $operations
-     */
-    public function setOperations(array $operations): self
-    {
-        $this->initialized['operations'] = true;
-        $this->operations = $operations;
-
-        return $this;
-    }
-
-    /**
-     * @return list<_024PtTALLiNScriptedTraceItem>
-     */
-    public function getTrace(): array
-    {
-        return $this->trace;
-    }
-
-    /**
-     * @param list<_024PtTALLiNScriptedTraceItem> $trace
-     */
-    public function setTrace(array $trace): self
-    {
-        $this->initialized['trace'] = true;
-        $this->trace = $trace;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getLazyStorageDiff(): array
-    {
-        return $this->lazyStorageDiff;
-    }
-
-    /**
-     * @param list<mixed> $lazyStorageDiff
-     */
-    public function setLazyStorageDiff(array $lazyStorageDiff): self
-    {
-        $this->initialized['lazyStorageDiff'] = true;
-        $this->lazyStorageDiff = $lazyStorageDiff;
-
-        return $this;
+        return ['storage' => 'storage', 'operations' => 'operations', 'trace' => 'trace', 'lazyStorageDiff' => 'lazy_storage_diff'];
     }
 }

@@ -41,12 +41,15 @@ class HelpersScriptsEntrypointsPostResponse200Normalizer implements Denormalizer
     {
         $object = new \Pezos\Generated\Proto\Model\HelpersScriptsEntrypointsPostResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HelpersScriptsEntrypointsPostResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('unreachable', $data)) {
@@ -54,11 +57,11 @@ class HelpersScriptsEntrypointsPostResponse200Normalizer implements Denormalizer
             foreach ($data['unreachable'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Proto\Model\HelpersScriptsEntrypointsPostResponse200UnreachableItem::class, 'json', $context);
             }
-            $object->setUnreachable($values);
+            $object->unreachable = $values;
             unset($data['unreachable']);
         }
         if (\array_key_exists('entrypoints', $data)) {
-            $object->setEntrypoints($this->denormalizer->denormalize($data['entrypoints'], \Pezos\Generated\Proto\Model\HelpersScriptsEntrypointsPostResponse200Entrypoints::class, 'json', $context));
+            $object->entrypoints = $this->denormalizer->denormalize($data['entrypoints'], \Pezos\Generated\Proto\Model\HelpersScriptsEntrypointsPostResponse200Entrypoints::class, 'json', $context);
             unset($data['entrypoints']);
         }
         foreach ($data as $key => $value_1) {
@@ -73,15 +76,20 @@ class HelpersScriptsEntrypointsPostResponse200Normalizer implements Denormalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('unreachable') && null !== $data->getUnreachable()) {
+        if (array_key_exists('unreachable', get_object_vars($data)) && null !== ($data->unreachable ?? null)) {
             $values = [];
-            foreach ($data->getUnreachable() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->unreachable as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['unreachable'] = $values;
         }
-        $dataArray['entrypoints'] = $this->normalizer->normalize($data->getEntrypoints(), 'json', $context);
-        foreach ($data as $key => $value_1) {
+        if (!array_key_exists('entrypoints', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\HelpersScriptsEntrypointsPostResponse200::class, 'entrypoints');
+        }
+        $normalized_1 = $data->entrypoints === null ? null : $this->normalizer->normalize($data->entrypoints, 'json', $context);
+        $dataArray['entrypoints'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

@@ -41,16 +41,19 @@ class ContextContractsContractIdSingleSaplingGetDiffGetResponse200Normalizer imp
     {
         $object = new \Pezos\Generated\Proto\Model\ContextContractsContractIdSingleSaplingGetDiffGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextContractsContractIdSingleSaplingGetDiffGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('root', $data)) {
-            $object->setRoot($data['root']);
+            $object->root = $data['root'];
             unset($data['root']);
         }
         if (\array_key_exists('commitments_and_ciphertexts', $data)) {
@@ -58,24 +61,30 @@ class ContextContractsContractIdSingleSaplingGetDiffGetResponse200Normalizer imp
             foreach ($data['commitments_and_ciphertexts'] as $value) {
                 $values_1 = [];
                 foreach ($value as $value_1) {
-                    $values_1[] = $value_1;
+                    $value_2 = $value_1;
+                    if (is_string($value_1)) {
+                        $value_2 = $value_1;
+                    } elseif (is_array($value_1) and \array_key_exists('cv', $value_1) and \array_key_exists('epk', $value_1) and \array_key_exists('payload_enc', $value_1) and \array_key_exists('nonce_enc', $value_1) and \array_key_exists('payload_out', $value_1) and \array_key_exists('nonce_out', $value_1)) {
+                        $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Proto\Model\SaplingTransactionCiphertext::class, 'json', $context);
+                    }
+                    $values_1[] = $value_2;
                 }
                 $values[] = $values_1;
             }
-            $object->setCommitmentsAndCiphertexts($values);
+            $object->commitmentsAndCiphertexts = $values;
             unset($data['commitments_and_ciphertexts']);
         }
         if (\array_key_exists('nullifiers', $data)) {
             $values_2 = [];
-            foreach ($data['nullifiers'] as $value_2) {
-                $values_2[] = $value_2;
+            foreach ($data['nullifiers'] as $value_3) {
+                $values_2[] = $value_3;
             }
-            $object->setNullifiers($values_2);
+            $object->nullifiers = $values_2;
             unset($data['nullifiers']);
         }
-        foreach ($data as $key => $value_3) {
+        foreach ($data as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_3;
+                $object[$key] = $value_4;
             }
         }
 
@@ -85,24 +94,49 @@ class ContextContractsContractIdSingleSaplingGetDiffGetResponse200Normalizer imp
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['root'] = $data->getRoot();
-        $values = [];
-        foreach ($data->getCommitmentsAndCiphertexts() as $value) {
-            $values_1 = [];
-            foreach ($value as $value_1) {
-                $values_1[] = $value_1;
+        if (!array_key_exists('root', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextContractsContractIdSingleSaplingGetDiffGetResponse200::class, 'root');
+        }
+        $dataArray['root'] = $data->root;
+        if (!array_key_exists('commitmentsAndCiphertexts', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextContractsContractIdSingleSaplingGetDiffGetResponse200::class, 'commitmentsAndCiphertexts');
+        }
+        $values = null;
+        if (null !== $data->commitmentsAndCiphertexts) {
+            $values = [];
+            foreach ($data->commitmentsAndCiphertexts as $value) {
+                $values_1 = null;
+                if (null !== $value) {
+                    $values_1 = [];
+                    foreach ($value as $value_1) {
+                        $value_2 = $value_1;
+                        if (is_string($value_1)) {
+                            $value_2 = $value_1;
+                        } elseif (is_object($value_1)) {
+                            $normalized = $this->normalizer->normalize($value_1, 'json', $context);
+                            $value_2 = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+                        }
+                        $values_1[] = $value_2;
+                    }
+                }
+                $values[] = $values_1;
             }
-            $values[] = $values_1;
         }
         $dataArray['commitments_and_ciphertexts'] = $values;
-        $values_2 = [];
-        foreach ($data->getNullifiers() as $value_2) {
-            $values_2[] = $value_2;
+        if (!array_key_exists('nullifiers', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextContractsContractIdSingleSaplingGetDiffGetResponse200::class, 'nullifiers');
+        }
+        $values_2 = null;
+        if (null !== $data->nullifiers) {
+            $values_2 = [];
+            foreach ($data->nullifiers as $value_3) {
+                $values_2[] = $value_3;
+            }
         }
         $dataArray['nullifiers'] = $values_2;
-        foreach ($data as $key => $value_3) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_3;
+                $dataArray[$key] = $value_4;
             }
         }
 

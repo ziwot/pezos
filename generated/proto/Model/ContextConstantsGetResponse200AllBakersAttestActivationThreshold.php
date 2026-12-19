@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextConstantsGetResponse200AllBakersAttestActivationThreshold extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextConstantsGetResponse200AllBakersAttestActivationThreshold implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $numerator;
+    public int $denominator;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $numerator;
-    /**
-     * @var int
-     */
-    protected $denominator;
-
-    public function getNumerator(): int
-    {
-        return $this->numerator;
-    }
-
-    public function setNumerator(int $numerator): self
-    {
-        $this->initialized['numerator'] = true;
-        $this->numerator = $numerator;
-
-        return $this;
-    }
-
-    public function getDenominator(): int
-    {
-        return $this->denominator;
-    }
-
-    public function setDenominator(int $denominator): self
-    {
-        $this->initialized['denominator'] = true;
-        $this->denominator = $denominator;
-
-        return $this;
+        return ['numerator' => 'numerator', 'denominator' => 'denominator'];
     }
 }

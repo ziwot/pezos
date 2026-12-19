@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ProtocolsProtocolHashGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $expectedEnvVersion;
+class ProtocolsProtocolHashGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public int $expectedEnvVersion;
     /**
      * @var list<ProtocolsProtocolHashGetResponse200ComponentsItem>
      */
-    protected $components;
+    public array $components;
 
-    public function getExpectedEnvVersion(): int
+    public function definedProperties(): array
     {
-        return $this->expectedEnvVersion;
-    }
-
-    public function setExpectedEnvVersion(int $expectedEnvVersion): self
-    {
-        $this->initialized['expectedEnvVersion'] = true;
-        $this->expectedEnvVersion = $expectedEnvVersion;
-
-        return $this;
-    }
-
-    /**
-     * @return list<ProtocolsProtocolHashGetResponse200ComponentsItem>
-     */
-    public function getComponents(): array
-    {
-        return $this->components;
-    }
-
-    /**
-     * @param list<ProtocolsProtocolHashGetResponse200ComponentsItem> $components
-     */
-    public function setComponents(array $components): self
-    {
-        $this->initialized['components'] = true;
-        $this->components = $components;
-
-        return $this;
+        return ['expectedEnvVersion' => 'expected_env_version', 'components' => 'components'];
     }
 }

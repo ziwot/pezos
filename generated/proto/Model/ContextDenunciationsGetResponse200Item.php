@@ -10,74 +10,28 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDenunciationsGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDenunciationsGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $slashedDelegate;
-    protected $operationHash;
-    protected $rewarded;
+    public $slashedDelegate;
     /**
-     * @var ContextDenunciationsGetResponse200ItemMisbehaviour
+     * @var string|UnistringOneOf1
      */
-    protected $misbehaviour;
+    public $operationHash;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $rewarded;
+    public ContextDenunciationsGetResponse200ItemMisbehaviour $misbehaviour;
 
-    public function getSlashedDelegate()
+    public function definedProperties(): array
     {
-        return $this->slashedDelegate;
-    }
-
-    public function setSlashedDelegate($slashedDelegate): self
-    {
-        $this->initialized['slashedDelegate'] = true;
-        $this->slashedDelegate = $slashedDelegate;
-
-        return $this;
-    }
-
-    public function getOperationHash()
-    {
-        return $this->operationHash;
-    }
-
-    public function setOperationHash($operationHash): self
-    {
-        $this->initialized['operationHash'] = true;
-        $this->operationHash = $operationHash;
-
-        return $this;
-    }
-
-    public function getRewarded()
-    {
-        return $this->rewarded;
-    }
-
-    public function setRewarded($rewarded): self
-    {
-        $this->initialized['rewarded'] = true;
-        $this->rewarded = $rewarded;
-
-        return $this;
-    }
-
-    public function getMisbehaviour(): ContextDenunciationsGetResponse200ItemMisbehaviour
-    {
-        return $this->misbehaviour;
-    }
-
-    public function setMisbehaviour(ContextDenunciationsGetResponse200ItemMisbehaviour $misbehaviour): self
-    {
-        $this->initialized['misbehaviour'] = true;
-        $this->misbehaviour = $misbehaviour;
-
-        return $this;
+        return ['slashedDelegate' => 'slashed_delegate', 'operationHash' => 'operation_hash', 'rewarded' => 'rewarded', 'misbehaviour' => 'misbehaviour'];
     }
 }

@@ -41,31 +41,39 @@ class VersionGetResponse200Normalizer implements DenormalizerInterface, Normaliz
     {
         $object = new \Pezos\Generated\Shell\Model\VersionGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\VersionGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('version', $data)) {
-            $object->setVersion($this->denormalizer->denormalize($data['version'], \Pezos\Generated\Shell\Model\VersionGetResponse200Version::class, 'json', $context));
+            $object->version = $this->denormalizer->denormalize($data['version'], \Pezos\Generated\Shell\Model\VersionGetResponse200Version::class, 'json', $context);
             unset($data['version']);
         }
         if (\array_key_exists('network_version', $data)) {
-            $object->setNetworkVersion($this->denormalizer->denormalize($data['network_version'], \Pezos\Generated\Shell\Model\NetworkVersion::class, 'json', $context));
+            $object->networkVersion = $this->denormalizer->denormalize($data['network_version'], \Pezos\Generated\Shell\Model\NetworkVersion::class, 'json', $context);
             unset($data['network_version']);
         }
         if (\array_key_exists('commit_info', $data) && $data['commit_info'] !== null) {
-            $object->setCommitInfo($data['commit_info']);
+            $value = $data['commit_info'];
+            if (is_array($data['commit_info']) and \array_key_exists('commit_hash', $data['commit_info']) and \array_key_exists('commit_date', $data['commit_info'])) {
+                $value = $this->denormalizer->denormalize($data['commit_info'], \Pezos\Generated\Shell\Model\VersionGetResponse200CommitInfoOneOf0::class, 'json', $context);
+            }
+            $object->commitInfo = $value;
             unset($data['commit_info']);
-        } elseif (\array_key_exists('commit_info', $data) && $data['commit_info'] === null) {
-            $object->setCommitInfo(null);
+        } elseif (\array_key_exists('commit_info', $data)) {
+            $object->commitInfo = null;
+            unset($data['commit_info']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -75,12 +83,28 @@ class VersionGetResponse200Normalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['version'] = $this->normalizer->normalize($data->getVersion(), 'json', $context);
-        $dataArray['network_version'] = $this->normalizer->normalize($data->getNetworkVersion(), 'json', $context);
-        $dataArray['commit_info'] = $data->getCommitInfo();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('version', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\VersionGetResponse200::class, 'version');
+        }
+        $normalized = $data->version === null ? null : $this->normalizer->normalize($data->version, 'json', $context);
+        $dataArray['version'] = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('networkVersion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\VersionGetResponse200::class, 'networkVersion');
+        }
+        $normalized_1 = $data->networkVersion === null ? null : $this->normalizer->normalize($data->networkVersion, 'json', $context);
+        $dataArray['network_version'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (!array_key_exists('commitInfo', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\VersionGetResponse200::class, 'commitInfo');
+        }
+        $value = $data->commitInfo;
+        if (is_object($data->commitInfo)) {
+            $normalized_2 = $this->normalizer->normalize($data->commitInfo, 'json', $context);
+            $value = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        $dataArray['commit_info'] = $value;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

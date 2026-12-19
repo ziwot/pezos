@@ -10,83 +10,28 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class PublishedLevelsInt32KnownTrapsGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class PublishedLevelsInt32KnownTrapsGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $delegate;
+    public $delegate;
+    public int $slotIndex;
     /**
-     * @var int
+     * @var list<int|list<string>>
      */
-    protected $slotIndex;
+    public array $shard;
     /**
-     * @var list<mixed>
+     * @var string|UnistringOneOf1
      */
-    protected $shard;
-    protected $proof;
+    public $proof;
 
-    public function getDelegate()
+    public function definedProperties(): array
     {
-        return $this->delegate;
-    }
-
-    public function setDelegate($delegate): self
-    {
-        $this->initialized['delegate'] = true;
-        $this->delegate = $delegate;
-
-        return $this;
-    }
-
-    public function getSlotIndex(): int
-    {
-        return $this->slotIndex;
-    }
-
-    public function setSlotIndex(int $slotIndex): self
-    {
-        $this->initialized['slotIndex'] = true;
-        $this->slotIndex = $slotIndex;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getShard(): array
-    {
-        return $this->shard;
-    }
-
-    /**
-     * @param list<mixed> $shard
-     */
-    public function setShard(array $shard): self
-    {
-        $this->initialized['shard'] = true;
-        $this->shard = $shard;
-
-        return $this;
-    }
-
-    public function getProof()
-    {
-        return $this->proof;
-    }
-
-    public function setProof($proof): self
-    {
-        $this->initialized['proof'] = true;
-        $this->proof = $proof;
-
-        return $this;
+        return ['delegate' => 'delegate', 'slotIndex' => 'slot_index', 'shard' => 'shard', 'proof' => 'proof'];
     }
 }

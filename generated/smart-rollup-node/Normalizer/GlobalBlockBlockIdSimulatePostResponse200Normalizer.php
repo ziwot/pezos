@@ -41,49 +41,72 @@ class GlobalBlockBlockIdSimulatePostResponse200Normalizer implements Denormalize
     {
         $object = new \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('state_hash', $data)) {
-            $object->setStateHash($data['state_hash']);
+            $value = $data['state_hash'];
+            if (is_string($data['state_hash'])) {
+                $value = $data['state_hash'];
+            } elseif (is_array($data['state_hash']) and \array_key_exists('invalid_utf8_string', $data['state_hash'])) {
+                $value = $this->denormalizer->denormalize($data['state_hash'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->stateHash = $value;
             unset($data['state_hash']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $value_1 = $data['status'];
+            if (is_string($data['status'])) {
+                $value_1 = $data['status'];
+            } elseif (is_array($data['status']) and \array_key_exists('invalid_utf8_string', $data['status'])) {
+                $value_1 = $this->denormalizer->denormalize($data['status'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->status = $value_1;
             unset($data['status']);
         }
         if (\array_key_exists('output', $data)) {
             $values = [];
-            foreach ($data['output'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200OutputItem::class, 'json', $context);
+            foreach ($data['output'] as $value_2) {
+                $values[] = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200OutputItem::class, 'json', $context);
             }
-            $object->setOutput($values);
+            $object->output = $values;
             unset($data['output']);
         }
         if (\array_key_exists('inbox_level', $data)) {
-            $object->setInboxLevel($data['inbox_level']);
+            $object->inboxLevel = $data['inbox_level'];
             unset($data['inbox_level']);
         }
         if (\array_key_exists('num_ticks', $data)) {
-            $object->setNumTicks($data['num_ticks']);
+            $value_3 = $data['num_ticks'];
+            if (is_string($data['num_ticks'])) {
+                $value_3 = $data['num_ticks'];
+            }
+            $object->numTicks = $value_3;
             unset($data['num_ticks']);
         }
         if (\array_key_exists('insights', $data)) {
             $values_1 = [];
-            foreach ($data['insights'] as $value_1) {
-                $values_1[] = $value_1;
+            foreach ($data['insights'] as $value_4) {
+                $value_5 = $value_4;
+                if (is_string($value_4)) {
+                    $value_5 = $value_4;
+                }
+                $values_1[] = $value_5;
             }
-            $object->setInsights($values_1);
+            $object->insights = $values_1;
             unset($data['insights']);
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data as $key => $value_6) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_2;
+                $object[$key] = $value_6;
             }
         }
 
@@ -93,25 +116,60 @@ class GlobalBlockBlockIdSimulatePostResponse200Normalizer implements Denormalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['state_hash'] = $data->getStateHash();
-        $dataArray['status'] = $data->getStatus();
-        $values = [];
-        foreach ($data->getOutput() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $value = $data->stateHash;
+        if (is_string($data->stateHash)) {
+            $value = $data->stateHash;
+        } elseif (is_object($data->stateHash)) {
+            $normalized = $this->normalizer->normalize($data->stateHash, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['state_hash'] = $value;
+        $value_1 = $data->status;
+        if (is_string($data->status)) {
+            $value_1 = $data->status;
+        } elseif (is_object($data->status)) {
+            $normalized_1 = $this->normalizer->normalize($data->status, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['status'] = $value_1;
+        if (!array_key_exists('output', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200::class, 'output');
+        }
+        $values = null;
+        if (null !== $data->output) {
+            $values = [];
+            foreach ($data->output as $value_2) {
+                $normalized_2 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $values[] = \is_iterable($normalized_2) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
         }
         $dataArray['output'] = $values;
-        $dataArray['inbox_level'] = $data->getInboxLevel();
-        $dataArray['num_ticks'] = $data->getNumTicks();
-        if ($data->isInitialized('insights') && null !== $data->getInsights()) {
+        if (!array_key_exists('inboxLevel', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200::class, 'inboxLevel');
+        }
+        $dataArray['inbox_level'] = $data->inboxLevel;
+        if (!array_key_exists('numTicks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdSimulatePostResponse200::class, 'numTicks');
+        }
+        $value_3 = $data->numTicks;
+        if (is_string($data->numTicks)) {
+            $value_3 = $data->numTicks;
+        }
+        $dataArray['num_ticks'] = $value_3;
+        if (array_key_exists('insights', get_object_vars($data)) && null !== ($data->insights ?? null)) {
             $values_1 = [];
-            foreach ($data->getInsights() as $value_1) {
-                $values_1[] = $value_1;
+            foreach ($data->insights as $value_4) {
+                $value_5 = $value_4;
+                if (is_string($value_4)) {
+                    $value_5 = $value_4;
+                }
+                $values_1[] = $value_5;
             }
             $dataArray['insights'] = $values_1;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_6) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_2;
+                $dataArray[$key] = $value_6;
             }
         }
 

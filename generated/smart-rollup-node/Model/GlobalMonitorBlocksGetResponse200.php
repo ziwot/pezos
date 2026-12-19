@@ -10,249 +10,81 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class GlobalMonitorBlocksGetResponse200 extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class GlobalMonitorBlocksGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Tezos block hash.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $blockHash;
+    public $blockHash;
     /**
      * Level of the block, corresponds to the level of the tezos block.
-     *
-     * @var int
      */
-    protected $level;
+    public int $level;
     /**
      * Predecessor hash of the Tezos block.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $predecessor;
+    public $predecessor;
     /**
      * Hash of this block's commitment if any was computed for it.
      *
-     * @var mixed|null
+     * @var string|UnistringOneOf1|null
      */
-    protected $commitmentHash;
+    public $commitmentHash;
     /**
      * Previous commitment hash in the chain. If there is a commitment for this block, this field contains the commitment that was previously computed.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $previousCommitmentHash;
+    public $previousCommitmentHash;
     /**
      * Hash of the layer 2 context for this block.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $context;
+    public $context;
     /**
      * Witness for the inbox for this block, i.e. the Merkle hash of payloads of messages.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $inboxWitness;
+    public $inboxWitness;
     /**
      * Hash of the inbox for this block.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $inboxHash;
+    public $inboxHash;
     /**
      * Initial tick of the PVM at this block, i.e. before evaluation of the messages.
      */
-    protected $initialTick;
+    public string $initialTick;
     /**
      * Number of ticks produced by the evaluation of the messages in this block.
      */
-    protected $numTicks;
-
+    public string $numTicks;
     /**
-     * Tezos block hash.
+     * Hash of the PVM state after evaluation of the messages in this block.
+     *
+     * @var string|UnistringOneOf1
      */
-    public function getBlockHash()
-    {
-        return $this->blockHash;
-    }
-
+    public $stateHash;
     /**
-     * Tezos block hash.
+     * Status of the PVM after evaluation of the messages in this block.
+     *
+     * @var string|UnistringOneOf1
      */
-    public function setBlockHash($blockHash): self
+    public $pvmStatus;
+
+    public function definedProperties(): array
     {
-        $this->initialized['blockHash'] = true;
-        $this->blockHash = $blockHash;
-
-        return $this;
-    }
-
-    /**
-     * Level of the block, corresponds to the level of the tezos block.
-     */
-    public function getLevel(): int
-    {
-        return $this->level;
-    }
-
-    /**
-     * Level of the block, corresponds to the level of the tezos block.
-     */
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    /**
-     * Predecessor hash of the Tezos block.
-     */
-    public function getPredecessor()
-    {
-        return $this->predecessor;
-    }
-
-    /**
-     * Predecessor hash of the Tezos block.
-     */
-    public function setPredecessor($predecessor): self
-    {
-        $this->initialized['predecessor'] = true;
-        $this->predecessor = $predecessor;
-
-        return $this;
-    }
-
-    /**
-     * Hash of this block's commitment if any was computed for it.
-     */
-    public function getCommitmentHash()
-    {
-        return $this->commitmentHash;
-    }
-
-    /**
-     * Hash of this block's commitment if any was computed for it.
-     */
-    public function setCommitmentHash($commitmentHash): self
-    {
-        $this->initialized['commitmentHash'] = true;
-        $this->commitmentHash = $commitmentHash;
-
-        return $this;
-    }
-
-    /**
-     * Previous commitment hash in the chain. If there is a commitment for this block, this field contains the commitment that was previously computed.
-     */
-    public function getPreviousCommitmentHash()
-    {
-        return $this->previousCommitmentHash;
-    }
-
-    /**
-     * Previous commitment hash in the chain. If there is a commitment for this block, this field contains the commitment that was previously computed.
-     */
-    public function setPreviousCommitmentHash($previousCommitmentHash): self
-    {
-        $this->initialized['previousCommitmentHash'] = true;
-        $this->previousCommitmentHash = $previousCommitmentHash;
-
-        return $this;
-    }
-
-    /**
-     * Hash of the layer 2 context for this block.
-     */
-    public function getContext()
-    {
-        return $this->context;
-    }
-
-    /**
-     * Hash of the layer 2 context for this block.
-     */
-    public function setContext($context): self
-    {
-        $this->initialized['context'] = true;
-        $this->context = $context;
-
-        return $this;
-    }
-
-    /**
-     * Witness for the inbox for this block, i.e. the Merkle hash of payloads of messages.
-     */
-    public function getInboxWitness()
-    {
-        return $this->inboxWitness;
-    }
-
-    /**
-     * Witness for the inbox for this block, i.e. the Merkle hash of payloads of messages.
-     */
-    public function setInboxWitness($inboxWitness): self
-    {
-        $this->initialized['inboxWitness'] = true;
-        $this->inboxWitness = $inboxWitness;
-
-        return $this;
-    }
-
-    /**
-     * Hash of the inbox for this block.
-     */
-    public function getInboxHash()
-    {
-        return $this->inboxHash;
-    }
-
-    /**
-     * Hash of the inbox for this block.
-     */
-    public function setInboxHash($inboxHash): self
-    {
-        $this->initialized['inboxHash'] = true;
-        $this->inboxHash = $inboxHash;
-
-        return $this;
-    }
-
-    /**
-     * Initial tick of the PVM at this block, i.e. before evaluation of the messages.
-     */
-    public function getInitialTick()
-    {
-        return $this->initialTick;
-    }
-
-    /**
-     * Initial tick of the PVM at this block, i.e. before evaluation of the messages.
-     */
-    public function setInitialTick($initialTick): self
-    {
-        $this->initialized['initialTick'] = true;
-        $this->initialTick = $initialTick;
-
-        return $this;
-    }
-
-    /**
-     * Number of ticks produced by the evaluation of the messages in this block.
-     */
-    public function getNumTicks()
-    {
-        return $this->numTicks;
-    }
-
-    /**
-     * Number of ticks produced by the evaluation of the messages in this block.
-     */
-    public function setNumTicks($numTicks): self
-    {
-        $this->initialized['numTicks'] = true;
-        $this->numTicks = $numTicks;
-
-        return $this;
+        return ['blockHash' => 'block_hash', 'level' => 'level', 'predecessor' => 'predecessor', 'commitmentHash' => 'commitment_hash', 'previousCommitmentHash' => 'previous_commitment_hash', 'context' => 'context', 'inboxWitness' => 'inbox_witness', 'inboxHash' => 'inbox_hash', 'initialTick' => 'initial_tick', 'numTicks' => 'num_ticks', 'stateHash' => 'state_hash', 'pvmStatus' => 'pvm_status'];
     }
 }

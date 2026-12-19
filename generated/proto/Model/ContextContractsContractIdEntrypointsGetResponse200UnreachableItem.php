@@ -10,38 +10,19 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextContractsContractIdEntrypointsGetResponse200UnreachableItem extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class ContextContractsContractIdEntrypointsGetResponse200UnreachableItem implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<string>
      */
-    protected $path;
+    public array $path;
 
-    /**
-     * @return list<string>
-     */
-    public function getPath(): array
+    public function definedProperties(): array
     {
-        return $this->path;
-    }
-
-    /**
-     * @param list<string> $path
-     */
-    public function setPath(array $path): self
-    {
-        $this->initialized['path'] = true;
-        $this->path = $path;
-
-        return $this;
+        return ['path' => 'path'];
     }
 }

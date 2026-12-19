@@ -10,29 +10,19 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsEntrypointPostResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsEntrypointPostResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    protected $initialized = [];
+    public $entrypointType;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $entrypointType;
-
-    public function getEntrypointType()
-    {
-        return $this->entrypointType;
-    }
-
-    public function setEntrypointType($entrypointType): self
-    {
-        $this->initialized['entrypointType'] = true;
-        $this->entrypointType = $entrypointType;
-
-        return $this;
+        return ['entrypointType' => 'entrypoint_type'];
     }
 }

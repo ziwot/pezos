@@ -10,122 +10,29 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersValidatorsGetResponse200Item extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $level;
+class HelpersValidatorsGetResponse200Item implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public int $level;
     /**
      * Decimal representation of 64 bit integers.
-     *
-     * @var string
      */
-    protected $consensusThreshold;
+    public string $consensusThreshold;
     /**
      * Decimal representation of 64 bit integers.
-     *
-     * @var string
      */
-    protected $consensusCommittee;
-    /**
-     * @var bool
-     */
-    protected $allBakersAttestActivated;
+    public string $consensusCommittee;
+    public bool $allBakersAttestActivated;
     /**
      * @var list<HelpersValidatorsGetResponse200ItemDelegatesItem>
      */
-    protected $delegates;
+    public array $delegates;
 
-    public function getLevel(): int
+    public function definedProperties(): array
     {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getConsensusThreshold(): string
-    {
-        return $this->consensusThreshold;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setConsensusThreshold(string $consensusThreshold): self
-    {
-        $this->initialized['consensusThreshold'] = true;
-        $this->consensusThreshold = $consensusThreshold;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getConsensusCommittee(): string
-    {
-        return $this->consensusCommittee;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setConsensusCommittee(string $consensusCommittee): self
-    {
-        $this->initialized['consensusCommittee'] = true;
-        $this->consensusCommittee = $consensusCommittee;
-
-        return $this;
-    }
-
-    public function getAllBakersAttestActivated(): bool
-    {
-        return $this->allBakersAttestActivated;
-    }
-
-    public function setAllBakersAttestActivated(bool $allBakersAttestActivated): self
-    {
-        $this->initialized['allBakersAttestActivated'] = true;
-        $this->allBakersAttestActivated = $allBakersAttestActivated;
-
-        return $this;
-    }
-
-    /**
-     * @return list<HelpersValidatorsGetResponse200ItemDelegatesItem>
-     */
-    public function getDelegates(): array
-    {
-        return $this->delegates;
-    }
-
-    /**
-     * @param list<HelpersValidatorsGetResponse200ItemDelegatesItem> $delegates
-     */
-    public function setDelegates(array $delegates): self
-    {
-        $this->initialized['delegates'] = true;
-        $this->delegates = $delegates;
-
-        return $this;
+        return ['level' => 'level', 'consensusThreshold' => 'consensus_threshold', 'consensusCommittee' => 'consensus_committee', 'allBakersAttestActivated' => 'all_bakers_attest_activated', 'delegates' => 'delegates'];
     }
 }

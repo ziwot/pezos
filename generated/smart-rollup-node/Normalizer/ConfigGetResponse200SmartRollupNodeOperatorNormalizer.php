@@ -41,37 +41,130 @@ class ConfigGetResponse200SmartRollupNodeOperatorNormalizer implements Denormali
     {
         $object = new \Pezos\Generated\Rollup\Model\ConfigGetResponse200SmartRollupNodeOperator();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\ConfigGetResponse200SmartRollupNodeOperator::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('operating', $data)) {
-            $object->setOperating($data['operating']);
+            $value = $data['operating'];
+            if (is_array($data['operating']) && $this->isOnlyNumericKeys($data['operating'])) {
+                $values = [];
+                foreach ($data['operating'] as $value_1) {
+                    $value_2 = $value_1;
+                    if (is_string($value_1)) {
+                        $value_2 = $value_1;
+                    } elseif (is_array($value_1) and \array_key_exists('invalid_utf8_string', $value_1)) {
+                        $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+                    }
+                    $values[] = $value_2;
+                }
+                $value = $values;
+            } elseif (is_string($data['operating'])) {
+                $value = $data['operating'];
+            } elseif (is_array($data['operating']) and \array_key_exists('invalid_utf8_string', $data['operating'])) {
+                $value = $this->denormalizer->denormalize($data['operating'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->operating = $value;
             unset($data['operating']);
         }
         if (\array_key_exists('batching', $data)) {
-            $object->setBatching($data['batching']);
+            $value_3 = $data['batching'];
+            if (is_array($data['batching']) && $this->isOnlyNumericKeys($data['batching'])) {
+                $values_1 = [];
+                foreach ($data['batching'] as $value_4) {
+                    $value_5 = $value_4;
+                    if (is_string($value_4)) {
+                        $value_5 = $value_4;
+                    } elseif (is_array($value_4) and \array_key_exists('invalid_utf8_string', $value_4)) {
+                        $value_5 = $this->denormalizer->denormalize($value_4, \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+                    }
+                    $values_1[] = $value_5;
+                }
+                $value_3 = $values_1;
+            } elseif (is_string($data['batching'])) {
+                $value_3 = $data['batching'];
+            } elseif (is_array($data['batching']) and \array_key_exists('invalid_utf8_string', $data['batching'])) {
+                $value_3 = $this->denormalizer->denormalize($data['batching'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->batching = $value_3;
             unset($data['batching']);
         }
         if (\array_key_exists('cementing', $data)) {
-            $object->setCementing($data['cementing']);
+            $value_6 = $data['cementing'];
+            if (is_array($data['cementing']) && $this->isOnlyNumericKeys($data['cementing'])) {
+                $values_2 = [];
+                foreach ($data['cementing'] as $value_7) {
+                    $value_8 = $value_7;
+                    if (is_string($value_7)) {
+                        $value_8 = $value_7;
+                    } elseif (is_array($value_7) and \array_key_exists('invalid_utf8_string', $value_7)) {
+                        $value_8 = $this->denormalizer->denormalize($value_7, \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+                    }
+                    $values_2[] = $value_8;
+                }
+                $value_6 = $values_2;
+            } elseif (is_string($data['cementing'])) {
+                $value_6 = $data['cementing'];
+            } elseif (is_array($data['cementing']) and \array_key_exists('invalid_utf8_string', $data['cementing'])) {
+                $value_6 = $this->denormalizer->denormalize($data['cementing'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->cementing = $value_6;
             unset($data['cementing']);
         }
         if (\array_key_exists('recovering', $data)) {
-            $object->setRecovering($data['recovering']);
+            $value_9 = $data['recovering'];
+            if (is_array($data['recovering']) && $this->isOnlyNumericKeys($data['recovering'])) {
+                $values_3 = [];
+                foreach ($data['recovering'] as $value_10) {
+                    $value_11 = $value_10;
+                    if (is_string($value_10)) {
+                        $value_11 = $value_10;
+                    } elseif (is_array($value_10) and \array_key_exists('invalid_utf8_string', $value_10)) {
+                        $value_11 = $this->denormalizer->denormalize($value_10, \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+                    }
+                    $values_3[] = $value_11;
+                }
+                $value_9 = $values_3;
+            } elseif (is_string($data['recovering'])) {
+                $value_9 = $data['recovering'];
+            } elseif (is_array($data['recovering']) and \array_key_exists('invalid_utf8_string', $data['recovering'])) {
+                $value_9 = $this->denormalizer->denormalize($data['recovering'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->recovering = $value_9;
             unset($data['recovering']);
         }
         if (\array_key_exists('executing_outbox', $data)) {
-            $object->setExecutingOutbox($data['executing_outbox']);
+            $value_12 = $data['executing_outbox'];
+            if (is_array($data['executing_outbox']) && $this->isOnlyNumericKeys($data['executing_outbox'])) {
+                $values_4 = [];
+                foreach ($data['executing_outbox'] as $value_13) {
+                    $value_14 = $value_13;
+                    if (is_string($value_13)) {
+                        $value_14 = $value_13;
+                    } elseif (is_array($value_13) and \array_key_exists('invalid_utf8_string', $value_13)) {
+                        $value_14 = $this->denormalizer->denormalize($value_13, \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+                    }
+                    $values_4[] = $value_14;
+                }
+                $value_12 = $values_4;
+            } elseif (is_string($data['executing_outbox'])) {
+                $value_12 = $data['executing_outbox'];
+            } elseif (is_array($data['executing_outbox']) and \array_key_exists('invalid_utf8_string', $data['executing_outbox'])) {
+                $value_12 = $this->denormalizer->denormalize($data['executing_outbox'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->executingOutbox = $value_12;
             unset($data['executing_outbox']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_15) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_15;
             }
         }
 
@@ -81,24 +174,124 @@ class ConfigGetResponse200SmartRollupNodeOperatorNormalizer implements Denormali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('operating') && null !== $data->getOperating()) {
-            $dataArray['operating'] = $data->getOperating();
+        if (array_key_exists('operating', get_object_vars($data)) && null !== ($data->operating ?? null)) {
+            $value = $data->operating;
+            if (is_array($data->operating)) {
+                $values = [];
+                foreach ($data->operating as $value_1) {
+                    $value_2 = $value_1;
+                    if (is_string($value_1)) {
+                        $value_2 = $value_1;
+                    } elseif (is_object($value_1)) {
+                        $normalized = $this->normalizer->normalize($value_1, 'json', $context);
+                        $value_2 = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+                    }
+                    $values[] = $value_2;
+                }
+                $value = $values;
+            } elseif (is_string($data->operating)) {
+                $value = $data->operating;
+            } elseif (is_object($data->operating)) {
+                $normalized_1 = $this->normalizer->normalize($data->operating, 'json', $context);
+                $value = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
+            $dataArray['operating'] = $value;
         }
-        if ($data->isInitialized('batching') && null !== $data->getBatching()) {
-            $dataArray['batching'] = $data->getBatching();
+        if (array_key_exists('batching', get_object_vars($data)) && null !== ($data->batching ?? null)) {
+            $value_3 = $data->batching;
+            if (is_array($data->batching)) {
+                $values_1 = [];
+                foreach ($data->batching as $value_4) {
+                    $value_5 = $value_4;
+                    if (is_string($value_4)) {
+                        $value_5 = $value_4;
+                    } elseif (is_object($value_4)) {
+                        $normalized_2 = $this->normalizer->normalize($value_4, 'json', $context);
+                        $value_5 = \is_iterable($normalized_2) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_2) : $normalized_2;
+                    }
+                    $values_1[] = $value_5;
+                }
+                $value_3 = $values_1;
+            } elseif (is_string($data->batching)) {
+                $value_3 = $data->batching;
+            } elseif (is_object($data->batching)) {
+                $normalized_3 = $this->normalizer->normalize($data->batching, 'json', $context);
+                $value_3 = \is_iterable($normalized_3) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_3) : $normalized_3;
+            }
+            $dataArray['batching'] = $value_3;
         }
-        if ($data->isInitialized('cementing') && null !== $data->getCementing()) {
-            $dataArray['cementing'] = $data->getCementing();
+        if (array_key_exists('cementing', get_object_vars($data)) && null !== ($data->cementing ?? null)) {
+            $value_6 = $data->cementing;
+            if (is_array($data->cementing)) {
+                $values_2 = [];
+                foreach ($data->cementing as $value_7) {
+                    $value_8 = $value_7;
+                    if (is_string($value_7)) {
+                        $value_8 = $value_7;
+                    } elseif (is_object($value_7)) {
+                        $normalized_4 = $this->normalizer->normalize($value_7, 'json', $context);
+                        $value_8 = \is_iterable($normalized_4) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_4) : $normalized_4;
+                    }
+                    $values_2[] = $value_8;
+                }
+                $value_6 = $values_2;
+            } elseif (is_string($data->cementing)) {
+                $value_6 = $data->cementing;
+            } elseif (is_object($data->cementing)) {
+                $normalized_5 = $this->normalizer->normalize($data->cementing, 'json', $context);
+                $value_6 = \is_iterable($normalized_5) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_5) : $normalized_5;
+            }
+            $dataArray['cementing'] = $value_6;
         }
-        if ($data->isInitialized('recovering') && null !== $data->getRecovering()) {
-            $dataArray['recovering'] = $data->getRecovering();
+        if (array_key_exists('recovering', get_object_vars($data)) && null !== ($data->recovering ?? null)) {
+            $value_9 = $data->recovering;
+            if (is_array($data->recovering)) {
+                $values_3 = [];
+                foreach ($data->recovering as $value_10) {
+                    $value_11 = $value_10;
+                    if (is_string($value_10)) {
+                        $value_11 = $value_10;
+                    } elseif (is_object($value_10)) {
+                        $normalized_6 = $this->normalizer->normalize($value_10, 'json', $context);
+                        $value_11 = \is_iterable($normalized_6) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_6) : $normalized_6;
+                    }
+                    $values_3[] = $value_11;
+                }
+                $value_9 = $values_3;
+            } elseif (is_string($data->recovering)) {
+                $value_9 = $data->recovering;
+            } elseif (is_object($data->recovering)) {
+                $normalized_7 = $this->normalizer->normalize($data->recovering, 'json', $context);
+                $value_9 = \is_iterable($normalized_7) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_7) : $normalized_7;
+            }
+            $dataArray['recovering'] = $value_9;
         }
-        if ($data->isInitialized('executingOutbox') && null !== $data->getExecutingOutbox()) {
-            $dataArray['executing_outbox'] = $data->getExecutingOutbox();
+        if (array_key_exists('executingOutbox', get_object_vars($data)) && null !== ($data->executingOutbox ?? null)) {
+            $value_12 = $data->executingOutbox;
+            if (is_array($data->executingOutbox)) {
+                $values_4 = [];
+                foreach ($data->executingOutbox as $value_13) {
+                    $value_14 = $value_13;
+                    if (is_string($value_13)) {
+                        $value_14 = $value_13;
+                    } elseif (is_object($value_13)) {
+                        $normalized_8 = $this->normalizer->normalize($value_13, 'json', $context);
+                        $value_14 = \is_iterable($normalized_8) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_8) : $normalized_8;
+                    }
+                    $values_4[] = $value_14;
+                }
+                $value_12 = $values_4;
+            } elseif (is_string($data->executingOutbox)) {
+                $value_12 = $data->executingOutbox;
+            } elseif (is_object($data->executingOutbox)) {
+                $normalized_9 = $this->normalizer->normalize($data->executingOutbox, 'json', $context);
+                $value_12 = \is_iterable($normalized_9) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_9) : $normalized_9;
+            }
+            $dataArray['executing_outbox'] = $value_12;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_15) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_15;
             }
         }
 

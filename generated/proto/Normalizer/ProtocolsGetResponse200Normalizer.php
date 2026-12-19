@@ -41,25 +41,40 @@ class ProtocolsGetResponse200Normalizer implements DenormalizerInterface, Normal
     {
         $object = new \Pezos\Generated\Proto\Model\ProtocolsGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ProtocolsGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('protocol', $data)) {
-            $object->setProtocol($data['protocol']);
+            $value = $data['protocol'];
+            if (is_string($data['protocol'])) {
+                $value = $data['protocol'];
+            } elseif (is_array($data['protocol']) and \array_key_exists('invalid_utf8_string', $data['protocol'])) {
+                $value = $this->denormalizer->denormalize($data['protocol'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->protocol = $value;
             unset($data['protocol']);
         }
         if (\array_key_exists('next_protocol', $data)) {
-            $object->setNextProtocol($data['next_protocol']);
+            $value_1 = $data['next_protocol'];
+            if (is_string($data['next_protocol'])) {
+                $value_1 = $data['next_protocol'];
+            } elseif (is_array($data['next_protocol']) and \array_key_exists('invalid_utf8_string', $data['next_protocol'])) {
+                $value_1 = $this->denormalizer->denormalize($data['next_protocol'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->nextProtocol = $value_1;
             unset($data['next_protocol']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -69,11 +84,25 @@ class ProtocolsGetResponse200Normalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['protocol'] = $data->getProtocol();
-        $dataArray['next_protocol'] = $data->getNextProtocol();
-        foreach ($data as $key => $value) {
+        $value = $data->protocol;
+        if (is_string($data->protocol)) {
+            $value = $data->protocol;
+        } elseif (is_object($data->protocol)) {
+            $normalized = $this->normalizer->normalize($data->protocol, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['protocol'] = $value;
+        $value_1 = $data->nextProtocol;
+        if (is_string($data->nextProtocol)) {
+            $value_1 = $data->nextProtocol;
+        } elseif (is_object($data->nextProtocol)) {
+            $normalized_1 = $this->normalizer->normalize($data->nextProtocol, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['next_protocol'] = $value_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

@@ -41,20 +41,23 @@ class ContextDelegatesPkhActiveStakingParametersGetResponse200Normalizer impleme
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDelegatesPkhActiveStakingParametersGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDelegatesPkhActiveStakingParametersGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('limit_of_staking_over_baking_millionth', $data)) {
-            $object->setLimitOfStakingOverBakingMillionth($data['limit_of_staking_over_baking_millionth']);
+            $object->limitOfStakingOverBakingMillionth = $data['limit_of_staking_over_baking_millionth'];
             unset($data['limit_of_staking_over_baking_millionth']);
         }
         if (\array_key_exists('edge_of_baking_over_staking_billionth', $data)) {
-            $object->setEdgeOfBakingOverStakingBillionth($data['edge_of_baking_over_staking_billionth']);
+            $object->edgeOfBakingOverStakingBillionth = $data['edge_of_baking_over_staking_billionth'];
             unset($data['edge_of_baking_over_staking_billionth']);
         }
         foreach ($data as $key => $value) {
@@ -69,9 +72,15 @@ class ContextDelegatesPkhActiveStakingParametersGetResponse200Normalizer impleme
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['limit_of_staking_over_baking_millionth'] = $data->getLimitOfStakingOverBakingMillionth();
-        $dataArray['edge_of_baking_over_staking_billionth'] = $data->getEdgeOfBakingOverStakingBillionth();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('limitOfStakingOverBakingMillionth', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhActiveStakingParametersGetResponse200::class, 'limitOfStakingOverBakingMillionth');
+        }
+        $dataArray['limit_of_staking_over_baking_millionth'] = $data->limitOfStakingOverBakingMillionth;
+        if (!array_key_exists('edgeOfBakingOverStakingBillionth', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhActiveStakingParametersGetResponse200::class, 'edgeOfBakingOverStakingBillionth');
+        }
+        $dataArray['edge_of_baking_over_staking_billionth'] = $data->edgeOfBakingOverStakingBillionth;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

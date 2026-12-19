@@ -10,80 +10,22 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class VersionGetResponse200Version extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class VersionGetResponse200Version implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public int $major;
+    public int $minor;
+    public int $build;
     /**
-     * @var array
+     * @var string|VersionGetResponse200VersionAdditionalInfoOneOf1|VersionGetResponse200VersionAdditionalInfoOneOf3|VersionGetResponse200VersionAdditionalInfoOneOf4|VersionGetResponse200VersionAdditionalInfoOneOf5|VersionGetResponse200VersionAdditionalInfoOneOf6|VersionGetResponse200VersionAdditionalInfoOneOf7
      */
-    protected $initialized = [];
+    public $additionalInfo;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $major;
-    /**
-     * @var int
-     */
-    protected $minor;
-    /**
-     * @var int
-     */
-    protected $build;
-    protected $additionalInfo;
-
-    public function getMajor(): int
-    {
-        return $this->major;
-    }
-
-    public function setMajor(int $major): self
-    {
-        $this->initialized['major'] = true;
-        $this->major = $major;
-
-        return $this;
-    }
-
-    public function getMinor(): int
-    {
-        return $this->minor;
-    }
-
-    public function setMinor(int $minor): self
-    {
-        $this->initialized['minor'] = true;
-        $this->minor = $minor;
-
-        return $this;
-    }
-
-    public function getBuild(): int
-    {
-        return $this->build;
-    }
-
-    public function setBuild(int $build): self
-    {
-        $this->initialized['build'] = true;
-        $this->build = $build;
-
-        return $this;
-    }
-
-    public function getAdditionalInfo()
-    {
-        return $this->additionalInfo;
-    }
-
-    public function setAdditionalInfo($additionalInfo): self
-    {
-        $this->initialized['additionalInfo'] = true;
-        $this->additionalInfo = $additionalInfo;
-
-        return $this;
+        return ['major' => 'major', 'minor' => 'minor', 'build' => 'build', 'additionalInfo' => 'additional_info'];
     }
 }

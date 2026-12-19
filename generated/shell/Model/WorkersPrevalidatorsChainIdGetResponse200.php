@@ -10,69 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class WorkersPrevalidatorsChainIdGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $status;
+class WorkersPrevalidatorsChainIdGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    /**
+     * @var WorkersPrevalidatorsChainIdGetResponse200StatusOneOf0|WorkersPrevalidatorsChainIdGetResponse200StatusOneOf1|WorkersPrevalidatorsChainIdGetResponse200StatusOneOf2|WorkersPrevalidatorsChainIdGetResponse200StatusOneOf3|WorkersPrevalidatorsChainIdGetResponse200StatusOneOf4
+     */
+    public $status;
     /**
      * @var list<WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItem>
      */
-    protected $pendingRequests;
-    /**
-     * @var WorkersPrevalidatorsChainIdGetResponse200CurrentRequest
-     */
-    protected $currentRequest;
+    public array $pendingRequests;
+    public WorkersPrevalidatorsChainIdGetResponse200CurrentRequest $currentRequest;
 
-    public function getStatus()
+    public function definedProperties(): array
     {
-        return $this->status;
-    }
-
-    public function setStatus($status): self
-    {
-        $this->initialized['status'] = true;
-        $this->status = $status;
-
-        return $this;
-    }
-
-    /**
-     * @return list<WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItem>
-     */
-    public function getPendingRequests(): array
-    {
-        return $this->pendingRequests;
-    }
-
-    /**
-     * @param list<WorkersPrevalidatorsChainIdGetResponse200PendingRequestsItem> $pendingRequests
-     */
-    public function setPendingRequests(array $pendingRequests): self
-    {
-        $this->initialized['pendingRequests'] = true;
-        $this->pendingRequests = $pendingRequests;
-
-        return $this;
-    }
-
-    public function getCurrentRequest(): WorkersPrevalidatorsChainIdGetResponse200CurrentRequest
-    {
-        return $this->currentRequest;
-    }
-
-    public function setCurrentRequest(WorkersPrevalidatorsChainIdGetResponse200CurrentRequest $currentRequest): self
-    {
-        $this->initialized['currentRequest'] = true;
-        $this->currentRequest = $currentRequest;
-
-        return $this;
+        return ['status' => 'status', 'pendingRequests' => 'pending_requests', 'currentRequest' => 'current_request'];
     }
 }

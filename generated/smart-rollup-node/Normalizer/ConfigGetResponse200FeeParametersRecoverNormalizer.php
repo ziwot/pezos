@@ -41,44 +41,83 @@ class ConfigGetResponse200FeeParametersRecoverNormalizer implements Denormalizer
     {
         $object = new \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersRecover();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParametersRecover::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('force-low-fee', $data) && \is_int($data['force-low-fee'])) {
             $data['force-low-fee'] = (bool) $data['force-low-fee'];
         }
         if (\array_key_exists('minimal-fees', $data)) {
-            $object->setMinimalFees($data['minimal-fees']);
+            $value = $data['minimal-fees'];
+            if (is_string($data['minimal-fees'])) {
+                $value = $data['minimal-fees'];
+            }
+            $object->minimalFees = $value;
             unset($data['minimal-fees']);
         }
         if (\array_key_exists('minimal-nanotez-per-byte', $data)) {
-            $object->setMinimalNanotezPerByte($data['minimal-nanotez-per-byte']);
+            $value_1 = $data['minimal-nanotez-per-byte'];
+            if (is_array($data['minimal-nanotez-per-byte']) && $this->isOnlyNumericKeys($data['minimal-nanotez-per-byte'])) {
+                $values = [];
+                foreach ($data['minimal-nanotez-per-byte'] as $value_2) {
+                    $value_3 = $value_2;
+                    if (is_string($value_2)) {
+                        $value_3 = $value_2;
+                    }
+                    $values[] = $value_3;
+                }
+                $value_1 = $values;
+            }
+            $object->minimalNanotezPerByte = $value_1;
             unset($data['minimal-nanotez-per-byte']);
         }
         if (\array_key_exists('minimal-nanotez-per-gas-unit', $data)) {
-            $object->setMinimalNanotezPerGasUnit($data['minimal-nanotez-per-gas-unit']);
+            $value_4 = $data['minimal-nanotez-per-gas-unit'];
+            if (is_array($data['minimal-nanotez-per-gas-unit']) && $this->isOnlyNumericKeys($data['minimal-nanotez-per-gas-unit'])) {
+                $values_1 = [];
+                foreach ($data['minimal-nanotez-per-gas-unit'] as $value_5) {
+                    $value_6 = $value_5;
+                    if (is_string($value_5)) {
+                        $value_6 = $value_5;
+                    }
+                    $values_1[] = $value_6;
+                }
+                $value_4 = $values_1;
+            }
+            $object->minimalNanotezPerGasUnit = $value_4;
             unset($data['minimal-nanotez-per-gas-unit']);
         }
         if (\array_key_exists('force-low-fee', $data)) {
-            $object->setForceLowFee($data['force-low-fee']);
+            $object->forceLowFee = $data['force-low-fee'];
             unset($data['force-low-fee']);
         }
         if (\array_key_exists('fee-cap', $data)) {
-            $object->setFeeCap($data['fee-cap']);
+            $value_7 = $data['fee-cap'];
+            if (is_string($data['fee-cap'])) {
+                $value_7 = $data['fee-cap'];
+            }
+            $object->feeCap = $value_7;
             unset($data['fee-cap']);
         }
         if (\array_key_exists('burn-cap', $data)) {
-            $object->setBurnCap($data['burn-cap']);
+            $value_8 = $data['burn-cap'];
+            if (is_string($data['burn-cap'])) {
+                $value_8 = $data['burn-cap'];
+            }
+            $object->burnCap = $value_8;
             unset($data['burn-cap']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_9) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_9;
             }
         }
 
@@ -88,27 +127,63 @@ class ConfigGetResponse200FeeParametersRecoverNormalizer implements Denormalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('minimalFees') && null !== $data->getMinimalFees()) {
-            $dataArray['minimal-fees'] = $data->getMinimalFees();
+        if (array_key_exists('minimalFees', get_object_vars($data)) && null !== ($data->minimalFees ?? null)) {
+            $value = $data->minimalFees;
+            if (is_string($data->minimalFees)) {
+                $value = $data->minimalFees;
+            }
+            $dataArray['minimal-fees'] = $value;
         }
-        if ($data->isInitialized('minimalNanotezPerByte') && null !== $data->getMinimalNanotezPerByte()) {
-            $dataArray['minimal-nanotez-per-byte'] = $data->getMinimalNanotezPerByte();
+        if (array_key_exists('minimalNanotezPerByte', get_object_vars($data)) && null !== ($data->minimalNanotezPerByte ?? null)) {
+            $value_1 = $data->minimalNanotezPerByte;
+            if (is_array($data->minimalNanotezPerByte)) {
+                $values = [];
+                foreach ($data->minimalNanotezPerByte as $value_2) {
+                    $value_3 = $value_2;
+                    if (is_string($value_2)) {
+                        $value_3 = $value_2;
+                    }
+                    $values[] = $value_3;
+                }
+                $value_1 = $values;
+            }
+            $dataArray['minimal-nanotez-per-byte'] = $value_1;
         }
-        if ($data->isInitialized('minimalNanotezPerGasUnit') && null !== $data->getMinimalNanotezPerGasUnit()) {
-            $dataArray['minimal-nanotez-per-gas-unit'] = $data->getMinimalNanotezPerGasUnit();
+        if (array_key_exists('minimalNanotezPerGasUnit', get_object_vars($data)) && null !== ($data->minimalNanotezPerGasUnit ?? null)) {
+            $value_4 = $data->minimalNanotezPerGasUnit;
+            if (is_array($data->minimalNanotezPerGasUnit)) {
+                $values_1 = [];
+                foreach ($data->minimalNanotezPerGasUnit as $value_5) {
+                    $value_6 = $value_5;
+                    if (is_string($value_5)) {
+                        $value_6 = $value_5;
+                    }
+                    $values_1[] = $value_6;
+                }
+                $value_4 = $values_1;
+            }
+            $dataArray['minimal-nanotez-per-gas-unit'] = $value_4;
         }
-        if ($data->isInitialized('forceLowFee') && null !== $data->getForceLowFee()) {
-            $dataArray['force-low-fee'] = $data->getForceLowFee();
+        if (array_key_exists('forceLowFee', get_object_vars($data)) && null !== ($data->forceLowFee ?? null)) {
+            $dataArray['force-low-fee'] = $data->forceLowFee;
         }
-        if ($data->isInitialized('feeCap') && null !== $data->getFeeCap()) {
-            $dataArray['fee-cap'] = $data->getFeeCap();
+        if (array_key_exists('feeCap', get_object_vars($data)) && null !== ($data->feeCap ?? null)) {
+            $value_7 = $data->feeCap;
+            if (is_string($data->feeCap)) {
+                $value_7 = $data->feeCap;
+            }
+            $dataArray['fee-cap'] = $value_7;
         }
-        if ($data->isInitialized('burnCap') && null !== $data->getBurnCap()) {
-            $dataArray['burn-cap'] = $data->getBurnCap();
+        if (array_key_exists('burnCap', get_object_vars($data)) && null !== ($data->burnCap ?? null)) {
+            $value_8 = $data->burnCap;
+            if (is_string($data->burnCap)) {
+                $value_8 = $data->burnCap;
+            }
+            $dataArray['burn-cap'] = $value_8;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_9) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_9;
             }
         }
 

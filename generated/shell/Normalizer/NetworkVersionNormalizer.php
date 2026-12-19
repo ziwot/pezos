@@ -41,29 +41,38 @@ class NetworkVersionNormalizer implements DenormalizerInterface, NormalizerInter
     {
         $object = new \Pezos\Generated\Shell\Model\NetworkVersion();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\NetworkVersion::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('chain_name', $data)) {
-            $object->setChainName($data['chain_name']);
+            $value = $data['chain_name'];
+            if (is_string($data['chain_name'])) {
+                $value = $data['chain_name'];
+            } elseif (is_array($data['chain_name']) and \array_key_exists('invalid_utf8_string', $data['chain_name'])) {
+                $value = $this->denormalizer->denormalize($data['chain_name'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->chainName = $value;
             unset($data['chain_name']);
         }
         if (\array_key_exists('distributed_db_version', $data)) {
-            $object->setDistributedDbVersion($data['distributed_db_version']);
+            $object->distributedDbVersion = $data['distributed_db_version'];
             unset($data['distributed_db_version']);
         }
         if (\array_key_exists('p2p_version', $data)) {
-            $object->setP2pVersion($data['p2p_version']);
+            $object->p2pVersion = $data['p2p_version'];
             unset($data['p2p_version']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -73,12 +82,25 @@ class NetworkVersionNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['chain_name'] = $data->getChainName();
-        $dataArray['distributed_db_version'] = $data->getDistributedDbVersion();
-        $dataArray['p2p_version'] = $data->getP2pVersion();
-        foreach ($data as $key => $value) {
+        $value = $data->chainName;
+        if (is_string($data->chainName)) {
+            $value = $data->chainName;
+        } elseif (is_object($data->chainName)) {
+            $normalized = $this->normalizer->normalize($data->chainName, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['chain_name'] = $value;
+        if (!array_key_exists('distributedDbVersion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkVersion::class, 'distributedDbVersion');
+        }
+        $dataArray['distributed_db_version'] = $data->distributedDbVersion;
+        if (!array_key_exists('p2pVersion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkVersion::class, 'p2pVersion');
+        }
+        $dataArray['p2p_version'] = $data->p2pVersion;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

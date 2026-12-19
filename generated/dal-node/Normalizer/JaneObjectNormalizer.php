@@ -30,11 +30,35 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Dal\Model\P2pPointInfo::class => P2pPointInfoNormalizer::class,
 
+        \Pezos\Generated\Dal\Model\P2pPointStateOneOf0::class => P2pPointStateOneOf0Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\P2pPointStateOneOf1::class => P2pPointStateOneOf1Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\P2pPointStateOneOf2::class => P2pPointStateOneOf2Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\P2pPointStateOneOf3::class => P2pPointStateOneOf3Normalizer::class,
+
         \Pezos\Generated\Dal\Model\P2pStat::class => P2pStatNormalizer::class,
+
+        \Pezos\Generated\Dal\Model\UnistringOneOf1::class => UnistringOneOf1Normalizer::class,
 
         \Pezos\Generated\Dal\Model\HealthGetResponse200::class => HealthGetResponse200Normalizer::class,
 
         \Pezos\Generated\Dal\Model\HealthGetResponse200ChecksItem::class => HealthGetResponse200ChecksItemNormalizer::class,
+
+        \Pezos\Generated\Dal\Model\LevelsInt32SlotsIntStatusGetResponse200OneOf4::class => LevelsInt32SlotsIntStatusGetResponse200OneOf4Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\MonitorSynchronizedGetResponse200OneOf0::class => MonitorSynchronizedGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\MonitorSynchronizedGetResponse200OneOf1::class => MonitorSynchronizedGetResponse200OneOf1Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\MonitorSynchronizedGetResponse200OneOf2::class => MonitorSynchronizedGetResponse200OneOf2Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\MonitorSynchronizedGetResponse200OneOf3::class => MonitorSynchronizedGetResponse200OneOf3Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\MonitorSynchronizedGetResponse200OneOf4::class => MonitorSynchronizedGetResponse200OneOf4Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\MonitorSynchronizedGetResponse200OneOf5::class => MonitorSynchronizedGetResponse200OneOf5Normalizer::class,
 
         \Pezos\Generated\Dal\Model\P2pGossipsubBackoffsGetResponse200Item::class => P2pGossipsubBackoffsGetResponse200ItemNormalizer::class,
 
@@ -120,7 +144,37 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Dal\Model\P2pPointsInfoGetResponse200Item::class => P2pPointsInfoGetResponse200ItemNormalizer::class,
 
+        \Pezos\Generated\Dal\Model\ProfilesGetResponse200OneOf0::class => ProfilesGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesGetResponse200OneOf1::class => ProfilesGetResponse200OneOf1Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesGetResponse200OneOf1ControllerProfiles::class => ProfilesGetResponse200OneOf1ControllerProfilesNormalizer::class,
+
         \Pezos\Generated\Dal\Model\ProfilesPatchBody::class => ProfilesPatchBodyNormalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesPkhAttestedLevelsInt32AttestableSlotsGetResponse200OneOf0::class => ProfilesPkhAttestedLevelsInt32AttestableSlotsGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesPkhAttestedLevelsInt32AttestableSlotsGetResponse200OneOf1::class => ProfilesPkhAttestedLevelsInt32AttestableSlotsGetResponse200OneOf1Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf0::class => ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf0SlotId::class => ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf0SlotIdNormalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf1::class => ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf1Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf2::class => ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf2Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf2SlotId::class => ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf2SlotIdNormalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3::class => ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3BackfillPayload::class => ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3BackfillPayloadNormalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3BackfillPayloadSlotIdsItem::class => ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3BackfillPayloadSlotIdsItemNormalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3BackfillPayloadTrapSlotIdsItem::class => ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3BackfillPayloadTrapSlotIdsItemNormalizer::class,
+
+        \Pezos\Generated\Dal\Model\ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf4::class => ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf4Normalizer::class,
 
         \Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class => ProtocolParametersGetResponse200Normalizer::class,
 
@@ -130,7 +184,21 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Pezos\Generated\Dal\Model\PublishedLevelsInt32KnownTrapsGetResponse200Item::class => PublishedLevelsInt32KnownTrapsGetResponse200ItemNormalizer::class,
 
+        \Pezos\Generated\Dal\Model\SlotsPostBodyOneOf1::class => SlotsPostBodyOneOf1Normalizer::class,
+
         \Pezos\Generated\Dal\Model\SlotsPostResponse200::class => SlotsPostResponse200Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\SynchronizedGetResponse200OneOf0::class => SynchronizedGetResponse200OneOf0Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\SynchronizedGetResponse200OneOf1::class => SynchronizedGetResponse200OneOf1Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\SynchronizedGetResponse200OneOf2::class => SynchronizedGetResponse200OneOf2Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\SynchronizedGetResponse200OneOf3::class => SynchronizedGetResponse200OneOf3Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\SynchronizedGetResponse200OneOf4::class => SynchronizedGetResponse200OneOf4Normalizer::class,
+
+        \Pezos\Generated\Dal\Model\SynchronizedGetResponse200OneOf5::class => SynchronizedGetResponse200OneOf5Normalizer::class,
 
         \Pezos\Generated\Dal\Model\VersionGetResponse200::class => VersionGetResponse200Normalizer::class,
 
@@ -139,6 +207,18 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Pezos\Generated\Dal\Runtime\Normalizer\ReferenceNormalizer::class,
     ];
     protected $normalizersCache = [];
+
+    public function setNormalizer(NormalizerInterface $normalizer): void
+    {
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
+    }
+
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
+    {
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
 
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
@@ -173,9 +253,105 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
     private function initNormalizer(string $normalizerClass)
     {
-        $normalizer = new $normalizerClass();
-        $normalizer->setNormalizer($this->normalizer);
-        $normalizer->setDenormalizer($this->denormalizer);
+        $normalizer = match ($normalizerClass) {
+            P2pConnectionIdNormalizer::class => new P2pConnectionIdNormalizer(),
+            P2pPointInfoNormalizer::class => new P2pPointInfoNormalizer(),
+            P2pPointStateOneOf0Normalizer::class => new P2pPointStateOneOf0Normalizer(),
+            P2pPointStateOneOf1Normalizer::class => new P2pPointStateOneOf1Normalizer(),
+            P2pPointStateOneOf2Normalizer::class => new P2pPointStateOneOf2Normalizer(),
+            P2pPointStateOneOf3Normalizer::class => new P2pPointStateOneOf3Normalizer(),
+            P2pStatNormalizer::class => new P2pStatNormalizer(),
+            UnistringOneOf1Normalizer::class => new UnistringOneOf1Normalizer(),
+            HealthGetResponse200Normalizer::class => new HealthGetResponse200Normalizer(),
+            HealthGetResponse200ChecksItemNormalizer::class => new HealthGetResponse200ChecksItemNormalizer(),
+            LevelsInt32SlotsIntStatusGetResponse200OneOf4Normalizer::class => new LevelsInt32SlotsIntStatusGetResponse200OneOf4Normalizer(),
+            MonitorSynchronizedGetResponse200OneOf0Normalizer::class => new MonitorSynchronizedGetResponse200OneOf0Normalizer(),
+            MonitorSynchronizedGetResponse200OneOf1Normalizer::class => new MonitorSynchronizedGetResponse200OneOf1Normalizer(),
+            MonitorSynchronizedGetResponse200OneOf2Normalizer::class => new MonitorSynchronizedGetResponse200OneOf2Normalizer(),
+            MonitorSynchronizedGetResponse200OneOf3Normalizer::class => new MonitorSynchronizedGetResponse200OneOf3Normalizer(),
+            MonitorSynchronizedGetResponse200OneOf4Normalizer::class => new MonitorSynchronizedGetResponse200OneOf4Normalizer(),
+            MonitorSynchronizedGetResponse200OneOf5Normalizer::class => new MonitorSynchronizedGetResponse200OneOf5Normalizer(),
+            P2pGossipsubBackoffsGetResponse200ItemNormalizer::class => new P2pGossipsubBackoffsGetResponse200ItemNormalizer(),
+            P2pGossipsubBackoffsGetResponse200ItemTopicNormalizer::class => new P2pGossipsubBackoffsGetResponse200ItemTopicNormalizer(),
+            P2pGossipsubBackoffsGetResponse200ItemBackoffsItemNormalizer::class => new P2pGossipsubBackoffsGetResponse200ItemBackoffsItemNormalizer(),
+            P2pGossipsubBackoffsGetResponse200ItemBackoffsItemPeerNormalizer::class => new P2pGossipsubBackoffsGetResponse200ItemBackoffsItemPeerNormalizer(),
+            P2pGossipsubConnectionsGetResponse200ItemNormalizer::class => new P2pGossipsubConnectionsGetResponse200ItemNormalizer(),
+            P2pGossipsubConnectionsGetResponse200ItemPeerNormalizer::class => new P2pGossipsubConnectionsGetResponse200ItemPeerNormalizer(),
+            P2pGossipsubConnectionsGetResponse200ItemConnectionNormalizer::class => new P2pGossipsubConnectionsGetResponse200ItemConnectionNormalizer(),
+            P2pGossipsubConnectionsGetResponse200ItemConnectionTopicsItemNormalizer::class => new P2pGossipsubConnectionsGetResponse200ItemConnectionTopicsItemNormalizer(),
+            P2pGossipsubFanoutGetResponse200ItemNormalizer::class => new P2pGossipsubFanoutGetResponse200ItemNormalizer(),
+            P2pGossipsubFanoutGetResponse200ItemTopicNormalizer::class => new P2pGossipsubFanoutGetResponse200ItemTopicNormalizer(),
+            P2pGossipsubFanoutGetResponse200ItemPeersItemNormalizer::class => new P2pGossipsubFanoutGetResponse200ItemPeersItemNormalizer(),
+            P2pGossipsubMeshGetResponse200ItemNormalizer::class => new P2pGossipsubMeshGetResponse200ItemNormalizer(),
+            P2pGossipsubMeshGetResponse200ItemTopicNormalizer::class => new P2pGossipsubMeshGetResponse200ItemTopicNormalizer(),
+            P2pGossipsubMeshGetResponse200ItemPeersItemNormalizer::class => new P2pGossipsubMeshGetResponse200ItemPeersItemNormalizer(),
+            P2pGossipsubMessageCacheGetResponse200ItemNormalizer::class => new P2pGossipsubMessageCacheGetResponse200ItemNormalizer(),
+            P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItemNormalizer::class => new P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItemNormalizer(),
+            P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItemTopicNormalizer::class => new P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItemTopicNormalizer(),
+            P2pGossipsubPkhsPeersGetResponse200ItemNormalizer::class => new P2pGossipsubPkhsPeersGetResponse200ItemNormalizer(),
+            P2pGossipsubPkhsPeersGetResponse200ItemPeersItemNormalizer::class => new P2pGossipsubPkhsPeersGetResponse200ItemPeersItemNormalizer(),
+            P2pGossipsubReconnectionDelaysGetResponse200ItemNormalizer::class => new P2pGossipsubReconnectionDelaysGetResponse200ItemNormalizer(),
+            P2pGossipsubScoresGetResponse200ItemNormalizer::class => new P2pGossipsubScoresGetResponse200ItemNormalizer(),
+            P2pGossipsubScoresGetResponse200ItemPeerNormalizer::class => new P2pGossipsubScoresGetResponse200ItemPeerNormalizer(),
+            P2pGossipsubSlotIndexesPeersGetResponse200ItemNormalizer::class => new P2pGossipsubSlotIndexesPeersGetResponse200ItemNormalizer(),
+            P2pGossipsubSlotIndexesPeersGetResponse200ItemPeersItemNormalizer::class => new P2pGossipsubSlotIndexesPeersGetResponse200ItemPeersItemNormalizer(),
+            P2pGossipsubTopicsGetResponse200ItemNormalizer::class => new P2pGossipsubTopicsGetResponse200ItemNormalizer(),
+            P2pGossipsubTopicsPeersGetResponse200ItemNormalizer::class => new P2pGossipsubTopicsPeersGetResponse200ItemNormalizer(),
+            P2pGossipsubTopicsPeersGetResponse200ItemTopicNormalizer::class => new P2pGossipsubTopicsPeersGetResponse200ItemTopicNormalizer(),
+            P2pGossipsubTopicsPeersGetResponse200ItemPeersItemNormalizer::class => new P2pGossipsubTopicsPeersGetResponse200ItemPeersItemNormalizer(),
+            P2pPeersGetResponse200ItemNormalizer::class => new P2pPeersGetResponse200ItemNormalizer(),
+            P2pPeersByIdPeerIdGetResponse200Normalizer::class => new P2pPeersByIdPeerIdGetResponse200Normalizer(),
+            P2pPeersByIdPeerIdGetResponse200InfoNormalizer::class => new P2pPeersByIdPeerIdGetResponse200InfoNormalizer(),
+            P2pPeersByIdPeerIdGetResponse200InfoConnMetadataNormalizer::class => new P2pPeersByIdPeerIdGetResponse200InfoConnMetadataNormalizer(),
+            P2pPeersByIdPeerIdPatchBodyNormalizer::class => new P2pPeersByIdPeerIdPatchBodyNormalizer(),
+            P2pPeersByIdPeerIdPatchResponse200Normalizer::class => new P2pPeersByIdPeerIdPatchResponse200Normalizer(),
+            P2pPeersByIdPeerIdPatchResponse200InfoNormalizer::class => new P2pPeersByIdPeerIdPatchResponse200InfoNormalizer(),
+            P2pPeersByIdPeerIdPatchResponse200InfoConnMetadataNormalizer::class => new P2pPeersByIdPeerIdPatchResponse200InfoConnMetadataNormalizer(),
+            P2pPeersInfoGetResponse200ItemNormalizer::class => new P2pPeersInfoGetResponse200ItemNormalizer(),
+            P2pPeersInfoGetResponse200ItemInfoNormalizer::class => new P2pPeersInfoGetResponse200ItemInfoNormalizer(),
+            P2pPeersInfoGetResponse200ItemInfoConnMetadataNormalizer::class => new P2pPeersInfoGetResponse200ItemInfoConnMetadataNormalizer(),
+            P2pPointsGetResponse200ItemNormalizer::class => new P2pPointsGetResponse200ItemNormalizer(),
+            P2pPointsByIdPointGetResponse200Normalizer::class => new P2pPointsByIdPointGetResponse200Normalizer(),
+            P2pPointsInfoGetResponse200ItemNormalizer::class => new P2pPointsInfoGetResponse200ItemNormalizer(),
+            ProfilesGetResponse200OneOf0Normalizer::class => new ProfilesGetResponse200OneOf0Normalizer(),
+            ProfilesGetResponse200OneOf1Normalizer::class => new ProfilesGetResponse200OneOf1Normalizer(),
+            ProfilesGetResponse200OneOf1ControllerProfilesNormalizer::class => new ProfilesGetResponse200OneOf1ControllerProfilesNormalizer(),
+            ProfilesPatchBodyNormalizer::class => new ProfilesPatchBodyNormalizer(),
+            ProfilesPkhAttestedLevelsInt32AttestableSlotsGetResponse200OneOf0Normalizer::class => new ProfilesPkhAttestedLevelsInt32AttestableSlotsGetResponse200OneOf0Normalizer(),
+            ProfilesPkhAttestedLevelsInt32AttestableSlotsGetResponse200OneOf1Normalizer::class => new ProfilesPkhAttestedLevelsInt32AttestableSlotsGetResponse200OneOf1Normalizer(),
+            ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf0Normalizer::class => new ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf0Normalizer(),
+            ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf0SlotIdNormalizer::class => new ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf0SlotIdNormalizer(),
+            ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf1Normalizer::class => new ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf1Normalizer(),
+            ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf2Normalizer::class => new ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf2Normalizer(),
+            ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf2SlotIdNormalizer::class => new ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf2SlotIdNormalizer(),
+            ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3Normalizer::class => new ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3Normalizer(),
+            ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3BackfillPayloadNormalizer::class => new ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3BackfillPayloadNormalizer(),
+            ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3BackfillPayloadSlotIdsItemNormalizer::class => new ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3BackfillPayloadSlotIdsItemNormalizer(),
+            ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3BackfillPayloadTrapSlotIdsItemNormalizer::class => new ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf3BackfillPayloadTrapSlotIdsItemNormalizer(),
+            ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf4Normalizer::class => new ProfilesPkhMonitorAttestableSlotsGetResponse200OneOf4Normalizer(),
+            ProtocolParametersGetResponse200Normalizer::class => new ProtocolParametersGetResponse200Normalizer(),
+            ProtocolParametersGetResponse200TrapsFractionNormalizer::class => new ProtocolParametersGetResponse200TrapsFractionNormalizer(),
+            ProtocolParametersGetResponse200CryptoboxParametersNormalizer::class => new ProtocolParametersGetResponse200CryptoboxParametersNormalizer(),
+            PublishedLevelsInt32KnownTrapsGetResponse200ItemNormalizer::class => new PublishedLevelsInt32KnownTrapsGetResponse200ItemNormalizer(),
+            SlotsPostBodyOneOf1Normalizer::class => new SlotsPostBodyOneOf1Normalizer(),
+            SlotsPostResponse200Normalizer::class => new SlotsPostResponse200Normalizer(),
+            SynchronizedGetResponse200OneOf0Normalizer::class => new SynchronizedGetResponse200OneOf0Normalizer(),
+            SynchronizedGetResponse200OneOf1Normalizer::class => new SynchronizedGetResponse200OneOf1Normalizer(),
+            SynchronizedGetResponse200OneOf2Normalizer::class => new SynchronizedGetResponse200OneOf2Normalizer(),
+            SynchronizedGetResponse200OneOf3Normalizer::class => new SynchronizedGetResponse200OneOf3Normalizer(),
+            SynchronizedGetResponse200OneOf4Normalizer::class => new SynchronizedGetResponse200OneOf4Normalizer(),
+            SynchronizedGetResponse200OneOf5Normalizer::class => new SynchronizedGetResponse200OneOf5Normalizer(),
+            VersionGetResponse200Normalizer::class => new VersionGetResponse200Normalizer(),
+            VersionGetResponse200NetworkVersionNormalizer::class => new VersionGetResponse200NetworkVersionNormalizer(),
+            \Pezos\Generated\Dal\Runtime\Normalizer\ReferenceNormalizer::class => new \Pezos\Generated\Dal\Runtime\Normalizer\ReferenceNormalizer(),
+            default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),
+        };
+        if ($normalizer instanceof NormalizerAwareInterface) {
+            $normalizer->setNormalizer($this->normalizer);
+        }
+        if ($normalizer instanceof DenormalizerAwareInterface) {
+            $normalizer->setDenormalizer($this->denormalizer);
+        }
         $this->normalizersCache[$normalizerClass] = $normalizer;
 
         return $normalizer;
@@ -183,63 +359,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
     public function getSupportedTypes(?string $format = null): array
     {
-        return [
-            \Pezos\Generated\Dal\Model\P2pConnectionId::class => false,
-            \Pezos\Generated\Dal\Model\P2pPointInfo::class => false,
-            \Pezos\Generated\Dal\Model\P2pStat::class => false,
-            \Pezos\Generated\Dal\Model\HealthGetResponse200::class => false,
-            \Pezos\Generated\Dal\Model\HealthGetResponse200ChecksItem::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubBackoffsGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubBackoffsGetResponse200ItemTopic::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubBackoffsGetResponse200ItemBackoffsItem::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubBackoffsGetResponse200ItemBackoffsItemPeer::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubConnectionsGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubConnectionsGetResponse200ItemPeer::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubConnectionsGetResponse200ItemConnection::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubConnectionsGetResponse200ItemConnectionTopicsItem::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubFanoutGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubFanoutGetResponse200ItemTopic::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubFanoutGetResponse200ItemPeersItem::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubMeshGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubMeshGetResponse200ItemTopic::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubMeshGetResponse200ItemPeersItem::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubMessageCacheGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItem::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItemTopic::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubPkhsPeersGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubPkhsPeersGetResponse200ItemPeersItem::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubReconnectionDelaysGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubScoresGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubScoresGetResponse200ItemPeer::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubSlotIndexesPeersGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubSlotIndexesPeersGetResponse200ItemPeersItem::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubTopicsGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubTopicsPeersGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubTopicsPeersGetResponse200ItemTopic::class => false,
-            \Pezos\Generated\Dal\Model\P2pGossipsubTopicsPeersGetResponse200ItemPeersItem::class => false,
-            \Pezos\Generated\Dal\Model\P2pPeersGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pPeersByIdPeerIdGetResponse200::class => false,
-            \Pezos\Generated\Dal\Model\P2pPeersByIdPeerIdGetResponse200Info::class => false,
-            \Pezos\Generated\Dal\Model\P2pPeersByIdPeerIdGetResponse200InfoConnMetadata::class => false,
-            \Pezos\Generated\Dal\Model\P2pPeersByIdPeerIdPatchBody::class => false,
-            \Pezos\Generated\Dal\Model\P2pPeersByIdPeerIdPatchResponse200::class => false,
-            \Pezos\Generated\Dal\Model\P2pPeersByIdPeerIdPatchResponse200Info::class => false,
-            \Pezos\Generated\Dal\Model\P2pPeersByIdPeerIdPatchResponse200InfoConnMetadata::class => false,
-            \Pezos\Generated\Dal\Model\P2pPeersInfoGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pPeersInfoGetResponse200ItemInfo::class => false,
-            \Pezos\Generated\Dal\Model\P2pPeersInfoGetResponse200ItemInfoConnMetadata::class => false,
-            \Pezos\Generated\Dal\Model\P2pPointsGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\P2pPointsByIdPointGetResponse200::class => false,
-            \Pezos\Generated\Dal\Model\P2pPointsInfoGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\ProfilesPatchBody::class => false,
-            \Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200::class => false,
-            \Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200TrapsFraction::class => false,
-            \Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200CryptoboxParameters::class => false,
-            \Pezos\Generated\Dal\Model\PublishedLevelsInt32KnownTrapsGetResponse200Item::class => false,
-            \Pezos\Generated\Dal\Model\SlotsPostResponse200::class => false,
-            \Pezos\Generated\Dal\Model\VersionGetResponse200::class => false,
-            \Pezos\Generated\Dal\Model\VersionGetResponse200NetworkVersion::class => false,
-            \Jane\Component\JsonSchemaRuntime\Reference::class => false,
-        ];
+        return array_combine(array_keys($this->normalizers), array_fill(0, count($this->normalizers), false));
     }
 }

@@ -41,33 +41,48 @@ class ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetRespo
     {
         $object = new \Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('other', $data)) {
-            $object->setOther($data['other']);
+            $value = $data['other'];
+            if (is_string($data['other'])) {
+                $value = $data['other'];
+            } elseif (is_array($data['other']) and \array_key_exists('invalid_utf8_string', $data['other'])) {
+                $value = $this->denormalizer->denormalize($data['other'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->other = $value;
             unset($data['other']);
         }
         if (\array_key_exists('their_commitment', $data)) {
-            $object->setTheirCommitment($this->denormalizer->denormalize($data['their_commitment'], \Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200ItemTheirCommitment::class, 'json', $context));
+            $object->theirCommitment = $this->denormalizer->denormalize($data['their_commitment'], \Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200ItemTheirCommitment::class, 'json', $context);
             unset($data['their_commitment']);
         }
         if (\array_key_exists('our_commitment', $data)) {
-            $object->setOurCommitment($this->denormalizer->denormalize($data['our_commitment'], \Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200ItemOurCommitment::class, 'json', $context));
+            $object->ourCommitment = $this->denormalizer->denormalize($data['our_commitment'], \Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200ItemOurCommitment::class, 'json', $context);
             unset($data['our_commitment']);
         }
         if (\array_key_exists('parent_commitment', $data)) {
-            $object->setParentCommitment($data['parent_commitment']);
+            $value_1 = $data['parent_commitment'];
+            if (is_string($data['parent_commitment'])) {
+                $value_1 = $data['parent_commitment'];
+            } elseif (is_array($data['parent_commitment']) and \array_key_exists('invalid_utf8_string', $data['parent_commitment'])) {
+                $value_1 = $this->denormalizer->denormalize($data['parent_commitment'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->parentCommitment = $value_1;
             unset($data['parent_commitment']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -77,13 +92,35 @@ class ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetRespo
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['other'] = $data->getOther();
-        $dataArray['their_commitment'] = $this->normalizer->normalize($data->getTheirCommitment(), 'json', $context);
-        $dataArray['our_commitment'] = $this->normalizer->normalize($data->getOurCommitment(), 'json', $context);
-        $dataArray['parent_commitment'] = $data->getParentCommitment();
-        foreach ($data as $key => $value) {
+        $value = $data->other;
+        if (is_string($data->other)) {
+            $value = $data->other;
+        } elseif (is_object($data->other)) {
+            $normalized = $this->normalizer->normalize($data->other, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['other'] = $value;
+        if (!array_key_exists('theirCommitment', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200Item::class, 'theirCommitment');
+        }
+        $normalized_1 = $data->theirCommitment === null ? null : $this->normalizer->normalize($data->theirCommitment, 'json', $context);
+        $dataArray['their_commitment'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (!array_key_exists('ourCommitment', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhConflictsGetResponse200Item::class, 'ourCommitment');
+        }
+        $normalized_2 = $data->ourCommitment === null ? null : $this->normalizer->normalize($data->ourCommitment, 'json', $context);
+        $dataArray['our_commitment'] = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        $value_1 = $data->parentCommitment;
+        if (is_string($data->parentCommitment)) {
+            $value_1 = $data->parentCommitment;
+        } elseif (is_object($data->parentCommitment)) {
+            $normalized_3 = $this->normalizer->normalize($data->parentCommitment, 'json', $context);
+            $value_1 = \is_iterable($normalized_3) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        $dataArray['parent_commitment'] = $value_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

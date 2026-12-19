@@ -41,52 +41,55 @@ class NetworkPeersPeerIdGetResponse200PeerMetadataNormalizer implements Denormal
     {
         $object = new \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('responses', $data)) {
-            $object->setResponses($this->denormalizer->denormalize($data['responses'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataResponses::class, 'json', $context));
+            $object->responses = $this->denormalizer->denormalize($data['responses'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataResponses::class, 'json', $context);
             unset($data['responses']);
         }
         if (\array_key_exists('requests', $data)) {
-            $object->setRequests($this->denormalizer->denormalize($data['requests'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataRequests::class, 'json', $context));
+            $object->requests = $this->denormalizer->denormalize($data['requests'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataRequests::class, 'json', $context);
             unset($data['requests']);
         }
         if (\array_key_exists('valid_blocks', $data)) {
-            $object->setValidBlocks($data['valid_blocks']);
+            $object->validBlocks = $data['valid_blocks'];
             unset($data['valid_blocks']);
         }
         if (\array_key_exists('old_heads', $data)) {
-            $object->setOldHeads($data['old_heads']);
+            $object->oldHeads = $data['old_heads'];
             unset($data['old_heads']);
         }
         if (\array_key_exists('prevalidator_results', $data)) {
-            $object->setPrevalidatorResults($this->denormalizer->denormalize($data['prevalidator_results'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, 'json', $context));
+            $object->prevalidatorResults = $this->denormalizer->denormalize($data['prevalidator_results'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataPrevalidatorResults::class, 'json', $context);
             unset($data['prevalidator_results']);
         }
         if (\array_key_exists('unactivated_chains', $data)) {
-            $object->setUnactivatedChains($data['unactivated_chains']);
+            $object->unactivatedChains = $data['unactivated_chains'];
             unset($data['unactivated_chains']);
         }
         if (\array_key_exists('inactive_chains', $data)) {
-            $object->setInactiveChains($data['inactive_chains']);
+            $object->inactiveChains = $data['inactive_chains'];
             unset($data['inactive_chains']);
         }
         if (\array_key_exists('future_blocks_advertised', $data)) {
-            $object->setFutureBlocksAdvertised($data['future_blocks_advertised']);
+            $object->futureBlocksAdvertised = $data['future_blocks_advertised'];
             unset($data['future_blocks_advertised']);
         }
         if (\array_key_exists('unadvertised', $data)) {
-            $object->setUnadvertised($this->denormalizer->denormalize($data['unadvertised'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataUnadvertised::class, 'json', $context));
+            $object->unadvertised = $this->denormalizer->denormalize($data['unadvertised'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataUnadvertised::class, 'json', $context);
             unset($data['unadvertised']);
         }
         if (\array_key_exists('advertisements', $data)) {
-            $object->setAdvertisements($this->denormalizer->denormalize($data['advertisements'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisements::class, 'json', $context));
+            $object->advertisements = $this->denormalizer->denormalize($data['advertisements'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadataAdvertisements::class, 'json', $context);
             unset($data['advertisements']);
         }
         foreach ($data as $key => $value) {
@@ -101,17 +104,52 @@ class NetworkPeersPeerIdGetResponse200PeerMetadataNormalizer implements Denormal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['responses'] = $this->normalizer->normalize($data->getResponses(), 'json', $context);
-        $dataArray['requests'] = $this->normalizer->normalize($data->getRequests(), 'json', $context);
-        $dataArray['valid_blocks'] = $data->getValidBlocks();
-        $dataArray['old_heads'] = $data->getOldHeads();
-        $dataArray['prevalidator_results'] = $this->normalizer->normalize($data->getPrevalidatorResults(), 'json', $context);
-        $dataArray['unactivated_chains'] = $data->getUnactivatedChains();
-        $dataArray['inactive_chains'] = $data->getInactiveChains();
-        $dataArray['future_blocks_advertised'] = $data->getFutureBlocksAdvertised();
-        $dataArray['unadvertised'] = $this->normalizer->normalize($data->getUnadvertised(), 'json', $context);
-        $dataArray['advertisements'] = $this->normalizer->normalize($data->getAdvertisements(), 'json', $context);
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('responses', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata::class, 'responses');
+        }
+        $normalized = $data->responses === null ? null : $this->normalizer->normalize($data->responses, 'json', $context);
+        $dataArray['responses'] = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('requests', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata::class, 'requests');
+        }
+        $normalized_1 = $data->requests === null ? null : $this->normalizer->normalize($data->requests, 'json', $context);
+        $dataArray['requests'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (!array_key_exists('validBlocks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata::class, 'validBlocks');
+        }
+        $dataArray['valid_blocks'] = $data->validBlocks;
+        if (!array_key_exists('oldHeads', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata::class, 'oldHeads');
+        }
+        $dataArray['old_heads'] = $data->oldHeads;
+        if (!array_key_exists('prevalidatorResults', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata::class, 'prevalidatorResults');
+        }
+        $normalized_2 = $data->prevalidatorResults === null ? null : $this->normalizer->normalize($data->prevalidatorResults, 'json', $context);
+        $dataArray['prevalidator_results'] = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (!array_key_exists('unactivatedChains', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata::class, 'unactivatedChains');
+        }
+        $dataArray['unactivated_chains'] = $data->unactivatedChains;
+        if (!array_key_exists('inactiveChains', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata::class, 'inactiveChains');
+        }
+        $dataArray['inactive_chains'] = $data->inactiveChains;
+        if (!array_key_exists('futureBlocksAdvertised', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata::class, 'futureBlocksAdvertised');
+        }
+        $dataArray['future_blocks_advertised'] = $data->futureBlocksAdvertised;
+        if (!array_key_exists('unadvertised', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata::class, 'unadvertised');
+        }
+        $normalized_3 = $data->unadvertised === null ? null : $this->normalizer->normalize($data->unadvertised, 'json', $context);
+        $dataArray['unadvertised'] = \is_iterable($normalized_3) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_3) : $normalized_3;
+        if (!array_key_exists('advertisements', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkPeersPeerIdGetResponse200PeerMetadata::class, 'advertisements');
+        }
+        $normalized_4 = $data->advertisements === null ? null : $this->normalizer->normalize($data->advertisements, 'json', $context);
+        $dataArray['advertisements'] = \is_iterable($normalized_4) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_4) : $normalized_4;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

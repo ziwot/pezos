@@ -41,33 +41,48 @@ class WorkersBlockValidatorGetResponse200Normalizer implements DenormalizerInter
     {
         $object = new \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $value = $data['status'];
+            if ((is_array($data['status']) and (\array_key_exists('phase', $data['status']) and $data['status']['phase'] == 'launching') and \array_key_exists('since', $data['status'])) && ($data['status']['phase'] ?? null) === 'launching') {
+                $value = $this->denormalizer->denormalize($data['status'], \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200StatusOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['status']) and (\array_key_exists('phase', $data['status']) and $data['status']['phase'] == 'running') and \array_key_exists('since', $data['status'])) && ($data['status']['phase'] ?? null) === 'running') {
+                $value = $this->denormalizer->denormalize($data['status'], \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200StatusOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['status']) and (\array_key_exists('phase', $data['status']) and $data['status']['phase'] == 'closing') and \array_key_exists('birth', $data['status']) and \array_key_exists('since', $data['status'])) && ($data['status']['phase'] ?? null) === 'closing') {
+                $value = $this->denormalizer->denormalize($data['status'], \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200StatusOneOf2::class, 'json', $context);
+            } elseif ((is_array($data['status']) and (\array_key_exists('phase', $data['status']) and $data['status']['phase'] == 'closed') and \array_key_exists('birth', $data['status']) and \array_key_exists('since', $data['status'])) && ($data['status']['phase'] ?? null) === 'closed') {
+                $value = $this->denormalizer->denormalize($data['status'], \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200StatusOneOf3::class, 'json', $context);
+            } elseif ((is_array($data['status']) and (\array_key_exists('phase', $data['status']) and $data['status']['phase'] == 'crashed') and \array_key_exists('birth', $data['status']) and \array_key_exists('since', $data['status']) and \array_key_exists('errors', $data['status'])) && ($data['status']['phase'] ?? null) === 'crashed') {
+                $value = $this->denormalizer->denormalize($data['status'], \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200StatusOneOf4::class, 'json', $context);
+            }
+            $object->status = $value;
             unset($data['status']);
         }
         if (\array_key_exists('pending_requests', $data)) {
             $values = [];
-            foreach ($data['pending_requests'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200PendingRequestsItem::class, 'json', $context);
+            foreach ($data['pending_requests'] as $value_1) {
+                $values[] = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200PendingRequestsItem::class, 'json', $context);
             }
-            $object->setPendingRequests($values);
+            $object->pendingRequests = $values;
             unset($data['pending_requests']);
         }
         if (\array_key_exists('current_request', $data)) {
-            $object->setCurrentRequest($this->denormalizer->denormalize($data['current_request'], \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200CurrentRequest::class, 'json', $context));
+            $object->currentRequest = $this->denormalizer->denormalize($data['current_request'], \Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200CurrentRequest::class, 'json', $context);
             unset($data['current_request']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_2;
             }
         }
 
@@ -77,18 +92,43 @@ class WorkersBlockValidatorGetResponse200Normalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['status'] = $data->getStatus();
-        $values = [];
-        foreach ($data->getPendingRequests() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $value = $data->status;
+        if (is_object($data->status)) {
+            $normalized = $this->normalizer->normalize($data->status, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        } elseif (is_object($data->status)) {
+            $normalized_1 = $this->normalizer->normalize($data->status, 'json', $context);
+            $value = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        } elseif (is_object($data->status)) {
+            $normalized_2 = $this->normalizer->normalize($data->status, 'json', $context);
+            $value = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+        } elseif (is_object($data->status)) {
+            $normalized_3 = $this->normalizer->normalize($data->status, 'json', $context);
+            $value = \is_iterable($normalized_3) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_3) : $normalized_3;
+        } elseif (is_object($data->status)) {
+            $normalized_4 = $this->normalizer->normalize($data->status, 'json', $context);
+            $value = \is_iterable($normalized_4) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_4) : $normalized_4;
+        }
+        $dataArray['status'] = $value;
+        if (!array_key_exists('pendingRequests', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\WorkersBlockValidatorGetResponse200::class, 'pendingRequests');
+        }
+        $values = null;
+        if (null !== $data->pendingRequests) {
+            $values = [];
+            foreach ($data->pendingRequests as $value_1) {
+                $normalized_5 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values[] = \is_iterable($normalized_5) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_5) : $normalized_5;
+            }
         }
         $dataArray['pending_requests'] = $values;
-        if ($data->isInitialized('currentRequest') && null !== $data->getCurrentRequest()) {
-            $dataArray['current_request'] = $this->normalizer->normalize($data->getCurrentRequest(), 'json', $context);
+        if (array_key_exists('currentRequest', get_object_vars($data)) && null !== ($data->currentRequest ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->currentRequest, 'json', $context);
+            $dataArray['current_request'] = \is_iterable($normalized_6) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_2;
             }
         }
 

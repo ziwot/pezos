@@ -41,12 +41,15 @@ class ConfigGetResponse200RpcNormalizer implements DenormalizerInterface, Normal
     {
         $object = new \Pezos\Generated\Shell\Model\ConfigGetResponse200Rpc();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ConfigGetResponse200Rpc::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('enable-http-cache-headers', $data) && \is_int($data['enable-http-cache-headers'])) {
@@ -55,70 +58,124 @@ class ConfigGetResponse200RpcNormalizer implements DenormalizerInterface, Normal
         if (\array_key_exists('listen-addrs', $data)) {
             $values = [];
             foreach ($data['listen-addrs'] as $value) {
-                $values[] = $value;
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_array($value) and \array_key_exists('invalid_utf8_string', $value)) {
+                    $value_1 = $this->denormalizer->denormalize($value, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values[] = $value_1;
             }
-            $object->setListenAddrs($values);
+            $object->listenAddrs = $values;
             unset($data['listen-addrs']);
         }
         if (\array_key_exists('external-listen-addrs', $data)) {
             $values_1 = [];
-            foreach ($data['external-listen-addrs'] as $value_1) {
-                $values_1[] = $value_1;
+            foreach ($data['external-listen-addrs'] as $value_2) {
+                $value_3 = $value_2;
+                if (is_string($value_2)) {
+                    $value_3 = $value_2;
+                } elseif (is_array($value_2) and \array_key_exists('invalid_utf8_string', $value_2)) {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values_1[] = $value_3;
             }
-            $object->setExternalListenAddrs($values_1);
+            $object->externalListenAddrs = $values_1;
             unset($data['external-listen-addrs']);
         }
         if (\array_key_exists('listen-addr', $data)) {
-            $object->setListenAddr($data['listen-addr']);
+            $value_4 = $data['listen-addr'];
+            if (is_string($data['listen-addr'])) {
+                $value_4 = $data['listen-addr'];
+            } elseif (is_array($data['listen-addr']) and \array_key_exists('invalid_utf8_string', $data['listen-addr'])) {
+                $value_4 = $this->denormalizer->denormalize($data['listen-addr'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->listenAddr = $value_4;
             unset($data['listen-addr']);
         }
         if (\array_key_exists('cors-origin', $data)) {
             $values_2 = [];
-            foreach ($data['cors-origin'] as $value_2) {
-                $values_2[] = $value_2;
+            foreach ($data['cors-origin'] as $value_5) {
+                $value_6 = $value_5;
+                if (is_string($value_5)) {
+                    $value_6 = $value_5;
+                } elseif (is_array($value_5) and \array_key_exists('invalid_utf8_string', $value_5)) {
+                    $value_6 = $this->denormalizer->denormalize($value_5, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values_2[] = $value_6;
             }
-            $object->setCorsOrigin($values_2);
+            $object->corsOrigin = $values_2;
             unset($data['cors-origin']);
         }
         if (\array_key_exists('cors-headers', $data)) {
             $values_3 = [];
-            foreach ($data['cors-headers'] as $value_3) {
-                $values_3[] = $value_3;
+            foreach ($data['cors-headers'] as $value_7) {
+                $value_8 = $value_7;
+                if (is_string($value_7)) {
+                    $value_8 = $value_7;
+                } elseif (is_array($value_7) and \array_key_exists('invalid_utf8_string', $value_7)) {
+                    $value_8 = $this->denormalizer->denormalize($value_7, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values_3[] = $value_8;
             }
-            $object->setCorsHeaders($values_3);
+            $object->corsHeaders = $values_3;
             unset($data['cors-headers']);
         }
         if (\array_key_exists('crt', $data)) {
-            $object->setCrt($data['crt']);
+            $value_9 = $data['crt'];
+            if (is_string($data['crt'])) {
+                $value_9 = $data['crt'];
+            } elseif (is_array($data['crt']) and \array_key_exists('invalid_utf8_string', $data['crt'])) {
+                $value_9 = $this->denormalizer->denormalize($data['crt'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->crt = $value_9;
             unset($data['crt']);
         }
         if (\array_key_exists('key', $data)) {
-            $object->setKey($data['key']);
+            $value_10 = $data['key'];
+            if (is_string($data['key'])) {
+                $value_10 = $data['key'];
+            } elseif (is_array($data['key']) and \array_key_exists('invalid_utf8_string', $data['key'])) {
+                $value_10 = $this->denormalizer->denormalize($data['key'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->key = $value_10;
             unset($data['key']);
         }
         if (\array_key_exists('acl', $data)) {
             $values_4 = [];
-            foreach ($data['acl'] as $value_4) {
-                $values_4[] = $value_4;
+            foreach ($data['acl'] as $value_11) {
+                $value_12 = $value_11;
+                if ((is_array($value_11) and \array_key_exists('address', $value_11) and \array_key_exists('whitelist', $value_11)) && ([] !== \array_intersect_key($value_11, ['whitelist' => true]) && [] === \array_intersect_key($value_11, ['blacklist' => true]))) {
+                    $value_12 = $this->denormalizer->denormalize($value_11, \Pezos\Generated\Shell\Model\ConfigGetResponse200RpcAclItemOneOf0::class, 'json', $context);
+                } elseif ((is_array($value_11) and \array_key_exists('address', $value_11) and \array_key_exists('blacklist', $value_11)) && ([] !== \array_intersect_key($value_11, ['blacklist' => true]) && [] === \array_intersect_key($value_11, ['whitelist' => true]))) {
+                    $value_12 = $this->denormalizer->denormalize($value_11, \Pezos\Generated\Shell\Model\ConfigGetResponse200RpcAclItemOneOf1::class, 'json', $context);
+                }
+                $values_4[] = $value_12;
             }
-            $object->setAcl($values_4);
+            $object->acl = $values_4;
             unset($data['acl']);
         }
         if (\array_key_exists('media-type', $data)) {
-            $object->setMediaType($data['media-type']);
+            $object->mediaType = $data['media-type'];
             unset($data['media-type']);
         }
         if (\array_key_exists('max_active_rpc_connections', $data)) {
-            $object->setMaxActiveRpcConnections($data['max_active_rpc_connections']);
+            $value_13 = $data['max_active_rpc_connections'];
+            if (is_string($data['max_active_rpc_connections'])) {
+                $value_13 = $data['max_active_rpc_connections'];
+            } elseif (is_int($data['max_active_rpc_connections'])) {
+                $value_13 = $data['max_active_rpc_connections'];
+            }
+            $object->maxActiveRpcConnections = $value_13;
             unset($data['max_active_rpc_connections']);
         }
         if (\array_key_exists('enable-http-cache-headers', $data)) {
-            $object->setEnableHttpCacheHeaders($data['enable-http-cache-headers']);
+            $object->enableHttpCacheHeaders = $data['enable-http-cache-headers'];
             unset($data['enable-http-cache-headers']);
         }
-        foreach ($data as $key => $value_5) {
+        foreach ($data as $key => $value_14) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_5;
+                $object[$key] = $value_14;
             }
         }
 
@@ -128,62 +185,125 @@ class ConfigGetResponse200RpcNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('listenAddrs') && null !== $data->getListenAddrs()) {
+        if (array_key_exists('listenAddrs', get_object_vars($data)) && null !== ($data->listenAddrs ?? null)) {
             $values = [];
-            foreach ($data->getListenAddrs() as $value) {
-                $values[] = $value;
+            foreach ($data->listenAddrs as $value) {
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_object($value)) {
+                    $normalized = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+                }
+                $values[] = $value_1;
             }
             $dataArray['listen-addrs'] = $values;
         }
-        if ($data->isInitialized('externalListenAddrs') && null !== $data->getExternalListenAddrs()) {
+        if (array_key_exists('externalListenAddrs', get_object_vars($data)) && null !== ($data->externalListenAddrs ?? null)) {
             $values_1 = [];
-            foreach ($data->getExternalListenAddrs() as $value_1) {
-                $values_1[] = $value_1;
+            foreach ($data->externalListenAddrs as $value_2) {
+                $value_3 = $value_2;
+                if (is_string($value_2)) {
+                    $value_3 = $value_2;
+                } elseif (is_object($value_2)) {
+                    $normalized_1 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+                }
+                $values_1[] = $value_3;
             }
             $dataArray['external-listen-addrs'] = $values_1;
         }
-        if ($data->isInitialized('listenAddr') && null !== $data->getListenAddr()) {
-            $dataArray['listen-addr'] = $data->getListenAddr();
+        if (array_key_exists('listenAddr', get_object_vars($data)) && null !== ($data->listenAddr ?? null)) {
+            $value_4 = $data->listenAddr;
+            if (is_string($data->listenAddr)) {
+                $value_4 = $data->listenAddr;
+            } elseif (is_object($data->listenAddr)) {
+                $normalized_2 = $this->normalizer->normalize($data->listenAddr, 'json', $context);
+                $value_4 = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
+            $dataArray['listen-addr'] = $value_4;
         }
-        if ($data->isInitialized('corsOrigin') && null !== $data->getCorsOrigin()) {
+        if (array_key_exists('corsOrigin', get_object_vars($data)) && null !== ($data->corsOrigin ?? null)) {
             $values_2 = [];
-            foreach ($data->getCorsOrigin() as $value_2) {
-                $values_2[] = $value_2;
+            foreach ($data->corsOrigin as $value_5) {
+                $value_6 = $value_5;
+                if (is_string($value_5)) {
+                    $value_6 = $value_5;
+                } elseif (is_object($value_5)) {
+                    $normalized_3 = $this->normalizer->normalize($value_5, 'json', $context);
+                    $value_6 = \is_iterable($normalized_3) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_3) : $normalized_3;
+                }
+                $values_2[] = $value_6;
             }
             $dataArray['cors-origin'] = $values_2;
         }
-        if ($data->isInitialized('corsHeaders') && null !== $data->getCorsHeaders()) {
+        if (array_key_exists('corsHeaders', get_object_vars($data)) && null !== ($data->corsHeaders ?? null)) {
             $values_3 = [];
-            foreach ($data->getCorsHeaders() as $value_3) {
-                $values_3[] = $value_3;
+            foreach ($data->corsHeaders as $value_7) {
+                $value_8 = $value_7;
+                if (is_string($value_7)) {
+                    $value_8 = $value_7;
+                } elseif (is_object($value_7)) {
+                    $normalized_4 = $this->normalizer->normalize($value_7, 'json', $context);
+                    $value_8 = \is_iterable($normalized_4) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_4) : $normalized_4;
+                }
+                $values_3[] = $value_8;
             }
             $dataArray['cors-headers'] = $values_3;
         }
-        if ($data->isInitialized('crt') && null !== $data->getCrt()) {
-            $dataArray['crt'] = $data->getCrt();
+        if (array_key_exists('crt', get_object_vars($data)) && null !== ($data->crt ?? null)) {
+            $value_9 = $data->crt;
+            if (is_string($data->crt)) {
+                $value_9 = $data->crt;
+            } elseif (is_object($data->crt)) {
+                $normalized_5 = $this->normalizer->normalize($data->crt, 'json', $context);
+                $value_9 = \is_iterable($normalized_5) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_5) : $normalized_5;
+            }
+            $dataArray['crt'] = $value_9;
         }
-        if ($data->isInitialized('key') && null !== $data->getKey()) {
-            $dataArray['key'] = $data->getKey();
+        if (array_key_exists('key', get_object_vars($data)) && null !== ($data->key ?? null)) {
+            $value_10 = $data->key;
+            if (is_string($data->key)) {
+                $value_10 = $data->key;
+            } elseif (is_object($data->key)) {
+                $normalized_6 = $this->normalizer->normalize($data->key, 'json', $context);
+                $value_10 = \is_iterable($normalized_6) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_6) : $normalized_6;
+            }
+            $dataArray['key'] = $value_10;
         }
-        if ($data->isInitialized('acl') && null !== $data->getAcl()) {
+        if (array_key_exists('acl', get_object_vars($data)) && null !== ($data->acl ?? null)) {
             $values_4 = [];
-            foreach ($data->getAcl() as $value_4) {
-                $values_4[] = $value_4;
+            foreach ($data->acl as $value_11) {
+                $value_12 = $value_11;
+                if (is_object($value_11)) {
+                    $normalized_7 = $this->normalizer->normalize($value_11, 'json', $context);
+                    $value_12 = \is_iterable($normalized_7) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_7) : $normalized_7;
+                } elseif (is_object($value_11)) {
+                    $normalized_8 = $this->normalizer->normalize($value_11, 'json', $context);
+                    $value_12 = \is_iterable($normalized_8) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_8) : $normalized_8;
+                }
+                $values_4[] = $value_12;
             }
             $dataArray['acl'] = $values_4;
         }
-        if ($data->isInitialized('mediaType') && null !== $data->getMediaType()) {
-            $dataArray['media-type'] = $data->getMediaType();
+        if (array_key_exists('mediaType', get_object_vars($data)) && null !== ($data->mediaType ?? null)) {
+            $dataArray['media-type'] = $data->mediaType;
         }
-        if ($data->isInitialized('maxActiveRpcConnections') && null !== $data->getMaxActiveRpcConnections()) {
-            $dataArray['max_active_rpc_connections'] = $data->getMaxActiveRpcConnections();
+        if (array_key_exists('maxActiveRpcConnections', get_object_vars($data)) && null !== ($data->maxActiveRpcConnections ?? null)) {
+            $value_13 = $data->maxActiveRpcConnections;
+            if (is_string($data->maxActiveRpcConnections)) {
+                $value_13 = $data->maxActiveRpcConnections;
+            } elseif (is_int($data->maxActiveRpcConnections)) {
+                $value_13 = $data->maxActiveRpcConnections;
+            }
+            $dataArray['max_active_rpc_connections'] = $value_13;
         }
-        if ($data->isInitialized('enableHttpCacheHeaders') && null !== $data->getEnableHttpCacheHeaders()) {
-            $dataArray['enable-http-cache-headers'] = $data->getEnableHttpCacheHeaders();
+        if (array_key_exists('enableHttpCacheHeaders', get_object_vars($data)) && null !== ($data->enableHttpCacheHeaders ?? null)) {
+            $dataArray['enable-http-cache-headers'] = $data->enableHttpCacheHeaders;
         }
-        foreach ($data as $key => $value_5) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_14) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_5;
+                $dataArray[$key] = $value_14;
             }
         }
 

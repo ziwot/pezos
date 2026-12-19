@@ -10,88 +10,29 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkVersion extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkVersion implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * A name for the distributed DB protocol.
-     */
-    protected $chainName;
-    /**
-     * A version number for the distributed DB protocol.
      *
-     * @var int
+     * @var string|UnistringOneOf1
      */
-    protected $distributedDbVersion;
-    /**
-     * A version number for the p2p layer.
-     *
-     * @var int
-     */
-    protected $p2pVersion;
-
-    /**
-     * A name for the distributed DB protocol.
-     */
-    public function getChainName()
-    {
-        return $this->chainName;
-    }
-
-    /**
-     * A name for the distributed DB protocol.
-     */
-    public function setChainName($chainName): self
-    {
-        $this->initialized['chainName'] = true;
-        $this->chainName = $chainName;
-
-        return $this;
-    }
-
+    public $chainName;
     /**
      * A version number for the distributed DB protocol.
      */
-    public function getDistributedDbVersion(): int
-    {
-        return $this->distributedDbVersion;
-    }
-
-    /**
-     * A version number for the distributed DB protocol.
-     */
-    public function setDistributedDbVersion(int $distributedDbVersion): self
-    {
-        $this->initialized['distributedDbVersion'] = true;
-        $this->distributedDbVersion = $distributedDbVersion;
-
-        return $this;
-    }
-
+    public int $distributedDbVersion;
     /**
      * A version number for the p2p layer.
      */
-    public function getP2pVersion(): int
-    {
-        return $this->p2pVersion;
-    }
+    public int $p2pVersion;
 
-    /**
-     * A version number for the p2p layer.
-     */
-    public function setP2pVersion(int $p2pVersion): self
+    public function definedProperties(): array
     {
-        $this->initialized['p2pVersion'] = true;
-        $this->p2pVersion = $p2pVersion;
-
-        return $this;
+        return ['chainName' => 'chain_name', 'distributedDbVersion' => 'distributed_db_version', 'p2pVersion' => 'p2p_version'];
     }
 }

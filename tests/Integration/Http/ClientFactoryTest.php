@@ -35,8 +35,8 @@ class ClientFactoryTest extends TestCase
             ChainsChainIdIsBootstrappedGetResponse200::class,
             $response,
         );
-        self::assertTrue($response->getBootstrapped());
-        self::assertSame('synced', $response->getSyncState());
+        self::assertTrue($response->bootstrapped);
+        self::assertSame('synced', $response->syncState);
     }
 
     public function testConstants(): void

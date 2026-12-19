@@ -41,12 +41,15 @@ class AdminInjectorQueuesTotalGetResponse200Normalizer implements DenormalizerIn
     {
         $object = new \Pezos\Generated\Rollup\Model\AdminInjectorQueuesTotalGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\AdminInjectorQueuesTotalGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('injectors', $data)) {
@@ -54,11 +57,11 @@ class AdminInjectorQueuesTotalGetResponse200Normalizer implements DenormalizerIn
             foreach ($data['injectors'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Rollup\Model\AdminInjectorQueuesTotalGetResponse200InjectorsItem::class, 'json', $context);
             }
-            $object->setInjectors($values);
+            $object->injectors = $values;
             unset($data['injectors']);
         }
         if (\array_key_exists('total', $data)) {
-            $object->setTotal($data['total']);
+            $object->total = $data['total'];
             unset($data['total']);
         }
         foreach ($data as $key => $value_1) {
@@ -73,13 +76,23 @@ class AdminInjectorQueuesTotalGetResponse200Normalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getInjectors() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        if (!array_key_exists('injectors', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\AdminInjectorQueuesTotalGetResponse200::class, 'injectors');
+        }
+        $values = null;
+        if (null !== $data->injectors) {
+            $values = [];
+            foreach ($data->injectors as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['injectors'] = $values;
-        $dataArray['total'] = $data->getTotal();
-        foreach ($data as $key => $value_1) {
+        if (!array_key_exists('total', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\AdminInjectorQueuesTotalGetResponse200::class, 'total');
+        }
+        $dataArray['total'] = $data->total;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

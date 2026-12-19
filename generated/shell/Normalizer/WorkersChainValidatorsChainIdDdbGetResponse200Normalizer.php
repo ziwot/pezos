@@ -41,40 +41,43 @@ class WorkersChainValidatorsChainIdDdbGetResponse200Normalizer implements Denorm
     {
         $object = new \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('p2p_readers', $data)) {
-            $object->setP2pReaders($data['p2p_readers']);
+            $object->p2pReaders = $data['p2p_readers'];
             unset($data['p2p_readers']);
         }
         if (\array_key_exists('active_chains', $data)) {
-            $object->setActiveChains($data['active_chains']);
+            $object->activeChains = $data['active_chains'];
             unset($data['active_chains']);
         }
         if (\array_key_exists('operation_db', $data)) {
-            $object->setOperationDb($this->denormalizer->denormalize($data['operation_db'], \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200OperationDb::class, 'json', $context));
+            $object->operationDb = $this->denormalizer->denormalize($data['operation_db'], \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200OperationDb::class, 'json', $context);
             unset($data['operation_db']);
         }
         if (\array_key_exists('operations_db', $data)) {
-            $object->setOperationsDb($this->denormalizer->denormalize($data['operations_db'], \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200OperationsDb::class, 'json', $context));
+            $object->operationsDb = $this->denormalizer->denormalize($data['operations_db'], \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200OperationsDb::class, 'json', $context);
             unset($data['operations_db']);
         }
         if (\array_key_exists('block_header_db', $data)) {
-            $object->setBlockHeaderDb($this->denormalizer->denormalize($data['block_header_db'], \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200BlockHeaderDb::class, 'json', $context));
+            $object->blockHeaderDb = $this->denormalizer->denormalize($data['block_header_db'], \Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200BlockHeaderDb::class, 'json', $context);
             unset($data['block_header_db']);
         }
         if (\array_key_exists('active_connections', $data)) {
-            $object->setActiveConnections($data['active_connections']);
+            $object->activeConnections = $data['active_connections'];
             unset($data['active_connections']);
         }
         if (\array_key_exists('active_peers', $data)) {
-            $object->setActivePeers($data['active_peers']);
+            $object->activePeers = $data['active_peers'];
             unset($data['active_peers']);
         }
         foreach ($data as $key => $value) {
@@ -89,14 +92,38 @@ class WorkersChainValidatorsChainIdDdbGetResponse200Normalizer implements Denorm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['p2p_readers'] = $data->getP2pReaders();
-        $dataArray['active_chains'] = $data->getActiveChains();
-        $dataArray['operation_db'] = $this->normalizer->normalize($data->getOperationDb(), 'json', $context);
-        $dataArray['operations_db'] = $this->normalizer->normalize($data->getOperationsDb(), 'json', $context);
-        $dataArray['block_header_db'] = $this->normalizer->normalize($data->getBlockHeaderDb(), 'json', $context);
-        $dataArray['active_connections'] = $data->getActiveConnections();
-        $dataArray['active_peers'] = $data->getActivePeers();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('p2pReaders', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200::class, 'p2pReaders');
+        }
+        $dataArray['p2p_readers'] = $data->p2pReaders;
+        if (!array_key_exists('activeChains', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200::class, 'activeChains');
+        }
+        $dataArray['active_chains'] = $data->activeChains;
+        if (!array_key_exists('operationDb', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200::class, 'operationDb');
+        }
+        $normalized = $data->operationDb === null ? null : $this->normalizer->normalize($data->operationDb, 'json', $context);
+        $dataArray['operation_db'] = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('operationsDb', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200::class, 'operationsDb');
+        }
+        $normalized_1 = $data->operationsDb === null ? null : $this->normalizer->normalize($data->operationsDb, 'json', $context);
+        $dataArray['operations_db'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (!array_key_exists('blockHeaderDb', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200::class, 'blockHeaderDb');
+        }
+        $normalized_2 = $data->blockHeaderDb === null ? null : $this->normalizer->normalize($data->blockHeaderDb, 'json', $context);
+        $dataArray['block_header_db'] = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (!array_key_exists('activeConnections', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200::class, 'activeConnections');
+        }
+        $dataArray['active_connections'] = $data->activeConnections;
+        if (!array_key_exists('activePeers', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\WorkersChainValidatorsChainIdDdbGetResponse200::class, 'activePeers');
+        }
+        $dataArray['active_peers'] = $data->activePeers;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

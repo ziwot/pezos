@@ -10,65 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextIssuanceCurrentYearlyRateDetailsGetResponse200Dynamic extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextIssuanceCurrentYearlyRateDetailsGetResponse200Dynamic implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * Decimal representation of a positive big number.
      */
-    protected $initialized = [];
+    public string $numerator;
+    /**
+     * Decimal representation of a positive big number.
+     */
+    public string $denominator;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $numerator;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $denominator;
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getNumerator(): string
-    {
-        return $this->numerator;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setNumerator(string $numerator): self
-    {
-        $this->initialized['numerator'] = true;
-        $this->numerator = $numerator;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getDenominator(): string
-    {
-        return $this->denominator;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setDenominator(string $denominator): self
-    {
-        $this->initialized['denominator'] = true;
-        $this->denominator = $denominator;
-
-        return $this;
+        return ['numerator' => 'numerator', 'denominator' => 'denominator'];
     }
 }

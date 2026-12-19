@@ -10,52 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pGossipsubPkhsPeersGetResponse200Item extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $pkh;
+class P2pGossipsubPkhsPeersGetResponse200Item implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $pkh;
     /**
      * @var list<P2pGossipsubPkhsPeersGetResponse200ItemPeersItem>
      */
-    protected $peers;
+    public array $peers;
 
-    public function getPkh()
+    public function definedProperties(): array
     {
-        return $this->pkh;
-    }
-
-    public function setPkh($pkh): self
-    {
-        $this->initialized['pkh'] = true;
-        $this->pkh = $pkh;
-
-        return $this;
-    }
-
-    /**
-     * @return list<P2pGossipsubPkhsPeersGetResponse200ItemPeersItem>
-     */
-    public function getPeers(): array
-    {
-        return $this->peers;
-    }
-
-    /**
-     * @param list<P2pGossipsubPkhsPeersGetResponse200ItemPeersItem> $peers
-     */
-    public function setPeers(array $peers): self
-    {
-        $this->initialized['peers'] = true;
-        $this->peers = $peers;
-
-        return $this;
+        return ['pkh' => 'pkh', 'peers' => 'peers'];
     }
 }

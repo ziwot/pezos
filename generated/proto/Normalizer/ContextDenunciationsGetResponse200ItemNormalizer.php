@@ -41,33 +41,54 @@ class ContextDenunciationsGetResponse200ItemNormalizer implements DenormalizerIn
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDenunciationsGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDenunciationsGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('slashed_delegate', $data)) {
-            $object->setSlashedDelegate($data['slashed_delegate']);
+            $value = $data['slashed_delegate'];
+            if (is_string($data['slashed_delegate'])) {
+                $value = $data['slashed_delegate'];
+            } elseif (is_array($data['slashed_delegate']) and \array_key_exists('invalid_utf8_string', $data['slashed_delegate'])) {
+                $value = $this->denormalizer->denormalize($data['slashed_delegate'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->slashedDelegate = $value;
             unset($data['slashed_delegate']);
         }
         if (\array_key_exists('operation_hash', $data)) {
-            $object->setOperationHash($data['operation_hash']);
+            $value_1 = $data['operation_hash'];
+            if (is_string($data['operation_hash'])) {
+                $value_1 = $data['operation_hash'];
+            } elseif (is_array($data['operation_hash']) and \array_key_exists('invalid_utf8_string', $data['operation_hash'])) {
+                $value_1 = $this->denormalizer->denormalize($data['operation_hash'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->operationHash = $value_1;
             unset($data['operation_hash']);
         }
         if (\array_key_exists('rewarded', $data)) {
-            $object->setRewarded($data['rewarded']);
+            $value_2 = $data['rewarded'];
+            if (is_string($data['rewarded'])) {
+                $value_2 = $data['rewarded'];
+            } elseif (is_array($data['rewarded']) and \array_key_exists('invalid_utf8_string', $data['rewarded'])) {
+                $value_2 = $this->denormalizer->denormalize($data['rewarded'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->rewarded = $value_2;
             unset($data['rewarded']);
         }
         if (\array_key_exists('misbehaviour', $data)) {
-            $object->setMisbehaviour($this->denormalizer->denormalize($data['misbehaviour'], \Pezos\Generated\Proto\Model\ContextDenunciationsGetResponse200ItemMisbehaviour::class, 'json', $context));
+            $object->misbehaviour = $this->denormalizer->denormalize($data['misbehaviour'], \Pezos\Generated\Proto\Model\ContextDenunciationsGetResponse200ItemMisbehaviour::class, 'json', $context);
             unset($data['misbehaviour']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_3;
             }
         }
 
@@ -77,13 +98,38 @@ class ContextDenunciationsGetResponse200ItemNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['slashed_delegate'] = $data->getSlashedDelegate();
-        $dataArray['operation_hash'] = $data->getOperationHash();
-        $dataArray['rewarded'] = $data->getRewarded();
-        $dataArray['misbehaviour'] = $this->normalizer->normalize($data->getMisbehaviour(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $value = $data->slashedDelegate;
+        if (is_string($data->slashedDelegate)) {
+            $value = $data->slashedDelegate;
+        } elseif (is_object($data->slashedDelegate)) {
+            $normalized = $this->normalizer->normalize($data->slashedDelegate, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['slashed_delegate'] = $value;
+        $value_1 = $data->operationHash;
+        if (is_string($data->operationHash)) {
+            $value_1 = $data->operationHash;
+        } elseif (is_object($data->operationHash)) {
+            $normalized_1 = $this->normalizer->normalize($data->operationHash, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['operation_hash'] = $value_1;
+        $value_2 = $data->rewarded;
+        if (is_string($data->rewarded)) {
+            $value_2 = $data->rewarded;
+        } elseif (is_object($data->rewarded)) {
+            $normalized_2 = $this->normalizer->normalize($data->rewarded, 'json', $context);
+            $value_2 = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        $dataArray['rewarded'] = $value_2;
+        if (!array_key_exists('misbehaviour', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDenunciationsGetResponse200Item::class, 'misbehaviour');
+        }
+        $normalized_3 = $data->misbehaviour === null ? null : $this->normalizer->normalize($data->misbehaviour, 'json', $context);
+        $dataArray['misbehaviour'] = \is_iterable($normalized_3) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_3) : $normalized_3;
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_3;
             }
         }
 

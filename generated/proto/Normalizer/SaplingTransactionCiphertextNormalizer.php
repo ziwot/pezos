@@ -41,36 +41,39 @@ class SaplingTransactionCiphertextNormalizer implements DenormalizerInterface, N
     {
         $object = new \Pezos\Generated\Proto\Model\SaplingTransactionCiphertext();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\SaplingTransactionCiphertext::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('cv', $data)) {
-            $object->setCv($data['cv']);
+            $object->cv = $data['cv'];
             unset($data['cv']);
         }
         if (\array_key_exists('epk', $data)) {
-            $object->setEpk($data['epk']);
+            $object->epk = $data['epk'];
             unset($data['epk']);
         }
         if (\array_key_exists('payload_enc', $data)) {
-            $object->setPayloadEnc($data['payload_enc']);
+            $object->payloadEnc = $data['payload_enc'];
             unset($data['payload_enc']);
         }
         if (\array_key_exists('nonce_enc', $data)) {
-            $object->setNonceEnc($data['nonce_enc']);
+            $object->nonceEnc = $data['nonce_enc'];
             unset($data['nonce_enc']);
         }
         if (\array_key_exists('payload_out', $data)) {
-            $object->setPayloadOut($data['payload_out']);
+            $object->payloadOut = $data['payload_out'];
             unset($data['payload_out']);
         }
         if (\array_key_exists('nonce_out', $data)) {
-            $object->setNonceOut($data['nonce_out']);
+            $object->nonceOut = $data['nonce_out'];
             unset($data['nonce_out']);
         }
         foreach ($data as $key => $value) {
@@ -85,13 +88,31 @@ class SaplingTransactionCiphertextNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['cv'] = $data->getCv();
-        $dataArray['epk'] = $data->getEpk();
-        $dataArray['payload_enc'] = $data->getPayloadEnc();
-        $dataArray['nonce_enc'] = $data->getNonceEnc();
-        $dataArray['payload_out'] = $data->getPayloadOut();
-        $dataArray['nonce_out'] = $data->getNonceOut();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('cv', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\SaplingTransactionCiphertext::class, 'cv');
+        }
+        $dataArray['cv'] = $data->cv;
+        if (!array_key_exists('epk', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\SaplingTransactionCiphertext::class, 'epk');
+        }
+        $dataArray['epk'] = $data->epk;
+        if (!array_key_exists('payloadEnc', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\SaplingTransactionCiphertext::class, 'payloadEnc');
+        }
+        $dataArray['payload_enc'] = $data->payloadEnc;
+        if (!array_key_exists('nonceEnc', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\SaplingTransactionCiphertext::class, 'nonceEnc');
+        }
+        $dataArray['nonce_enc'] = $data->nonceEnc;
+        if (!array_key_exists('payloadOut', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\SaplingTransactionCiphertext::class, 'payloadOut');
+        }
+        $dataArray['payload_out'] = $data->payloadOut;
+        if (!array_key_exists('nonceOut', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\SaplingTransactionCiphertext::class, 'nonceOut');
+        }
+        $dataArray['nonce_out'] = $data->nonceOut;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

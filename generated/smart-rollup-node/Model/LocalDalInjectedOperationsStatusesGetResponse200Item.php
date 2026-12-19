@@ -10,43 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class LocalDalInjectedOperationsStatusesGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class LocalDalInjectedOperationsStatusesGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $id;
+    /**
+     * @var LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf0|LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf1|LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf2|LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf3|LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf4|LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5
+     */
+    public $status;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $id;
-    protected $status;
-
-    public function getId()
-    {
-        return $this->id;
-    }
-
-    public function setId($id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getStatus()
-    {
-        return $this->status;
-    }
-
-    public function setStatus($status): self
-    {
-        $this->initialized['status'] = true;
-        $this->status = $status;
-
-        return $this;
+        return ['id' => 'id', 'status' => 'status'];
     }
 }

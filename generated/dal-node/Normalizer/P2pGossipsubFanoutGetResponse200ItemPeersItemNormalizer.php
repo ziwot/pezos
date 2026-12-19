@@ -41,25 +41,40 @@ class P2pGossipsubFanoutGetResponse200ItemPeersItemNormalizer implements Denorma
     {
         $object = new \Pezos\Generated\Dal\Model\P2pGossipsubFanoutGetResponse200ItemPeersItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\P2pGossipsubFanoutGetResponse200ItemPeersItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('peer_id', $data)) {
-            $object->setPeerId($data['peer_id']);
+            $value = $data['peer_id'];
+            if (is_string($data['peer_id'])) {
+                $value = $data['peer_id'];
+            } elseif (is_array($data['peer_id']) and \array_key_exists('invalid_utf8_string', $data['peer_id'])) {
+                $value = $this->denormalizer->denormalize($data['peer_id'], \Pezos\Generated\Dal\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->peerId = $value;
             unset($data['peer_id']);
         }
         if (\array_key_exists('maybe_reachable_point', $data)) {
-            $object->setMaybeReachablePoint($data['maybe_reachable_point']);
+            $value_1 = $data['maybe_reachable_point'];
+            if (is_string($data['maybe_reachable_point'])) {
+                $value_1 = $data['maybe_reachable_point'];
+            } elseif (is_array($data['maybe_reachable_point']) and \array_key_exists('invalid_utf8_string', $data['maybe_reachable_point'])) {
+                $value_1 = $this->denormalizer->denormalize($data['maybe_reachable_point'], \Pezos\Generated\Dal\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->maybeReachablePoint = $value_1;
             unset($data['maybe_reachable_point']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -69,11 +84,25 @@ class P2pGossipsubFanoutGetResponse200ItemPeersItemNormalizer implements Denorma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['peer_id'] = $data->getPeerId();
-        $dataArray['maybe_reachable_point'] = $data->getMaybeReachablePoint();
-        foreach ($data as $key => $value) {
+        $value = $data->peerId;
+        if (is_string($data->peerId)) {
+            $value = $data->peerId;
+        } elseif (is_object($data->peerId)) {
+            $normalized = $this->normalizer->normalize($data->peerId, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['peer_id'] = $value;
+        $value_1 = $data->maybeReachablePoint;
+        if (is_string($data->maybeReachablePoint)) {
+            $value_1 = $data->maybeReachablePoint;
+        } elseif (is_object($data->maybeReachablePoint)) {
+            $normalized_1 = $this->normalizer->normalize($data->maybeReachablePoint, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['maybe_reachable_point'] = $value_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

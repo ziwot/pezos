@@ -10,80 +10,31 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsNormalizeDataPostBodyExtraBigMapsItem extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsNormalizeDataPostBodyExtraBigMapsItem implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * A big map identifier.
      */
-    protected $id;
-    protected $keyType;
-    protected $valType;
-    protected $mapLiteral;
-
+    public string $id;
     /**
-     * A big map identifier.
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    public function getId()
-    {
-        return $this->id;
-    }
-
+    public $keyType;
     /**
-     * A big map identifier.
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    public function setId($id): self
+    public $valType;
+    /**
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
+     */
+    public $mapLiteral;
+
+    public function definedProperties(): array
     {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getKeyType()
-    {
-        return $this->keyType;
-    }
-
-    public function setKeyType($keyType): self
-    {
-        $this->initialized['keyType'] = true;
-        $this->keyType = $keyType;
-
-        return $this;
-    }
-
-    public function getValType()
-    {
-        return $this->valType;
-    }
-
-    public function setValType($valType): self
-    {
-        $this->initialized['valType'] = true;
-        $this->valType = $valType;
-
-        return $this;
-    }
-
-    public function getMapLiteral()
-    {
-        return $this->mapLiteral;
-    }
-
-    public function setMapLiteral($mapLiteral): self
-    {
-        $this->initialized['mapLiteral'] = true;
-        $this->mapLiteral = $mapLiteral;
-
-        return $this;
+        return ['id' => 'id', 'keyType' => 'key_type', 'valType' => 'val_type', 'mapLiteral' => 'map_literal'];
     }
 }

@@ -10,97 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhVotingInfoGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDelegatesPkhVotingInfoGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
-     */
-    protected $votingPower;
-    /**
-     * @var string
-     */
-    protected $currentBallot;
-    /**
-     * @var list<mixed>
-     */
-    protected $currentProposals;
-    /**
-     * @var int
-     */
-    protected $remainingProposals;
-
+    use AdditionalAndPatternProperties;
     /**
      * Decimal representation of 64 bit integers.
      */
-    public function getVotingPower(): string
-    {
-        return $this->votingPower;
-    }
-
+    public string $votingPower;
+    public string $currentBallot;
     /**
-     * Decimal representation of 64 bit integers.
+     * @var list<string|UnistringOneOf1>
      */
-    public function setVotingPower(string $votingPower): self
+    public array $currentProposals;
+    public int $remainingProposals;
+
+    public function definedProperties(): array
     {
-        $this->initialized['votingPower'] = true;
-        $this->votingPower = $votingPower;
-
-        return $this;
-    }
-
-    public function getCurrentBallot(): string
-    {
-        return $this->currentBallot;
-    }
-
-    public function setCurrentBallot(string $currentBallot): self
-    {
-        $this->initialized['currentBallot'] = true;
-        $this->currentBallot = $currentBallot;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getCurrentProposals(): array
-    {
-        return $this->currentProposals;
-    }
-
-    /**
-     * @param list<mixed> $currentProposals
-     */
-    public function setCurrentProposals(array $currentProposals): self
-    {
-        $this->initialized['currentProposals'] = true;
-        $this->currentProposals = $currentProposals;
-
-        return $this;
-    }
-
-    public function getRemainingProposals(): int
-    {
-        return $this->remainingProposals;
-    }
-
-    public function setRemainingProposals(int $remainingProposals): self
-    {
-        $this->initialized['remainingProposals'] = true;
-        $this->remainingProposals = $remainingProposals;
-
-        return $this;
+        return ['votingPower' => 'voting_power', 'currentBallot' => 'current_ballot', 'currentProposals' => 'current_proposals', 'remainingProposals' => 'remaining_proposals'];
     }
 }

@@ -41,45 +41,142 @@ class MonitorOperationsGetResponse200ItemNormalizer implements DenormalizerInter
     {
         $object = new \Pezos\Generated\Mempool\Model\MonitorOperationsGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Mempool\Model\MonitorOperationsGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('hash', $data)) {
-            $object->setHash($data['hash']);
+            $value = $data['hash'];
+            if (is_string($data['hash'])) {
+                $value = $data['hash'];
+            } elseif (is_array($data['hash']) and \array_key_exists('invalid_utf8_string', $data['hash'])) {
+                $value = $this->denormalizer->denormalize($data['hash'], \Pezos\Generated\Mempool\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->hash = $value;
             unset($data['hash']);
         }
         if (\array_key_exists('protocol', $data)) {
-            $object->setProtocol($data['protocol']);
+            $object->protocol = $data['protocol'];
             unset($data['protocol']);
         }
         if (\array_key_exists('branch', $data)) {
-            $object->setBranch($data['branch']);
+            $value_1 = $data['branch'];
+            if (is_string($data['branch'])) {
+                $value_1 = $data['branch'];
+            } elseif (is_array($data['branch']) and \array_key_exists('invalid_utf8_string', $data['branch'])) {
+                $value_1 = $this->denormalizer->denormalize($data['branch'], \Pezos\Generated\Mempool\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->branch = $value_1;
             unset($data['branch']);
         }
         if (\array_key_exists('contents', $data)) {
             $values = [];
-            foreach ($data['contents'] as $value) {
-                $values[] = $value;
+            foreach ($data['contents'] as $value_2) {
+                $value_3 = $value_2;
+                if ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'attestation') and \array_key_exists('slot', $value_2) and \array_key_exists('level', $value_2) and \array_key_exists('round', $value_2) and \array_key_exists('block_payload_hash', $value_2)) && ($value_2['kind'] ?? null) === 'attestation') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf0::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'attestation_with_dal') and \array_key_exists('slot', $value_2) and \array_key_exists('level', $value_2) and \array_key_exists('round', $value_2) and \array_key_exists('block_payload_hash', $value_2) and \array_key_exists('dal_attestation', $value_2)) && ($value_2['kind'] ?? null) === 'attestation_with_dal') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf1::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'preattestation') and \array_key_exists('slot', $value_2) and \array_key_exists('level', $value_2) and \array_key_exists('round', $value_2) and \array_key_exists('block_payload_hash', $value_2)) && ($value_2['kind'] ?? null) === 'preattestation') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf2::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'attestations_aggregate') and \array_key_exists('consensus_content', $value_2) and \array_key_exists('committee', $value_2)) && ($value_2['kind'] ?? null) === 'attestations_aggregate') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf3::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'preattestations_aggregate') and \array_key_exists('consensus_content', $value_2) and \array_key_exists('committee', $value_2)) && ($value_2['kind'] ?? null) === 'preattestations_aggregate') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf4::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'double_consensus_operation_evidence') and \array_key_exists('slot', $value_2) and \array_key_exists('op1', $value_2) and \array_key_exists('op2', $value_2)) && ($value_2['kind'] ?? null) === 'double_consensus_operation_evidence') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf5::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'seed_nonce_revelation') and \array_key_exists('level', $value_2) and \array_key_exists('nonce', $value_2)) && ($value_2['kind'] ?? null) === 'seed_nonce_revelation') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf6::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'vdf_revelation') and \array_key_exists('solution', $value_2)) && ($value_2['kind'] ?? null) === 'vdf_revelation') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf7::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'double_baking_evidence') and \array_key_exists('bh1', $value_2) and \array_key_exists('bh2', $value_2)) && ($value_2['kind'] ?? null) === 'double_baking_evidence') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf8::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'dal_entrapment_evidence') and \array_key_exists('attestation', $value_2) and \array_key_exists('consensus_slot', $value_2) and \array_key_exists('slot_index', $value_2) and \array_key_exists('shard_with_proof', $value_2)) && ($value_2['kind'] ?? null) === 'dal_entrapment_evidence') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf9::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'activate_account') and \array_key_exists('pkh', $value_2) and \array_key_exists('secret', $value_2)) && ($value_2['kind'] ?? null) === 'activate_account') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf10::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'proposals') and \array_key_exists('source', $value_2) and \array_key_exists('period', $value_2) and \array_key_exists('proposals', $value_2)) && ($value_2['kind'] ?? null) === 'proposals') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf11::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'ballot') and \array_key_exists('source', $value_2) and \array_key_exists('period', $value_2) and \array_key_exists('proposal', $value_2) and (\array_key_exists('ballot', $value_2) and ($value_2['ballot'] == 'nay' or $value_2['ballot'] == 'yay' or $value_2['ballot'] == 'pass'))) && ($value_2['kind'] ?? null) === 'ballot') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf12::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'reveal') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('public_key', $value_2)) && ($value_2['kind'] ?? null) === 'reveal') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf13::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'transaction') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('amount', $value_2) and \array_key_exists('destination', $value_2)) && ($value_2['kind'] ?? null) === 'transaction') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf14::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'origination') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('balance', $value_2) and \array_key_exists('script', $value_2)) && ($value_2['kind'] ?? null) === 'origination') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf15::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'delegation') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2)) && ($value_2['kind'] ?? null) === 'delegation') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf16::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'set_deposits_limit') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2)) && ($value_2['kind'] ?? null) === 'set_deposits_limit') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf17::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'increase_paid_storage') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('amount', $value_2) and \array_key_exists('destination', $value_2)) && ($value_2['kind'] ?? null) === 'increase_paid_storage') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf18::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'update_consensus_key') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('pk', $value_2)) && ($value_2['kind'] ?? null) === 'update_consensus_key') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf19::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'update_companion_key') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('pk', $value_2)) && ($value_2['kind'] ?? null) === 'update_companion_key') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf20::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'drain_delegate') and \array_key_exists('consensus_key', $value_2) and \array_key_exists('delegate', $value_2) and \array_key_exists('destination', $value_2)) && ($value_2['kind'] ?? null) === 'drain_delegate') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf21::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'failing_noop') and \array_key_exists('arbitrary', $value_2)) && ($value_2['kind'] ?? null) === 'failing_noop') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf22::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'register_global_constant') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('value', $value_2)) && ($value_2['kind'] ?? null) === 'register_global_constant') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf23::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'transfer_ticket') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('ticket_contents', $value_2) and \array_key_exists('ticket_ty', $value_2) and \array_key_exists('ticket_ticketer', $value_2) and \array_key_exists('ticket_amount', $value_2) and \array_key_exists('destination', $value_2) and \array_key_exists('entrypoint', $value_2)) && ($value_2['kind'] ?? null) === 'transfer_ticket') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf24::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'dal_publish_commitment') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('slot_header', $value_2)) && ($value_2['kind'] ?? null) === 'dal_publish_commitment') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf25::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'smart_rollup_originate') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and (\array_key_exists('pvm_kind', $value_2) and ($value_2['pvm_kind'] == 'wasm_2_0_0' or $value_2['pvm_kind'] == 'arith' or $value_2['pvm_kind'] == 'riscv')) and \array_key_exists('kernel', $value_2) and \array_key_exists('parameters_ty', $value_2)) && ($value_2['kind'] ?? null) === 'smart_rollup_originate') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf26::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'smart_rollup_add_messages') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('message', $value_2)) && ($value_2['kind'] ?? null) === 'smart_rollup_add_messages') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf27::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'smart_rollup_cement') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('rollup', $value_2)) && ($value_2['kind'] ?? null) === 'smart_rollup_cement') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf28::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'smart_rollup_publish') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('rollup', $value_2) and \array_key_exists('commitment', $value_2)) && ($value_2['kind'] ?? null) === 'smart_rollup_publish') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf29::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'smart_rollup_refute') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('rollup', $value_2) and \array_key_exists('opponent', $value_2) and \array_key_exists('refutation', $value_2)) && ($value_2['kind'] ?? null) === 'smart_rollup_refute') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'smart_rollup_timeout') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('rollup', $value_2) and \array_key_exists('stakers', $value_2)) && ($value_2['kind'] ?? null) === 'smart_rollup_timeout') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf31::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'smart_rollup_execute_outbox_message') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('rollup', $value_2) and \array_key_exists('cemented_commitment', $value_2) and \array_key_exists('output_proof', $value_2)) && ($value_2['kind'] ?? null) === 'smart_rollup_execute_outbox_message') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf32::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'smart_rollup_recover_bond') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('rollup', $value_2) and \array_key_exists('staker', $value_2)) && ($value_2['kind'] ?? null) === 'smart_rollup_recover_bond') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf33::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'zk_rollup_origination') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('public_parameters', $value_2) and \array_key_exists('circuits_info', $value_2) and \array_key_exists('init_state', $value_2) and \array_key_exists('nb_ops', $value_2)) && ($value_2['kind'] ?? null) === 'zk_rollup_origination') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf34::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'zk_rollup_publish') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('zk_rollup', $value_2) and \array_key_exists('op', $value_2)) && ($value_2['kind'] ?? null) === 'zk_rollup_publish') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf35::class, 'json', $context);
+                } elseif ((is_array($value_2) and (\array_key_exists('kind', $value_2) and $value_2['kind'] == 'zk_rollup_update') and \array_key_exists('source', $value_2) and \array_key_exists('fee', $value_2) and \array_key_exists('counter', $value_2) and \array_key_exists('gas_limit', $value_2) and \array_key_exists('storage_limit', $value_2) and \array_key_exists('zk_rollup', $value_2) and \array_key_exists('update', $value_2)) && ($value_2['kind'] ?? null) === 'zk_rollup_update') {
+                    $value_3 = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf36::class, 'json', $context);
+                }
+                $values[] = $value_3;
             }
-            $object->setContents($values);
+            $object->contents = $values;
             unset($data['contents']);
         }
         if (\array_key_exists('signature', $data)) {
-            $object->setSignature($data['signature']);
+            $value_4 = $data['signature'];
+            if (is_string($data['signature'])) {
+                $value_4 = $data['signature'];
+            } elseif (is_array($data['signature']) and \array_key_exists('invalid_utf8_string', $data['signature'])) {
+                $value_4 = $this->denormalizer->denormalize($data['signature'], \Pezos\Generated\Mempool\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->signature = $value_4;
             unset($data['signature']);
         }
         if (\array_key_exists('error', $data)) {
-            $object->setError($data['error']);
+            $object->error = $data['error'];
             unset($data['error']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_5) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_5;
             }
         }
 
@@ -89,23 +186,166 @@ class MonitorOperationsGetResponse200ItemNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['hash'] = $data->getHash();
-        $dataArray['protocol'] = $data->getProtocol();
-        $dataArray['branch'] = $data->getBranch();
-        $values = [];
-        foreach ($data->getContents() as $value) {
-            $values[] = $value;
+        $value = $data->hash;
+        if (is_string($data->hash)) {
+            $value = $data->hash;
+        } elseif (is_object($data->hash)) {
+            $normalized = $this->normalizer->normalize($data->hash, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['hash'] = $value;
+        if (!array_key_exists('protocol', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Mempool\Model\MonitorOperationsGetResponse200Item::class, 'protocol');
+        }
+        $dataArray['protocol'] = $data->protocol;
+        $value_1 = $data->branch;
+        if (is_string($data->branch)) {
+            $value_1 = $data->branch;
+        } elseif (is_object($data->branch)) {
+            $normalized_1 = $this->normalizer->normalize($data->branch, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['branch'] = $value_1;
+        if (!array_key_exists('contents', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Mempool\Model\MonitorOperationsGetResponse200Item::class, 'contents');
+        }
+        $values = null;
+        if (null !== $data->contents) {
+            $values = [];
+            foreach ($data->contents as $value_2) {
+                $value_3 = $value_2;
+                if (is_object($value_2)) {
+                    $normalized_2 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_2) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_2) : $normalized_2;
+                } elseif (is_object($value_2)) {
+                    $normalized_3 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_3) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_3) : $normalized_3;
+                } elseif (is_object($value_2)) {
+                    $normalized_4 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_4) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_4) : $normalized_4;
+                } elseif (is_object($value_2)) {
+                    $normalized_5 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_5) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_5) : $normalized_5;
+                } elseif (is_object($value_2)) {
+                    $normalized_6 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_6) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_6) : $normalized_6;
+                } elseif (is_object($value_2)) {
+                    $normalized_7 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_7) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_7) : $normalized_7;
+                } elseif (is_object($value_2)) {
+                    $normalized_8 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_8) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_8) : $normalized_8;
+                } elseif (is_object($value_2)) {
+                    $normalized_9 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_9) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_9) : $normalized_9;
+                } elseif (is_object($value_2)) {
+                    $normalized_10 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_10) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_10) : $normalized_10;
+                } elseif (is_object($value_2)) {
+                    $normalized_11 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_11) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_11) : $normalized_11;
+                } elseif (is_object($value_2)) {
+                    $normalized_12 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_12) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_12) : $normalized_12;
+                } elseif (is_object($value_2)) {
+                    $normalized_13 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_13) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_13) : $normalized_13;
+                } elseif (is_object($value_2)) {
+                    $normalized_14 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_14) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_14) : $normalized_14;
+                } elseif (is_object($value_2)) {
+                    $normalized_15 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_15) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_15) : $normalized_15;
+                } elseif (is_object($value_2)) {
+                    $normalized_16 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_16) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_16) : $normalized_16;
+                } elseif (is_object($value_2)) {
+                    $normalized_17 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_17) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_17) : $normalized_17;
+                } elseif (is_object($value_2)) {
+                    $normalized_18 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_18) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_18) : $normalized_18;
+                } elseif (is_object($value_2)) {
+                    $normalized_19 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_19) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_19) : $normalized_19;
+                } elseif (is_object($value_2)) {
+                    $normalized_20 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_20) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_20) : $normalized_20;
+                } elseif (is_object($value_2)) {
+                    $normalized_21 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_21) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_21) : $normalized_21;
+                } elseif (is_object($value_2)) {
+                    $normalized_22 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_22) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_22) : $normalized_22;
+                } elseif (is_object($value_2)) {
+                    $normalized_23 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_23) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_23) : $normalized_23;
+                } elseif (is_object($value_2)) {
+                    $normalized_24 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_24) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_24) : $normalized_24;
+                } elseif (is_object($value_2)) {
+                    $normalized_25 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_25) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_25) : $normalized_25;
+                } elseif (is_object($value_2)) {
+                    $normalized_26 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_26) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_26) : $normalized_26;
+                } elseif (is_object($value_2)) {
+                    $normalized_27 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_27) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_27) : $normalized_27;
+                } elseif (is_object($value_2)) {
+                    $normalized_28 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_28) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_28) : $normalized_28;
+                } elseif (is_object($value_2)) {
+                    $normalized_29 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_29) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_29) : $normalized_29;
+                } elseif (is_object($value_2)) {
+                    $normalized_30 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_30) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_30) : $normalized_30;
+                } elseif (is_object($value_2)) {
+                    $normalized_31 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_31) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_31) : $normalized_31;
+                } elseif (is_object($value_2)) {
+                    $normalized_32 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_32) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_32) : $normalized_32;
+                } elseif (is_object($value_2)) {
+                    $normalized_33 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_33) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_33) : $normalized_33;
+                } elseif (is_object($value_2)) {
+                    $normalized_34 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_34) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_34) : $normalized_34;
+                } elseif (is_object($value_2)) {
+                    $normalized_35 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_35) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_35) : $normalized_35;
+                } elseif (is_object($value_2)) {
+                    $normalized_36 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_36) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_36) : $normalized_36;
+                } elseif (is_object($value_2)) {
+                    $normalized_37 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_37) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_37) : $normalized_37;
+                } elseif (is_object($value_2)) {
+                    $normalized_38 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_38) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_38) : $normalized_38;
+                }
+                $values[] = $value_3;
+            }
         }
         $dataArray['contents'] = $values;
-        if ($data->isInitialized('signature') && null !== $data->getSignature()) {
-            $dataArray['signature'] = $data->getSignature();
+        if (array_key_exists('signature', get_object_vars($data)) && null !== ($data->signature ?? null)) {
+            $value_4 = $data->signature;
+            if (is_string($data->signature)) {
+                $value_4 = $data->signature;
+            } elseif (is_object($data->signature)) {
+                $normalized_39 = $this->normalizer->normalize($data->signature, 'json', $context);
+                $value_4 = \is_iterable($normalized_39) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_39) : $normalized_39;
+            }
+            $dataArray['signature'] = $value_4;
         }
-        if ($data->isInitialized('error') && null !== $data->getError()) {
-            $dataArray['error'] = $data->getError();
+        if (array_key_exists('error', get_object_vars($data)) && null !== ($data->error ?? null)) {
+            $dataArray['error'] = $data->error;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_5) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_5;
             }
         }
 

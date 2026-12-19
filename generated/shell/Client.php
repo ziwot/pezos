@@ -14,89 +14,64 @@ class Client extends Runtime\Client\Client
 {
     /**
      * Aggregate BLS proofs. Return null if the provided proofs cannot be aggregated, or if their aggregation is not a valid proof for the provided public key.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postBlsAggregateProof(?Model\BlsAggregateProofsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postBlsAggregateProof(?Model\BlsAggregateProofsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostBlsAggregateProof($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostBlsAggregateProof($requestBody));
     }
 
     /**
      * Aggregate BLS public keys after checking their BLS proofs.
      *
      * @param Model\BlsAggregatePublicKeysPostBodyItem[]|null $requestBody
-     * @param string                                          $fetch       Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postBlsAggregatePublicKey(?array $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postBlsAggregatePublicKey(?array $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostBlsAggregatePublicKey($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostBlsAggregatePublicKey($requestBody));
     }
 
     /**
      * Aggregate BLS signatures. Return null if the signatures cannot be aggregated, or if their aggregation is not a valid signature for the provided public key and message.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postBlsAggregateSignature(?Model\BlsAggregateSignaturesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postBlsAggregateSignature(?Model\BlsAggregateSignaturesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostBlsAggregateSignature($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostBlsAggregateSignature($requestBody));
     }
 
     /**
      * Check a BLS proof.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postBlsCheckProof(?Model\BlsCheckProofPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postBlsCheckProof(?Model\BlsCheckProofPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostBlsCheckProof($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostBlsCheckProof($requestBody));
     }
 
     /**
      * Threshold BLS signatures.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postBlsThresholdSignature(?Model\BlsThresholdSignaturesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postBlsThresholdSignature(?Model\BlsThresholdSignaturesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostBlsThresholdSignature($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostBlsThresholdSignature($requestBody));
     }
 
     /**
      * Forcefully set the bootstrapped flag of the node.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function patchChainByChainId(string $chainId, ?Model\ChainsChainIdPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchChainByChainId(string $chainId, ?Model\ChainsChainIdPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchChainByChainId($chainId, $requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchChainByChainId($chainId, $requestBody));
     }
 
     /**
      * The heads of all active peers.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ChainsChainIdActivePeersHeadsGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getChainsByChainIdActivePeersHead(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getChainsByChainIdActivePeersHead(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdActivePeersHead($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdActivePeersHead($chainId));
     }
 
     /**
@@ -108,26 +83,20 @@ class Client extends Runtime\Client\Client
      *    "head"?: string, //block_hash (Base58Check-encoded) An empty argument requests blocks starting with the current head. A non empty list allows to request one or more specific fragments of the chain.
      *    "min_date"?: string, //A date in seconds from epoch When `min_date` is provided, blocks with a timestamp before `min_date` are filtered out. However, if the `length` parameter is also provided, then up to that number of predecessors will be returned regardless of their date.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getChainsByChainIdBlocks(string $chainId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getChainsByChainIdBlocks(string $chainId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdBlocks($chainId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdBlocks($chainId, $queryParameters));
     }
 
     /**
      * The chain unique identifier.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getChainsByChainIdChainId(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getChainsByChainIdChainId(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdChainId($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdChainId($chainId));
     }
 
     /**
@@ -135,26 +104,20 @@ class Client extends Runtime\Client\Client
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
      * @param string $pkh     A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getChainsByChainIdDelegatorsContributionByInt32ByPkh(string $chainId, string $int32, string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getChainsByChainIdDelegatorsContributionByInt32ByPkh(string $chainId, string $int32, string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdDelegatorsContributionByInt32ByPkh($chainId, $int32, $pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdDelegatorsContributionByInt32ByPkh($chainId, $int32, $pkh));
     }
 
     /**
      * Lists blocks that have been declared invalid along with the errors that led to them being declared invalid.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ChainsChainIdInvalidBlocksGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getChainsByChainIdInvalidBlocks(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getChainsByChainIdInvalidBlocks(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdInvalidBlocks($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdInvalidBlocks($chainId));
     }
 
     /**
@@ -162,13 +125,10 @@ class Client extends Runtime\Client\Client
      *
      * @param string $chainId   A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
      * @param string $blockHash block_hash (Base58Check-encoded)
-     * @param string $fetch     Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ChainsChainIdInvalidBlocksBlockHashDeleteResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function deleteChainsByChainIdInvalidBlockByBlockHash(string $chainId, string $blockHash, string $fetch = self::FETCH_OBJECT)
+    public function deleteChainsByChainIdInvalidBlockByBlockHash(string $chainId, string $blockHash)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteChainsByChainIdInvalidBlockByBlockHash($chainId, $blockHash), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteChainsByChainIdInvalidBlockByBlockHash($chainId, $blockHash));
     }
 
     /**
@@ -176,78 +136,60 @@ class Client extends Runtime\Client\Client
      *
      * @param string $chainId   A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
      * @param string $blockHash block_hash (Base58Check-encoded)
-     * @param string $fetch     Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ChainsChainIdInvalidBlocksBlockHashGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getChainsByChainIdInvalidBlockByBlockHash(string $chainId, string $blockHash, string $fetch = self::FETCH_OBJECT)
+    public function getChainsByChainIdInvalidBlockByBlockHash(string $chainId, string $blockHash)
     {
-        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdInvalidBlockByBlockHash($chainId, $blockHash), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdInvalidBlockByBlockHash($chainId, $blockHash));
     }
 
     /**
      * The bootstrap status of a chain.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ChainsChainIdIsBootstrappedGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getChainsByChainIdIsBootstrapped(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getChainsByChainIdIsBootstrapped(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdIsBootstrapped($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdIsBootstrapped($chainId));
     }
 
     /**
      * The current caboose for this chain.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ChainsChainIdLevelsCabooseGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getChainsByChainIdLevelsCaboose(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getChainsByChainIdLevelsCaboose(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdLevelsCaboose($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdLevelsCaboose($chainId));
     }
 
     /**
      * The current checkpoint for this chain.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ChainsChainIdLevelsCheckpointGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getChainsByChainIdLevelsCheckpoint(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getChainsByChainIdLevelsCheckpoint(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdLevelsCheckpoint($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdLevelsCheckpoint($chainId));
     }
 
     /**
      * The current savepoint for this chain.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ChainsChainIdLevelsSavepointGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getChainsByChainIdLevelsSavepoint(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getChainsByChainIdLevelsSavepoint(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdLevelsSavepoint($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdLevelsSavepoint($chainId));
     }
 
     /**
      * Lists protocols of the chain.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ChainsChainIdProtocolsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getChainsByChainIdProtocols(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getChainsByChainIdProtocols(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdProtocols($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdProtocols($chainId));
     }
 
     /**
@@ -255,122 +197,96 @@ class Client extends Runtime\Client\Client
      *
      * @param string $chainId      A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
      * @param string $protocolHash Protocol_hash (Base58Check-encoded)
-     * @param string $fetch        Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ChainsChainIdProtocolsProtocolHashGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getChainsByChainIdProtocolByProtocolHash(string $chainId, string $protocolHash, string $fetch = self::FETCH_OBJECT)
+    public function getChainsByChainIdProtocolByProtocolHash(string $chainId, string $protocolHash)
     {
-        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdProtocolByProtocolHash($chainId, $protocolHash), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetChainsByChainIdProtocolByProtocolHash($chainId, $protocolHash));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ConfigGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Return the runtime node configuration (this takes into account the command-line arguments and the on-disk configuration file).
      */
-    public function getConfig(string $fetch = self::FETCH_OBJECT)
+    public function getConfig()
     {
-        return $this->executeEndpoint(new Endpoint\GetConfig(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetConfig());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ConfigHistoryModeGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the history mode of the node's underlying storage. In full or rolling mode, it provides the values of `additional_cycles` and `blocks_preservation_cycles`. The sum of these values is the total number of stored cycles.
      */
-    public function getConfigHistoryMode(string $fetch = self::FETCH_OBJECT)
+    public function getConfigHistoryMode()
     {
-        return $this->executeEndpoint(new Endpoint\GetConfigHistoryMode(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetConfigHistoryMode());
     }
 
     /**
      * Replace the logging configuration of the node.
      *
-     * @param mixed|null $requestBody
-     * @param string     $fetch       Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ConfigLoggingPutResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * @param Model\ConfigLoggingPutBodyOneOf0|Model\ConfigLoggingPutBodyOneOf1|array|null $requestBody
      */
-    public function putConfigLogging($requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function putConfigLogging($requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PutConfigLogging($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PutConfigLogging($requestBody));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ConfigNetworkDalGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Configuration for the DAL.
      */
-    public function getConfigNetworkDal(string $fetch = self::FETCH_OBJECT)
+    public function getConfigNetworkDal()
     {
-        return $this->executeEndpoint(new Endpoint\GetConfigNetworkDal(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetConfigNetworkDal());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ConfigNetworkUserActivatedProtocolOverridesGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * List of protocols which replace other protocols.
      */
-    public function getConfigNetworkUserActivatedProtocolOverrides(string $fetch = self::FETCH_OBJECT)
+    public function getConfigNetworkUserActivatedProtocolOverrides()
     {
-        return $this->executeEndpoint(new Endpoint\GetConfigNetworkUserActivatedProtocolOverrides(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetConfigNetworkUserActivatedProtocolOverrides());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ConfigNetworkUserActivatedUpgradesGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * List of protocols to switch to at given levels.
      */
-    public function getConfigNetworkUserActivatedUpgrades(string $fetch = self::FETCH_OBJECT)
+    public function getConfigNetworkUserActivatedUpgrades()
     {
-        return $this->executeEndpoint(new Endpoint\GetConfigNetworkUserActivatedUpgrades(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetConfigNetworkUserActivatedUpgrades());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Schema for all the RPC errors from the shell.
      */
-    public function getError(string $fetch = self::FETCH_OBJECT)
+    public function getError()
     {
-        return $this->executeEndpoint(new Endpoint\GetError(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetError());
     }
 
     /**
      * Fetch a protocol from the network.
      *
      * @param string $protocolHash Protocol_hash (Base58Check-encoded)
-     * @param string $fetch        Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getFetchProtocolByProtocolHash(string $protocolHash, string $fetch = self::FETCH_OBJECT)
+    public function getFetchProtocolByProtocolHash(string $protocolHash)
     {
-        return $this->executeEndpoint(new Endpoint\GetFetchProtocolByProtocolHash($protocolHash), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetFetchProtocolByProtocolHash($protocolHash));
     }
 
     /**
      * Trigger a full OCaml garbage collection cycle. This endpoint must be used with care.
      *
      * @param mixed|null $requestBody
-     * @param string     $fetch       Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postGcFull($requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postGcFull($requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostGcFull($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostGcFull($requestBody));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HealthReadyGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Returns whether or not the node is ready to answer to requests.
      */
-    public function getHealthReady(string $fetch = self::FETCH_OBJECT)
+    public function getHealthReady()
     {
-        return $this->executeEndpoint(new Endpoint\GetHealthReady(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHealthReady());
     }
 
     /**
@@ -381,13 +297,10 @@ class Client extends Runtime\Client\Client
      *    "force"?: string,
      *    "chain"?: string, //A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postInjectionBlock(?Model\InjectionBlockPostBody $requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function postInjectionBlock(?Model\InjectionBlockPostBody $requestBody = null, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\PostInjectionBlock($requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostInjectionBlock($requestBody, $queryParameters));
     }
 
     /**
@@ -397,13 +310,10 @@ class Client extends Runtime\Client\Client
      *    "async"?: string,
      *    "chain"?: string, //A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postInjectionOperation(?string $requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function postInjectionOperation(?string $requestBody = null, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\PostInjectionOperation($requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostInjectionOperation($requestBody, $queryParameters));
     }
 
     /**
@@ -412,23 +322,18 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "async"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postInjectionProtocol(?Model\InjectionProtocolPostBody $requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function postInjectionProtocol(?Model\InjectionProtocolPostBody $requestBody = null, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\PostInjectionProtocol($requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostInjectionProtocol($requestBody, $queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Monitor every chain creation and destruction. Currently active chains will be given as first elements.
      */
-    public function getMonitorActiveChains(string $fetch = self::FETCH_OBJECT)
+    public function getMonitorActiveChains()
     {
-        return $this->executeEndpoint(new Endpoint\GetMonitorActiveChains(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetMonitorActiveChains());
     }
 
     /**
@@ -439,23 +344,18 @@ class Client extends Runtime\Client\Client
      *    "next_protocol"?: string, //Protocol_hash (Base58Check-encoded)
      *    "chain"?: string, //A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\MonitorAppliedBlocksGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getMonitorAppliedBlock(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getMonitorAppliedBlock(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetMonitorAppliedBlock($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetMonitorAppliedBlock($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\MonitorBootstrappedGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Wait for the node to have synchronized its chain with a few peers (configured by the node's administrator), streaming head updates that happen during the bootstrapping process, and closing the stream at the end. If the node was already bootstrapped, returns the current head immediately.
      */
-    public function getMonitorBootstrapped(string $fetch = self::FETCH_OBJECT)
+    public function getMonitorBootstrapped()
     {
-        return $this->executeEndpoint(new Endpoint\GetMonitorBootstrapped(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetMonitorBootstrapped());
     }
 
     /**
@@ -466,36 +366,28 @@ class Client extends Runtime\Client\Client
      *    "protocol"?: string, //Protocol_hash (Base58Check-encoded)
      *    "next_protocol"?: string, //Protocol_hash (Base58Check-encoded)
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\MonitorHeadsChainIdGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getMonitorHeadByChainId(string $chainId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getMonitorHeadByChainId(string $chainId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetMonitorHeadByChainId($chainId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetMonitorHeadByChainId($chainId, $queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Monitor all economic protocols that are retrieved and successfully loaded and compiled by the node.
      */
-    public function getMonitorProtocol(string $fetch = self::FETCH_OBJECT)
+    public function getMonitorProtocol()
     {
-        return $this->executeEndpoint(new Endpoint\GetMonitorProtocol(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetMonitorProtocol());
     }
 
     /**
      * Monitor all newly received blocks that are not yet known by the store.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\MonitorReceivedBlocksChainIdGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getMonitorReceivedBlockByChainId(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getMonitorReceivedBlockByChainId(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetMonitorReceivedBlockByChainId($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetMonitorReceivedBlockByChainId($chainId));
     }
 
     /**
@@ -506,23 +398,18 @@ class Client extends Runtime\Client\Client
      *    "next_protocol"?: string, //Protocol_hash (Base58Check-encoded)
      *    "chain"?: string, //A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\MonitorValidatedBlocksGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getMonitorValidatedBlock(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getMonitorValidatedBlock(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetMonitorValidatedBlock($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetMonitorValidatedBlock($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\NetworkConnectionsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * List the running P2P connection.
      */
-    public function getNetworkConnections(string $fetch = self::FETCH_OBJECT)
+    public function getNetworkConnections()
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkConnections(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkConnections());
     }
 
     /**
@@ -532,76 +419,63 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "wait"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\NetworkConnectionsPeerIdDeleteResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function deleteNetworkConnectionByPeerId(string $peerId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function deleteNetworkConnectionByPeerId(string $peerId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\DeleteNetworkConnectionByPeerId($peerId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteNetworkConnectionByPeerId($peerId, $queryParameters));
     }
 
     /**
      * Details about the current P2P connection to the given peer.
      *
      * @param string $peerId A cryptographic node identity (Base58Check-encoded)
-     * @param string $fetch  Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\NetworkConnectionsPeerIdGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getNetworkConnectionByPeerId(string $peerId, string $fetch = self::FETCH_OBJECT)
+    public function getNetworkConnectionByPeerId(string $peerId)
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkConnectionByPeerId($peerId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkConnectionByPeerId($peerId));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\NetworkFullStatGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Full network statistics.
      */
-    public function getNetworkFullStat(string $fetch = self::FETCH_OBJECT)
+    public function getNetworkFullStat()
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkFullStat(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkFullStat());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\NetworkGreylistDeleteResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Clear all greylists tables. This will unban all addresses and peers automatically greylisted by the system.
      */
-    public function deleteNetworkGreylist(string $fetch = self::FETCH_OBJECT)
+    public function deleteNetworkGreylist()
     {
-        return $this->executeEndpoint(new Endpoint\DeleteNetworkGreylist(), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteNetworkGreylist());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\NetworkGreylistIpsGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Returns an object that contains a list of IP and the field "not_reliable_since".
+     *            If the field "not_reliable_since" is None then the list contains the currently greylisted IP addresses.
+     *            If the field "not_reliable_since" Contains a date, this means that the greylist has been overflowed and it is no more possible to obtain the exact list of greylisted IPs. Since the greylist of IP addresses has been design to work whatever his size, there is no security issue related to this overflow.
+     *           Reinitialize the ACL structure by calling "delete /network/greylist" to get back this list reliable.
      */
-    public function getNetworkGreylistIp(string $fetch = self::FETCH_OBJECT)
+    public function getNetworkGreylistIp()
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkGreylistIp(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkGreylistIp());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * List of the last greylisted peers.
      */
-    public function getNetworkGreylistPeers(string $fetch = self::FETCH_OBJECT)
+    public function getNetworkGreylistPeers()
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkGreylistPeers(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkGreylistPeers());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Stream of all network events.
      */
-    public function getNetworkLog(string $fetch = self::FETCH_OBJECT)
+    public function getNetworkLog()
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkLog(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkLog());
     }
 
     /**
@@ -610,52 +484,40 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "filter"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getNetworkPeers(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getNetworkPeers(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkPeers($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkPeers($queryParameters));
     }
 
     /**
      * Details about a given peer.
      *
      * @param string $peerId A cryptographic node identity (Base58Check-encoded)
-     * @param string $fetch  Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\NetworkPeersPeerIdGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getNetworkPeerByPeerId(string $peerId, string $fetch = self::FETCH_OBJECT)
+    public function getNetworkPeerByPeerId(string $peerId)
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkPeerByPeerId($peerId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkPeerByPeerId($peerId));
     }
 
     /**
      * Change the permissions of a given peer. With `{acl: ban}`: blacklist the given peer and remove it from the whitelist if present. With `{acl: open}`: removes the peer from the blacklist and whitelist. With `{acl: trust}`: trust the given peer permanently and remove it from the blacklist if present. The peer cannot be blocked (but its host IP still can).
      *
      * @param string $peerId A cryptographic node identity (Base58Check-encoded)
-     * @param string $fetch  Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\NetworkPeersPeerIdPatchResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function patchNetworkPeerByPeerId(string $peerId, ?Model\NetworkPeersPeerIdPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchNetworkPeerByPeerId(string $peerId, ?Model\NetworkPeersPeerIdPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchNetworkPeerByPeerId($peerId, $requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchNetworkPeerByPeerId($peerId, $requestBody));
     }
 
     /**
      * Check if a given peer is blacklisted or greylisted.
      *
      * @param string $peerId A cryptographic node identity (Base58Check-encoded)
-     * @param string $fetch  Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getNetworkPeersByPeerIdBanned(string $peerId, string $fetch = self::FETCH_OBJECT)
+    public function getNetworkPeersByPeerIdBanned(string $peerId)
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkPeersByPeerIdBanned($peerId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkPeersByPeerIdBanned($peerId));
     }
 
     /**
@@ -665,13 +527,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "monitor"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pPeerPoolEvent[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getNetworkPeersByPeerIdLog(string $peerId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getNetworkPeersByPeerIdLog(string $peerId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkPeersByPeerIdLog($peerId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkPeersByPeerIdLog($peerId, $queryParameters));
     }
 
     /**
@@ -680,39 +539,30 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "filter"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getNetworkPoints(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getNetworkPoints(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkPoints($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkPoints($queryParameters));
     }
 
     /**
      * Details about a given `IP:addr`.
      *
      * @param string $point a network point (ipv4:port or [ipv6]:port)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\NetworkPointsPointGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getNetworkPointByPoint(string $point, string $fetch = self::FETCH_OBJECT)
+    public function getNetworkPointByPoint(string $point)
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkPointByPoint($point), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkPointByPoint($point));
     }
 
     /**
      * Change the connectivity state of a given `IP:addr`. With `{acl : ban}`: blacklist the given address and remove it from the whitelist if present. With `{acl: open}`: removes an address from the blacklist and whitelist. With `{acl: trust}`: trust a given address permanently and remove it from the blacklist if present. With `{peer_id: <id>}` set the peerId of the point. Connections from this address can still be closed on authentication if the peer is greylisted.
      *
      * @param string $point a network point (ipv4:port or [ipv6]:port)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\NetworkPointsPointPatchResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function patchNetworkPointByPoint(string $point, ?Model\NetworkPointsPointPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchNetworkPointByPoint(string $point, ?Model\NetworkPointsPointPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchNetworkPointByPoint($point, $requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchNetworkPointByPoint($point, $requestBody));
     }
 
     /**
@@ -722,26 +572,20 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "timeout": string, //A span of time in seconds
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\NetworkPointsPointPutResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function putNetworkPointByPoint(string $point, ?Model\NetworkPointsPointPutBody $requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function putNetworkPointByPoint(string $point, ?Model\NetworkPointsPointPutBody $requestBody, array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\PutNetworkPointByPoint($point, $requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PutNetworkPointByPoint($point, $requestBody, $queryParameters));
     }
 
     /**
      * Check if a given address is blacklisted or greylisted. Port component is unused.
      *
      * @param string $point a network point (ipv4:port or [ipv6]:port)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getNetworkPointsByPointBanned(string $point, string $fetch = self::FETCH_OBJECT)
+    public function getNetworkPointsByPointBanned(string $point)
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkPointsByPointBanned($point), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkPointsByPointBanned($point));
     }
 
     /**
@@ -751,168 +595,132 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "monitor"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getNetworkPointsByPointLog(string $point, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getNetworkPointsByPointLog(string $point, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkPointsByPointLog($point, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkPointsByPointLog($point, $queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Return the node's peer id.
      */
-    public function getNetworkSelf(string $fetch = self::FETCH_OBJECT)
+    public function getNetworkSelf()
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkSelf(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkSelf());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\NetworkStatGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Global network bandwidth statistics in B/s.
      */
-    public function getNetworkStat(string $fetch = self::FETCH_OBJECT)
+    public function getNetworkStat()
     {
-        return $this->executeEndpoint(new Endpoint\GetNetworkStat(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetworkStat());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ProfilerRegisteredBackendGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Registered backend.
      */
-    public function getProfilerRegisteredBackend(string $fetch = self::FETCH_OBJECT)
+    public function getProfilerRegisteredBackend()
     {
-        return $this->executeEndpoint(new Endpoint\GetProfilerRegisteredBackend(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetProfilerRegisteredBackend());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * the list of protocols supported by the node.
      */
-    public function getProtocols(string $fetch = self::FETCH_OBJECT)
+    public function getProtocols()
     {
-        return $this->executeEndpoint(new Endpoint\GetProtocols(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetProtocols());
     }
 
     /**
      * the interface of a protocol grouped by its implementing modules.
      *
      * @param string $protocolHash Protocol_hash (Base58Check-encoded)
-     * @param string $fetch        Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ProtocolsProtocolHashGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getProtocolByProtocolHash(string $protocolHash, string $fetch = self::FETCH_OBJECT)
+    public function getProtocolByProtocolHash(string $protocolHash)
     {
-        return $this->executeEndpoint(new Endpoint\GetProtocolByProtocolHash($protocolHash), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetProtocolByProtocolHash($protocolHash));
     }
 
     /**
      * the protocol environment version required by a protocol.
      *
      * @param string $protocolHash Protocol_hash (Base58Check-encoded)
-     * @param string $fetch        Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getProtocolsByProtocolHashEnvironment(string $protocolHash, string $fetch = self::FETCH_OBJECT)
+    public function getProtocolsByProtocolHashEnvironment(string $protocolHash)
     {
-        return $this->executeEndpoint(new Endpoint\GetProtocolsByProtocolHashEnvironment($protocolHash), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetProtocolsByProtocolHashEnvironment($protocolHash));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\StatsGcGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Gets stats from the OCaml Garbage Collector.
      */
-    public function getStatsGc(string $fetch = self::FETCH_OBJECT)
+    public function getStatsGc()
     {
-        return $this->executeEndpoint(new Endpoint\GetStatsGc(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetStatsGc());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Gets memory usage stats.
      */
-    public function getStatsMemory(string $fetch = self::FETCH_OBJECT)
+    public function getStatsMemory()
     {
-        return $this->executeEndpoint(new Endpoint\GetStatsMemory(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetStatsMemory());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\VersionGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Get information on the node version.
      */
-    public function getVersion(string $fetch = self::FETCH_OBJECT)
+    public function getVersion()
     {
-        return $this->executeEndpoint(new Endpoint\GetVersion(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVersion());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\WorkersBlockValidatorGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Introspect the state of the block_validator worker.
      */
-    public function getWorkersBlockValidator(string $fetch = self::FETCH_OBJECT)
+    public function getWorkersBlockValidator()
     {
-        return $this->executeEndpoint(new Endpoint\GetWorkersBlockValidator(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetWorkersBlockValidator());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\WorkersChainValidatorsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * Lists the chain validator workers and their status.
      */
-    public function getWorkersChainValidators(string $fetch = self::FETCH_OBJECT)
+    public function getWorkersChainValidators()
     {
-        return $this->executeEndpoint(new Endpoint\GetWorkersChainValidators(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetWorkersChainValidators());
     }
 
     /**
      * Introspect the state of a chain validator worker.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\WorkersChainValidatorsChainIdGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getWorkersChainValidatorByChainId(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getWorkersChainValidatorByChainId(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetWorkersChainValidatorByChainId($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetWorkersChainValidatorByChainId($chainId));
     }
 
     /**
      * Introspect the state of the DDB attached to a chain validator worker.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\WorkersChainValidatorsChainIdDdbGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getWorkersChainValidatorsByChainIdDdb(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getWorkersChainValidatorsByChainIdDdb(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetWorkersChainValidatorsByChainIdDdb($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetWorkersChainValidatorsByChainIdDdb($chainId));
     }
 
     /**
      * Lists the peer validator workers and their status.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\WorkersChainValidatorsChainIdPeersValidatorsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getWorkersChainValidatorsByChainIdPeersValidators(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getWorkersChainValidatorsByChainIdPeersValidators(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetWorkersChainValidatorsByChainIdPeersValidators($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetWorkersChainValidatorsByChainIdPeersValidators($chainId));
     }
 
     /**
@@ -920,56 +728,52 @@ class Client extends Runtime\Client\Client
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
      * @param string $peerId  A cryptographic node identity (Base58Check-encoded)
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\WorkersChainValidatorsChainIdPeersValidatorsPeerIdGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getWorkersChainValidatorsByChainIdPeersValidatorByPeerId(string $chainId, string $peerId, string $fetch = self::FETCH_OBJECT)
+    public function getWorkersChainValidatorsByChainIdPeersValidatorByPeerId(string $chainId, string $peerId)
     {
-        return $this->executeEndpoint(new Endpoint\GetWorkersChainValidatorsByChainIdPeersValidatorByPeerId($chainId, $peerId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetWorkersChainValidatorsByChainIdPeersValidatorByPeerId($chainId, $peerId));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\WorkersPrevalidatorsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * Lists the Prevalidator workers and their status.
      */
-    public function getWorkersPrevalidators(string $fetch = self::FETCH_OBJECT)
+    public function getWorkersPrevalidators()
     {
-        return $this->executeEndpoint(new Endpoint\GetWorkersPrevalidators(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetWorkersPrevalidators());
     }
 
     /**
      * Introspect the state of prevalidator workers.
      *
      * @param string $chainId A chain identifier. This is either a chain hash in Base58Check notation or a one the predefined aliases: 'main', 'test'.
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\WorkersPrevalidatorsChainIdGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getWorkersPrevalidatorByChainId(string $chainId, string $fetch = self::FETCH_OBJECT)
+    public function getWorkersPrevalidatorByChainId(string $chainId)
     {
-        return $this->executeEndpoint(new Endpoint\GetWorkersPrevalidatorByChainId($chainId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetWorkersPrevalidatorByChainId($chainId));
     }
 
-    public static function create($httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
+    /**
+     * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface>              $additionalPlugins     HttpClientInterface decorator factories, applied left-to-right after the server URL decorator
+     * @param list<\Symfony\Component\Serializer\Normalizer\NormalizerInterface|\Symfony\Component\Serializer\Normalizer\DenormalizerInterface> $additionalNormalizers
+     */
+    public static function create(?\Symfony\Contracts\HttpClient\HttpClientInterface $httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
     {
         if (null === $httpClient) {
-            $httpClient = \Http\Discovery\Psr18ClientDiscovery::find();
-            $plugins = [];
-            if (count($additionalPlugins) > 0) {
-                $plugins = array_merge($plugins, $additionalPlugins);
-            }
-            $httpClient = new \Http\Client\Common\PluginClient($httpClient, $plugins);
+            $httpClient = \Symfony\Component\HttpClient\HttpClient::create();
         }
-        $requestFactory = \Http\Discovery\Psr17FactoryDiscovery::findRequestFactory();
-        $streamFactory = \Http\Discovery\Psr17FactoryDiscovery::findStreamFactory();
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer()];
+        $plugins = [];
+        if (count($additionalPlugins) > 0) {
+            $plugins = array_merge($plugins, $additionalPlugins);
+        }
+        foreach ($plugins as $plugin) {
+            $httpClient = $plugin($httpClient);
+        }
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }
-        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true]))]);
+        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true])), new Runtime\Client\FormEncoder()]);
 
-        return new static($httpClient, $requestFactory, $serializer, $streamFactory);
+        return new static($httpClient, $serializer);
     }
 }

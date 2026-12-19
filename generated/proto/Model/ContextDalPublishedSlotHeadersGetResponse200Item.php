@@ -10,80 +10,22 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDalPublishedSlotHeadersGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDalPublishedSlotHeadersGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public string $version;
+    public int $level;
+    public int $index;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $commitment;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $version;
-    /**
-     * @var int
-     */
-    protected $level;
-    /**
-     * @var int
-     */
-    protected $index;
-    protected $commitment;
-
-    public function getVersion(): string
-    {
-        return $this->version;
-    }
-
-    public function setVersion(string $version): self
-    {
-        $this->initialized['version'] = true;
-        $this->version = $version;
-
-        return $this;
-    }
-
-    public function getLevel(): int
-    {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    public function getIndex(): int
-    {
-        return $this->index;
-    }
-
-    public function setIndex(int $index): self
-    {
-        $this->initialized['index'] = true;
-        $this->index = $index;
-
-        return $this;
-    }
-
-    public function getCommitment()
-    {
-        return $this->commitment;
-    }
-
-    public function setCommitment($commitment): self
-    {
-        $this->initialized['commitment'] = true;
-        $this->commitment = $commitment;
-
-        return $this;
+        return ['version' => 'version', 'level' => 'level', 'index' => 'index', 'commitment' => 'commitment'];
     }
 }

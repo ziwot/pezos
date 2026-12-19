@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class VotesBallotListGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class VotesBallotListGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $pkh;
+    public string $ballot;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $pkh;
-    /**
-     * @var string
-     */
-    protected $ballot;
-
-    public function getPkh()
-    {
-        return $this->pkh;
-    }
-
-    public function setPkh($pkh): self
-    {
-        $this->initialized['pkh'] = true;
-        $this->pkh = $pkh;
-
-        return $this;
-    }
-
-    public function getBallot(): string
-    {
-        return $this->ballot;
-    }
-
-    public function setBallot(string $ballot): self
-    {
-        $this->initialized['ballot'] = true;
-        $this->ballot = $ballot;
-
-        return $this;
+        return ['pkh' => 'pkh', 'ballot' => 'ballot'];
     }
 }

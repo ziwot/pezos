@@ -10,244 +10,64 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkPointsPointGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkPointsPointGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $trusted;
+    use AdditionalAndPatternProperties;
+    public bool $trusted;
     /**
      * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $greylistedUntil;
+    public $greylistedUntil;
     /**
      * The state a connection to a peer point can be in: requested (connection open from here), accepted (handshake), running (connection already established), disconnected (no connection).
+     *
+     * @var P2pPointStateOneOf0|P2pPointStateOneOf1|P2pPointStateOneOf2|P2pPointStateOneOf3
      */
-    protected $state;
-    protected $p2pPeerId;
+    public $state;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $p2pPeerId;
     /**
      * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $lastFailedConnection;
+    public $lastFailedConnection;
     /**
-     * @var list<mixed>
+     * @var list<string|UnistringOneOf1>
      */
-    protected $lastRejectedConnection;
+    public array $lastRejectedConnection;
     /**
-     * @var list<mixed>
+     * @var list<string|UnistringOneOf1>
      */
-    protected $lastEstablishedConnection;
+    public array $lastEstablishedConnection;
     /**
-     * @var list<mixed>
+     * @var list<string|UnistringOneOf1>
      */
-    protected $lastDisconnection;
+    public array $lastDisconnection;
     /**
-     * @var list<mixed>
+     * @var list<string|UnistringOneOf1>
      */
-    protected $lastSeen;
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    protected $lastMiss;
-    protected $expectedPeerId;
-
-    public function getTrusted(): bool
-    {
-        return $this->trusted;
-    }
-
-    public function setTrusted(bool $trusted): self
-    {
-        $this->initialized['trusted'] = true;
-        $this->trusted = $trusted;
-
-        return $this;
-    }
-
+    public array $lastSeen;
     /**
      * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
+     *
+     * @var string|UnistringOneOf1
      */
-    public function getGreylistedUntil()
-    {
-        return $this->greylistedUntil;
-    }
-
+    public $lastMiss;
     /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
+     * @var string|UnistringOneOf1
      */
-    public function setGreylistedUntil($greylistedUntil): self
+    public $expectedPeerId;
+
+    public function definedProperties(): array
     {
-        $this->initialized['greylistedUntil'] = true;
-        $this->greylistedUntil = $greylistedUntil;
-
-        return $this;
-    }
-
-    /**
-     * The state a connection to a peer point can be in: requested (connection open from here), accepted (handshake), running (connection already established), disconnected (no connection).
-     */
-    public function getState()
-    {
-        return $this->state;
-    }
-
-    /**
-     * The state a connection to a peer point can be in: requested (connection open from here), accepted (handshake), running (connection already established), disconnected (no connection).
-     */
-    public function setState($state): self
-    {
-        $this->initialized['state'] = true;
-        $this->state = $state;
-
-        return $this;
-    }
-
-    public function getP2pPeerId()
-    {
-        return $this->p2pPeerId;
-    }
-
-    public function setP2pPeerId($p2pPeerId): self
-    {
-        $this->initialized['p2pPeerId'] = true;
-        $this->p2pPeerId = $p2pPeerId;
-
-        return $this;
-    }
-
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    public function getLastFailedConnection()
-    {
-        return $this->lastFailedConnection;
-    }
-
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    public function setLastFailedConnection($lastFailedConnection): self
-    {
-        $this->initialized['lastFailedConnection'] = true;
-        $this->lastFailedConnection = $lastFailedConnection;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getLastRejectedConnection(): array
-    {
-        return $this->lastRejectedConnection;
-    }
-
-    /**
-     * @param list<mixed> $lastRejectedConnection
-     */
-    public function setLastRejectedConnection(array $lastRejectedConnection): self
-    {
-        $this->initialized['lastRejectedConnection'] = true;
-        $this->lastRejectedConnection = $lastRejectedConnection;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getLastEstablishedConnection(): array
-    {
-        return $this->lastEstablishedConnection;
-    }
-
-    /**
-     * @param list<mixed> $lastEstablishedConnection
-     */
-    public function setLastEstablishedConnection(array $lastEstablishedConnection): self
-    {
-        $this->initialized['lastEstablishedConnection'] = true;
-        $this->lastEstablishedConnection = $lastEstablishedConnection;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getLastDisconnection(): array
-    {
-        return $this->lastDisconnection;
-    }
-
-    /**
-     * @param list<mixed> $lastDisconnection
-     */
-    public function setLastDisconnection(array $lastDisconnection): self
-    {
-        $this->initialized['lastDisconnection'] = true;
-        $this->lastDisconnection = $lastDisconnection;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getLastSeen(): array
-    {
-        return $this->lastSeen;
-    }
-
-    /**
-     * @param list<mixed> $lastSeen
-     */
-    public function setLastSeen(array $lastSeen): self
-    {
-        $this->initialized['lastSeen'] = true;
-        $this->lastSeen = $lastSeen;
-
-        return $this;
-    }
-
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    public function getLastMiss()
-    {
-        return $this->lastMiss;
-    }
-
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    public function setLastMiss($lastMiss): self
-    {
-        $this->initialized['lastMiss'] = true;
-        $this->lastMiss = $lastMiss;
-
-        return $this;
-    }
-
-    public function getExpectedPeerId()
-    {
-        return $this->expectedPeerId;
-    }
-
-    public function setExpectedPeerId($expectedPeerId): self
-    {
-        $this->initialized['expectedPeerId'] = true;
-        $this->expectedPeerId = $expectedPeerId;
-
-        return $this;
+        return ['trusted' => 'trusted', 'greylistedUntil' => 'greylisted_until', 'state' => 'state', 'p2pPeerId' => 'p2p_peer_id', 'lastFailedConnection' => 'last_failed_connection', 'lastRejectedConnection' => 'last_rejected_connection', 'lastEstablishedConnection' => 'last_established_connection', 'lastDisconnection' => 'last_disconnection', 'lastSeen' => 'last_seen', 'lastMiss' => 'last_miss', 'expectedPeerId' => 'expected_peer_id'];
     }
 }

@@ -41,28 +41,31 @@ class ConfigGetResponse200BatcherNormalizer implements DenormalizerInterface, No
     {
         $object = new \Pezos\Generated\Rollup\Model\ConfigGetResponse200Batcher();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\ConfigGetResponse200Batcher::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('min_batch_elements', $data)) {
-            $object->setMinBatchElements($data['min_batch_elements']);
+            $object->minBatchElements = $data['min_batch_elements'];
             unset($data['min_batch_elements']);
         }
         if (\array_key_exists('min_batch_size', $data)) {
-            $object->setMinBatchSize($data['min_batch_size']);
+            $object->minBatchSize = $data['min_batch_size'];
             unset($data['min_batch_size']);
         }
         if (\array_key_exists('max_batch_elements', $data)) {
-            $object->setMaxBatchElements($data['max_batch_elements']);
+            $object->maxBatchElements = $data['max_batch_elements'];
             unset($data['max_batch_elements']);
         }
         if (\array_key_exists('max_batch_size', $data)) {
-            $object->setMaxBatchSize($data['max_batch_size']);
+            $object->maxBatchSize = $data['max_batch_size'];
             unset($data['max_batch_size']);
         }
         foreach ($data as $key => $value) {
@@ -77,19 +80,19 @@ class ConfigGetResponse200BatcherNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('minBatchElements') && null !== $data->getMinBatchElements()) {
-            $dataArray['min_batch_elements'] = $data->getMinBatchElements();
+        if (array_key_exists('minBatchElements', get_object_vars($data)) && null !== ($data->minBatchElements ?? null)) {
+            $dataArray['min_batch_elements'] = $data->minBatchElements;
         }
-        if ($data->isInitialized('minBatchSize') && null !== $data->getMinBatchSize()) {
-            $dataArray['min_batch_size'] = $data->getMinBatchSize();
+        if (array_key_exists('minBatchSize', get_object_vars($data)) && null !== ($data->minBatchSize ?? null)) {
+            $dataArray['min_batch_size'] = $data->minBatchSize;
         }
-        if ($data->isInitialized('maxBatchElements') && null !== $data->getMaxBatchElements()) {
-            $dataArray['max_batch_elements'] = $data->getMaxBatchElements();
+        if (array_key_exists('maxBatchElements', get_object_vars($data)) && null !== ($data->maxBatchElements ?? null)) {
+            $dataArray['max_batch_elements'] = $data->maxBatchElements;
         }
-        if ($data->isInitialized('maxBatchSize') && null !== $data->getMaxBatchSize()) {
-            $dataArray['max_batch_size'] = $data->getMaxBatchSize();
+        if (array_key_exists('maxBatchSize', get_object_vars($data)) && null !== ($data->maxBatchSize ?? null)) {
+            $dataArray['max_batch_size'] = $data->maxBatchSize;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

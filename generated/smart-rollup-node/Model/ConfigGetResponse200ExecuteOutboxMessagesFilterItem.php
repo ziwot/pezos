@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class ConfigGetResponse200ExecuteOutboxMessagesFilterItem extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200ExecuteOutboxMessagesFilterItem implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransaction $transaction;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransaction
-     */
-    protected $transaction;
-
-    public function getTransaction(): ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransaction
-    {
-        return $this->transaction;
-    }
-
-    public function setTransaction(ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransaction $transaction): self
-    {
-        $this->initialized['transaction'] = true;
-        $this->transaction = $transaction;
-
-        return $this;
+        return ['transaction' => 'transaction'];
     }
 }

@@ -41,25 +41,60 @@ class ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransactionNormalizer i
     {
         $object = new \Pezos\Generated\Rollup\Model\ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransaction();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransaction::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('destination', $data)) {
-            $object->setDestination($data['destination']);
+            $value = $data['destination'];
+            if (is_array($data['destination']) && $this->isOnlyNumericKeys($data['destination'])) {
+                $values = [];
+                foreach ($data['destination'] as $value_1) {
+                    $value_2 = $value_1;
+                    if (is_string($value_1)) {
+                        $value_2 = $value_1;
+                    } elseif (is_array($value_1) and \array_key_exists('invalid_utf8_string', $value_1)) {
+                        $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+                    }
+                    $values[] = $value_2;
+                }
+                $value = $values;
+            } elseif (is_string($data['destination'])) {
+                $value = $data['destination'];
+            }
+            $object->destination = $value;
             unset($data['destination']);
         }
         if (\array_key_exists('entrypoint', $data)) {
-            $object->setEntrypoint($data['entrypoint']);
+            $value_3 = $data['entrypoint'];
+            if (is_array($data['entrypoint']) && $this->isOnlyNumericKeys($data['entrypoint'])) {
+                $values_1 = [];
+                foreach ($data['entrypoint'] as $value_4) {
+                    $value_5 = $value_4;
+                    if (is_string($value_4)) {
+                        $value_5 = $value_4;
+                    } elseif (is_array($value_4) and \array_key_exists('invalid_utf8_string', $value_4)) {
+                        $value_5 = $this->denormalizer->denormalize($value_4, \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+                    }
+                    $values_1[] = $value_5;
+                }
+                $value_3 = $values_1;
+            } elseif (is_string($data['entrypoint'])) {
+                $value_3 = $data['entrypoint'];
+            }
+            $object->entrypoint = $value_3;
             unset($data['entrypoint']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_6) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_6;
             }
         }
 
@@ -69,11 +104,45 @@ class ConfigGetResponse200ExecuteOutboxMessagesFilterItemTransactionNormalizer i
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['destination'] = $data->getDestination();
-        $dataArray['entrypoint'] = $data->getEntrypoint();
-        foreach ($data as $key => $value) {
+        $value = $data->destination;
+        if (is_array($data->destination)) {
+            $values = [];
+            foreach ($data->destination as $value_1) {
+                $value_2 = $value_1;
+                if (is_string($value_1)) {
+                    $value_2 = $value_1;
+                } elseif (is_object($value_1)) {
+                    $normalized = $this->normalizer->normalize($value_1, 'json', $context);
+                    $value_2 = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+                }
+                $values[] = $value_2;
+            }
+            $value = $values;
+        } elseif (is_string($data->destination)) {
+            $value = $data->destination;
+        }
+        $dataArray['destination'] = $value;
+        $value_3 = $data->entrypoint;
+        if (is_array($data->entrypoint)) {
+            $values_1 = [];
+            foreach ($data->entrypoint as $value_4) {
+                $value_5 = $value_4;
+                if (is_string($value_4)) {
+                    $value_5 = $value_4;
+                } elseif (is_object($value_4)) {
+                    $normalized_1 = $this->normalizer->normalize($value_4, 'json', $context);
+                    $value_5 = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+                }
+                $values_1[] = $value_5;
+            }
+            $value_3 = $values_1;
+        } elseif (is_string($data->entrypoint)) {
+            $value_3 = $data->entrypoint;
+        }
+        $dataArray['entrypoint'] = $value_3;
+        foreach ($data->additionalPropertyEntries() as $key => $value_6) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_6;
             }
         }
 

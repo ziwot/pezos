@@ -41,12 +41,15 @@ class AdminInjectorQueuesGetResponse200ItemNormalizer implements DenormalizerInt
     {
         $object = new \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('tags', $data)) {
@@ -54,20 +57,38 @@ class AdminInjectorQueuesGetResponse200ItemNormalizer implements DenormalizerInt
             foreach ($data['tags'] as $value) {
                 $values[] = $value;
             }
-            $object->setTags($values);
+            $object->tags = $values;
             unset($data['tags']);
         }
         if (\array_key_exists('queue', $data)) {
             $values_1 = [];
             foreach ($data['queue'] as $value_1) {
-                $values_1[] = $value_1;
+                $value_2 = $value_1;
+                if ((is_array($value_1) and (\array_key_exists('kind', $value_1) and $value_1['kind'] == 'add_messages') and \array_key_exists('message', $value_1)) && ($value_1['kind'] ?? null) === 'add_messages') {
+                    $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf0::class, 'json', $context);
+                } elseif ((is_array($value_1) and (\array_key_exists('kind', $value_1) and $value_1['kind'] == 'cement') and \array_key_exists('rollup', $value_1) and \array_key_exists('commitment', $value_1)) && ($value_1['kind'] ?? null) === 'cement') {
+                    $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf1::class, 'json', $context);
+                } elseif ((is_array($value_1) and (\array_key_exists('kind', $value_1) and $value_1['kind'] == 'publish') and \array_key_exists('rollup', $value_1) and \array_key_exists('commitment', $value_1)) && ($value_1['kind'] ?? null) === 'publish') {
+                    $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf2::class, 'json', $context);
+                } elseif ((is_array($value_1) and (\array_key_exists('kind', $value_1) and $value_1['kind'] == 'refute') and \array_key_exists('rollup', $value_1) and \array_key_exists('opponent', $value_1) and \array_key_exists('refutation', $value_1)) && ($value_1['kind'] ?? null) === 'refute') {
+                    $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf3::class, 'json', $context);
+                } elseif ((is_array($value_1) and (\array_key_exists('kind', $value_1) and $value_1['kind'] == 'timeout') and \array_key_exists('rollup', $value_1) and \array_key_exists('stakers', $value_1)) && ($value_1['kind'] ?? null) === 'timeout') {
+                    $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf4::class, 'json', $context);
+                } elseif ((is_array($value_1) and (\array_key_exists('kind', $value_1) and $value_1['kind'] == 'recover') and \array_key_exists('rollup', $value_1) and \array_key_exists('staker', $value_1)) && ($value_1['kind'] ?? null) === 'recover') {
+                    $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf5::class, 'json', $context);
+                } elseif ((is_array($value_1) and (\array_key_exists('kind', $value_1) and $value_1['kind'] == 'execute_outbox_message') and \array_key_exists('rollup', $value_1) and \array_key_exists('cemented_commitment', $value_1) and \array_key_exists('proof', $value_1)) && ($value_1['kind'] ?? null) === 'execute_outbox_message') {
+                    $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf6::class, 'json', $context);
+                } elseif ((is_array($value_1) and (\array_key_exists('kind', $value_1) and $value_1['kind'] == 'publish_dal_commitment') and \array_key_exists('slot_index', $value_1) and \array_key_exists('commitment', $value_1) and \array_key_exists('commitment_proof', $value_1)) && ($value_1['kind'] ?? null) === 'publish_dal_commitment') {
+                    $value_2 = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200ItemQueueItemOneOf7::class, 'json', $context);
+                }
+                $values_1[] = $value_2;
             }
-            $object->setQueue($values_1);
+            $object->queue = $values_1;
             unset($data['queue']);
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_2;
+                $object[$key] = $value_3;
             }
         }
 
@@ -77,19 +98,57 @@ class AdminInjectorQueuesGetResponse200ItemNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getTags() as $value) {
-            $values[] = $value;
+        if (!array_key_exists('tags', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200Item::class, 'tags');
+        }
+        $values = null;
+        if (null !== $data->tags) {
+            $values = [];
+            foreach ($data->tags as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['tags'] = $values;
-        $values_1 = [];
-        foreach ($data->getQueue() as $value_1) {
-            $values_1[] = $value_1;
+        if (!array_key_exists('queue', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\AdminInjectorQueuesGetResponse200Item::class, 'queue');
+        }
+        $values_1 = null;
+        if (null !== $data->queue) {
+            $values_1 = [];
+            foreach ($data->queue as $value_1) {
+                $value_2 = $value_1;
+                if (is_object($value_1)) {
+                    $normalized = $this->normalizer->normalize($value_1, 'json', $context);
+                    $value_2 = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+                } elseif (is_object($value_1)) {
+                    $normalized_1 = $this->normalizer->normalize($value_1, 'json', $context);
+                    $value_2 = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+                } elseif (is_object($value_1)) {
+                    $normalized_2 = $this->normalizer->normalize($value_1, 'json', $context);
+                    $value_2 = \is_iterable($normalized_2) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_2) : $normalized_2;
+                } elseif (is_object($value_1)) {
+                    $normalized_3 = $this->normalizer->normalize($value_1, 'json', $context);
+                    $value_2 = \is_iterable($normalized_3) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_3) : $normalized_3;
+                } elseif (is_object($value_1)) {
+                    $normalized_4 = $this->normalizer->normalize($value_1, 'json', $context);
+                    $value_2 = \is_iterable($normalized_4) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_4) : $normalized_4;
+                } elseif (is_object($value_1)) {
+                    $normalized_5 = $this->normalizer->normalize($value_1, 'json', $context);
+                    $value_2 = \is_iterable($normalized_5) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_5) : $normalized_5;
+                } elseif (is_object($value_1)) {
+                    $normalized_6 = $this->normalizer->normalize($value_1, 'json', $context);
+                    $value_2 = \is_iterable($normalized_6) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_6) : $normalized_6;
+                } elseif (is_object($value_1)) {
+                    $normalized_7 = $this->normalizer->normalize($value_1, 'json', $context);
+                    $value_2 = \is_iterable($normalized_7) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_7) : $normalized_7;
+                }
+                $values_1[] = $value_2;
+            }
         }
         $dataArray['queue'] = $values_1;
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_2;
+                $dataArray[$key] = $value_3;
             }
         }
 

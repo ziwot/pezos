@@ -10,65 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class LocalBatcherQueueGetResponse200ItemMessage extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class LocalBatcherQueueGetResponse200ItemMessage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * A hex encoded smart rollup message.
-     *
-     * @var string
-     */
-    protected $content;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $counter;
-
+    use AdditionalAndPatternProperties;
     /**
      * A hex encoded smart rollup message.
      */
-    public function getContent(): string
-    {
-        return $this->content;
-    }
-
-    /**
-     * A hex encoded smart rollup message.
-     */
-    public function setContent(string $content): self
-    {
-        $this->initialized['content'] = true;
-        $this->content = $content;
-
-        return $this;
-    }
-
+    public string $content;
     /**
      * Decimal representation of a positive big number.
      */
-    public function getCounter(): string
-    {
-        return $this->counter;
-    }
+    public string $counter;
 
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setCounter(string $counter): self
+    public function definedProperties(): array
     {
-        $this->initialized['counter'] = true;
-        $this->counter = $counter;
-
-        return $this;
+        return ['content' => 'content', 'counter' => 'counter'];
     }
 }

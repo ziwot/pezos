@@ -10,74 +10,21 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ConfigGetResponse200ShellPrevalidator extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200ShellPrevalidator implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * A span of time, as seen by the local computer.
-     *
-     * @var float
-     */
-    protected $operationsRequestTimeout;
-    /**
-     * @var int
-     */
-    protected $maxRefusedOperations;
-    /**
-     * @var int
-     */
-    protected $operationsBatchSize;
-
+    use AdditionalAndPatternProperties;
     /**
      * A span of time, as seen by the local computer.
      */
-    public function getOperationsRequestTimeout(): float
+    public float $operationsRequestTimeout;
+    public int $maxRefusedOperations;
+    public int $operationsBatchSize;
+
+    public function definedProperties(): array
     {
-        return $this->operationsRequestTimeout;
-    }
-
-    /**
-     * A span of time, as seen by the local computer.
-     */
-    public function setOperationsRequestTimeout(float $operationsRequestTimeout): self
-    {
-        $this->initialized['operationsRequestTimeout'] = true;
-        $this->operationsRequestTimeout = $operationsRequestTimeout;
-
-        return $this;
-    }
-
-    public function getMaxRefusedOperations(): int
-    {
-        return $this->maxRefusedOperations;
-    }
-
-    public function setMaxRefusedOperations(int $maxRefusedOperations): self
-    {
-        $this->initialized['maxRefusedOperations'] = true;
-        $this->maxRefusedOperations = $maxRefusedOperations;
-
-        return $this;
-    }
-
-    public function getOperationsBatchSize(): int
-    {
-        return $this->operationsBatchSize;
-    }
-
-    public function setOperationsBatchSize(int $operationsBatchSize): self
-    {
-        $this->initialized['operationsBatchSize'] = true;
-        $this->operationsBatchSize = $operationsBatchSize;
-
-        return $this;
+        return ['operationsRequestTimeout' => 'operations_request_timeout', 'maxRefusedOperations' => 'max_refused_operations', 'operationsBatchSize' => 'operations_batch_size'];
     }
 }

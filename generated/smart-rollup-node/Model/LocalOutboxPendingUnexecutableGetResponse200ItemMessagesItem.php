@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItem extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItem implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public int $messageIndex;
     /**
-     * @var array
+     * @var LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf0|LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf1|LocalOutboxPendingUnexecutableGetResponse200ItemMessagesItemMessageOneOf2
      */
-    protected $initialized = [];
+    public $message;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $messageIndex;
-    protected $message;
-
-    public function getMessageIndex(): int
-    {
-        return $this->messageIndex;
-    }
-
-    public function setMessageIndex(int $messageIndex): self
-    {
-        $this->initialized['messageIndex'] = true;
-        $this->messageIndex = $messageIndex;
-
-        return $this;
-    }
-
-    public function getMessage()
-    {
-        return $this->message;
-    }
-
-    public function setMessage($message): self
-    {
-        $this->initialized['message'] = true;
-        $this->message = $message;
-
-        return $this;
+        return ['messageIndex' => 'message_index', 'message' => 'message'];
     }
 }

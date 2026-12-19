@@ -41,20 +41,23 @@ class ContextDelegatesPkhGetResponse200PendingStakingParametersItemNormalizer im
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200PendingStakingParametersItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200PendingStakingParametersItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('cycle', $data)) {
-            $object->setCycle($data['cycle']);
+            $object->cycle = $data['cycle'];
             unset($data['cycle']);
         }
         if (\array_key_exists('parameters', $data)) {
-            $object->setParameters($this->denormalizer->denormalize($data['parameters'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200PendingStakingParametersItemParameters::class, 'json', $context));
+            $object->parameters = $this->denormalizer->denormalize($data['parameters'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200PendingStakingParametersItemParameters::class, 'json', $context);
             unset($data['parameters']);
         }
         foreach ($data as $key => $value) {
@@ -69,9 +72,16 @@ class ContextDelegatesPkhGetResponse200PendingStakingParametersItemNormalizer im
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['cycle'] = $data->getCycle();
-        $dataArray['parameters'] = $this->normalizer->normalize($data->getParameters(), 'json', $context);
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('cycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200PendingStakingParametersItem::class, 'cycle');
+        }
+        $dataArray['cycle'] = $data->cycle;
+        if (!array_key_exists('parameters', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200PendingStakingParametersItem::class, 'parameters');
+        }
+        $normalized = $data->parameters === null ? null : $this->normalizer->normalize($data->parameters, 'json', $context);
+        $dataArray['parameters'] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

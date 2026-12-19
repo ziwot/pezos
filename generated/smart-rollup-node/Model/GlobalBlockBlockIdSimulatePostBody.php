@@ -10,125 +10,39 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class GlobalBlockBlockIdSimulatePostBody extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class GlobalBlockBlockIdSimulatePostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Serialized messages for simulation.
      *
      * @var list<string>
      */
-    protected $messages;
+    public array $messages;
     /**
      * Pages (at most 4kB) to be used for revelation ticks.
      *
      * @var list<string>
      */
-    protected $revealPages;
+    public array $revealPages;
     /**
      * Paths in the PVM to inspect after the simulation.
      *
-     * @var list<mixed>
+     * @var list<GlobalBlockBlockIdSimulatePostBodyInsightRequestsItemOneOf0|GlobalBlockBlockIdSimulatePostBodyInsightRequestsItemOneOf1>
      */
-    protected $insightRequests;
+    public array $insightRequests;
     /**
      * File in which to emit kernel logs. This file will be created in <data-dir>/simulation_kernel_logs/, where <data-dir> is the data directory of the rollup node.
-     */
-    protected $logKernelDebugFile;
-
-    /**
-     * Serialized messages for simulation.
      *
-     * @return list<string>
+     * @var string|UnistringOneOf1
      */
-    public function getMessages(): array
+    public $logKernelDebugFile;
+
+    public function definedProperties(): array
     {
-        return $this->messages;
-    }
-
-    /**
-     * Serialized messages for simulation.
-     *
-     * @param list<string> $messages
-     */
-    public function setMessages(array $messages): self
-    {
-        $this->initialized['messages'] = true;
-        $this->messages = $messages;
-
-        return $this;
-    }
-
-    /**
-     * Pages (at most 4kB) to be used for revelation ticks.
-     *
-     * @return list<string>
-     */
-    public function getRevealPages(): array
-    {
-        return $this->revealPages;
-    }
-
-    /**
-     * Pages (at most 4kB) to be used for revelation ticks.
-     *
-     * @param list<string> $revealPages
-     */
-    public function setRevealPages(array $revealPages): self
-    {
-        $this->initialized['revealPages'] = true;
-        $this->revealPages = $revealPages;
-
-        return $this;
-    }
-
-    /**
-     * Paths in the PVM to inspect after the simulation.
-     *
-     * @return list<mixed>
-     */
-    public function getInsightRequests(): array
-    {
-        return $this->insightRequests;
-    }
-
-    /**
-     * Paths in the PVM to inspect after the simulation.
-     *
-     * @param list<mixed> $insightRequests
-     */
-    public function setInsightRequests(array $insightRequests): self
-    {
-        $this->initialized['insightRequests'] = true;
-        $this->insightRequests = $insightRequests;
-
-        return $this;
-    }
-
-    /**
-     * File in which to emit kernel logs. This file will be created in <data-dir>/simulation_kernel_logs/, where <data-dir> is the data directory of the rollup node.
-     */
-    public function getLogKernelDebugFile()
-    {
-        return $this->logKernelDebugFile;
-    }
-
-    /**
-     * File in which to emit kernel logs. This file will be created in <data-dir>/simulation_kernel_logs/, where <data-dir> is the data directory of the rollup node.
-     */
-    public function setLogKernelDebugFile($logKernelDebugFile): self
-    {
-        $this->initialized['logKernelDebugFile'] = true;
-        $this->logKernelDebugFile = $logKernelDebugFile;
-
-        return $this;
+        return ['messages' => 'messages', 'revealPages' => 'reveal_pages', 'insightRequests' => 'insight_requests', 'logKernelDebugFile' => 'log_kernel_debug_file'];
     }
 }

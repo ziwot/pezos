@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsEntrypointsPostResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class HelpersScriptsEntrypointsPostResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<HelpersScriptsEntrypointsPostResponse200UnreachableItem>
      */
-    protected $unreachable;
-    /**
-     * @var HelpersScriptsEntrypointsPostResponse200Entrypoints
-     */
-    protected $entrypoints;
+    public array $unreachable;
+    public HelpersScriptsEntrypointsPostResponse200Entrypoints $entrypoints;
 
-    /**
-     * @return list<HelpersScriptsEntrypointsPostResponse200UnreachableItem>
-     */
-    public function getUnreachable(): array
+    public function definedProperties(): array
     {
-        return $this->unreachable;
-    }
-
-    /**
-     * @param list<HelpersScriptsEntrypointsPostResponse200UnreachableItem> $unreachable
-     */
-    public function setUnreachable(array $unreachable): self
-    {
-        $this->initialized['unreachable'] = true;
-        $this->unreachable = $unreachable;
-
-        return $this;
-    }
-
-    public function getEntrypoints(): HelpersScriptsEntrypointsPostResponse200Entrypoints
-    {
-        return $this->entrypoints;
-    }
-
-    public function setEntrypoints(HelpersScriptsEntrypointsPostResponse200Entrypoints $entrypoints): self
-    {
-        $this->initialized['entrypoints'] = true;
-        $this->entrypoints = $entrypoints;
-
-        return $this;
+        return ['unreachable' => 'unreachable', 'entrypoints' => 'entrypoints'];
     }
 }

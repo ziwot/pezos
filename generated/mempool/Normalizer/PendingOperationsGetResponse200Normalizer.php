@@ -41,12 +41,15 @@ class PendingOperationsGetResponse200Normalizer implements DenormalizerInterface
     {
         $object = new \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('validated', $data)) {
@@ -54,7 +57,7 @@ class PendingOperationsGetResponse200Normalizer implements DenormalizerInterface
             foreach ($data['validated'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200ValidatedItem::class, 'json', $context);
             }
-            $object->setValidated($values);
+            $object->validated = $values;
             unset($data['validated']);
         }
         if (\array_key_exists('refused', $data)) {
@@ -62,7 +65,7 @@ class PendingOperationsGetResponse200Normalizer implements DenormalizerInterface
             foreach ($data['refused'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200RefusedItem::class, 'json', $context);
             }
-            $object->setRefused($values_1);
+            $object->refused = $values_1;
             unset($data['refused']);
         }
         if (\array_key_exists('outdated', $data)) {
@@ -70,7 +73,7 @@ class PendingOperationsGetResponse200Normalizer implements DenormalizerInterface
             foreach ($data['outdated'] as $value_2) {
                 $values_2[] = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200OutdatedItem::class, 'json', $context);
             }
-            $object->setOutdated($values_2);
+            $object->outdated = $values_2;
             unset($data['outdated']);
         }
         if (\array_key_exists('branch_refused', $data)) {
@@ -78,7 +81,7 @@ class PendingOperationsGetResponse200Normalizer implements DenormalizerInterface
             foreach ($data['branch_refused'] as $value_3) {
                 $values_3[] = $this->denormalizer->denormalize($value_3, \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200BranchRefusedItem::class, 'json', $context);
             }
-            $object->setBranchRefused($values_3);
+            $object->branchRefused = $values_3;
             unset($data['branch_refused']);
         }
         if (\array_key_exists('branch_delayed', $data)) {
@@ -86,7 +89,7 @@ class PendingOperationsGetResponse200Normalizer implements DenormalizerInterface
             foreach ($data['branch_delayed'] as $value_4) {
                 $values_4[] = $this->denormalizer->denormalize($value_4, \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200BranchDelayedItem::class, 'json', $context);
             }
-            $object->setBranchDelayed($values_4);
+            $object->branchDelayed = $values_4;
             unset($data['branch_delayed']);
         }
         if (\array_key_exists('unprocessed', $data)) {
@@ -94,7 +97,7 @@ class PendingOperationsGetResponse200Normalizer implements DenormalizerInterface
             foreach ($data['unprocessed'] as $value_5) {
                 $values_5[] = $this->denormalizer->denormalize($value_5, \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200UnprocessedItem::class, 'json', $context);
             }
-            $object->setUnprocessed($values_5);
+            $object->unprocessed = $values_5;
             unset($data['unprocessed']);
         }
         foreach ($data as $key => $value_6) {
@@ -109,37 +112,79 @@ class PendingOperationsGetResponse200Normalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getValidated() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        if (!array_key_exists('validated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200::class, 'validated');
+        }
+        $values = null;
+        if (null !== $data->validated) {
+            $values = [];
+            foreach ($data->validated as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['validated'] = $values;
-        $values_1 = [];
-        foreach ($data->getRefused() as $value_1) {
-            $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+        if (!array_key_exists('refused', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200::class, 'refused');
+        }
+        $values_1 = null;
+        if (null !== $data->refused) {
+            $values_1 = [];
+            foreach ($data->refused as $value_1) {
+                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_1) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
         }
         $dataArray['refused'] = $values_1;
-        $values_2 = [];
-        foreach ($data->getOutdated() as $value_2) {
-            $values_2[] = $this->normalizer->normalize($value_2, 'json', $context);
+        if (!array_key_exists('outdated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200::class, 'outdated');
+        }
+        $values_2 = null;
+        if (null !== $data->outdated) {
+            $values_2 = [];
+            foreach ($data->outdated as $value_2) {
+                $normalized_2 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $values_2[] = \is_iterable($normalized_2) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
         }
         $dataArray['outdated'] = $values_2;
-        $values_3 = [];
-        foreach ($data->getBranchRefused() as $value_3) {
-            $values_3[] = $this->normalizer->normalize($value_3, 'json', $context);
+        if (!array_key_exists('branchRefused', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200::class, 'branchRefused');
+        }
+        $values_3 = null;
+        if (null !== $data->branchRefused) {
+            $values_3 = [];
+            foreach ($data->branchRefused as $value_3) {
+                $normalized_3 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $context);
+                $values_3[] = \is_iterable($normalized_3) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_3) : $normalized_3;
+            }
         }
         $dataArray['branch_refused'] = $values_3;
-        $values_4 = [];
-        foreach ($data->getBranchDelayed() as $value_4) {
-            $values_4[] = $this->normalizer->normalize($value_4, 'json', $context);
+        if (!array_key_exists('branchDelayed', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200::class, 'branchDelayed');
+        }
+        $values_4 = null;
+        if (null !== $data->branchDelayed) {
+            $values_4 = [];
+            foreach ($data->branchDelayed as $value_4) {
+                $normalized_4 = $value_4 === null ? null : $this->normalizer->normalize($value_4, 'json', $context);
+                $values_4[] = \is_iterable($normalized_4) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_4) : $normalized_4;
+            }
         }
         $dataArray['branch_delayed'] = $values_4;
-        $values_5 = [];
-        foreach ($data->getUnprocessed() as $value_5) {
-            $values_5[] = $this->normalizer->normalize($value_5, 'json', $context);
+        if (!array_key_exists('unprocessed', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200::class, 'unprocessed');
+        }
+        $values_5 = null;
+        if (null !== $data->unprocessed) {
+            $values_5 = [];
+            foreach ($data->unprocessed as $value_5) {
+                $normalized_5 = $value_5 === null ? null : $this->normalizer->normalize($value_5, 'json', $context);
+                $values_5[] = \is_iterable($normalized_5) ? new \Pezos\Generated\Mempool\Runtime\JsonObject($normalized_5) : $normalized_5;
+            }
         }
         $dataArray['unprocessed'] = $values_5;
-        foreach ($data as $key => $value_6) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_6) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_6;
             }

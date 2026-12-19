@@ -41,12 +41,15 @@ class ContextDelegatesPkhGetResponse200Normalizer implements DenormalizerInterfa
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('deactivated', $data) && \is_int($data['deactivated'])) {
@@ -56,27 +59,27 @@ class ContextDelegatesPkhGetResponse200Normalizer implements DenormalizerInterfa
             $data['is_forbidden'] = (bool) $data['is_forbidden'];
         }
         if (\array_key_exists('deactivated', $data)) {
-            $object->setDeactivated($data['deactivated']);
+            $object->deactivated = $data['deactivated'];
             unset($data['deactivated']);
         }
         if (\array_key_exists('is_forbidden', $data)) {
-            $object->setIsForbidden($data['is_forbidden']);
+            $object->isForbidden = $data['is_forbidden'];
             unset($data['is_forbidden']);
         }
         if (\array_key_exists('participation', $data)) {
-            $object->setParticipation($this->denormalizer->denormalize($data['participation'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200Participation::class, 'json', $context));
+            $object->participation = $this->denormalizer->denormalize($data['participation'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200Participation::class, 'json', $context);
             unset($data['participation']);
         }
         if (\array_key_exists('dal_participation', $data)) {
-            $object->setDalParticipation($this->denormalizer->denormalize($data['dal_participation'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DalParticipation::class, 'json', $context));
+            $object->dalParticipation = $this->denormalizer->denormalize($data['dal_participation'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DalParticipation::class, 'json', $context);
             unset($data['dal_participation']);
         }
         if (\array_key_exists('grace_period', $data)) {
-            $object->setGracePeriod($data['grace_period']);
+            $object->gracePeriod = $data['grace_period'];
             unset($data['grace_period']);
         }
         if (\array_key_exists('active_staking_parameters', $data)) {
-            $object->setActiveStakingParameters($this->denormalizer->denormalize($data['active_staking_parameters'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200ActiveStakingParameters::class, 'json', $context));
+            $object->activeStakingParameters = $this->denormalizer->denormalize($data['active_staking_parameters'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200ActiveStakingParameters::class, 'json', $context);
             unset($data['active_staking_parameters']);
         }
         if (\array_key_exists('pending_staking_parameters', $data)) {
@@ -84,43 +87,43 @@ class ContextDelegatesPkhGetResponse200Normalizer implements DenormalizerInterfa
             foreach ($data['pending_staking_parameters'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200PendingStakingParametersItem::class, 'json', $context);
             }
-            $object->setPendingStakingParameters($values);
+            $object->pendingStakingParameters = $values;
             unset($data['pending_staking_parameters']);
         }
         if (\array_key_exists('baking_power', $data)) {
-            $object->setBakingPower($data['baking_power']);
+            $object->bakingPower = $data['baking_power'];
             unset($data['baking_power']);
         }
         if (\array_key_exists('total_staked', $data)) {
-            $object->setTotalStaked($data['total_staked']);
+            $object->totalStaked = $data['total_staked'];
             unset($data['total_staked']);
         }
         if (\array_key_exists('total_delegated', $data)) {
-            $object->setTotalDelegated($data['total_delegated']);
+            $object->totalDelegated = $data['total_delegated'];
             unset($data['total_delegated']);
         }
         if (\array_key_exists('min_delegated_in_current_cycle', $data)) {
-            $object->setMinDelegatedInCurrentCycle($this->denormalizer->denormalize($data['min_delegated_in_current_cycle'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200MinDelegatedInCurrentCycle::class, 'json', $context));
+            $object->minDelegatedInCurrentCycle = $this->denormalizer->denormalize($data['min_delegated_in_current_cycle'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200MinDelegatedInCurrentCycle::class, 'json', $context);
             unset($data['min_delegated_in_current_cycle']);
         }
         if (\array_key_exists('own_full_balance', $data)) {
-            $object->setOwnFullBalance($data['own_full_balance']);
+            $object->ownFullBalance = $data['own_full_balance'];
             unset($data['own_full_balance']);
         }
         if (\array_key_exists('own_staked', $data)) {
-            $object->setOwnStaked($data['own_staked']);
+            $object->ownStaked = $data['own_staked'];
             unset($data['own_staked']);
         }
         if (\array_key_exists('own_delegated', $data)) {
-            $object->setOwnDelegated($data['own_delegated']);
+            $object->ownDelegated = $data['own_delegated'];
             unset($data['own_delegated']);
         }
         if (\array_key_exists('external_staked', $data)) {
-            $object->setExternalStaked($data['external_staked']);
+            $object->externalStaked = $data['external_staked'];
             unset($data['external_staked']);
         }
         if (\array_key_exists('external_delegated', $data)) {
-            $object->setExternalDelegated($data['external_delegated']);
+            $object->externalDelegated = $data['external_delegated'];
             unset($data['external_delegated']);
         }
         if (\array_key_exists('total_unstaked_per_cycle', $data)) {
@@ -128,7 +131,7 @@ class ContextDelegatesPkhGetResponse200Normalizer implements DenormalizerInterfa
             foreach ($data['total_unstaked_per_cycle'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200TotalUnstakedPerCycleItem::class, 'json', $context);
             }
-            $object->setTotalUnstakedPerCycle($values_1);
+            $object->totalUnstakedPerCycle = $values_1;
             unset($data['total_unstaked_per_cycle']);
         }
         if (\array_key_exists('denunciations', $data)) {
@@ -136,35 +139,35 @@ class ContextDelegatesPkhGetResponse200Normalizer implements DenormalizerInterfa
             foreach ($data['denunciations'] as $value_2) {
                 $values_2[] = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DenunciationsItem::class, 'json', $context);
             }
-            $object->setDenunciations($values_2);
+            $object->denunciations = $values_2;
             unset($data['denunciations']);
         }
         if (\array_key_exists('estimated_shared_pending_slashed_amount', $data)) {
-            $object->setEstimatedSharedPendingSlashedAmount($data['estimated_shared_pending_slashed_amount']);
+            $object->estimatedSharedPendingSlashedAmount = $data['estimated_shared_pending_slashed_amount'];
             unset($data['estimated_shared_pending_slashed_amount']);
         }
         if (\array_key_exists('staking_denominator', $data)) {
-            $object->setStakingDenominator($data['staking_denominator']);
+            $object->stakingDenominator = $data['staking_denominator'];
             unset($data['staking_denominator']);
         }
         if (\array_key_exists('current_voting_power', $data)) {
-            $object->setCurrentVotingPower($data['current_voting_power']);
+            $object->currentVotingPower = $data['current_voting_power'];
             unset($data['current_voting_power']);
         }
         if (\array_key_exists('voting_power', $data)) {
-            $object->setVotingPower($data['voting_power']);
+            $object->votingPower = $data['voting_power'];
             unset($data['voting_power']);
         }
         if (\array_key_exists('voting_info', $data)) {
-            $object->setVotingInfo($this->denormalizer->denormalize($data['voting_info'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200VotingInfo::class, 'json', $context));
+            $object->votingInfo = $this->denormalizer->denormalize($data['voting_info'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200VotingInfo::class, 'json', $context);
             unset($data['voting_info']);
         }
         if (\array_key_exists('consensus_key', $data)) {
-            $object->setConsensusKey($this->denormalizer->denormalize($data['consensus_key'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200ConsensusKey::class, 'json', $context));
+            $object->consensusKey = $this->denormalizer->denormalize($data['consensus_key'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200ConsensusKey::class, 'json', $context);
             unset($data['consensus_key']);
         }
         if (\array_key_exists('companion_key', $data)) {
-            $object->setCompanionKey($this->denormalizer->denormalize($data['companion_key'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200CompanionKey::class, 'json', $context));
+            $object->companionKey = $this->denormalizer->denormalize($data['companion_key'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200CompanionKey::class, 'json', $context);
             unset($data['companion_key']);
         }
         if (\array_key_exists('stakers', $data)) {
@@ -172,20 +175,26 @@ class ContextDelegatesPkhGetResponse200Normalizer implements DenormalizerInterfa
             foreach ($data['stakers'] as $value_3) {
                 $values_3[] = $this->denormalizer->denormalize($value_3, \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200StakersItem::class, 'json', $context);
             }
-            $object->setStakers($values_3);
+            $object->stakers = $values_3;
             unset($data['stakers']);
         }
         if (\array_key_exists('delegators', $data)) {
             $values_4 = [];
             foreach ($data['delegators'] as $value_4) {
-                $values_4[] = $value_4;
+                $value_5 = $value_4;
+                if (is_string($value_4)) {
+                    $value_5 = $value_4;
+                } elseif (is_array($value_4) and \array_key_exists('invalid_utf8_string', $value_4)) {
+                    $value_5 = $this->denormalizer->denormalize($value_4, \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values_4[] = $value_5;
             }
-            $object->setDelegators($values_4);
+            $object->delegators = $values_4;
             unset($data['delegators']);
         }
-        foreach ($data as $key => $value_5) {
+        foreach ($data as $key => $value_6) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_5;
+                $object[$key] = $value_6;
             }
         }
 
@@ -195,58 +204,169 @@ class ContextDelegatesPkhGetResponse200Normalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['deactivated'] = $data->getDeactivated();
-        $dataArray['is_forbidden'] = $data->getIsForbidden();
-        $dataArray['participation'] = $this->normalizer->normalize($data->getParticipation(), 'json', $context);
-        if ($data->isInitialized('dalParticipation') && null !== $data->getDalParticipation()) {
-            $dataArray['dal_participation'] = $this->normalizer->normalize($data->getDalParticipation(), 'json', $context);
+        if (!array_key_exists('deactivated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'deactivated');
         }
-        $dataArray['grace_period'] = $data->getGracePeriod();
-        $dataArray['active_staking_parameters'] = $this->normalizer->normalize($data->getActiveStakingParameters(), 'json', $context);
-        $values = [];
-        foreach ($data->getPendingStakingParameters() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $dataArray['deactivated'] = $data->deactivated;
+        if (!array_key_exists('isForbidden', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'isForbidden');
+        }
+        $dataArray['is_forbidden'] = $data->isForbidden;
+        if (!array_key_exists('participation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'participation');
+        }
+        $normalized = $data->participation === null ? null : $this->normalizer->normalize($data->participation, 'json', $context);
+        $dataArray['participation'] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('dalParticipation', get_object_vars($data)) && null !== ($data->dalParticipation ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->dalParticipation, 'json', $context);
+            $dataArray['dal_participation'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        if (!array_key_exists('gracePeriod', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'gracePeriod');
+        }
+        $dataArray['grace_period'] = $data->gracePeriod;
+        if (!array_key_exists('activeStakingParameters', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'activeStakingParameters');
+        }
+        $normalized_2 = $data->activeStakingParameters === null ? null : $this->normalizer->normalize($data->activeStakingParameters, 'json', $context);
+        $dataArray['active_staking_parameters'] = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (!array_key_exists('pendingStakingParameters', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'pendingStakingParameters');
+        }
+        $values = null;
+        if (null !== $data->pendingStakingParameters) {
+            $values = [];
+            foreach ($data->pendingStakingParameters as $value) {
+                $normalized_3 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_3) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_3) : $normalized_3;
+            }
         }
         $dataArray['pending_staking_parameters'] = $values;
-        $dataArray['baking_power'] = $data->getBakingPower();
-        $dataArray['total_staked'] = $data->getTotalStaked();
-        $dataArray['total_delegated'] = $data->getTotalDelegated();
-        $dataArray['min_delegated_in_current_cycle'] = $this->normalizer->normalize($data->getMinDelegatedInCurrentCycle(), 'json', $context);
-        $dataArray['own_full_balance'] = $data->getOwnFullBalance();
-        $dataArray['own_staked'] = $data->getOwnStaked();
-        $dataArray['own_delegated'] = $data->getOwnDelegated();
-        $dataArray['external_staked'] = $data->getExternalStaked();
-        $dataArray['external_delegated'] = $data->getExternalDelegated();
-        $values_1 = [];
-        foreach ($data->getTotalUnstakedPerCycle() as $value_1) {
-            $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+        if (!array_key_exists('bakingPower', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'bakingPower');
+        }
+        $dataArray['baking_power'] = $data->bakingPower;
+        if (!array_key_exists('totalStaked', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'totalStaked');
+        }
+        $dataArray['total_staked'] = $data->totalStaked;
+        if (!array_key_exists('totalDelegated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'totalDelegated');
+        }
+        $dataArray['total_delegated'] = $data->totalDelegated;
+        if (!array_key_exists('minDelegatedInCurrentCycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'minDelegatedInCurrentCycle');
+        }
+        $normalized_4 = $data->minDelegatedInCurrentCycle === null ? null : $this->normalizer->normalize($data->minDelegatedInCurrentCycle, 'json', $context);
+        $dataArray['min_delegated_in_current_cycle'] = \is_iterable($normalized_4) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_4) : $normalized_4;
+        if (!array_key_exists('ownFullBalance', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'ownFullBalance');
+        }
+        $dataArray['own_full_balance'] = $data->ownFullBalance;
+        if (!array_key_exists('ownStaked', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'ownStaked');
+        }
+        $dataArray['own_staked'] = $data->ownStaked;
+        if (!array_key_exists('ownDelegated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'ownDelegated');
+        }
+        $dataArray['own_delegated'] = $data->ownDelegated;
+        if (!array_key_exists('externalStaked', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'externalStaked');
+        }
+        $dataArray['external_staked'] = $data->externalStaked;
+        if (!array_key_exists('externalDelegated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'externalDelegated');
+        }
+        $dataArray['external_delegated'] = $data->externalDelegated;
+        if (!array_key_exists('totalUnstakedPerCycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'totalUnstakedPerCycle');
+        }
+        $values_1 = null;
+        if (null !== $data->totalUnstakedPerCycle) {
+            $values_1 = [];
+            foreach ($data->totalUnstakedPerCycle as $value_1) {
+                $normalized_5 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_5) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_5) : $normalized_5;
+            }
         }
         $dataArray['total_unstaked_per_cycle'] = $values_1;
-        $values_2 = [];
-        foreach ($data->getDenunciations() as $value_2) {
-            $values_2[] = $this->normalizer->normalize($value_2, 'json', $context);
+        if (!array_key_exists('denunciations', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'denunciations');
+        }
+        $values_2 = null;
+        if (null !== $data->denunciations) {
+            $values_2 = [];
+            foreach ($data->denunciations as $value_2) {
+                $normalized_6 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $values_2[] = \is_iterable($normalized_6) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_6) : $normalized_6;
+            }
         }
         $dataArray['denunciations'] = $values_2;
-        $dataArray['estimated_shared_pending_slashed_amount'] = $data->getEstimatedSharedPendingSlashedAmount();
-        $dataArray['staking_denominator'] = $data->getStakingDenominator();
-        $dataArray['current_voting_power'] = $data->getCurrentVotingPower();
-        $dataArray['voting_power'] = $data->getVotingPower();
-        $dataArray['voting_info'] = $this->normalizer->normalize($data->getVotingInfo(), 'json', $context);
-        $dataArray['consensus_key'] = $this->normalizer->normalize($data->getConsensusKey(), 'json', $context);
-        $dataArray['companion_key'] = $this->normalizer->normalize($data->getCompanionKey(), 'json', $context);
-        $values_3 = [];
-        foreach ($data->getStakers() as $value_3) {
-            $values_3[] = $this->normalizer->normalize($value_3, 'json', $context);
+        if (!array_key_exists('estimatedSharedPendingSlashedAmount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'estimatedSharedPendingSlashedAmount');
+        }
+        $dataArray['estimated_shared_pending_slashed_amount'] = $data->estimatedSharedPendingSlashedAmount;
+        if (!array_key_exists('stakingDenominator', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'stakingDenominator');
+        }
+        $dataArray['staking_denominator'] = $data->stakingDenominator;
+        if (!array_key_exists('currentVotingPower', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'currentVotingPower');
+        }
+        $dataArray['current_voting_power'] = $data->currentVotingPower;
+        if (!array_key_exists('votingPower', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'votingPower');
+        }
+        $dataArray['voting_power'] = $data->votingPower;
+        if (!array_key_exists('votingInfo', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'votingInfo');
+        }
+        $normalized_7 = $data->votingInfo === null ? null : $this->normalizer->normalize($data->votingInfo, 'json', $context);
+        $dataArray['voting_info'] = \is_iterable($normalized_7) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_7) : $normalized_7;
+        if (!array_key_exists('consensusKey', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'consensusKey');
+        }
+        $normalized_8 = $data->consensusKey === null ? null : $this->normalizer->normalize($data->consensusKey, 'json', $context);
+        $dataArray['consensus_key'] = \is_iterable($normalized_8) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_8) : $normalized_8;
+        if (!array_key_exists('companionKey', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'companionKey');
+        }
+        $normalized_9 = $data->companionKey === null ? null : $this->normalizer->normalize($data->companionKey, 'json', $context);
+        $dataArray['companion_key'] = \is_iterable($normalized_9) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_9) : $normalized_9;
+        if (!array_key_exists('stakers', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'stakers');
+        }
+        $values_3 = null;
+        if (null !== $data->stakers) {
+            $values_3 = [];
+            foreach ($data->stakers as $value_3) {
+                $normalized_10 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $context);
+                $values_3[] = \is_iterable($normalized_10) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_10) : $normalized_10;
+            }
         }
         $dataArray['stakers'] = $values_3;
-        $values_4 = [];
-        foreach ($data->getDelegators() as $value_4) {
-            $values_4[] = $value_4;
+        if (!array_key_exists('delegators', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200::class, 'delegators');
+        }
+        $values_4 = null;
+        if (null !== $data->delegators) {
+            $values_4 = [];
+            foreach ($data->delegators as $value_4) {
+                $value_5 = $value_4;
+                if (is_string($value_4)) {
+                    $value_5 = $value_4;
+                } elseif (is_object($value_4)) {
+                    $normalized_11 = $this->normalizer->normalize($value_4, 'json', $context);
+                    $value_5 = \is_iterable($normalized_11) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_11) : $normalized_11;
+                }
+                $values_4[] = $value_5;
+            }
         }
         $dataArray['delegators'] = $values_4;
-        foreach ($data as $key => $value_5) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_6) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_5;
+                $dataArray[$key] = $value_6;
             }
         }
 

@@ -10,77 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class WorkersChainValidatorsGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class WorkersChainValidatorsGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $chainId;
-    protected $status;
+    public $chainId;
     /**
-     * @var WorkersChainValidatorsGetResponse200ItemInformation
+     * @var WorkersChainValidatorsGetResponse200ItemStatusOneOf0|WorkersChainValidatorsGetResponse200ItemStatusOneOf1|WorkersChainValidatorsGetResponse200ItemStatusOneOf2|WorkersChainValidatorsGetResponse200ItemStatusOneOf3|WorkersChainValidatorsGetResponse200ItemStatusOneOf4
      */
-    protected $information;
-    /**
-     * @var int
-     */
-    protected $pipelines;
+    public $status;
+    public WorkersChainValidatorsGetResponse200ItemInformation $information;
+    public int $pipelines;
 
-    public function getChainId()
+    public function definedProperties(): array
     {
-        return $this->chainId;
-    }
-
-    public function setChainId($chainId): self
-    {
-        $this->initialized['chainId'] = true;
-        $this->chainId = $chainId;
-
-        return $this;
-    }
-
-    public function getStatus()
-    {
-        return $this->status;
-    }
-
-    public function setStatus($status): self
-    {
-        $this->initialized['status'] = true;
-        $this->status = $status;
-
-        return $this;
-    }
-
-    public function getInformation(): WorkersChainValidatorsGetResponse200ItemInformation
-    {
-        return $this->information;
-    }
-
-    public function setInformation(WorkersChainValidatorsGetResponse200ItemInformation $information): self
-    {
-        $this->initialized['information'] = true;
-        $this->information = $information;
-
-        return $this;
-    }
-
-    public function getPipelines(): int
-    {
-        return $this->pipelines;
-    }
-
-    public function setPipelines(int $pipelines): self
-    {
-        $this->initialized['pipelines'] = true;
-        $this->pipelines = $pipelines;
-
-        return $this;
+        return ['chainId' => 'chain_id', 'status' => 'status', 'information' => 'information', 'pipelines' => 'pipelines'];
     }
 }

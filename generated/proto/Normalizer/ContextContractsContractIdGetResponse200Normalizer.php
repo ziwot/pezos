@@ -41,40 +41,55 @@ class ContextContractsContractIdGetResponse200Normalizer implements Denormalizer
     {
         $object = new \Pezos\Generated\Proto\Model\ContextContractsContractIdGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextContractsContractIdGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('revealed', $data) && \is_int($data['revealed'])) {
             $data['revealed'] = (bool) $data['revealed'];
         }
         if (\array_key_exists('balance', $data)) {
-            $object->setBalance($data['balance']);
+            $object->balance = $data['balance'];
             unset($data['balance']);
         }
         if (\array_key_exists('delegate', $data)) {
-            $object->setDelegate($data['delegate']);
+            $value = $data['delegate'];
+            if (is_string($data['delegate'])) {
+                $value = $data['delegate'];
+            } elseif (is_array($data['delegate']) and \array_key_exists('invalid_utf8_string', $data['delegate'])) {
+                $value = $this->denormalizer->denormalize($data['delegate'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->delegate = $value;
             unset($data['delegate']);
         }
         if (\array_key_exists('script', $data)) {
-            $object->setScript($this->denormalizer->denormalize($data['script'], \Pezos\Generated\Proto\Model\_024PtTALLiNScriptedContracts::class, 'json', $context));
+            $value_1 = $data['script'];
+            if ((is_array($data['script']) and \array_key_exists('code', $data['script']) and \array_key_exists('storage', $data['script'])) && ([] !== \array_intersect_key($data['script'], ['code' => true]) && [] === \array_intersect_key($data['script'], ['kind' => true]))) {
+                $value_1 = $this->denormalizer->denormalize($data['script'], \Pezos\Generated\Proto\Model\_026PtUSHuaiScriptedContracts::class, 'json', $context);
+            } elseif ((is_array($data['script']) and \array_key_exists('kind', $data['script']) and \array_key_exists('storage', $data['script'])) && ([] !== \array_intersect_key($data['script'], ['kind' => true]) && [] === \array_intersect_key($data['script'], ['code' => true]))) {
+                $value_1 = $this->denormalizer->denormalize($data['script'], \Pezos\Generated\Proto\Model\ContextContractsContractIdGetResponse200ScriptOneOf1::class, 'json', $context);
+            }
+            $object->script = $value_1;
             unset($data['script']);
         }
         if (\array_key_exists('counter', $data)) {
-            $object->setCounter($data['counter']);
+            $object->counter = $data['counter'];
             unset($data['counter']);
         }
         if (\array_key_exists('revealed', $data)) {
-            $object->setRevealed($data['revealed']);
+            $object->revealed = $data['revealed'];
             unset($data['revealed']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -84,22 +99,40 @@ class ContextContractsContractIdGetResponse200Normalizer implements Denormalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['balance'] = $data->getBalance();
-        if ($data->isInitialized('delegate') && null !== $data->getDelegate()) {
-            $dataArray['delegate'] = $data->getDelegate();
+        if (!array_key_exists('balance', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextContractsContractIdGetResponse200::class, 'balance');
         }
-        if ($data->isInitialized('script') && null !== $data->getScript()) {
-            $dataArray['script'] = $this->normalizer->normalize($data->getScript(), 'json', $context);
+        $dataArray['balance'] = $data->balance;
+        if (array_key_exists('delegate', get_object_vars($data)) && null !== ($data->delegate ?? null)) {
+            $value = $data->delegate;
+            if (is_string($data->delegate)) {
+                $value = $data->delegate;
+            } elseif (is_object($data->delegate)) {
+                $normalized = $this->normalizer->normalize($data->delegate, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['delegate'] = $value;
         }
-        if ($data->isInitialized('counter') && null !== $data->getCounter()) {
-            $dataArray['counter'] = $data->getCounter();
+        if (array_key_exists('script', get_object_vars($data)) && null !== ($data->script ?? null)) {
+            $value_1 = $data->script;
+            if (is_object($data->script)) {
+                $normalized_1 = $this->normalizer->normalize($data->script, 'json', $context);
+                $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+            } elseif (is_object($data->script)) {
+                $normalized_2 = $this->normalizer->normalize($data->script, 'json', $context);
+                $value_1 = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
+            $dataArray['script'] = $value_1;
         }
-        if ($data->isInitialized('revealed') && null !== $data->getRevealed()) {
-            $dataArray['revealed'] = $data->getRevealed();
+        if (array_key_exists('counter', get_object_vars($data)) && null !== ($data->counter ?? null)) {
+            $dataArray['counter'] = $data->counter;
         }
-        foreach ($data as $key => $value) {
+        if (array_key_exists('revealed', get_object_vars($data)) && null !== ($data->revealed ?? null)) {
+            $dataArray['revealed'] = $data->revealed;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

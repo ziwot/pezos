@@ -41,23 +41,26 @@ class P2pGossipsubScoresGetResponse200ItemNormalizer implements DenormalizerInte
     {
         $object = new \Pezos\Generated\Dal\Model\P2pGossipsubScoresGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\P2pGossipsubScoresGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('score', $data) && \is_int($data['score'])) {
             $data['score'] = (float) $data['score'];
         }
         if (\array_key_exists('peer', $data)) {
-            $object->setPeer($this->denormalizer->denormalize($data['peer'], \Pezos\Generated\Dal\Model\P2pGossipsubScoresGetResponse200ItemPeer::class, 'json', $context));
+            $object->peer = $this->denormalizer->denormalize($data['peer'], \Pezos\Generated\Dal\Model\P2pGossipsubScoresGetResponse200ItemPeer::class, 'json', $context);
             unset($data['peer']);
         }
         if (\array_key_exists('score', $data)) {
-            $object->setScore($data['score']);
+            $object->score = $data['score'];
             unset($data['score']);
         }
         foreach ($data as $key => $value) {
@@ -72,9 +75,16 @@ class P2pGossipsubScoresGetResponse200ItemNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['peer'] = $this->normalizer->normalize($data->getPeer(), 'json', $context);
-        $dataArray['score'] = $data->getScore();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('peer', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pGossipsubScoresGetResponse200Item::class, 'peer');
+        }
+        $normalized = $data->peer === null ? null : $this->normalizer->normalize($data->peer, 'json', $context);
+        $dataArray['peer'] = \is_iterable($normalized) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('score', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pGossipsubScoresGetResponse200Item::class, 'score');
+        }
+        $dataArray['score'] = $data->score;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

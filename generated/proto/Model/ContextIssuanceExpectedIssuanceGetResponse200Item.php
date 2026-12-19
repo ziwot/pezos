@@ -10,182 +10,40 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextIssuanceExpectedIssuanceGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextIssuanceExpectedIssuanceGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public int $cycle;
     /**
-     * @var array
+     * Decimal representation of a positive big number.
      */
-    protected $initialized = [];
+    public string $bakingRewardFixedPortion;
+    /**
+     * Decimal representation of a positive big number.
+     */
+    public string $bakingRewardBonusPerBlock;
+    /**
+     * Decimal representation of a positive big number.
+     */
+    public string $attestingRewardPerBlock;
+    /**
+     * Decimal representation of a positive big number.
+     */
+    public string $seedNonceRevelationTip;
+    /**
+     * Decimal representation of a positive big number.
+     */
+    public string $vdfRevelationTip;
+    /**
+     * Decimal representation of a positive big number.
+     */
+    public string $dalAttestingRewardPerShard;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $cycle;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $bakingRewardFixedPortion;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $bakingRewardBonusPerBlock;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $attestingRewardPerBlock;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $seedNonceRevelationTip;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $vdfRevelationTip;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $dalAttestingRewardPerShard;
-
-    public function getCycle(): int
-    {
-        return $this->cycle;
-    }
-
-    public function setCycle(int $cycle): self
-    {
-        $this->initialized['cycle'] = true;
-        $this->cycle = $cycle;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getBakingRewardFixedPortion(): string
-    {
-        return $this->bakingRewardFixedPortion;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setBakingRewardFixedPortion(string $bakingRewardFixedPortion): self
-    {
-        $this->initialized['bakingRewardFixedPortion'] = true;
-        $this->bakingRewardFixedPortion = $bakingRewardFixedPortion;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getBakingRewardBonusPerBlock(): string
-    {
-        return $this->bakingRewardBonusPerBlock;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setBakingRewardBonusPerBlock(string $bakingRewardBonusPerBlock): self
-    {
-        $this->initialized['bakingRewardBonusPerBlock'] = true;
-        $this->bakingRewardBonusPerBlock = $bakingRewardBonusPerBlock;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getAttestingRewardPerBlock(): string
-    {
-        return $this->attestingRewardPerBlock;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setAttestingRewardPerBlock(string $attestingRewardPerBlock): self
-    {
-        $this->initialized['attestingRewardPerBlock'] = true;
-        $this->attestingRewardPerBlock = $attestingRewardPerBlock;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getSeedNonceRevelationTip(): string
-    {
-        return $this->seedNonceRevelationTip;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setSeedNonceRevelationTip(string $seedNonceRevelationTip): self
-    {
-        $this->initialized['seedNonceRevelationTip'] = true;
-        $this->seedNonceRevelationTip = $seedNonceRevelationTip;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getVdfRevelationTip(): string
-    {
-        return $this->vdfRevelationTip;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setVdfRevelationTip(string $vdfRevelationTip): self
-    {
-        $this->initialized['vdfRevelationTip'] = true;
-        $this->vdfRevelationTip = $vdfRevelationTip;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getDalAttestingRewardPerShard(): string
-    {
-        return $this->dalAttestingRewardPerShard;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setDalAttestingRewardPerShard(string $dalAttestingRewardPerShard): self
-    {
-        $this->initialized['dalAttestingRewardPerShard'] = true;
-        $this->dalAttestingRewardPerShard = $dalAttestingRewardPerShard;
-
-        return $this;
+        return ['cycle' => 'cycle', 'bakingRewardFixedPortion' => 'baking_reward_fixed_portion', 'bakingRewardBonusPerBlock' => 'baking_reward_bonus_per_block', 'attestingRewardPerBlock' => 'attesting_reward_per_block', 'seedNonceRevelationTip' => 'seed_nonce_revelation_tip', 'vdfRevelationTip' => 'vdf_revelation_tip', 'dalAttestingRewardPerShard' => 'dal_attesting_reward_per_shard'];
     }
 }

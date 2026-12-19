@@ -10,38 +10,19 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class LocalDalSlotIndicesPostBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class LocalDalSlotIndicesPostBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<int>
      */
-    protected $indices;
+    public array $indices;
 
-    /**
-     * @return list<int>
-     */
-    public function getIndices(): array
+    public function definedProperties(): array
     {
-        return $this->indices;
-    }
-
-    /**
-     * @param list<int> $indices
-     */
-    public function setIndices(array $indices): self
-    {
-        $this->initialized['indices'] = true;
-        $this->indices = $indices;
-
-        return $this;
+        return ['indices' => 'indices'];
     }
 }

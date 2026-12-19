@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersPreapplyBlockPostBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var HelpersPreapplyBlockPostBodyProtocolData
-     */
-    protected $protocolData;
+class HelpersPreapplyBlockPostBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public HelpersPreapplyBlockPostBodyProtocolData $protocolData;
     /**
      * @var list<list<NextOperation>>
      */
-    protected $operations;
+    public array $operations;
 
-    public function getProtocolData(): HelpersPreapplyBlockPostBodyProtocolData
+    public function definedProperties(): array
     {
-        return $this->protocolData;
-    }
-
-    public function setProtocolData(HelpersPreapplyBlockPostBodyProtocolData $protocolData): self
-    {
-        $this->initialized['protocolData'] = true;
-        $this->protocolData = $protocolData;
-
-        return $this;
-    }
-
-    /**
-     * @return list<list<NextOperation>>
-     */
-    public function getOperations(): array
-    {
-        return $this->operations;
-    }
-
-    /**
-     * @param list<list<NextOperation>> $operations
-     */
-    public function setOperations(array $operations): self
-    {
-        $this->initialized['operations'] = true;
-        $this->operations = $operations;
-
-        return $this;
+        return ['protocolData' => 'protocol_data', 'operations' => 'operations'];
     }
 }

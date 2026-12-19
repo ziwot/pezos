@@ -10,52 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pGossipsubSlotIndexesPeersGetResponse200ItemPeersItem extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class P2pGossipsubSlotIndexesPeersGetResponse200ItemPeersItem implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $peerId;
+    public $peerId;
     /**
      * Identifier for a peer point.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $maybeReachablePoint;
+    public $maybeReachablePoint;
 
-    public function getPeerId()
+    public function definedProperties(): array
     {
-        return $this->peerId;
-    }
-
-    public function setPeerId($peerId): self
-    {
-        $this->initialized['peerId'] = true;
-        $this->peerId = $peerId;
-
-        return $this;
-    }
-
-    /**
-     * Identifier for a peer point.
-     */
-    public function getMaybeReachablePoint()
-    {
-        return $this->maybeReachablePoint;
-    }
-
-    /**
-     * Identifier for a peer point.
-     */
-    public function setMaybeReachablePoint($maybeReachablePoint): self
-    {
-        $this->initialized['maybeReachablePoint'] = true;
-        $this->maybeReachablePoint = $maybeReachablePoint;
-
-        return $this;
+        return ['peerId' => 'peer_id', 'maybeReachablePoint' => 'maybe_reachable_point'];
     }
 }

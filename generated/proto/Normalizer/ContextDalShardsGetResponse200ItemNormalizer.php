@@ -41,29 +41,38 @@ class ContextDalShardsGetResponse200ItemNormalizer implements DenormalizerInterf
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDalShardsGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDalShardsGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('delegate', $data)) {
-            $object->setDelegate($data['delegate']);
+            $value = $data['delegate'];
+            if (is_string($data['delegate'])) {
+                $value = $data['delegate'];
+            } elseif (is_array($data['delegate']) and \array_key_exists('invalid_utf8_string', $data['delegate'])) {
+                $value = $this->denormalizer->denormalize($data['delegate'], \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->delegate = $value;
             unset($data['delegate']);
         }
         if (\array_key_exists('indexes', $data)) {
             $values = [];
-            foreach ($data['indexes'] as $value) {
-                $values[] = $value;
+            foreach ($data['indexes'] as $value_1) {
+                $values[] = $value_1;
             }
-            $object->setIndexes($values);
+            $object->indexes = $values;
             unset($data['indexes']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_2;
             }
         }
 
@@ -73,15 +82,28 @@ class ContextDalShardsGetResponse200ItemNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['delegate'] = $data->getDelegate();
-        $values = [];
-        foreach ($data->getIndexes() as $value) {
-            $values[] = $value;
+        $value = $data->delegate;
+        if (is_string($data->delegate)) {
+            $value = $data->delegate;
+        } elseif (is_object($data->delegate)) {
+            $normalized = $this->normalizer->normalize($data->delegate, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['delegate'] = $value;
+        if (!array_key_exists('indexes', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDalShardsGetResponse200Item::class, 'indexes');
+        }
+        $values = null;
+        if (null !== $data->indexes) {
+            $values = [];
+            foreach ($data->indexes as $value_1) {
+                $values[] = $value_1;
+            }
         }
         $dataArray['indexes'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_2;
             }
         }
 

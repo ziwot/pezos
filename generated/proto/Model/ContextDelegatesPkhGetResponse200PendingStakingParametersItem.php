@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhGetResponse200PendingStakingParametersItem extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDelegatesPkhGetResponse200PendingStakingParametersItem implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $cycle;
+    public ContextDelegatesPkhGetResponse200PendingStakingParametersItemParameters $parameters;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $cycle;
-    /**
-     * @var ContextDelegatesPkhGetResponse200PendingStakingParametersItemParameters
-     */
-    protected $parameters;
-
-    public function getCycle(): int
-    {
-        return $this->cycle;
-    }
-
-    public function setCycle(int $cycle): self
-    {
-        $this->initialized['cycle'] = true;
-        $this->cycle = $cycle;
-
-        return $this;
-    }
-
-    public function getParameters(): ContextDelegatesPkhGetResponse200PendingStakingParametersItemParameters
-    {
-        return $this->parameters;
-    }
-
-    public function setParameters(ContextDelegatesPkhGetResponse200PendingStakingParametersItemParameters $parameters): self
-    {
-        $this->initialized['parameters'] = true;
-        $this->parameters = $parameters;
-
-        return $this;
+        return ['cycle' => 'cycle', 'parameters' => 'parameters'];
     }
 }

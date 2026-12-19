@@ -10,95 +10,29 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class P2pPeerPoolEvent extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class P2pPeerPoolEvent implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $kind;
+    use AdditionalAndPatternProperties;
+    public string $kind;
     /**
      * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $timestamp;
+    public $timestamp;
     /**
      * An address for locating peers.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $addr;
-    /**
-     * @var int
-     */
-    protected $port;
+    public $addr;
+    public int $port;
 
-    public function getKind(): string
+    public function definedProperties(): array
     {
-        return $this->kind;
-    }
-
-    public function setKind(string $kind): self
-    {
-        $this->initialized['kind'] = true;
-        $this->kind = $kind;
-
-        return $this;
-    }
-
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    public function getTimestamp()
-    {
-        return $this->timestamp;
-    }
-
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    public function setTimestamp($timestamp): self
-    {
-        $this->initialized['timestamp'] = true;
-        $this->timestamp = $timestamp;
-
-        return $this;
-    }
-
-    /**
-     * An address for locating peers.
-     */
-    public function getAddr()
-    {
-        return $this->addr;
-    }
-
-    /**
-     * An address for locating peers.
-     */
-    public function setAddr($addr): self
-    {
-        $this->initialized['addr'] = true;
-        $this->addr = $addr;
-
-        return $this;
-    }
-
-    public function getPort(): int
-    {
-        return $this->port;
-    }
-
-    public function setPort(int $port): self
-    {
-        $this->initialized['port'] = true;
-        $this->port = $port;
-
-        return $this;
+        return ['kind' => 'kind', 'timestamp' => 'timestamp', 'addr' => 'addr', 'port' => 'port'];
     }
 }

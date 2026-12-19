@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pGossipsubSlotIndexesPeersGetResponse200Item extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $slotIndex;
+class P2pGossipsubSlotIndexesPeersGetResponse200Item implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public int $slotIndex;
     /**
      * @var list<P2pGossipsubSlotIndexesPeersGetResponse200ItemPeersItem>
      */
-    protected $peers;
+    public array $peers;
 
-    public function getSlotIndex(): int
+    public function definedProperties(): array
     {
-        return $this->slotIndex;
-    }
-
-    public function setSlotIndex(int $slotIndex): self
-    {
-        $this->initialized['slotIndex'] = true;
-        $this->slotIndex = $slotIndex;
-
-        return $this;
-    }
-
-    /**
-     * @return list<P2pGossipsubSlotIndexesPeersGetResponse200ItemPeersItem>
-     */
-    public function getPeers(): array
-    {
-        return $this->peers;
-    }
-
-    /**
-     * @param list<P2pGossipsubSlotIndexesPeersGetResponse200ItemPeersItem> $peers
-     */
-    public function setPeers(array $peers): self
-    {
-        $this->initialized['peers'] = true;
-        $this->peers = $peers;
-
-        return $this;
+        return ['slotIndex' => 'slot_index', 'peers' => 'peers'];
     }
 }

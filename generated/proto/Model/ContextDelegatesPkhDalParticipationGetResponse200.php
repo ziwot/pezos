@@ -10,125 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhDalParticipationGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDelegatesPkhDalParticipationGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $expectedAssignedShardsPerSlot;
-    /**
-     * @var int
-     */
-    protected $delegateAttestedDalSlots;
-    /**
-     * @var int
-     */
-    protected $delegateAttestableDalSlots;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $expectedDalRewards;
-    /**
-     * @var bool
-     */
-    protected $sufficientDalParticipation;
-    /**
-     * @var bool
-     */
-    protected $denounced;
-
-    public function getExpectedAssignedShardsPerSlot(): int
-    {
-        return $this->expectedAssignedShardsPerSlot;
-    }
-
-    public function setExpectedAssignedShardsPerSlot(int $expectedAssignedShardsPerSlot): self
-    {
-        $this->initialized['expectedAssignedShardsPerSlot'] = true;
-        $this->expectedAssignedShardsPerSlot = $expectedAssignedShardsPerSlot;
-
-        return $this;
-    }
-
-    public function getDelegateAttestedDalSlots(): int
-    {
-        return $this->delegateAttestedDalSlots;
-    }
-
-    public function setDelegateAttestedDalSlots(int $delegateAttestedDalSlots): self
-    {
-        $this->initialized['delegateAttestedDalSlots'] = true;
-        $this->delegateAttestedDalSlots = $delegateAttestedDalSlots;
-
-        return $this;
-    }
-
-    public function getDelegateAttestableDalSlots(): int
-    {
-        return $this->delegateAttestableDalSlots;
-    }
-
-    public function setDelegateAttestableDalSlots(int $delegateAttestableDalSlots): self
-    {
-        $this->initialized['delegateAttestableDalSlots'] = true;
-        $this->delegateAttestableDalSlots = $delegateAttestableDalSlots;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public int $expectedAssignedShardsPerSlot;
+    public int $delegateAttestedDalSlots;
+    public int $delegateAttestableDalSlots;
     /**
      * Decimal representation of a positive big number.
      */
-    public function getExpectedDalRewards(): string
+    public string $expectedDalRewards;
+    public bool $sufficientDalParticipation;
+    public bool $denounced;
+
+    public function definedProperties(): array
     {
-        return $this->expectedDalRewards;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setExpectedDalRewards(string $expectedDalRewards): self
-    {
-        $this->initialized['expectedDalRewards'] = true;
-        $this->expectedDalRewards = $expectedDalRewards;
-
-        return $this;
-    }
-
-    public function getSufficientDalParticipation(): bool
-    {
-        return $this->sufficientDalParticipation;
-    }
-
-    public function setSufficientDalParticipation(bool $sufficientDalParticipation): self
-    {
-        $this->initialized['sufficientDalParticipation'] = true;
-        $this->sufficientDalParticipation = $sufficientDalParticipation;
-
-        return $this;
-    }
-
-    public function getDenounced(): bool
-    {
-        return $this->denounced;
-    }
-
-    public function setDenounced(bool $denounced): self
-    {
-        $this->initialized['denounced'] = true;
-        $this->denounced = $denounced;
-
-        return $this;
+        return ['expectedAssignedShardsPerSlot' => 'expected_assigned_shards_per_slot', 'delegateAttestedDalSlots' => 'delegate_attested_dal_slots', 'delegateAttestableDalSlots' => 'delegate_attestable_dal_slots', 'expectedDalRewards' => 'expected_dal_rewards', 'sufficientDalParticipation' => 'sufficient_dal_participation', 'denounced' => 'denounced'];
     }
 }

@@ -41,29 +41,64 @@ class WorkersPrevalidatorsChainIdGetResponse200CurrentRequestNormalizer implemen
     {
         $object = new \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequest();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequest::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('pushed', $data)) {
-            $object->setPushed($data['pushed']);
+            $value = $data['pushed'];
+            if (is_string($data['pushed'])) {
+                $value = $data['pushed'];
+            } elseif (is_array($data['pushed']) and \array_key_exists('invalid_utf8_string', $data['pushed'])) {
+                $value = $this->denormalizer->denormalize($data['pushed'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            } elseif (is_string($data['pushed'])) {
+                $value = $data['pushed'];
+            }
+            $object->pushed = $value;
             unset($data['pushed']);
         }
         if (\array_key_exists('treated', $data)) {
-            $object->setTreated($data['treated']);
+            $value_1 = $data['treated'];
+            if (is_string($data['treated'])) {
+                $value_1 = $data['treated'];
+            } elseif (is_array($data['treated']) and \array_key_exists('invalid_utf8_string', $data['treated'])) {
+                $value_1 = $this->denormalizer->denormalize($data['treated'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            } elseif (is_string($data['treated'])) {
+                $value_1 = $data['treated'];
+            }
+            $object->treated = $value_1;
             unset($data['treated']);
         }
         if (\array_key_exists('request', $data)) {
-            $object->setRequest($data['request']);
+            $value_2 = $data['request'];
+            if ((is_array($data['request']) and (\array_key_exists('request', $data['request']) and $data['request']['request'] == 'flush') and \array_key_exists('block', $data['request']) and (\array_key_exists('event', $data['request']) and ($data['request']['event'] == 'branch' or $data['request']['event'] == 'ignored' or $data['request']['event'] == 'increment'))) && ($data['request']['request'] ?? null) === 'flush') {
+                $value_2 = $this->denormalizer->denormalize($data['request'], \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['request']) and (\array_key_exists('request', $data['request']) and $data['request']['request'] == 'notify') and \array_key_exists('peer', $data['request']) and \array_key_exists('mempool', $data['request'])) && ($data['request']['request'] ?? null) === 'notify') {
+                $value_2 = $this->denormalizer->denormalize($data['request'], \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['request']) and (\array_key_exists('request', $data['request']) and $data['request']['request'] == 'inject') and \array_key_exists('operation', $data['request']) and \array_key_exists('force', $data['request'])) && ($data['request']['request'] ?? null) === 'inject') {
+                $value_2 = $this->denormalizer->denormalize($data['request'], \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf2::class, 'json', $context);
+            } elseif ((is_array($data['request']) and (\array_key_exists('request', $data['request']) and $data['request']['request'] == 'arrived') and \array_key_exists('operation_hash', $data['request']) and \array_key_exists('operation', $data['request'])) && ($data['request']['request'] ?? null) === 'arrived') {
+                $value_2 = $this->denormalizer->denormalize($data['request'], \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf3::class, 'json', $context);
+            } elseif ((is_array($data['request']) and (\array_key_exists('request', $data['request']) and $data['request']['request'] == 'advertise')) && ($data['request']['request'] ?? null) === 'advertise') {
+                $value_2 = $this->denormalizer->denormalize($data['request'], \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf4::class, 'json', $context);
+            } elseif ((is_array($data['request']) and (\array_key_exists('request', $data['request']) and $data['request']['request'] == 'leftover')) && ($data['request']['request'] ?? null) === 'leftover') {
+                $value_2 = $this->denormalizer->denormalize($data['request'], \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf5::class, 'json', $context);
+            } elseif ((is_array($data['request']) and (\array_key_exists('request', $data['request']) and $data['request']['request'] == 'ban') and \array_key_exists('operation_hash', $data['request'])) && ($data['request']['request'] ?? null) === 'ban') {
+                $value_2 = $this->denormalizer->denormalize($data['request'], \Pezos\Generated\Shell\Model\WorkersPrevalidatorsChainIdGetResponse200CurrentRequestRequestOneOf6::class, 'json', $context);
+            }
+            $object->request = $value_2;
             unset($data['request']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_3;
             }
         }
 
@@ -73,12 +108,53 @@ class WorkersPrevalidatorsChainIdGetResponse200CurrentRequestNormalizer implemen
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['pushed'] = $data->getPushed();
-        $dataArray['treated'] = $data->getTreated();
-        $dataArray['request'] = $data->getRequest();
-        foreach ($data as $key => $value) {
+        $value = $data->pushed;
+        if (is_string($data->pushed)) {
+            $value = $data->pushed;
+        } elseif (is_object($data->pushed)) {
+            $normalized = $this->normalizer->normalize($data->pushed, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        } elseif (is_string($data->pushed)) {
+            $value = $data->pushed;
+        }
+        $dataArray['pushed'] = $value;
+        $value_1 = $data->treated;
+        if (is_string($data->treated)) {
+            $value_1 = $data->treated;
+        } elseif (is_object($data->treated)) {
+            $normalized_1 = $this->normalizer->normalize($data->treated, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        } elseif (is_string($data->treated)) {
+            $value_1 = $data->treated;
+        }
+        $dataArray['treated'] = $value_1;
+        $value_2 = $data->request;
+        if (is_object($data->request)) {
+            $normalized_2 = $this->normalizer->normalize($data->request, 'json', $context);
+            $value_2 = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+        } elseif (is_object($data->request)) {
+            $normalized_3 = $this->normalizer->normalize($data->request, 'json', $context);
+            $value_2 = \is_iterable($normalized_3) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_3) : $normalized_3;
+        } elseif (is_object($data->request)) {
+            $normalized_4 = $this->normalizer->normalize($data->request, 'json', $context);
+            $value_2 = \is_iterable($normalized_4) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_4) : $normalized_4;
+        } elseif (is_object($data->request)) {
+            $normalized_5 = $this->normalizer->normalize($data->request, 'json', $context);
+            $value_2 = \is_iterable($normalized_5) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_5) : $normalized_5;
+        } elseif (is_object($data->request)) {
+            $normalized_6 = $this->normalizer->normalize($data->request, 'json', $context);
+            $value_2 = \is_iterable($normalized_6) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_6) : $normalized_6;
+        } elseif (is_object($data->request)) {
+            $normalized_7 = $this->normalizer->normalize($data->request, 'json', $context);
+            $value_2 = \is_iterable($normalized_7) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_7) : $normalized_7;
+        } elseif (is_object($data->request)) {
+            $normalized_8 = $this->normalizer->normalize($data->request, 'json', $context);
+            $value_2 = \is_iterable($normalized_8) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_8) : $normalized_8;
+        }
+        $dataArray['request'] = $value_2;
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_3;
             }
         }
 

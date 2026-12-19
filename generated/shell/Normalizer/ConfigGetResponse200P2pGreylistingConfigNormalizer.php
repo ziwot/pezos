@@ -41,36 +41,51 @@ class ConfigGetResponse200P2pGreylistingConfigNormalizer implements Denormalizer
     {
         $object = new \Pezos\Generated\Shell\Model\ConfigGetResponse200P2pGreylistingConfig();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ConfigGetResponse200P2pGreylistingConfig::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('factor', $data) && \is_int($data['factor'])) {
             $data['factor'] = (float) $data['factor'];
         }
         if (\array_key_exists('factor', $data)) {
-            $object->setFactor($data['factor']);
+            $object->factor = $data['factor'];
             unset($data['factor']);
         }
         if (\array_key_exists('initial-delay', $data)) {
-            $object->setInitialDelay($data['initial-delay']);
+            $value = $data['initial-delay'];
+            if (is_float($data['initial-delay'])) {
+                $value = $data['initial-delay'];
+            }
+            $object->initialDelay = $value;
             unset($data['initial-delay']);
         }
         if (\array_key_exists('disconnection-delay', $data)) {
-            $object->setDisconnectionDelay($data['disconnection-delay']);
+            $value_1 = $data['disconnection-delay'];
+            if (is_float($data['disconnection-delay'])) {
+                $value_1 = $data['disconnection-delay'];
+            }
+            $object->disconnectionDelay = $value_1;
             unset($data['disconnection-delay']);
         }
         if (\array_key_exists('increase-cap', $data)) {
-            $object->setIncreaseCap($data['increase-cap']);
+            $value_2 = $data['increase-cap'];
+            if (is_float($data['increase-cap'])) {
+                $value_2 = $data['increase-cap'];
+            }
+            $object->increaseCap = $value_2;
             unset($data['increase-cap']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_3;
             }
         }
 
@@ -80,21 +95,33 @@ class ConfigGetResponse200P2pGreylistingConfigNormalizer implements Denormalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('factor') && null !== $data->getFactor()) {
-            $dataArray['factor'] = $data->getFactor();
+        if (array_key_exists('factor', get_object_vars($data)) && null !== ($data->factor ?? null)) {
+            $dataArray['factor'] = $data->factor;
         }
-        if ($data->isInitialized('initialDelay') && null !== $data->getInitialDelay()) {
-            $dataArray['initial-delay'] = $data->getInitialDelay();
+        if (array_key_exists('initialDelay', get_object_vars($data)) && null !== ($data->initialDelay ?? null)) {
+            $value = $data->initialDelay;
+            if (is_float($data->initialDelay)) {
+                $value = $data->initialDelay;
+            }
+            $dataArray['initial-delay'] = $value;
         }
-        if ($data->isInitialized('disconnectionDelay') && null !== $data->getDisconnectionDelay()) {
-            $dataArray['disconnection-delay'] = $data->getDisconnectionDelay();
+        if (array_key_exists('disconnectionDelay', get_object_vars($data)) && null !== ($data->disconnectionDelay ?? null)) {
+            $value_1 = $data->disconnectionDelay;
+            if (is_float($data->disconnectionDelay)) {
+                $value_1 = $data->disconnectionDelay;
+            }
+            $dataArray['disconnection-delay'] = $value_1;
         }
-        if ($data->isInitialized('increaseCap') && null !== $data->getIncreaseCap()) {
-            $dataArray['increase-cap'] = $data->getIncreaseCap();
+        if (array_key_exists('increaseCap', get_object_vars($data)) && null !== ($data->increaseCap ?? null)) {
+            $value_2 = $data->increaseCap;
+            if (is_float($data->increaseCap)) {
+                $value_2 = $data->increaseCap;
+            }
+            $dataArray['increase-cap'] = $value_2;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_3;
             }
         }
 

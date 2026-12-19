@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class HealthGetResponse200L1 extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class HealthGetResponse200L1 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $connection;
+    public int $blocksLate;
+    public HealthGetResponse200L1LastSeenHead $lastSeenHead;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $connection;
-    /**
-     * @var int
-     */
-    protected $blocksLate;
-    /**
-     * @var HealthGetResponse200L1LastSeenHead
-     */
-    protected $lastSeenHead;
-
-    public function getConnection(): string
-    {
-        return $this->connection;
-    }
-
-    public function setConnection(string $connection): self
-    {
-        $this->initialized['connection'] = true;
-        $this->connection = $connection;
-
-        return $this;
-    }
-
-    public function getBlocksLate(): int
-    {
-        return $this->blocksLate;
-    }
-
-    public function setBlocksLate(int $blocksLate): self
-    {
-        $this->initialized['blocksLate'] = true;
-        $this->blocksLate = $blocksLate;
-
-        return $this;
-    }
-
-    public function getLastSeenHead(): HealthGetResponse200L1LastSeenHead
-    {
-        return $this->lastSeenHead;
-    }
-
-    public function setLastSeenHead(HealthGetResponse200L1LastSeenHead $lastSeenHead): self
-    {
-        $this->initialized['lastSeenHead'] = true;
-        $this->lastSeenHead = $lastSeenHead;
-
-        return $this;
+        return ['connection' => 'connection', 'blocksLate' => 'blocks_late', 'lastSeenHead' => 'last_seen_head'];
     }
 }

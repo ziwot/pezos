@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ChainsChainIdPatchBody extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ChainsChainIdPatchBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public bool $bootstrapped;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $bootstrapped;
-
-    public function getBootstrapped(): bool
-    {
-        return $this->bootstrapped;
-    }
-
-    public function setBootstrapped(bool $bootstrapped): self
-    {
-        $this->initialized['bootstrapped'] = true;
-        $this->bootstrapped = $bootstrapped;
-
-        return $this;
+        return ['bootstrapped' => 'bootstrapped'];
     }
 }

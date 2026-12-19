@@ -41,83 +41,165 @@ class GlobalBlockBlockIdGetResponse200Normalizer implements DenormalizerInterfac
     {
         $object = new \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('block_hash', $data)) {
-            $object->setBlockHash($data['block_hash']);
+            $value = $data['block_hash'];
+            if (is_string($data['block_hash'])) {
+                $value = $data['block_hash'];
+            } elseif (is_array($data['block_hash']) and \array_key_exists('invalid_utf8_string', $data['block_hash'])) {
+                $value = $this->denormalizer->denormalize($data['block_hash'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->blockHash = $value;
             unset($data['block_hash']);
         }
         if (\array_key_exists('level', $data)) {
-            $object->setLevel($data['level']);
+            $object->level = $data['level'];
             unset($data['level']);
         }
         if (\array_key_exists('predecessor', $data)) {
-            $object->setPredecessor($data['predecessor']);
+            $value_1 = $data['predecessor'];
+            if (is_string($data['predecessor'])) {
+                $value_1 = $data['predecessor'];
+            } elseif (is_array($data['predecessor']) and \array_key_exists('invalid_utf8_string', $data['predecessor'])) {
+                $value_1 = $this->denormalizer->denormalize($data['predecessor'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->predecessor = $value_1;
             unset($data['predecessor']);
         }
         if (\array_key_exists('commitment_hash', $data) && $data['commitment_hash'] !== null) {
-            $object->setCommitmentHash($data['commitment_hash']);
+            $value_2 = $data['commitment_hash'];
+            if (is_string($data['commitment_hash'])) {
+                $value_2 = $data['commitment_hash'];
+            } elseif (is_array($data['commitment_hash']) and \array_key_exists('invalid_utf8_string', $data['commitment_hash'])) {
+                $value_2 = $this->denormalizer->denormalize($data['commitment_hash'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->commitmentHash = $value_2;
             unset($data['commitment_hash']);
-        } elseif (\array_key_exists('commitment_hash', $data) && $data['commitment_hash'] === null) {
-            $object->setCommitmentHash(null);
+        } elseif (\array_key_exists('commitment_hash', $data)) {
+            $object->commitmentHash = null;
+            unset($data['commitment_hash']);
         }
         if (\array_key_exists('previous_commitment_hash', $data)) {
-            $object->setPreviousCommitmentHash($data['previous_commitment_hash']);
+            $value_3 = $data['previous_commitment_hash'];
+            if (is_string($data['previous_commitment_hash'])) {
+                $value_3 = $data['previous_commitment_hash'];
+            } elseif (is_array($data['previous_commitment_hash']) and \array_key_exists('invalid_utf8_string', $data['previous_commitment_hash'])) {
+                $value_3 = $this->denormalizer->denormalize($data['previous_commitment_hash'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->previousCommitmentHash = $value_3;
             unset($data['previous_commitment_hash']);
         }
         if (\array_key_exists('context', $data)) {
-            $object->setContext($data['context']);
+            $value_4 = $data['context'];
+            if (is_string($data['context'])) {
+                $value_4 = $data['context'];
+            } elseif (is_array($data['context']) and \array_key_exists('invalid_utf8_string', $data['context'])) {
+                $value_4 = $this->denormalizer->denormalize($data['context'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->context = $value_4;
             unset($data['context']);
         }
         if (\array_key_exists('inbox_witness', $data)) {
-            $object->setInboxWitness($data['inbox_witness']);
+            $value_5 = $data['inbox_witness'];
+            if (is_string($data['inbox_witness'])) {
+                $value_5 = $data['inbox_witness'];
+            } elseif (is_array($data['inbox_witness']) and \array_key_exists('invalid_utf8_string', $data['inbox_witness'])) {
+                $value_5 = $this->denormalizer->denormalize($data['inbox_witness'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->inboxWitness = $value_5;
             unset($data['inbox_witness']);
         }
         if (\array_key_exists('inbox_hash', $data)) {
-            $object->setInboxHash($data['inbox_hash']);
+            $value_6 = $data['inbox_hash'];
+            if (is_string($data['inbox_hash'])) {
+                $value_6 = $data['inbox_hash'];
+            } elseif (is_array($data['inbox_hash']) and \array_key_exists('invalid_utf8_string', $data['inbox_hash'])) {
+                $value_6 = $this->denormalizer->denormalize($data['inbox_hash'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->inboxHash = $value_6;
             unset($data['inbox_hash']);
         }
         if (\array_key_exists('inbox', $data)) {
-            $object->setInbox($this->denormalizer->denormalize($data['inbox'], \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Inbox::class, 'json', $context));
+            $object->inbox = $this->denormalizer->denormalize($data['inbox'], \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Inbox::class, 'json', $context);
             unset($data['inbox']);
         }
         if (\array_key_exists('messages', $data)) {
             $values = [];
-            foreach ($data['messages'] as $value) {
-                $values[] = $value;
+            foreach ($data['messages'] as $value_7) {
+                $values[] = $value_7;
             }
-            $object->setMessages($values);
+            $object->messages = $values;
             unset($data['messages']);
         }
         if (\array_key_exists('commitment', $data)) {
-            $object->setCommitment($this->denormalizer->denormalize($data['commitment'], \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Commitment::class, 'json', $context));
+            $object->commitment = $this->denormalizer->denormalize($data['commitment'], \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Commitment::class, 'json', $context);
             unset($data['commitment']);
         }
         if (\array_key_exists('outbox', $data)) {
             $values_1 = [];
-            foreach ($data['outbox'] as $value_1) {
-                $values_1[] = $value_1;
+            foreach ($data['outbox'] as $value_8) {
+                $value_9 = $value_8;
+                if ((is_array($value_8) and \array_key_exists('message_index', $value_8) and \array_key_exists('whitelist_update', $value_8)) && ([] !== \array_intersect_key($value_8, ['whitelist_update' => true]) && [] === \array_intersect_key($value_8, ['transactions' => true, 'canonical_rollup_signal' => true]))) {
+                    $value_9 = $this->denormalizer->denormalize($value_8, \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200OutboxItemOneOf0::class, 'json', $context);
+                } elseif ((is_array($value_8) and \array_key_exists('message_index', $value_8) and \array_key_exists('transactions', $value_8)) && ([] !== \array_intersect_key($value_8, ['transactions' => true]) && [] === \array_intersect_key($value_8, ['whitelist_update' => true, 'canonical_rollup_signal' => true]))) {
+                    $value_9 = $this->denormalizer->denormalize($value_8, \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200OutboxItemOneOf1::class, 'json', $context);
+                } elseif ((is_array($value_8) and \array_key_exists('message_index', $value_8) and \array_key_exists('canonical_rollup_signal', $value_8)) && ([] !== \array_intersect_key($value_8, ['canonical_rollup_signal' => true]) && [] === \array_intersect_key($value_8, ['whitelist_update' => true, 'transactions' => true]))) {
+                    $value_9 = $this->denormalizer->denormalize($value_8, \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200OutboxItemOneOf2::class, 'json', $context);
+                }
+                $values_1[] = $value_9;
             }
-            $object->setOutbox($values_1);
+            $object->outbox = $values_1;
             unset($data['outbox']);
         }
         if (\array_key_exists('initial_tick', $data)) {
-            $object->setInitialTick($data['initial_tick']);
+            $value_10 = $data['initial_tick'];
+            if (is_string($data['initial_tick'])) {
+                $value_10 = $data['initial_tick'];
+            }
+            $object->initialTick = $value_10;
             unset($data['initial_tick']);
         }
         if (\array_key_exists('num_ticks', $data)) {
-            $object->setNumTicks($data['num_ticks']);
+            $value_11 = $data['num_ticks'];
+            if (is_string($data['num_ticks'])) {
+                $value_11 = $data['num_ticks'];
+            }
+            $object->numTicks = $value_11;
             unset($data['num_ticks']);
         }
-        foreach ($data as $key => $value_2) {
+        if (\array_key_exists('state_hash', $data)) {
+            $value_12 = $data['state_hash'];
+            if (is_string($data['state_hash'])) {
+                $value_12 = $data['state_hash'];
+            } elseif (is_array($data['state_hash']) and \array_key_exists('invalid_utf8_string', $data['state_hash'])) {
+                $value_12 = $this->denormalizer->denormalize($data['state_hash'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->stateHash = $value_12;
+            unset($data['state_hash']);
+        }
+        if (\array_key_exists('pvm_status', $data)) {
+            $value_13 = $data['pvm_status'];
+            if (is_string($data['pvm_status'])) {
+                $value_13 = $data['pvm_status'];
+            } elseif (is_array($data['pvm_status']) and \array_key_exists('invalid_utf8_string', $data['pvm_status'])) {
+                $value_13 = $this->denormalizer->denormalize($data['pvm_status'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->pvmStatus = $value_13;
+            unset($data['pvm_status']);
+        }
+        foreach ($data as $key => $value_14) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_2;
+                $object[$key] = $value_14;
             }
         }
 
@@ -127,35 +209,145 @@ class GlobalBlockBlockIdGetResponse200Normalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['block_hash'] = $data->getBlockHash();
-        $dataArray['level'] = $data->getLevel();
-        $dataArray['predecessor'] = $data->getPredecessor();
-        $dataArray['commitment_hash'] = $data->getCommitmentHash();
-        $dataArray['previous_commitment_hash'] = $data->getPreviousCommitmentHash();
-        $dataArray['context'] = $data->getContext();
-        $dataArray['inbox_witness'] = $data->getInboxWitness();
-        $dataArray['inbox_hash'] = $data->getInboxHash();
-        $dataArray['inbox'] = $this->normalizer->normalize($data->getInbox(), 'json', $context);
-        $values = [];
-        foreach ($data->getMessages() as $value) {
-            $values[] = $value;
+        $value = $data->blockHash;
+        if (is_string($data->blockHash)) {
+            $value = $data->blockHash;
+        } elseif (is_object($data->blockHash)) {
+            $normalized = $this->normalizer->normalize($data->blockHash, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['block_hash'] = $value;
+        if (!array_key_exists('level', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200::class, 'level');
+        }
+        $dataArray['level'] = $data->level;
+        $value_1 = $data->predecessor;
+        if (is_string($data->predecessor)) {
+            $value_1 = $data->predecessor;
+        } elseif (is_object($data->predecessor)) {
+            $normalized_1 = $this->normalizer->normalize($data->predecessor, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['predecessor'] = $value_1;
+        $value_2 = $data->commitmentHash;
+        if (is_string($data->commitmentHash)) {
+            $value_2 = $data->commitmentHash;
+        } elseif (is_object($data->commitmentHash)) {
+            $normalized_2 = $this->normalizer->normalize($data->commitmentHash, 'json', $context);
+            $value_2 = \is_iterable($normalized_2) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        $dataArray['commitment_hash'] = $value_2;
+        $value_3 = $data->previousCommitmentHash;
+        if (is_string($data->previousCommitmentHash)) {
+            $value_3 = $data->previousCommitmentHash;
+        } elseif (is_object($data->previousCommitmentHash)) {
+            $normalized_3 = $this->normalizer->normalize($data->previousCommitmentHash, 'json', $context);
+            $value_3 = \is_iterable($normalized_3) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        $dataArray['previous_commitment_hash'] = $value_3;
+        if (array_key_exists('context', get_object_vars($data)) && null !== ($data->context ?? null)) {
+            $value_4 = $data->context;
+            if (is_string($data->context)) {
+                $value_4 = $data->context;
+            } elseif (is_object($data->context)) {
+                $normalized_4 = $this->normalizer->normalize($data->context, 'json', $context);
+                $value_4 = \is_iterable($normalized_4) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_4) : $normalized_4;
+            }
+            $dataArray['context'] = $value_4;
+        }
+        $value_5 = $data->inboxWitness;
+        if (is_string($data->inboxWitness)) {
+            $value_5 = $data->inboxWitness;
+        } elseif (is_object($data->inboxWitness)) {
+            $normalized_5 = $this->normalizer->normalize($data->inboxWitness, 'json', $context);
+            $value_5 = \is_iterable($normalized_5) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
+        $dataArray['inbox_witness'] = $value_5;
+        $value_6 = $data->inboxHash;
+        if (is_string($data->inboxHash)) {
+            $value_6 = $data->inboxHash;
+        } elseif (is_object($data->inboxHash)) {
+            $normalized_6 = $this->normalizer->normalize($data->inboxHash, 'json', $context);
+            $value_6 = \is_iterable($normalized_6) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_6) : $normalized_6;
+        }
+        $dataArray['inbox_hash'] = $value_6;
+        if (!array_key_exists('inbox', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200::class, 'inbox');
+        }
+        $normalized_7 = $data->inbox === null ? null : $this->normalizer->normalize($data->inbox, 'json', $context);
+        $dataArray['inbox'] = \is_iterable($normalized_7) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_7) : $normalized_7;
+        if (!array_key_exists('messages', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200::class, 'messages');
+        }
+        $values = null;
+        if (null !== $data->messages) {
+            $values = [];
+            foreach ($data->messages as $value_7) {
+                $values[] = $value_7;
+            }
         }
         $dataArray['messages'] = $values;
-        if ($data->isInitialized('commitment') && null !== $data->getCommitment()) {
-            $dataArray['commitment'] = $this->normalizer->normalize($data->getCommitment(), 'json', $context);
+        if (array_key_exists('commitment', get_object_vars($data)) && null !== ($data->commitment ?? null)) {
+            $normalized_8 = $this->normalizer->normalize($data->commitment, 'json', $context);
+            $dataArray['commitment'] = \is_iterable($normalized_8) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
-        if ($data->isInitialized('outbox') && null !== $data->getOutbox()) {
+        if (array_key_exists('outbox', get_object_vars($data)) && null !== ($data->outbox ?? null)) {
             $values_1 = [];
-            foreach ($data->getOutbox() as $value_1) {
-                $values_1[] = $value_1;
+            foreach ($data->outbox as $value_8) {
+                $value_9 = $value_8;
+                if (is_object($value_8)) {
+                    $normalized_9 = $this->normalizer->normalize($value_8, 'json', $context);
+                    $value_9 = \is_iterable($normalized_9) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_9) : $normalized_9;
+                } elseif (is_object($value_8)) {
+                    $normalized_10 = $this->normalizer->normalize($value_8, 'json', $context);
+                    $value_9 = \is_iterable($normalized_10) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_10) : $normalized_10;
+                } elseif (is_object($value_8)) {
+                    $normalized_11 = $this->normalizer->normalize($value_8, 'json', $context);
+                    $value_9 = \is_iterable($normalized_11) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_11) : $normalized_11;
+                }
+                $values_1[] = $value_9;
             }
             $dataArray['outbox'] = $values_1;
         }
-        $dataArray['initial_tick'] = $data->getInitialTick();
-        $dataArray['num_ticks'] = $data->getNumTicks();
-        foreach ($data as $key => $value_2) {
+        if (!array_key_exists('initialTick', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200::class, 'initialTick');
+        }
+        $value_10 = $data->initialTick;
+        if (is_string($data->initialTick)) {
+            $value_10 = $data->initialTick;
+        }
+        $dataArray['initial_tick'] = $value_10;
+        if (!array_key_exists('numTicks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200::class, 'numTicks');
+        }
+        $value_11 = $data->numTicks;
+        if (is_string($data->numTicks)) {
+            $value_11 = $data->numTicks;
+        }
+        $dataArray['num_ticks'] = $value_11;
+        if (array_key_exists('stateHash', get_object_vars($data)) && null !== ($data->stateHash ?? null)) {
+            $value_12 = $data->stateHash;
+            if (is_string($data->stateHash)) {
+                $value_12 = $data->stateHash;
+            } elseif (is_object($data->stateHash)) {
+                $normalized_12 = $this->normalizer->normalize($data->stateHash, 'json', $context);
+                $value_12 = \is_iterable($normalized_12) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_12) : $normalized_12;
+            }
+            $dataArray['state_hash'] = $value_12;
+        }
+        if (array_key_exists('pvmStatus', get_object_vars($data)) && null !== ($data->pvmStatus ?? null)) {
+            $value_13 = $data->pvmStatus;
+            if (is_string($data->pvmStatus)) {
+                $value_13 = $data->pvmStatus;
+            } elseif (is_object($data->pvmStatus)) {
+                $normalized_13 = $this->normalizer->normalize($data->pvmStatus, 'json', $context);
+                $value_13 = \is_iterable($normalized_13) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_13) : $normalized_13;
+            }
+            $dataArray['pvm_status'] = $value_13;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_14) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_2;
+                $dataArray[$key] = $value_14;
             }
         }
 

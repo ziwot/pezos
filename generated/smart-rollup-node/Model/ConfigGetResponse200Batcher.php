@@ -10,83 +10,19 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class ConfigGetResponse200Batcher extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class ConfigGetResponse200Batcher implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $minBatchElements;
+    public int $minBatchSize;
+    public int $maxBatchElements;
+    public int $maxBatchSize;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $minBatchElements;
-    /**
-     * @var int
-     */
-    protected $minBatchSize;
-    /**
-     * @var int
-     */
-    protected $maxBatchElements;
-    /**
-     * @var int
-     */
-    protected $maxBatchSize;
-
-    public function getMinBatchElements(): int
-    {
-        return $this->minBatchElements;
-    }
-
-    public function setMinBatchElements(int $minBatchElements): self
-    {
-        $this->initialized['minBatchElements'] = true;
-        $this->minBatchElements = $minBatchElements;
-
-        return $this;
-    }
-
-    public function getMinBatchSize(): int
-    {
-        return $this->minBatchSize;
-    }
-
-    public function setMinBatchSize(int $minBatchSize): self
-    {
-        $this->initialized['minBatchSize'] = true;
-        $this->minBatchSize = $minBatchSize;
-
-        return $this;
-    }
-
-    public function getMaxBatchElements(): int
-    {
-        return $this->maxBatchElements;
-    }
-
-    public function setMaxBatchElements(int $maxBatchElements): self
-    {
-        $this->initialized['maxBatchElements'] = true;
-        $this->maxBatchElements = $maxBatchElements;
-
-        return $this;
-    }
-
-    public function getMaxBatchSize(): int
-    {
-        return $this->maxBatchSize;
-    }
-
-    public function setMaxBatchSize(int $maxBatchSize): self
-    {
-        $this->initialized['maxBatchSize'] = true;
-        $this->maxBatchSize = $maxBatchSize;
-
-        return $this;
+        return ['minBatchElements' => 'min_batch_elements', 'minBatchSize' => 'min_batch_size', 'maxBatchElements' => 'max_batch_elements', 'maxBatchSize' => 'max_batch_size'];
     }
 }

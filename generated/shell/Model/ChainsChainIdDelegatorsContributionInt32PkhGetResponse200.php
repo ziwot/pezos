@@ -10,188 +10,43 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ChainsChainIdDelegatorsContributionInt32PkhGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class ChainsChainIdDelegatorsContributionInt32PkhGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * Decimal representation of 64 bit integers.
-     *
-     * @var string
      */
-    protected $ownDelegated;
+    public string $ownDelegated;
     /**
      * @var list<ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegatorsItem>
      */
-    protected $externalDelegators;
+    public array $externalDelegators;
     /**
      * Decimal representation of 64 bit integers.
-     *
-     * @var string
      */
-    protected $formerDelegatorsUnstakeRequests;
+    public string $formerDelegatorsUnstakeRequests;
     /**
      * Decimal representation of 64 bit integers.
-     *
-     * @var string
      */
-    protected $overstaked;
+    public string $overstaked;
     /**
      * Decimal representation of 64 bit integers.
-     *
-     * @var string
      */
-    protected $totalDelegatedIncludingOverdelegated;
+    public string $totalDelegatedIncludingOverdelegated;
     /**
      * Decimal representation of 64 bit integers.
-     *
-     * @var string
      */
-    protected $totalDelegatedAfterLimits;
+    public string $totalDelegatedAfterLimits;
     /**
      * Decimal representation of 64 bit integers.
-     *
-     * @var string
      */
-    protected $overdelegated;
+    public string $overdelegated;
 
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getOwnDelegated(): string
+    public function definedProperties(): array
     {
-        return $this->ownDelegated;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setOwnDelegated(string $ownDelegated): self
-    {
-        $this->initialized['ownDelegated'] = true;
-        $this->ownDelegated = $ownDelegated;
-
-        return $this;
-    }
-
-    /**
-     * @return list<ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegatorsItem>
-     */
-    public function getExternalDelegators(): array
-    {
-        return $this->externalDelegators;
-    }
-
-    /**
-     * @param list<ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegatorsItem> $externalDelegators
-     */
-    public function setExternalDelegators(array $externalDelegators): self
-    {
-        $this->initialized['externalDelegators'] = true;
-        $this->externalDelegators = $externalDelegators;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getFormerDelegatorsUnstakeRequests(): string
-    {
-        return $this->formerDelegatorsUnstakeRequests;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setFormerDelegatorsUnstakeRequests(string $formerDelegatorsUnstakeRequests): self
-    {
-        $this->initialized['formerDelegatorsUnstakeRequests'] = true;
-        $this->formerDelegatorsUnstakeRequests = $formerDelegatorsUnstakeRequests;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getOverstaked(): string
-    {
-        return $this->overstaked;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setOverstaked(string $overstaked): self
-    {
-        $this->initialized['overstaked'] = true;
-        $this->overstaked = $overstaked;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getTotalDelegatedIncludingOverdelegated(): string
-    {
-        return $this->totalDelegatedIncludingOverdelegated;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setTotalDelegatedIncludingOverdelegated(string $totalDelegatedIncludingOverdelegated): self
-    {
-        $this->initialized['totalDelegatedIncludingOverdelegated'] = true;
-        $this->totalDelegatedIncludingOverdelegated = $totalDelegatedIncludingOverdelegated;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getTotalDelegatedAfterLimits(): string
-    {
-        return $this->totalDelegatedAfterLimits;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setTotalDelegatedAfterLimits(string $totalDelegatedAfterLimits): self
-    {
-        $this->initialized['totalDelegatedAfterLimits'] = true;
-        $this->totalDelegatedAfterLimits = $totalDelegatedAfterLimits;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getOverdelegated(): string
-    {
-        return $this->overdelegated;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setOverdelegated(string $overdelegated): self
-    {
-        $this->initialized['overdelegated'] = true;
-        $this->overdelegated = $overdelegated;
-
-        return $this;
+        return ['ownDelegated' => 'own_delegated', 'externalDelegators' => 'external_delegators', 'formerDelegatorsUnstakeRequests' => 'former_delegators_unstake_requests', 'overstaked' => 'overstaked', 'totalDelegatedIncludingOverdelegated' => 'total_delegated_including_overdelegated', 'totalDelegatedAfterLimits' => 'total_delegated_after_limits', 'overdelegated' => 'overdelegated'];
     }
 }

@@ -10,43 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ProtocolsGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ProtocolsGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $protocol;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $nextProtocol;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $protocol;
-    protected $nextProtocol;
-
-    public function getProtocol()
-    {
-        return $this->protocol;
-    }
-
-    public function setProtocol($protocol): self
-    {
-        $this->initialized['protocol'] = true;
-        $this->protocol = $protocol;
-
-        return $this;
-    }
-
-    public function getNextProtocol()
-    {
-        return $this->nextProtocol;
-    }
-
-    public function setNextProtocol($nextProtocol): self
-    {
-        $this->initialized['nextProtocol'] = true;
-        $this->nextProtocol = $nextProtocol;
-
-        return $this;
+        return ['protocol' => 'protocol', 'nextProtocol' => 'next_protocol'];
     }
 }

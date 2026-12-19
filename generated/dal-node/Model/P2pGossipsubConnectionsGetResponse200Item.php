@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pGossipsubConnectionsGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class P2pGossipsubConnectionsGetResponse200Item implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public P2pGossipsubConnectionsGetResponse200ItemPeer $peer;
+    public P2pGossipsubConnectionsGetResponse200ItemConnection $connection;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var P2pGossipsubConnectionsGetResponse200ItemPeer
-     */
-    protected $peer;
-    /**
-     * @var P2pGossipsubConnectionsGetResponse200ItemConnection
-     */
-    protected $connection;
-
-    public function getPeer(): P2pGossipsubConnectionsGetResponse200ItemPeer
-    {
-        return $this->peer;
-    }
-
-    public function setPeer(P2pGossipsubConnectionsGetResponse200ItemPeer $peer): self
-    {
-        $this->initialized['peer'] = true;
-        $this->peer = $peer;
-
-        return $this;
-    }
-
-    public function getConnection(): P2pGossipsubConnectionsGetResponse200ItemConnection
-    {
-        return $this->connection;
-    }
-
-    public function setConnection(P2pGossipsubConnectionsGetResponse200ItemConnection $connection): self
-    {
-        $this->initialized['connection'] = true;
-        $this->connection = $connection;
-
-        return $this;
+        return ['peer' => 'peer', 'connection' => 'connection'];
     }
 }

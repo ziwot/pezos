@@ -41,16 +41,19 @@ class P2pGossipsubSlotIndexesPeersGetResponse200ItemNormalizer implements Denorm
     {
         $object = new \Pezos\Generated\Dal\Model\P2pGossipsubSlotIndexesPeersGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\P2pGossipsubSlotIndexesPeersGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('slot_index', $data)) {
-            $object->setSlotIndex($data['slot_index']);
+            $object->slotIndex = $data['slot_index'];
             unset($data['slot_index']);
         }
         if (\array_key_exists('peers', $data)) {
@@ -58,7 +61,7 @@ class P2pGossipsubSlotIndexesPeersGetResponse200ItemNormalizer implements Denorm
             foreach ($data['peers'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Dal\Model\P2pGossipsubSlotIndexesPeersGetResponse200ItemPeersItem::class, 'json', $context);
             }
-            $object->setPeers($values);
+            $object->peers = $values;
             unset($data['peers']);
         }
         foreach ($data as $key => $value_1) {
@@ -73,13 +76,23 @@ class P2pGossipsubSlotIndexesPeersGetResponse200ItemNormalizer implements Denorm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['slot_index'] = $data->getSlotIndex();
-        $values = [];
-        foreach ($data->getPeers() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        if (!array_key_exists('slotIndex', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pGossipsubSlotIndexesPeersGetResponse200Item::class, 'slotIndex');
+        }
+        $dataArray['slot_index'] = $data->slotIndex;
+        if (!array_key_exists('peers', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pGossipsubSlotIndexesPeersGetResponse200Item::class, 'peers');
+        }
+        $values = null;
+        if (null !== $data->peers) {
+            $values = [];
+            foreach ($data->peers as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['peers'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

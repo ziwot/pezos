@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class HealthReadyGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class HealthReadyGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public bool $ready;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $ready;
-
-    public function getReady(): bool
-    {
-        return $this->ready;
-    }
-
-    public function setReady(bool $ready): self
-    {
-        $this->initialized['ready'] = true;
-        $this->ready = $ready;
-
-        return $this;
+        return ['ready' => 'ready'];
     }
 }

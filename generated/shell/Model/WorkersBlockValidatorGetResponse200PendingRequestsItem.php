@@ -10,52 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class WorkersBlockValidatorGetResponse200PendingRequestsItem extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class WorkersBlockValidatorGetResponse200PendingRequestsItem implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $pushed;
-    protected $request;
-
+    public $pushed;
     /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
+     * @var WorkersBlockValidatorGetResponse200PendingRequestsItemRequestOneOf0|WorkersBlockValidatorGetResponse200PendingRequestsItemRequestOneOf1
      */
-    public function getPushed()
+    public $request;
+
+    public function definedProperties(): array
     {
-        return $this->pushed;
-    }
-
-    /**
-     * A timestamp as seen by the underlying, local computer: subsecond-level precision, epoch or rfc3339 based.
-     */
-    public function setPushed($pushed): self
-    {
-        $this->initialized['pushed'] = true;
-        $this->pushed = $pushed;
-
-        return $this;
-    }
-
-    public function getRequest()
-    {
-        return $this->request;
-    }
-
-    public function setRequest($request): self
-    {
-        $this->initialized['request'] = true;
-        $this->request = $request;
-
-        return $this;
+        return ['pushed' => 'pushed', 'request' => 'request'];
     }
 }

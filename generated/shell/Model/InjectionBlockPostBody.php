@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class InjectionBlockPostBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $data;
+class InjectionBlockPostBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $data;
     /**
      * @var list<list<Operation>>
      */
-    protected $operations;
+    public array $operations;
 
-    public function getData(): string
+    public function definedProperties(): array
     {
-        return $this->data;
-    }
-
-    public function setData(string $data): self
-    {
-        $this->initialized['data'] = true;
-        $this->data = $data;
-
-        return $this;
-    }
-
-    /**
-     * @return list<list<Operation>>
-     */
-    public function getOperations(): array
-    {
-        return $this->operations;
-    }
-
-    /**
-     * @param list<list<Operation>> $operations
-     */
-    public function setOperations(array $operations): self
-    {
-        $this->initialized['operations'] = true;
-        $this->operations = $operations;
-
-        return $this;
+        return ['data' => 'data', 'operations' => 'operations'];
     }
 }

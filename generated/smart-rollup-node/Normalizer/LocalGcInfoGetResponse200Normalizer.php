@@ -41,28 +41,31 @@ class LocalGcInfoGetResponse200Normalizer implements DenormalizerInterface, Norm
     {
         $object = new \Pezos\Generated\Rollup\Model\LocalGcInfoGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\LocalGcInfoGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('first_available_level', $data)) {
-            $object->setFirstAvailableLevel($data['first_available_level']);
+            $object->firstAvailableLevel = $data['first_available_level'];
             unset($data['first_available_level']);
         }
         if (\array_key_exists('last_gc_level', $data)) {
-            $object->setLastGcLevel($data['last_gc_level']);
+            $object->lastGcLevel = $data['last_gc_level'];
             unset($data['last_gc_level']);
         }
         if (\array_key_exists('last_context_split_level', $data)) {
-            $object->setLastContextSplitLevel($data['last_context_split_level']);
+            $object->lastContextSplitLevel = $data['last_context_split_level'];
             unset($data['last_context_split_level']);
         }
         if (\array_key_exists('last_successful_gc_target', $data)) {
-            $object->setLastSuccessfulGcTarget($data['last_successful_gc_target']);
+            $object->lastSuccessfulGcTarget = $data['last_successful_gc_target'];
             unset($data['last_successful_gc_target']);
         }
         foreach ($data as $key => $value) {
@@ -77,17 +80,20 @@ class LocalGcInfoGetResponse200Normalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['first_available_level'] = $data->getFirstAvailableLevel();
-        if ($data->isInitialized('lastGcLevel') && null !== $data->getLastGcLevel()) {
-            $dataArray['last_gc_level'] = $data->getLastGcLevel();
+        if (!array_key_exists('firstAvailableLevel', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\LocalGcInfoGetResponse200::class, 'firstAvailableLevel');
         }
-        if ($data->isInitialized('lastContextSplitLevel') && null !== $data->getLastContextSplitLevel()) {
-            $dataArray['last_context_split_level'] = $data->getLastContextSplitLevel();
+        $dataArray['first_available_level'] = $data->firstAvailableLevel;
+        if (array_key_exists('lastGcLevel', get_object_vars($data)) && null !== ($data->lastGcLevel ?? null)) {
+            $dataArray['last_gc_level'] = $data->lastGcLevel;
         }
-        if ($data->isInitialized('lastSuccessfulGcTarget') && null !== $data->getLastSuccessfulGcTarget()) {
-            $dataArray['last_successful_gc_target'] = $data->getLastSuccessfulGcTarget();
+        if (array_key_exists('lastContextSplitLevel', get_object_vars($data)) && null !== ($data->lastContextSplitLevel ?? null)) {
+            $dataArray['last_context_split_level'] = $data->lastContextSplitLevel;
         }
-        foreach ($data as $key => $value) {
+        if (array_key_exists('lastSuccessfulGcTarget', get_object_vars($data)) && null !== ($data->lastSuccessfulGcTarget ?? null)) {
+            $dataArray['last_successful_gc_target'] = $data->lastSuccessfulGcTarget;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

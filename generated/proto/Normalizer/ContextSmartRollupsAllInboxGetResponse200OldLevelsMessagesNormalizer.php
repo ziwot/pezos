@@ -41,33 +41,42 @@ class ContextSmartRollupsAllInboxGetResponse200OldLevelsMessagesNormalizer imple
     {
         $object = new \Pezos\Generated\Proto\Model\ContextSmartRollupsAllInboxGetResponse200OldLevelsMessages();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextSmartRollupsAllInboxGetResponse200OldLevelsMessages::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('index', $data)) {
-            $object->setIndex($data['index']);
+            $object->index = $data['index'];
             unset($data['index']);
         }
         if (\array_key_exists('content', $data)) {
-            $object->setContent($this->denormalizer->denormalize($data['content'], \Pezos\Generated\Proto\Model\ContextSmartRollupsAllInboxGetResponse200OldLevelsMessagesContent::class, 'json', $context));
+            $object->content = $this->denormalizer->denormalize($data['content'], \Pezos\Generated\Proto\Model\ContextSmartRollupsAllInboxGetResponse200OldLevelsMessagesContent::class, 'json', $context);
             unset($data['content']);
         }
         if (\array_key_exists('back_pointers', $data)) {
             $values = [];
             foreach ($data['back_pointers'] as $value) {
-                $values[] = $value;
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_array($value) and \array_key_exists('invalid_utf8_string', $value)) {
+                    $value_1 = $this->denormalizer->denormalize($value, \Pezos\Generated\Proto\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values[] = $value_1;
             }
-            $object->setBackPointers($values);
+            $object->backPointers = $values;
             unset($data['back_pointers']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_2;
             }
         }
 
@@ -77,16 +86,36 @@ class ContextSmartRollupsAllInboxGetResponse200OldLevelsMessagesNormalizer imple
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['index'] = $data->getIndex();
-        $dataArray['content'] = $this->normalizer->normalize($data->getContent(), 'json', $context);
-        $values = [];
-        foreach ($data->getBackPointers() as $value) {
-            $values[] = $value;
+        if (!array_key_exists('index', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextSmartRollupsAllInboxGetResponse200OldLevelsMessages::class, 'index');
+        }
+        $dataArray['index'] = $data->index;
+        if (!array_key_exists('content', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextSmartRollupsAllInboxGetResponse200OldLevelsMessages::class, 'content');
+        }
+        $normalized = $data->content === null ? null : $this->normalizer->normalize($data->content, 'json', $context);
+        $dataArray['content'] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('backPointers', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextSmartRollupsAllInboxGetResponse200OldLevelsMessages::class, 'backPointers');
+        }
+        $values = null;
+        if (null !== $data->backPointers) {
+            $values = [];
+            foreach ($data->backPointers as $value) {
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_object($value)) {
+                    $normalized_1 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+                }
+                $values[] = $value_1;
+            }
         }
         $dataArray['back_pointers'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_2;
             }
         }
 

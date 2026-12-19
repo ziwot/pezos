@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersForgeProtocolDataPostResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersForgeProtocolDataPostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $protocolData;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $protocolData;
-
-    public function getProtocolData(): string
-    {
-        return $this->protocolData;
-    }
-
-    public function setProtocolData(string $protocolData): self
-    {
-        $this->initialized['protocolData'] = true;
-        $this->protocolData = $protocolData;
-
-        return $this;
+        return ['protocolData' => 'protocol_data'];
     }
 }

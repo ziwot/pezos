@@ -19,23 +19,18 @@ class Client extends Runtime\Client\Client
      *    "order_below"?: string,
      *    "drop_no_order": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function deleteAdminBatcherQueue(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function deleteAdminBatcherQueue(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteAdminBatcherQueue($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteAdminBatcherQueue($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Cancel any ongoing GC.
      */
-    public function getAdminCancelGc(string $fetch = self::FETCH_OBJECT)
+    public function getAdminCancelGc()
     {
-        return $this->executeEndpoint(new Endpoint\GetAdminCancelGc(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetAdminCancelGc());
     }
 
     /**
@@ -46,13 +41,10 @@ class Client extends Runtime\Client\Client
      *    "tag"?: string, //A kind of operation for the injector.
      *    "drop_no_order": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function deleteAdminInjectorQueue(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function deleteAdminInjectorQueue(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteAdminInjectorQueue($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteAdminInjectorQueue($queryParameters));
     }
 
     /**
@@ -61,33 +53,26 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "tag"?: string, //A kind of operation for the injector.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\AdminInjectorQueuesGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getAdminInjectorQueues(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getAdminInjectorQueues(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetAdminInjectorQueues($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetAdminInjectorQueues($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\AdminInjectorQueuesTotalGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Get total operations queued in injectors.
      */
-    public function getAdminInjectorQueuesTotal(string $fetch = self::FETCH_OBJECT)
+    public function getAdminInjectorQueuesTotal()
     {
-        return $this->executeEndpoint(new Endpoint\GetAdminInjectorQueuesTotal(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetAdminInjectorQueuesTotal());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ConfigGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the rollup node configuration.
      */
-    public function getConfig(string $fetch = self::FETCH_OBJECT)
+    public function getConfig()
     {
-        return $this->executeEndpoint(new Endpoint\GetConfig(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetConfig());
     }
 
     /**
@@ -96,13 +81,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "recurse": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getDescribe(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDescribe(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetDescribe($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDescribe($queryParameters));
     }
 
     /**
@@ -112,26 +94,20 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "outbox": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\GlobalBlockBlockIdGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockId(string $blockId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockId(string $blockId, array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockId($blockId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockId($blockId, $queryParameters));
     }
 
     /**
      * Commitment status of the rollup state which will include content of this block.
      *
      * @param string $blockId an L1 block identifier
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdCommittedStatus(string $blockId, string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdCommittedStatus(string $blockId)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdCommittedStatus($blockId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdCommittedStatus($blockId));
     }
 
     /**
@@ -141,13 +117,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "key": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdDurableWasm200Length(string $blockId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdDurableWasm200Length(string $blockId, array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdDurableWasm200Length($blockId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdDurableWasm200Length($blockId, $queryParameters));
     }
 
     /**
@@ -157,13 +130,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "key": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdDurableWasm200Subkeys(string $blockId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdDurableWasm200Subkeys(string $blockId, array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdDurableWasm200Subkeys($blockId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdDurableWasm200Subkeys($blockId, $queryParameters));
     }
 
     /**
@@ -173,13 +143,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "key": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdDurableWasm200Value(string $blockId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdDurableWasm200Value(string $blockId, array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdDurableWasm200Value($blockId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdDurableWasm200Value($blockId, $queryParameters));
     }
 
     /**
@@ -189,26 +156,20 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "key": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\GlobalBlockBlockIdDurableWasm200ValuesGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdDurableWasm200Values(string $blockId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdDurableWasm200Values(string $blockId, array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdDurableWasm200Values($blockId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdDurableWasm200Values($blockId, $queryParameters));
     }
 
     /**
      * Tezos block hash of block known to the smart rollup node.
      *
      * @param string $blockId an L1 block identifier
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdHash(string $blockId, string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdHash(string $blockId)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdHash($blockId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdHash($blockId));
     }
 
     /**
@@ -218,52 +179,40 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "index"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\GlobalBlockBlockIdHelpersProofsOutboxLevelMessagesGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdHelpersProofsOutboxByLevelMessage(string $blockId, string $level, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdHelpersProofsOutboxByLevelMessage(string $blockId, string $level, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdHelpersProofsOutboxByLevelMessage($blockId, $level, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdHelpersProofsOutboxByLevelMessage($blockId, $level, $queryParameters));
     }
 
     /**
      * Rollup inbox for block.
      *
      * @param string $blockId an L1 block identifier
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\GlobalBlockBlockIdInboxGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdInbox(string $blockId, string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdInbox(string $blockId)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdInbox($blockId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdInbox($blockId));
     }
 
     /**
      * Level of Tezos block known to the smart rollup node.
      *
      * @param string $blockId an L1 block identifier
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdLevel(string $blockId, string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdLevel(string $blockId)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdLevel($blockId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdLevel($blockId));
     }
 
     /**
      * Number of messages for specified block.
      *
      * @param string $blockId an L1 block identifier
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdNumMessage(string $blockId, string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdNumMessage(string $blockId)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdNumMessage($blockId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdNumMessage($blockId));
     }
 
     /**
@@ -273,39 +222,30 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "outbox_level"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\GlobalBlockBlockIdOutboxGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdOutbox(string $blockId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdOutbox(string $blockId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdOutbox($blockId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdOutbox($blockId, $queryParameters));
     }
 
     /**
      * Outbox at block for a given outbox level.
      *
      * @param string $blockId an L1 block identifier
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\GlobalBlockBlockIdOutboxLevelMessagesGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdOutboxByLevelMessages(string $blockId, string $level, string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdOutboxByLevelMessages(string $blockId, string $level)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdOutboxByLevelMessages($blockId, $level), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdOutboxByLevelMessages($blockId, $level));
     }
 
     /**
      * Simulate messages evaluation by the PVM.
      *
      * @param string $blockId an L1 block identifier
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\GlobalBlockBlockIdSimulatePostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postGlobalBlockByBlockIdSimulate(string $blockId, ?Model\GlobalBlockBlockIdSimulatePostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postGlobalBlockByBlockIdSimulate(string $blockId, ?Model\GlobalBlockBlockIdSimulatePostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostGlobalBlockByBlockIdSimulate($blockId, $requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostGlobalBlockByBlockIdSimulate($blockId, $requestBody));
     }
 
     /**
@@ -315,148 +255,124 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "key": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdState(string $blockId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdState(string $blockId, array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdState($blockId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdState($blockId, $queryParameters));
     }
 
     /**
      * Retrieve the current level of a PVM.
      *
      * @param string $blockId an L1 block identifier
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdStateCurrentLevel(string $blockId, string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdStateCurrentLevel(string $blockId)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdStateCurrentLevel($blockId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdStateCurrentLevel($blockId));
     }
 
     /**
      * State hash for this block.
      *
      * @param string $blockId an L1 block identifier
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdStateHash(string $blockId, string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdStateHash(string $blockId)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdStateHash($blockId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdStateHash($blockId));
     }
 
     /**
      * PVM status at block.
      *
      * @param string $blockId an L1 block identifier
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdStatus(string $blockId, string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdStatus(string $blockId)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdStatus($blockId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdStatus($blockId));
     }
 
     /**
      * Number of ticks for specified level.
      *
      * @param string $blockId an L1 block identifier
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdTick(string $blockId, string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdTick(string $blockId)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdTick($blockId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdTick($blockId));
     }
 
     /**
      * Total number of ticks at specified block.
      *
      * @param string $blockId an L1 block identifier
-     * @param string $fetch   Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getGlobalBlockByBlockIdTotalTick(string $blockId, string $fetch = self::FETCH_OBJECT)
+    public function getGlobalBlockByBlockIdTotalTick(string $blockId)
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdTotalTick($blockId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalBlockByBlockIdTotalTick($blockId));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Last cemented commitment known to the rollup node, with its content when available in the node's storage.
      */
-    public function getGlobalLastStoredCommitment(string $fetch = self::FETCH_OBJECT)
+    public function getGlobalLastCementedCommitment()
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalLastStoredCommitment(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalLastCementedCommitment());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\GlobalMonitorBlocksGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Last commitment computed by the node.
      */
-    public function getGlobalMonitorBlock(string $fetch = self::FETCH_OBJECT)
+    public function getGlobalLastStoredCommitment()
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalMonitorBlock(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalLastStoredCommitment());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\GlobalMonitorFinalizedBlocksGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Monitor and streaming the L2 blocks.
      */
-    public function getGlobalMonitorFinalizedBlock(string $fetch = self::FETCH_OBJECT)
+    public function getGlobalMonitorBlock()
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalMonitorFinalizedBlock(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalMonitorBlock());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Monitor and streaming the L2 finalized blocks.
      */
-    public function getGlobalSmartRollupAddress(string $fetch = self::FETCH_OBJECT)
+    public function getGlobalMonitorFinalizedBlock()
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalSmartRollupAddress(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalMonitorFinalizedBlock());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Smart rollup address.
      */
-    public function getGlobalTezosHead(string $fetch = self::FETCH_OBJECT)
+    public function getGlobalSmartRollupAddress()
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalTezosHead(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalSmartRollupAddress());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Tezos head known to the smart rollup node.
      */
-    public function getGlobalTezosLevel(string $fetch = self::FETCH_OBJECT)
+    public function getGlobalTezosHead()
     {
-        return $this->executeEndpoint(new Endpoint\GetGlobalTezosLevel(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalTezosHead());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HealthGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Tezos level known to the smart rollup node.
      */
-    public function getHealth(string $fetch = self::FETCH_OBJECT)
+    public function getGlobalTezosLevel()
     {
-        return $this->executeEndpoint(new Endpoint\GetHealth(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGlobalTezosLevel());
+    }
+
+    /**
+     * Returns health status information for the rollup node.
+     */
+    public function getHealth()
+    {
+        return $this->executeEndpoint(new Endpoint\GetHealth());
     }
 
     /**
@@ -467,72 +383,56 @@ class Client extends Runtime\Client\Client
      *    "order"?: string,
      *    "drop_duplicate": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postLocalBatcherInjection(?array $requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function postLocalBatcherInjection(?array $requestBody, array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\PostLocalBatcherInjection($requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostLocalBatcherInjection($requestBody, $queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\LocalBatcherQueueGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * List messages present in the batcher's queue.
      */
-    public function getLocalBatcherQueue(string $fetch = self::FETCH_OBJECT)
+    public function getLocalBatcherQueue()
     {
-        return $this->executeEndpoint(new Endpoint\GetLocalBatcherQueue(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLocalBatcherQueue());
     }
 
     /**
      * Retrieve an L2 message and its status.
      *
      * @param string $l2MessageId a L2 message id
-     * @param string $fetch       Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getLocalBatcherQueueByL2MessageId(string $l2MessageId, string $fetch = self::FETCH_OBJECT)
+    public function getLocalBatcherQueueByL2MessageId(string $l2MessageId)
     {
-        return $this->executeEndpoint(new Endpoint\GetLocalBatcherQueueByL2MessageId($l2MessageId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLocalBatcherQueueByL2MessageId($l2MessageId));
     }
 
     /**
      * Commitment computed and published by the node.
      *
      * @param string $commitmentHash a commitment hash
-     * @param string $fetch          Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getLocalCommitmentByCommitmentHash(string $commitmentHash, string $fetch = self::FETCH_OBJECT)
+    public function getLocalCommitmentByCommitmentHash(string $commitmentHash)
     {
-        return $this->executeEndpoint(new Endpoint\GetLocalCommitmentByCommitmentHash($commitmentHash), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLocalCommitmentByCommitmentHash($commitmentHash));
     }
 
     /**
      * Inject the given messages in the DAL queue, even in case of duplicates.
      *
      * @param array[]|null $requestBody
-     * @param string       $fetch       Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postLocalDalBatcherInjection(?array $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postLocalDalBatcherInjection(?array $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostLocalDalBatcherInjection($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostLocalDalBatcherInjection($requestBody));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\LocalDalInjectedOperationsStatusesGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * Retrieve the statuses of all known operations injected via DAL.
      */
-    public function getLocalDalInjectedOperationsStatuses(string $fetch = self::FETCH_OBJECT)
+    public function getLocalDalInjectedOperationsStatuses()
     {
-        return $this->executeEndpoint(new Endpoint\GetLocalDalInjectedOperationsStatuses(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLocalDalInjectedOperationsStatuses());
     }
 
     /**
@@ -540,58 +440,44 @@ class Client extends Runtime\Client\Client
      *
      * @param string     $injectorOperationHash injector_operation_hash (Base58Check-encoded)
      * @param mixed|null $requestBody
-     * @param string     $fetch                 Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postLocalDalInjectionByInjectorOperationHashForget(string $injectorOperationHash, $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postLocalDalInjectionByInjectorOperationHashForget(string $injectorOperationHash, $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostLocalDalInjectionByInjectorOperationHashForget($injectorOperationHash, $requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostLocalDalInjectionByInjectorOperationHashForget($injectorOperationHash, $requestBody));
     }
 
     /**
      * Provide the (new) list of slot indices to use to the rollup node's DAL injector.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postLocalDalSlotIndex(?Model\LocalDalSlotIndicesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postLocalDalSlotIndex(?Model\LocalDalSlotIndicesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostLocalDalSlotIndex($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostLocalDalSlotIndex($requestBody));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\LocalGcInfoGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Information about garbage collection.
      */
-    public function getLocalGcInfo(string $fetch = self::FETCH_OBJECT)
+    public function getLocalGcInfo()
     {
-        return $this->executeEndpoint(new Endpoint\GetLocalGcInfo(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLocalGcInfo());
     }
 
     /**
      * Retrieve the status of the injected operation using its injector ID.
      *
      * @param string $injectorOperationHash injector_operation_hash (Base58Check-encoded)
-     * @param string $fetch                 Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getLocalInjectorOperationByInjectorOperationHashStatus(string $injectorOperationHash, string $fetch = self::FETCH_OBJECT)
+    public function getLocalInjectorOperationByInjectorOperationHashStatus(string $injectorOperationHash)
     {
-        return $this->executeEndpoint(new Endpoint\GetLocalInjectorOperationByInjectorOperationHashStatus($injectorOperationHash), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLocalInjectorOperationByInjectorOperationHashStatus($injectorOperationHash));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Last commitment published by the node.
      */
-    public function getLocalLastPublishedCommitment(string $fetch = self::FETCH_OBJECT)
+    public function getLocalLastPublishedCommitment()
     {
-        return $this->executeEndpoint(new Endpoint\GetLocalLastPublishedCommitment(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLocalLastPublishedCommitment());
     }
 
     /**
@@ -600,13 +486,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "outbox_level"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\LocalOutboxPendingGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getLocalOutboxPending(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getLocalOutboxPending(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetLocalOutboxPending($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLocalOutboxPending($queryParameters));
     }
 
     /**
@@ -615,13 +498,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "outbox_level"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\LocalOutboxPendingExecutableGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getLocalOutboxPendingExecutable(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getLocalOutboxPendingExecutable(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetLocalOutboxPendingExecutable($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLocalOutboxPendingExecutable($queryParameters));
     }
 
     /**
@@ -630,23 +510,18 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "outbox_level"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\LocalOutboxPendingUnexecutableGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getLocalOutboxPendingUnexecutable(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getLocalOutboxPendingUnexecutable(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetLocalOutboxPendingUnexecutable($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLocalOutboxPendingUnexecutable($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Wait for the node to have synchronized its L2 chain with the L1 chain, streaming its progress.
      */
-    public function getLocalSynchronized(string $fetch = self::FETCH_OBJECT)
+    public function getLocalSynchronized()
     {
-        return $this->executeEndpoint(new Endpoint\GetLocalSynchronized(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLocalSynchronized());
     }
 
     /**
@@ -655,73 +530,66 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "protocol"?: string, //Protocol_hash (Base58Check-encoded)
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getOpenapi(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOpenapi(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOpenapi($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOpenapi($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns an empty response if the rollup node can answer requests.
      */
-    public function getPing(string $fetch = self::FETCH_OBJECT)
+    public function getPing()
     {
-        return $this->executeEndpoint(new Endpoint\GetPing(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetPing());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Gets memory usage stats.
      */
-    public function getStatsMemory(string $fetch = self::FETCH_OBJECT)
+    public function getStatsMemory()
     {
-        return $this->executeEndpoint(new Endpoint\GetStatsMemory(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetStatsMemory());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\StatsOcamlGcGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Gets stats from the OCaml Garbage Collector.
      */
-    public function getStatsOcamlGc(string $fetch = self::FETCH_OBJECT)
+    public function getStatsOcamlGc()
     {
-        return $this->executeEndpoint(new Endpoint\GetStatsOcamlGc(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetStatsOcamlGc());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\VersionGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the version information of the rollup node.
      */
-    public function getVersion(string $fetch = self::FETCH_OBJECT)
+    public function getVersion()
     {
-        return $this->executeEndpoint(new Endpoint\GetVersion(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVersion());
     }
 
-    public static function create($httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
+    /**
+     * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface>              $additionalPlugins     HttpClientInterface decorator factories, applied left-to-right after the server URL decorator
+     * @param list<\Symfony\Component\Serializer\Normalizer\NormalizerInterface|\Symfony\Component\Serializer\Normalizer\DenormalizerInterface> $additionalNormalizers
+     */
+    public static function create(?\Symfony\Contracts\HttpClient\HttpClientInterface $httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
     {
         if (null === $httpClient) {
-            $httpClient = \Http\Discovery\Psr18ClientDiscovery::find();
-            $plugins = [];
-            if (count($additionalPlugins) > 0) {
-                $plugins = array_merge($plugins, $additionalPlugins);
-            }
-            $httpClient = new \Http\Client\Common\PluginClient($httpClient, $plugins);
+            $httpClient = \Symfony\Component\HttpClient\HttpClient::create();
         }
-        $requestFactory = \Http\Discovery\Psr17FactoryDiscovery::findRequestFactory();
-        $streamFactory = \Http\Discovery\Psr17FactoryDiscovery::findStreamFactory();
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer()];
+        $plugins = [];
+        if (count($additionalPlugins) > 0) {
+            $plugins = array_merge($plugins, $additionalPlugins);
+        }
+        foreach ($plugins as $plugin) {
+            $httpClient = $plugin($httpClient);
+        }
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }
-        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true]))]);
+        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true])), new Runtime\Client\FormEncoder()]);
 
-        return new static($httpClient, $requestFactory, $serializer, $streamFactory);
+        return new static($httpClient, $serializer);
     }
 }

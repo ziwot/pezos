@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersLevelsInCurrentCycleGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersLevelsInCurrentCycleGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $first;
+    public int $last;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $first;
-    /**
-     * @var int
-     */
-    protected $last;
-
-    public function getFirst(): int
-    {
-        return $this->first;
-    }
-
-    public function setFirst(int $first): self
-    {
-        $this->initialized['first'] = true;
-        $this->first = $first;
-
-        return $this;
-    }
-
-    public function getLast(): int
-    {
-        return $this->last;
-    }
-
-    public function setLast(int $last): self
-    {
-        $this->initialized['last'] = true;
-        $this->last = $last;
-
-        return $this;
+        return ['first' => 'first', 'last' => 'last'];
     }
 }

@@ -10,63 +10,21 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class WorkersChainValidatorsGetResponse200ItemInformation extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class WorkersChainValidatorsGetResponse200ItemInformation implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public int $instances;
     /**
-     * @var array
+     * @var WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf0|WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf1|WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf2|WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf3|WorkersChainValidatorsGetResponse200ItemInformationStatusOneOf4
      */
-    protected $initialized = [];
+    public $status;
+    public int $queueLength;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $instances;
-    protected $status;
-    /**
-     * @var int
-     */
-    protected $queueLength;
-
-    public function getInstances(): int
-    {
-        return $this->instances;
-    }
-
-    public function setInstances(int $instances): self
-    {
-        $this->initialized['instances'] = true;
-        $this->instances = $instances;
-
-        return $this;
-    }
-
-    public function getStatus()
-    {
-        return $this->status;
-    }
-
-    public function setStatus($status): self
-    {
-        $this->initialized['status'] = true;
-        $this->status = $status;
-
-        return $this;
-    }
-
-    public function getQueueLength(): int
-    {
-        return $this->queueLength;
-    }
-
-    public function setQueueLength(int $queueLength): self
-    {
-        $this->initialized['queueLength'] = true;
-        $this->queueLength = $queueLength;
-
-        return $this;
+        return ['instances' => 'instances', 'status' => 'status', 'queueLength' => 'queue_length'];
     }
 }

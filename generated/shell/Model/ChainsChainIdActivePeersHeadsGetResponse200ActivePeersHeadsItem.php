@@ -10,60 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ChainsChainIdActivePeersHeadsGetResponse200ActivePeersHeadsItem extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ChainsChainIdActivePeersHeadsGetResponse200ActivePeersHeadsItem implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $peerId;
-    protected $blockHash;
+    public $peerId;
     /**
-     * @var int
+     * @var string|UnistringOneOf1
      */
-    protected $blockLevel;
+    public $blockHash;
+    public int $blockLevel;
 
-    public function getPeerId()
+    public function definedProperties(): array
     {
-        return $this->peerId;
-    }
-
-    public function setPeerId($peerId): self
-    {
-        $this->initialized['peerId'] = true;
-        $this->peerId = $peerId;
-
-        return $this;
-    }
-
-    public function getBlockHash()
-    {
-        return $this->blockHash;
-    }
-
-    public function setBlockHash($blockHash): self
-    {
-        $this->initialized['blockHash'] = true;
-        $this->blockHash = $blockHash;
-
-        return $this;
-    }
-
-    public function getBlockLevel(): int
-    {
-        return $this->blockLevel;
-    }
-
-    public function setBlockLevel(int $blockLevel): self
-    {
-        $this->initialized['blockLevel'] = true;
-        $this->blockLevel = $blockLevel;
-
-        return $this;
+        return ['peerId' => 'peer_id', 'blockHash' => 'block_hash', 'blockLevel' => 'block_level'];
     }
 }

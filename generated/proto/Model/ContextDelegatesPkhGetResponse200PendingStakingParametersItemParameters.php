@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhGetResponse200PendingStakingParametersItemParameters extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDelegatesPkhGetResponse200PendingStakingParametersItemParameters implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $limitOfStakingOverBakingMillionth;
+    public int $edgeOfBakingOverStakingBillionth;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $limitOfStakingOverBakingMillionth;
-    /**
-     * @var int
-     */
-    protected $edgeOfBakingOverStakingBillionth;
-
-    public function getLimitOfStakingOverBakingMillionth(): int
-    {
-        return $this->limitOfStakingOverBakingMillionth;
-    }
-
-    public function setLimitOfStakingOverBakingMillionth(int $limitOfStakingOverBakingMillionth): self
-    {
-        $this->initialized['limitOfStakingOverBakingMillionth'] = true;
-        $this->limitOfStakingOverBakingMillionth = $limitOfStakingOverBakingMillionth;
-
-        return $this;
-    }
-
-    public function getEdgeOfBakingOverStakingBillionth(): int
-    {
-        return $this->edgeOfBakingOverStakingBillionth;
-    }
-
-    public function setEdgeOfBakingOverStakingBillionth(int $edgeOfBakingOverStakingBillionth): self
-    {
-        $this->initialized['edgeOfBakingOverStakingBillionth'] = true;
-        $this->edgeOfBakingOverStakingBillionth = $edgeOfBakingOverStakingBillionth;
-
-        return $this;
+        return ['limitOfStakingOverBakingMillionth' => 'limit_of_staking_over_baking_millionth', 'edgeOfBakingOverStakingBillionth' => 'edge_of_baking_over_staking_billionth'];
     }
 }

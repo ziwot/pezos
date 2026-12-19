@@ -10,55 +10,22 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class GlobalBlockBlockIdDurableWasm200ValuesGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class GlobalBlockBlockIdDurableWasm200ValuesGetResponse200Item implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $key;
-    /**
-     * @var string
-     */
-    protected $value;
+    public $key;
+    public string $value;
 
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function getKey()
+    public function definedProperties(): array
     {
-        return $this->key;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function setKey($key): self
-    {
-        $this->initialized['key'] = true;
-        $this->key = $key;
-
-        return $this;
-    }
-
-    public function getValue(): string
-    {
-        return $this->value;
-    }
-
-    public function setValue(string $value): self
-    {
-        $this->initialized['value'] = true;
-        $this->value = $value;
-
-        return $this;
+        return ['key' => 'key', 'value' => 'value'];
     }
 }

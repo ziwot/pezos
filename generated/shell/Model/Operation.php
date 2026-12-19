@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class Operation extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class Operation implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
+    public $branch;
+    public string $data;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $branch;
-    /**
-     * @var string
-     */
-    protected $data;
-
-    public function getBranch()
-    {
-        return $this->branch;
-    }
-
-    public function setBranch($branch): self
-    {
-        $this->initialized['branch'] = true;
-        $this->branch = $branch;
-
-        return $this;
-    }
-
-    public function getData(): string
-    {
-        return $this->data;
-    }
-
-    public function setData(string $data): self
-    {
-        $this->initialized['data'] = true;
-        $this->data = $data;
-
-        return $this;
+        return ['branch' => 'branch', 'data' => 'data'];
     }
 }

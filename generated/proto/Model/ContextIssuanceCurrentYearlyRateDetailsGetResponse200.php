@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextIssuanceCurrentYearlyRateDetailsGetResponse200 extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextIssuanceCurrentYearlyRateDetailsGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ContextIssuanceCurrentYearlyRateDetailsGetResponse200Static $static;
+    public ContextIssuanceCurrentYearlyRateDetailsGetResponse200Dynamic $dynamic;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var ContextIssuanceCurrentYearlyRateDetailsGetResponse200Static
-     */
-    protected $static;
-    /**
-     * @var ContextIssuanceCurrentYearlyRateDetailsGetResponse200Dynamic
-     */
-    protected $dynamic;
-
-    public function getStatic(): ContextIssuanceCurrentYearlyRateDetailsGetResponse200Static
-    {
-        return $this->static;
-    }
-
-    public function setStatic(ContextIssuanceCurrentYearlyRateDetailsGetResponse200Static $static): self
-    {
-        $this->initialized['static'] = true;
-        $this->static = $static;
-
-        return $this;
-    }
-
-    public function getDynamic(): ContextIssuanceCurrentYearlyRateDetailsGetResponse200Dynamic
-    {
-        return $this->dynamic;
-    }
-
-    public function setDynamic(ContextIssuanceCurrentYearlyRateDetailsGetResponse200Dynamic $dynamic): self
-    {
-        $this->initialized['dynamic'] = true;
-        $this->dynamic = $dynamic;
-
-        return $this;
+        return ['static' => 'static', 'dynamic' => 'dynamic'];
     }
 }

@@ -10,43 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsNormalizeScriptPostBody extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsNormalizeScriptPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    protected $initialized = [];
+    public $script;
+    /**
+     * @var string
+     */
+    public $unparsingMode;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $script;
-    protected $unparsingMode;
-
-    public function getScript()
-    {
-        return $this->script;
-    }
-
-    public function setScript($script): self
-    {
-        $this->initialized['script'] = true;
-        $this->script = $script;
-
-        return $this;
-    }
-
-    public function getUnparsingMode()
-    {
-        return $this->unparsingMode;
-    }
-
-    public function setUnparsingMode($unparsingMode): self
-    {
-        $this->initialized['unparsingMode'] = true;
-        $this->unparsingMode = $unparsingMode;
-
-        return $this;
+        return ['script' => 'script', 'unparsingMode' => 'unparsing_mode'];
     }
 }

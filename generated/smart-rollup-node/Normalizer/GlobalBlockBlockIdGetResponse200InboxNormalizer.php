@@ -41,20 +41,23 @@ class GlobalBlockBlockIdGetResponse200InboxNormalizer implements DenormalizerInt
     {
         $object = new \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Inbox();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Inbox::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('level', $data)) {
-            $object->setLevel($data['level']);
+            $object->level = $data['level'];
             unset($data['level']);
         }
         if (\array_key_exists('old_levels_messages', $data)) {
-            $object->setOldLevelsMessages($this->denormalizer->denormalize($data['old_levels_messages'], \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200InboxOldLevelsMessages::class, 'json', $context));
+            $object->oldLevelsMessages = $this->denormalizer->denormalize($data['old_levels_messages'], \Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200InboxOldLevelsMessages::class, 'json', $context);
             unset($data['old_levels_messages']);
         }
         foreach ($data as $key => $value) {
@@ -69,9 +72,16 @@ class GlobalBlockBlockIdGetResponse200InboxNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['level'] = $data->getLevel();
-        $dataArray['old_levels_messages'] = $this->normalizer->normalize($data->getOldLevelsMessages(), 'json', $context);
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('level', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Inbox::class, 'level');
+        }
+        $dataArray['level'] = $data->level;
+        if (!array_key_exists('oldLevelsMessages', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\GlobalBlockBlockIdGetResponse200Inbox::class, 'oldLevelsMessages');
+        }
+        $normalized = $data->oldLevelsMessages === null ? null : $this->normalizer->normalize($data->oldLevelsMessages, 'json', $context);
+        $dataArray['old_levels_messages'] = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

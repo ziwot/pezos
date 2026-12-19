@@ -41,28 +41,31 @@ class ProtocolParametersGetResponse200CryptoboxParametersNormalizer implements D
     {
         $object = new \Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200CryptoboxParameters();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200CryptoboxParameters::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('redundancy_factor', $data)) {
-            $object->setRedundancyFactor($data['redundancy_factor']);
+            $object->redundancyFactor = $data['redundancy_factor'];
             unset($data['redundancy_factor']);
         }
         if (\array_key_exists('page_size', $data)) {
-            $object->setPageSize($data['page_size']);
+            $object->pageSize = $data['page_size'];
             unset($data['page_size']);
         }
         if (\array_key_exists('slot_size', $data)) {
-            $object->setSlotSize($data['slot_size']);
+            $object->slotSize = $data['slot_size'];
             unset($data['slot_size']);
         }
         if (\array_key_exists('number_of_shards', $data)) {
-            $object->setNumberOfShards($data['number_of_shards']);
+            $object->numberOfShards = $data['number_of_shards'];
             unset($data['number_of_shards']);
         }
         foreach ($data as $key => $value) {
@@ -77,11 +80,23 @@ class ProtocolParametersGetResponse200CryptoboxParametersNormalizer implements D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['redundancy_factor'] = $data->getRedundancyFactor();
-        $dataArray['page_size'] = $data->getPageSize();
-        $dataArray['slot_size'] = $data->getSlotSize();
-        $dataArray['number_of_shards'] = $data->getNumberOfShards();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('redundancyFactor', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200CryptoboxParameters::class, 'redundancyFactor');
+        }
+        $dataArray['redundancy_factor'] = $data->redundancyFactor;
+        if (!array_key_exists('pageSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200CryptoboxParameters::class, 'pageSize');
+        }
+        $dataArray['page_size'] = $data->pageSize;
+        if (!array_key_exists('slotSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200CryptoboxParameters::class, 'slotSize');
+        }
+        $dataArray['slot_size'] = $data->slotSize;
+        if (!array_key_exists('numberOfShards', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\ProtocolParametersGetResponse200CryptoboxParameters::class, 'numberOfShards');
+        }
+        $dataArray['number_of_shards'] = $data->numberOfShards;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

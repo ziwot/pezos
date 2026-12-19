@@ -10,52 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsRunInstructionPostResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class HelpersScriptsRunInstructionPostResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<HelpersScriptsRunInstructionPostResponse200OutputItem>
      */
-    protected $output;
-    protected $gas;
-
+    public array $output;
     /**
-     * @return list<HelpersScriptsRunInstructionPostResponse200OutputItem>
+     * @var string
      */
-    public function getOutput(): array
+    public $gas;
+
+    public function definedProperties(): array
     {
-        return $this->output;
-    }
-
-    /**
-     * @param list<HelpersScriptsRunInstructionPostResponse200OutputItem> $output
-     */
-    public function setOutput(array $output): self
-    {
-        $this->initialized['output'] = true;
-        $this->output = $output;
-
-        return $this;
-    }
-
-    public function getGas()
-    {
-        return $this->gas;
-    }
-
-    public function setGas($gas): self
-    {
-        $this->initialized['gas'] = true;
-        $this->gas = $gas;
-
-        return $this;
+        return ['output' => 'output', 'gas' => 'gas'];
     }
 }

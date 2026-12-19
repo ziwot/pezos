@@ -10,122 +10,36 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersValidatorsGetResponse200ItemDelegatesItem extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $delegate;
+class HelpersValidatorsGetResponse200ItemDelegatesItem implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $delegate;
     /**
      * @var list<int>
      */
-    protected $rounds;
-    protected $consensusKey;
-    protected $companionKey;
+    public array $rounds;
     /**
-     * Decimal representation of 64 bit integers.
-     *
-     * @var string
+     * @var string|UnistringOneOf1
      */
-    protected $attestingPower;
+    public $consensusKey;
     /**
-     * @var int
+     * @var string|UnistringOneOf1
      */
-    protected $attestationSlot;
-
-    public function getDelegate()
-    {
-        return $this->delegate;
-    }
-
-    public function setDelegate($delegate): self
-    {
-        $this->initialized['delegate'] = true;
-        $this->delegate = $delegate;
-
-        return $this;
-    }
-
-    /**
-     * @return list<int>
-     */
-    public function getRounds(): array
-    {
-        return $this->rounds;
-    }
-
-    /**
-     * @param list<int> $rounds
-     */
-    public function setRounds(array $rounds): self
-    {
-        $this->initialized['rounds'] = true;
-        $this->rounds = $rounds;
-
-        return $this;
-    }
-
-    public function getConsensusKey()
-    {
-        return $this->consensusKey;
-    }
-
-    public function setConsensusKey($consensusKey): self
-    {
-        $this->initialized['consensusKey'] = true;
-        $this->consensusKey = $consensusKey;
-
-        return $this;
-    }
-
-    public function getCompanionKey()
-    {
-        return $this->companionKey;
-    }
-
-    public function setCompanionKey($companionKey): self
-    {
-        $this->initialized['companionKey'] = true;
-        $this->companionKey = $companionKey;
-
-        return $this;
-    }
-
+    public $companionKey;
     /**
      * Decimal representation of 64 bit integers.
      */
-    public function getAttestingPower(): string
+    public string $attestingPower;
+    public int $attestationSlot;
+
+    public function definedProperties(): array
     {
-        return $this->attestingPower;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setAttestingPower(string $attestingPower): self
-    {
-        $this->initialized['attestingPower'] = true;
-        $this->attestingPower = $attestingPower;
-
-        return $this;
-    }
-
-    public function getAttestationSlot(): int
-    {
-        return $this->attestationSlot;
-    }
-
-    public function setAttestationSlot(int $attestationSlot): self
-    {
-        $this->initialized['attestationSlot'] = true;
-        $this->attestationSlot = $attestationSlot;
-
-        return $this;
+        return ['delegate' => 'delegate', 'rounds' => 'rounds', 'consensusKey' => 'consensus_key', 'companionKey' => 'companion_key', 'attestingPower' => 'attesting_power', 'attestationSlot' => 'attestation_slot'];
     }
 }

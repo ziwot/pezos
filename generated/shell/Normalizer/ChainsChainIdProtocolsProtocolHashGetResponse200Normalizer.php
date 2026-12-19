@@ -41,29 +41,38 @@ class ChainsChainIdProtocolsProtocolHashGetResponse200Normalizer implements Deno
     {
         $object = new \Pezos\Generated\Shell\Model\ChainsChainIdProtocolsProtocolHashGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ChainsChainIdProtocolsProtocolHashGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('protocol', $data)) {
-            $object->setProtocol($data['protocol']);
+            $value = $data['protocol'];
+            if (is_string($data['protocol'])) {
+                $value = $data['protocol'];
+            } elseif (is_array($data['protocol']) and \array_key_exists('invalid_utf8_string', $data['protocol'])) {
+                $value = $this->denormalizer->denormalize($data['protocol'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->protocol = $value;
             unset($data['protocol']);
         }
         if (\array_key_exists('proto_level', $data)) {
-            $object->setProtoLevel($data['proto_level']);
+            $object->protoLevel = $data['proto_level'];
             unset($data['proto_level']);
         }
         if (\array_key_exists('activation_block', $data)) {
-            $object->setActivationBlock($this->denormalizer->denormalize($data['activation_block'], \Pezos\Generated\Shell\Model\ChainsChainIdProtocolsProtocolHashGetResponse200ActivationBlock::class, 'json', $context));
+            $object->activationBlock = $this->denormalizer->denormalize($data['activation_block'], \Pezos\Generated\Shell\Model\ChainsChainIdProtocolsProtocolHashGetResponse200ActivationBlock::class, 'json', $context);
             unset($data['activation_block']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -73,12 +82,26 @@ class ChainsChainIdProtocolsProtocolHashGetResponse200Normalizer implements Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['protocol'] = $data->getProtocol();
-        $dataArray['proto_level'] = $data->getProtoLevel();
-        $dataArray['activation_block'] = $this->normalizer->normalize($data->getActivationBlock(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $value = $data->protocol;
+        if (is_string($data->protocol)) {
+            $value = $data->protocol;
+        } elseif (is_object($data->protocol)) {
+            $normalized = $this->normalizer->normalize($data->protocol, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['protocol'] = $value;
+        if (!array_key_exists('protoLevel', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ChainsChainIdProtocolsProtocolHashGetResponse200::class, 'protoLevel');
+        }
+        $dataArray['proto_level'] = $data->protoLevel;
+        if (!array_key_exists('activationBlock', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ChainsChainIdProtocolsProtocolHashGetResponse200::class, 'activationBlock');
+        }
+        $normalized_1 = $data->activationBlock === null ? null : $this->normalizer->normalize($data->activationBlock, 'json', $context);
+        $dataArray['activation_block'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

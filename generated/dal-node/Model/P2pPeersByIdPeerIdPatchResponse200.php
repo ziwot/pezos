@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pPeersByIdPeerIdPatchResponse200 extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class P2pPeersByIdPeerIdPatchResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public P2pPeersByIdPeerIdPatchResponse200Info $info;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var P2pPeersByIdPeerIdPatchResponse200Info
-     */
-    protected $info;
-
-    public function getInfo(): P2pPeersByIdPeerIdPatchResponse200Info
-    {
-        return $this->info;
-    }
-
-    public function setInfo(P2pPeersByIdPeerIdPatchResponse200Info $info): self
-    {
-        $this->initialized['info'] = true;
-        $this->info = $info;
-
-        return $this;
+        return ['info' => 'info'];
     }
 }

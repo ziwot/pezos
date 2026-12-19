@@ -13,105 +13,75 @@ namespace Pezos\Generated\Dal;
 class Client extends Runtime\Client\Client
 {
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\HealthGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * Performs health checks on the DAL node, evaluating key components of the DAL node. Returns a health status indicating whether the DAL node is 'Up', 'Down', or 'Degraded' based on the results of these checks.
      */
-    public function getHealth(string $fetch = self::FETCH_OBJECT)
+    public function getHealth()
     {
-        return $this->executeEndpoint(new Endpoint\GetHealth(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetHealth());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the last (finalized) L1 level which was processed by the DAL node.
      */
-    public function getLastProcessedLevel(string $fetch = self::FETCH_OBJECT)
+    public function getLastProcessedLevel()
     {
-        return $this->executeEndpoint(new Endpoint\GetLastProcessedLevel(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLastProcessedLevel());
     }
 
     /**
      * Return the commitment associated to the given slot index and published at the given level, if any. The commitment is fetched from the skip-list storage. Note that the commitment is not present in the storage immediately after publication, but only when its attestation status is known and final.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getLevelsByInt32SlotsByIntCommitment(string $int32, string $int, string $fetch = self::FETCH_OBJECT)
+    public function getLevelsByInt32SlotsByIntCommitment(string $int32, string $int)
     {
-        return $this->executeEndpoint(new Endpoint\GetLevelsByInt32SlotsByIntCommitment($int32, $int), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLevelsByInt32SlotsByIntCommitment($int32, $int));
     }
 
     /**
      * Retrieve the content of the slot whose id is given.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getLevelsByInt32SlotsByIntContent(string $int32, string $int, string $fetch = self::FETCH_OBJECT)
+    public function getLevelsByInt32SlotsByIntContent(string $int32, string $int)
     {
-        return $this->executeEndpoint(new Endpoint\GetLevelsByInt32SlotsByIntContent($int32, $int), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLevelsByInt32SlotsByIntContent($int32, $int));
     }
 
     /**
      * Fetch slot as list of pages.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getLevelsByInt32SlotsByIntPages(string $int32, string $int, string $fetch = self::FETCH_OBJECT)
+    public function getLevelsByInt32SlotsByIntPages(string $int32, string $int)
     {
-        return $this->executeEndpoint(new Endpoint\GetLevelsByInt32SlotsByIntPages($int32, $int), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLevelsByInt32SlotsByIntPages($int32, $int));
     }
 
     /**
      * Compute the proof associated with a page of a given slot.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getLevelsByInt32SlotsByIntPagesByIntProof(string $int32, string $int, string $fetch = self::FETCH_OBJECT)
+    public function getLevelsByInt32SlotsByIntPagesByIntProof(string $int32, string $int)
     {
-        return $this->executeEndpoint(new Endpoint\GetLevelsByInt32SlotsByIntPagesByIntProof($int32, $int), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLevelsByInt32SlotsByIntPagesByIntProof($int32, $int));
     }
 
     /**
      * Fetch shard as bytes.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getLevelsByInt32SlotsByIntShardsByIntContent(string $int32, string $int, string $fetch = self::FETCH_OBJECT)
+    public function getLevelsByInt32SlotsByIntShardsByIntContent(string $int32, string $int)
     {
-        return $this->executeEndpoint(new Endpoint\GetLevelsByInt32SlotsByIntShardsByIntContent($int32, $int), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLevelsByInt32SlotsByIntShardsByIntContent($int32, $int));
     }
 
     /**
      * Return the status for the given slot. For operator nodes only.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getLevelsByInt32SlotsByIntStatus(string $int32, string $int, string $fetch = self::FETCH_OBJECT)
+    public function getLevelsByInt32SlotsByIntStatus(string $int32, string $int)
     {
-        return $this->executeEndpoint(new Endpoint\GetLevelsByInt32SlotsByIntStatus($int32, $int), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLevelsByInt32SlotsByIntStatus($int32, $int));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the stream of synchronization statuses of the DAL node with the L1 node.
      */
-    public function getMonitorSynchronized(string $fetch = self::FETCH_OBJECT)
+    public function getMonitorSynchronized()
     {
-        return $this->executeEndpoint(new Endpoint\GetMonitorSynchronized(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetMonitorSynchronized());
     }
 
     /**
@@ -121,43 +91,34 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "timeout"?: string, //A span of time in seconds
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postP2pConnect($requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function postP2pConnect($requestBody = null, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\PostP2pConnect($requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostP2pConnect($requestBody, $queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pGossipsubBackoffsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * Get the backoffs of the peers with a backoff, per topic.
      */
-    public function getP2pGossipsubBackoffs(string $fetch = self::FETCH_OBJECT)
+    public function getP2pGossipsubBackoffs()
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubBackoffs(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubBackoffs());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pGossipsubConnectionsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * Get this node's currently active connections.
      */
-    public function getP2pGossipsubConnections(string $fetch = self::FETCH_OBJECT)
+    public function getP2pGossipsubConnections()
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubConnections(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubConnections());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pGossipsubFanoutGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * Returns the fanout peers per topic alongside the last publication time on the topic.
      */
-    public function getP2pGossipsubFanout(string $fetch = self::FETCH_OBJECT)
+    public function getP2pGossipsubFanout()
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubFanout(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubFanout());
     }
 
     /**
@@ -167,23 +128,18 @@ class Client extends Runtime\Client\Client
      *    "delegate"?: string, //A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      *    "slot_index"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pGossipsubMeshGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getP2pGossipsubMesh(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getP2pGossipsubMesh(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubMesh($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubMesh($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pGossipsubMessageCacheGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * Get the number of message ids in the message cache, grouped by heartbeat tick and topic.
      */
-    public function getP2pGossipsubMessageCache(string $fetch = self::FETCH_OBJECT)
+    public function getP2pGossipsubMessageCache()
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubMessageCache(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubMessageCache());
     }
 
     /**
@@ -192,33 +148,26 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "all"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pGossipsubPkhsPeersGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getP2pGossipsubPkhsPeers(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getP2pGossipsubPkhsPeers(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubPkhsPeers($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubPkhsPeers($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pGossipsubReconnectionDelaysGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * For each unreachable point, retrieve the time remaining until the next reconnection attempt.
      */
-    public function getP2pGossipsubReconnectionDelays(string $fetch = self::FETCH_OBJECT)
+    public function getP2pGossipsubReconnectionDelays()
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubReconnectionDelays(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubReconnectionDelays());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pGossipsubScoresGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * Get the scores of the peers with a known score.
      */
-    public function getP2pGossipsubScores(string $fetch = self::FETCH_OBJECT)
+    public function getP2pGossipsubScores()
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubScores(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubScores());
     }
 
     /**
@@ -227,23 +176,18 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "all"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pGossipsubSlotIndexesPeersGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getP2pGossipsubSlotIndexesPeers(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getP2pGossipsubSlotIndexesPeers(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubSlotIndexesPeers($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubSlotIndexesPeers($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pGossipsubTopicsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
+     * Get the topics this node is currently subscribed to.
      */
-    public function getP2pGossipsubTopics(string $fetch = self::FETCH_OBJECT)
+    public function getP2pGossipsubTopics()
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubTopics(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubTopics());
     }
 
     /**
@@ -252,13 +196,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "all"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pGossipsubTopicsPeersGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getP2pGossipsubTopicsPeers(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getP2pGossipsubTopicsPeers(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubTopicsPeers($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pGossipsubTopicsPeers($queryParameters));
     }
 
     /**
@@ -267,39 +208,30 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "connected"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pPeersGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getP2pPeers(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getP2pPeers(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pPeers($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pPeers($queryParameters));
     }
 
     /**
      * Get info of the requested peer.
      *
      * @param string $peerId A cryptographic node identity (Base58Check-encoded)
-     * @param string $fetch  Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pPeersByIdPeerIdGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getP2pPeersByIdByPeerId(string $peerId, string $fetch = self::FETCH_OBJECT)
+    public function getP2pPeersByIdByPeerId(string $peerId)
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pPeersByIdByPeerId($peerId), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pPeersByIdByPeerId($peerId));
     }
 
     /**
      * Change the permissions of a given peer. With `{acl: ban}`: blacklist the given peer and remove it from the whitelist if present. With `{acl: open}`: removes the peer from the blacklist and whitelist. With `{acl: trust}`: trust the given peer permanently and remove it from the blacklist if present. The peer cannot be blocked (but its host IP still can). In all cases, the updated information for the peer is returned. If input is omitted, this is equivalent to using the `GET` version of this RPC.
      *
      * @param string $peerId A cryptographic node identity (Base58Check-encoded)
-     * @param string $fetch  Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pPeersByIdPeerIdPatchResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function patchP2pPeersByIdByPeerId(string $peerId, ?Model\P2pPeersByIdPeerIdPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchP2pPeersByIdByPeerId(string $peerId, ?Model\P2pPeersByIdPeerIdPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchP2pPeersByIdByPeerId($peerId, $requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchP2pPeersByIdByPeerId($peerId, $requestBody));
     }
 
     /**
@@ -309,13 +241,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "wait"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function deleteP2pPeersDisconnectByPeerId(string $peerId, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function deleteP2pPeersDisconnectByPeerId(string $peerId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\DeleteP2pPeersDisconnectByPeerId($peerId, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteP2pPeersDisconnectByPeerId($peerId, $queryParameters));
     }
 
     /**
@@ -324,13 +253,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "connected"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pPeersInfoGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getP2pPeersInfo(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getP2pPeersInfo(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pPeersInfo($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pPeersInfo($queryParameters));
     }
 
     /**
@@ -339,26 +265,20 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "connected"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pPointsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getP2pPoints(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getP2pPoints(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pPoints($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pPoints($queryParameters));
     }
 
     /**
      * Get info of the requested point.
      *
      * @param string $point a network point (ipv4:port or [ipv6]:port)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pPointsByIdPointGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getP2pPointsByIdByPoint(string $point, string $fetch = self::FETCH_OBJECT)
+    public function getP2pPointsByIdByPoint(string $point)
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pPointsByIdByPoint($point), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pPointsByIdByPoint($point));
     }
 
     /**
@@ -368,13 +288,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "wait"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function deleteP2pPointsDisconnectByPoint(string $point, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function deleteP2pPointsDisconnectByPoint(string $point, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\DeleteP2pPointsDisconnectByPoint($point, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteP2pPointsDisconnectByPoint($point, $queryParameters));
     }
 
     /**
@@ -383,74 +300,56 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "connected"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\P2pPointsInfoGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getP2pPointsInfo(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getP2pPointsInfo(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetP2pPointsInfo($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetP2pPointsInfo($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Return the list of current profiles tracked by the DAL node.
      */
-    public function getProfile(string $fetch = self::FETCH_OBJECT)
+    public function getProfile()
     {
-        return $this->executeEndpoint(new Endpoint\GetProfile(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetProfile());
     }
 
     /**
      * Update the list of profiles tracked by the DAL node. Note that it does not take the bootstrap profile as it is incompatible with other profiles.
-     *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
      */
-    public function patchProfile(?Model\ProfilesPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchProfile(?Model\ProfilesPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchProfile($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchProfile($requestBody));
     }
 
     /**
      * Return the shard indexes assigned to the given public key hash at the given level.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getProfilesByPkhAttestedLevelsByInt32AssignedShardIndices(string $pkh, string $int32, string $fetch = self::FETCH_OBJECT)
+    public function getProfilesByPkhAttestedLevelsByInt32AssignedShardIndices(string $pkh, string $int32)
     {
-        return $this->executeEndpoint(new Endpoint\GetProfilesByPkhAttestedLevelsByInt32AssignedShardIndices($pkh, $int32), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetProfilesByPkhAttestedLevelsByInt32AssignedShardIndices($pkh, $int32));
     }
 
     /**
      * Return the currently attestable slots at the given attested level by the given public key hash. A slot is attestable at level [l] if it is published at level [l - attestation_lag] and *all* the shards assigned at level [l] to the given public key hash are available in the DAL node's store.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getProfilesByPkhAttestedLevelsByInt32AttestableSlot(string $pkh, string $int32, string $fetch = self::FETCH_OBJECT)
+    public function getProfilesByPkhAttestedLevelsByInt32AttestableSlot(string $pkh, string $int32)
     {
-        return $this->executeEndpoint(new Endpoint\GetProfilesByPkhAttestedLevelsByInt32AttestableSlot($pkh, $int32), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetProfilesByPkhAttestedLevelsByInt32AttestableSlot($pkh, $int32));
     }
 
     /**
      * Stream attestable slot ids for a given public key hash [pkh]. A slot is attestable for attested level L if it was published at (L - attestation_lag) and *all* shards assigned at level L to [pkh] are available in the DAL node's store. If some shards of the slot are detected as traps for the baker, the slot should not be attested, so the id is not sent via the stream.
      *
-     * @param string $pkh   A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @param string $pkh A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      */
-    public function getProfilesByPkhMonitorAttestableSlot(string $pkh, string $fetch = self::FETCH_OBJECT)
+    public function getProfilesByPkhMonitorAttestableSlot(string $pkh)
     {
-        return $this->executeEndpoint(new Endpoint\GetProfilesByPkhMonitorAttestableSlot($pkh), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetProfilesByPkhMonitorAttestableSlot($pkh));
     }
 
     /**
@@ -459,13 +358,10 @@ class Client extends Runtime\Client\Client
      * @param array{
      *    "level"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\ProtocolParametersGetResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getProtocolParameter(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getProtocolParameter(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetProtocolParameter($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetProtocolParameter($queryParameters));
     }
 
     /**
@@ -475,70 +371,64 @@ class Client extends Runtime\Client\Client
      *    "delegate"?: string, //A Secp256k1 of a Ed25519 public key hash (Base58Check-encoded)
      *    "slot_index"?: string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\PublishedLevelsInt32KnownTrapsGetResponse200Item[]|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function getPublishedLevelsByInt32KnownTraps(string $int32, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getPublishedLevelsByInt32KnownTraps(string $int32, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetPublishedLevelsByInt32KnownTraps($int32, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetPublishedLevelsByInt32KnownTraps($int32, $queryParameters));
     }
 
     /**
-     * Post a slot to the DAL node, computes its commitment and commitment proof, then computes the correspoding shards with their proof. The result of this RPC can be directly used to publish a slot header. If the sent data is smaller than the size of a DAL slot, it is padded with the character provided as padding query parameter (defaults to \000). If the slot_index query parameter is provided, the DAL node checks that its profile allows to publish data on the given slot index. However, slot_index is optional and has NO SEMANTIC EFFECT on the produced commitment. It exists solely to help reverse proxies route POST /slots requests to a DAL node subscribed to the corresponding topics.
+     * Post a slot to the DAL node, computes its commitment and commitment proof, then computes the corresponding shards with their proof. The result of this RPC can be directly used to publish a slot header. If the sent data is smaller than the size of a DAL slot, it is padded with the character provided as padding query parameter (defaults to \000). If the slot_index query parameter is provided, the DAL node checks that its profile allows to publish data on the given slot index. However, slot_index is optional and has NO SEMANTIC EFFECT on the produced commitment. It exists solely to help reverse proxies route POST /slots requests to a DAL node subscribed to the corresponding topics. The RPC will fail if publishing at the current level would cross the T to U protocol migration boundary (when the attestation lag changes between protocols), as such slots may not be properly attested.
      *
      * @param mixed|null $requestBody
      * @param array{
      *    "padding": string,
      *    "slot_index": string,
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\SlotsPostResponse200|null : \Psr\Http\Message\ResponseInterface)
      */
-    public function postSlot($requestBody = null, array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function postSlot($requestBody, array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\PostSlot($requestBody, $queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostSlot($requestBody, $queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * Returns the current synchronization status of the DAL node with the L1 node.
      */
-    public function getSynchronized(string $fetch = self::FETCH_OBJECT)
+    public function getSynchronized()
     {
-        return $this->executeEndpoint(new Endpoint\GetSynchronized(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetSynchronized());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return ($fetch is 'object' ? Model\VersionGetResponse200|null : \Psr\Http\Message\ResponseInterface)
+     * version.
      */
-    public function getVersion(string $fetch = self::FETCH_OBJECT)
+    public function getVersion()
     {
-        return $this->executeEndpoint(new Endpoint\GetVersion(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVersion());
     }
 
-    public static function create($httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
+    /**
+     * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface>              $additionalPlugins     HttpClientInterface decorator factories, applied left-to-right after the server URL decorator
+     * @param list<\Symfony\Component\Serializer\Normalizer\NormalizerInterface|\Symfony\Component\Serializer\Normalizer\DenormalizerInterface> $additionalNormalizers
+     */
+    public static function create(?\Symfony\Contracts\HttpClient\HttpClientInterface $httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
     {
         if (null === $httpClient) {
-            $httpClient = \Http\Discovery\Psr18ClientDiscovery::find();
-            $plugins = [];
-            if (count($additionalPlugins) > 0) {
-                $plugins = array_merge($plugins, $additionalPlugins);
-            }
-            $httpClient = new \Http\Client\Common\PluginClient($httpClient, $plugins);
+            $httpClient = \Symfony\Component\HttpClient\HttpClient::create();
         }
-        $requestFactory = \Http\Discovery\Psr17FactoryDiscovery::findRequestFactory();
-        $streamFactory = \Http\Discovery\Psr17FactoryDiscovery::findStreamFactory();
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer()];
+        $plugins = [];
+        if (count($additionalPlugins) > 0) {
+            $plugins = array_merge($plugins, $additionalPlugins);
+        }
+        foreach ($plugins as $plugin) {
+            $httpClient = $plugin($httpClient);
+        }
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }
-        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true]))]);
+        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true])), new Runtime\Client\FormEncoder()]);
 
-        return new static($httpClient, $requestFactory, $serializer, $streamFactory);
+        return new static($httpClient, $serializer);
     }
 }

@@ -41,25 +41,34 @@ class P2pPeersInfoGetResponse200ItemNormalizer implements DenormalizerInterface,
     {
         $object = new \Pezos\Generated\Dal\Model\P2pPeersInfoGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\P2pPeersInfoGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('peer', $data)) {
-            $object->setPeer($data['peer']);
+            $value = $data['peer'];
+            if (is_string($data['peer'])) {
+                $value = $data['peer'];
+            } elseif (is_array($data['peer']) and \array_key_exists('invalid_utf8_string', $data['peer'])) {
+                $value = $this->denormalizer->denormalize($data['peer'], \Pezos\Generated\Dal\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->peer = $value;
             unset($data['peer']);
         }
         if (\array_key_exists('info', $data)) {
-            $object->setInfo($this->denormalizer->denormalize($data['info'], \Pezos\Generated\Dal\Model\P2pPeersInfoGetResponse200ItemInfo::class, 'json', $context));
+            $object->info = $this->denormalizer->denormalize($data['info'], \Pezos\Generated\Dal\Model\P2pPeersInfoGetResponse200ItemInfo::class, 'json', $context);
             unset($data['info']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -69,11 +78,22 @@ class P2pPeersInfoGetResponse200ItemNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['peer'] = $data->getPeer();
-        $dataArray['info'] = $this->normalizer->normalize($data->getInfo(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $value = $data->peer;
+        if (is_string($data->peer)) {
+            $value = $data->peer;
+        } elseif (is_object($data->peer)) {
+            $normalized = $this->normalizer->normalize($data->peer, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['peer'] = $value;
+        if (!array_key_exists('info', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pPeersInfoGetResponse200Item::class, 'info');
+        }
+        $normalized_1 = $data->info === null ? null : $this->normalizer->normalize($data->info, 'json', $context);
+        $dataArray['info'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

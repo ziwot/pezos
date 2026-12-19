@@ -10,72 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pPeersByIdPeerIdGetResponse200InfoConnMetadata extends \ArrayObject
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
+
+class P2pPeersByIdPeerIdGetResponse200InfoConnMetadata implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * An address for locating peers.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $advertisedNetAddr;
-    /**
-     * @var int
-     */
-    protected $advertisedNetPort;
-    /**
-     * @var bool
-     */
-    protected $isBootstrapPeer;
+    public $advertisedNetAddr;
+    public int $advertisedNetPort;
+    public bool $isBootstrapPeer;
 
-    /**
-     * An address for locating peers.
-     */
-    public function getAdvertisedNetAddr()
+    public function definedProperties(): array
     {
-        return $this->advertisedNetAddr;
-    }
-
-    /**
-     * An address for locating peers.
-     */
-    public function setAdvertisedNetAddr($advertisedNetAddr): self
-    {
-        $this->initialized['advertisedNetAddr'] = true;
-        $this->advertisedNetAddr = $advertisedNetAddr;
-
-        return $this;
-    }
-
-    public function getAdvertisedNetPort(): int
-    {
-        return $this->advertisedNetPort;
-    }
-
-    public function setAdvertisedNetPort(int $advertisedNetPort): self
-    {
-        $this->initialized['advertisedNetPort'] = true;
-        $this->advertisedNetPort = $advertisedNetPort;
-
-        return $this;
-    }
-
-    public function getIsBootstrapPeer(): bool
-    {
-        return $this->isBootstrapPeer;
-    }
-
-    public function setIsBootstrapPeer(bool $isBootstrapPeer): self
-    {
-        $this->initialized['isBootstrapPeer'] = true;
-        $this->isBootstrapPeer = $isBootstrapPeer;
-
-        return $this;
+        return ['advertisedNetAddr' => 'advertised_net_addr', 'advertisedNetPort' => 'advertised_net_port', 'isBootstrapPeer' => 'is_bootstrap_peer'];
     }
 }

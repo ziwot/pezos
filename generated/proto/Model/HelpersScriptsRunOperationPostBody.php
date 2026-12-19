@@ -10,54 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsRunOperationPostBody extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersScriptsRunOperationPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * An operation's shell header.
-     *
-     * @var HelpersScriptsRunOperationPostBodyOperation
-     */
-    protected $operation;
-    protected $chainId;
-
+    use AdditionalAndPatternProperties;
     /**
      * An operation's shell header.
      */
-    public function getOperation(): HelpersScriptsRunOperationPostBodyOperation
-    {
-        return $this->operation;
-    }
-
+    public HelpersScriptsRunOperationPostBodyOperation $operation;
     /**
-     * An operation's shell header.
+     * @var string|UnistringOneOf1
      */
-    public function setOperation(HelpersScriptsRunOperationPostBodyOperation $operation): self
+    public $chainId;
+
+    public function definedProperties(): array
     {
-        $this->initialized['operation'] = true;
-        $this->operation = $operation;
-
-        return $this;
-    }
-
-    public function getChainId()
-    {
-        return $this->chainId;
-    }
-
-    public function setChainId($chainId): self
-    {
-        $this->initialized['chainId'] = true;
-        $this->chainId = $chainId;
-
-        return $this;
+        return ['operation' => 'operation', 'chainId' => 'chain_id'];
     }
 }

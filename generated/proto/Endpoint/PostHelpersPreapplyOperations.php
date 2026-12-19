@@ -22,7 +22,7 @@ class PostHelpersPreapplyOperations extends \Pezos\Generated\Proto\Runtime\Clien
      *    "version": string, //Supported RPC versions are version "1" (default)
      * } $queryParameters
      */
-    public function __construct(?array $requestBody = null, array $queryParameters = [])
+    public function __construct(?array $requestBody, array $queryParameters)
     {
         $this->body = $requestBody;
         $this->queryParameters = $queryParameters;
@@ -38,10 +38,10 @@ class PostHelpersPreapplyOperations extends \Pezos\Generated\Proto\Runtime\Clien
         return '/helpers/preapply/operations';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (is_array($this->body) and isset($this->body[0]) and $this->body[0] instanceof \Pezos\Generated\Proto\Model\NextOperation) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if (is_array($this->body) && ([] === $this->body || (array_values($this->body)[0] ?? null) instanceof \Pezos\Generated\Proto\Model\NextOperation)) {
+            return [['Content-Type' => ['application/json']], $serializer->serialize(array_values($this->body), 'json')];
         }
 
         return [[], null];
@@ -63,23 +63,46 @@ class PostHelpersPreapplyOperations extends \Pezos\Generated\Proto\Runtime\Clien
         return $optionsResolver;
     }
 
-    /**
-     * @return null
-     */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
-            return json_decode($body);
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+
+                return $decodedBody;
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (mb_strpos(strtolower($contentType), 'application/json') !== false) {
-            return json_decode($body);
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                try {
+                    $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+
+                    return $decodedBody;
+                } catch (\JsonException $jsonException) {
+                    throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+                }
+            }
         }
+
+        return null;
     }
 
     public function getAuthenticationScopes(): array
     {
         return [];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

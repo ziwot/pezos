@@ -41,20 +41,23 @@ class ContextDelegatesPkhTotalUnstakedPerCycleGetResponse200ItemNormalizer imple
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDelegatesPkhTotalUnstakedPerCycleGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDelegatesPkhTotalUnstakedPerCycleGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('cycle', $data)) {
-            $object->setCycle($data['cycle']);
+            $object->cycle = $data['cycle'];
             unset($data['cycle']);
         }
         if (\array_key_exists('deposit', $data)) {
-            $object->setDeposit($data['deposit']);
+            $object->deposit = $data['deposit'];
             unset($data['deposit']);
         }
         foreach ($data as $key => $value) {
@@ -69,9 +72,15 @@ class ContextDelegatesPkhTotalUnstakedPerCycleGetResponse200ItemNormalizer imple
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['cycle'] = $data->getCycle();
-        $dataArray['deposit'] = $data->getDeposit();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('cycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhTotalUnstakedPerCycleGetResponse200Item::class, 'cycle');
+        }
+        $dataArray['cycle'] = $data->cycle;
+        if (!array_key_exists('deposit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhTotalUnstakedPerCycleGetResponse200Item::class, 'deposit');
+        }
+        $dataArray['deposit'] = $data->deposit;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

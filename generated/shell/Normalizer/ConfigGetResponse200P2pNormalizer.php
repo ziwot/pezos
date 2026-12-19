@@ -41,12 +41,15 @@ class ConfigGetResponse200P2pNormalizer implements DenormalizerInterface, Normal
     {
         $object = new \Pezos\Generated\Shell\Model\ConfigGetResponse200P2p();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ConfigGetResponse200P2p::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('expected-proof-of-work', $data) && \is_int($data['expected-proof-of-work'])) {
@@ -65,58 +68,77 @@ class ConfigGetResponse200P2pNormalizer implements DenormalizerInterface, Normal
             $data['disable_peer_discovery'] = (bool) $data['disable_peer_discovery'];
         }
         if (\array_key_exists('expected-proof-of-work', $data)) {
-            $object->setExpectedProofOfWork($data['expected-proof-of-work']);
+            $object->expectedProofOfWork = $data['expected-proof-of-work'];
             unset($data['expected-proof-of-work']);
         }
         if (\array_key_exists('bootstrap-peers', $data)) {
             $values = [];
             foreach ($data['bootstrap-peers'] as $value) {
-                $values[] = $value;
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_array($value) and \array_key_exists('invalid_utf8_string', $value)) {
+                    $value_1 = $this->denormalizer->denormalize($value, \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+                }
+                $values[] = $value_1;
             }
-            $object->setBootstrapPeers($values);
+            $object->bootstrapPeers = $values;
             unset($data['bootstrap-peers']);
         }
         if (\array_key_exists('listen-addr', $data)) {
-            $object->setListenAddr($data['listen-addr']);
+            $value_2 = $data['listen-addr'];
+            if (is_string($data['listen-addr'])) {
+                $value_2 = $data['listen-addr'];
+            } elseif (is_array($data['listen-addr']) and \array_key_exists('invalid_utf8_string', $data['listen-addr'])) {
+                $value_2 = $this->denormalizer->denormalize($data['listen-addr'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->listenAddr = $value_2;
             unset($data['listen-addr']);
         }
         if (\array_key_exists('advertised-net-port', $data)) {
-            $object->setAdvertisedNetPort($data['advertised-net-port']);
+            $object->advertisedNetPort = $data['advertised-net-port'];
             unset($data['advertised-net-port']);
         }
         if (\array_key_exists('discovery-addr', $data) && $data['discovery-addr'] !== null) {
-            $object->setDiscoveryAddr($data['discovery-addr']);
+            $value_3 = $data['discovery-addr'];
+            if (is_string($data['discovery-addr'])) {
+                $value_3 = $data['discovery-addr'];
+            } elseif (is_array($data['discovery-addr']) and \array_key_exists('invalid_utf8_string', $data['discovery-addr'])) {
+                $value_3 = $this->denormalizer->denormalize($data['discovery-addr'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->discoveryAddr = $value_3;
             unset($data['discovery-addr']);
-        } elseif (\array_key_exists('discovery-addr', $data) && $data['discovery-addr'] === null) {
-            $object->setDiscoveryAddr(null);
+        } elseif (\array_key_exists('discovery-addr', $data)) {
+            $object->discoveryAddr = null;
+            unset($data['discovery-addr']);
         }
         if (\array_key_exists('private-mode', $data)) {
-            $object->setPrivateMode($data['private-mode']);
+            $object->privateMode = $data['private-mode'];
             unset($data['private-mode']);
         }
         if (\array_key_exists('limits', $data)) {
-            $object->setLimits($this->denormalizer->denormalize($data['limits'], \Pezos\Generated\Shell\Model\ConfigGetResponse200P2pLimits::class, 'json', $context));
+            $object->limits = $this->denormalizer->denormalize($data['limits'], \Pezos\Generated\Shell\Model\ConfigGetResponse200P2pLimits::class, 'json', $context);
             unset($data['limits']);
         }
         if (\array_key_exists('disable_mempool', $data)) {
-            $object->setDisableMempool($data['disable_mempool']);
+            $object->disableMempool = $data['disable_mempool'];
             unset($data['disable_mempool']);
         }
         if (\array_key_exists('enable_testchain', $data)) {
-            $object->setEnableTestchain($data['enable_testchain']);
+            $object->enableTestchain = $data['enable_testchain'];
             unset($data['enable_testchain']);
         }
         if (\array_key_exists('greylisting_config', $data)) {
-            $object->setGreylistingConfig($this->denormalizer->denormalize($data['greylisting_config'], \Pezos\Generated\Shell\Model\ConfigGetResponse200P2pGreylistingConfig::class, 'json', $context));
+            $object->greylistingConfig = $this->denormalizer->denormalize($data['greylisting_config'], \Pezos\Generated\Shell\Model\ConfigGetResponse200P2pGreylistingConfig::class, 'json', $context);
             unset($data['greylisting_config']);
         }
         if (\array_key_exists('disable_peer_discovery', $data)) {
-            $object->setDisablePeerDiscovery($data['disable_peer_discovery']);
+            $object->disablePeerDiscovery = $data['disable_peer_discovery'];
             unset($data['disable_peer_discovery']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_4;
             }
         }
 
@@ -126,46 +148,69 @@ class ConfigGetResponse200P2pNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('expectedProofOfWork') && null !== $data->getExpectedProofOfWork()) {
-            $dataArray['expected-proof-of-work'] = $data->getExpectedProofOfWork();
+        if (array_key_exists('expectedProofOfWork', get_object_vars($data)) && null !== ($data->expectedProofOfWork ?? null)) {
+            $dataArray['expected-proof-of-work'] = $data->expectedProofOfWork;
         }
-        if ($data->isInitialized('bootstrapPeers') && null !== $data->getBootstrapPeers()) {
+        if (array_key_exists('bootstrapPeers', get_object_vars($data)) && null !== ($data->bootstrapPeers ?? null)) {
             $values = [];
-            foreach ($data->getBootstrapPeers() as $value) {
-                $values[] = $value;
+            foreach ($data->bootstrapPeers as $value) {
+                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_object($value)) {
+                    $normalized = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+                }
+                $values[] = $value_1;
             }
             $dataArray['bootstrap-peers'] = $values;
         }
-        if ($data->isInitialized('listenAddr') && null !== $data->getListenAddr()) {
-            $dataArray['listen-addr'] = $data->getListenAddr();
+        if (array_key_exists('listenAddr', get_object_vars($data)) && null !== ($data->listenAddr ?? null)) {
+            $value_2 = $data->listenAddr;
+            if (is_string($data->listenAddr)) {
+                $value_2 = $data->listenAddr;
+            } elseif (is_object($data->listenAddr)) {
+                $normalized_1 = $this->normalizer->normalize($data->listenAddr, 'json', $context);
+                $value_2 = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
+            $dataArray['listen-addr'] = $value_2;
         }
-        if ($data->isInitialized('advertisedNetPort') && null !== $data->getAdvertisedNetPort()) {
-            $dataArray['advertised-net-port'] = $data->getAdvertisedNetPort();
+        if (array_key_exists('advertisedNetPort', get_object_vars($data)) && null !== ($data->advertisedNetPort ?? null)) {
+            $dataArray['advertised-net-port'] = $data->advertisedNetPort;
         }
-        if ($data->isInitialized('discoveryAddr')) {
-            $dataArray['discovery-addr'] = $data->getDiscoveryAddr();
+        if (array_key_exists('discoveryAddr', get_object_vars($data)) && null !== ($data->discoveryAddr ?? null)) {
+            $value_3 = $data->discoveryAddr;
+            if (is_string($data->discoveryAddr)) {
+                $value_3 = $data->discoveryAddr;
+            } elseif (is_object($data->discoveryAddr)) {
+                $normalized_2 = $this->normalizer->normalize($data->discoveryAddr, 'json', $context);
+                $value_3 = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
+            $dataArray['discovery-addr'] = $value_3;
         }
-        if ($data->isInitialized('privateMode') && null !== $data->getPrivateMode()) {
-            $dataArray['private-mode'] = $data->getPrivateMode();
+        if (array_key_exists('privateMode', get_object_vars($data)) && null !== ($data->privateMode ?? null)) {
+            $dataArray['private-mode'] = $data->privateMode;
         }
-        if ($data->isInitialized('limits') && null !== $data->getLimits()) {
-            $dataArray['limits'] = $this->normalizer->normalize($data->getLimits(), 'json', $context);
+        if (array_key_exists('limits', get_object_vars($data)) && null !== ($data->limits ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->limits, 'json', $context);
+            $dataArray['limits'] = \is_iterable($normalized_3) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('disableMempool') && null !== $data->getDisableMempool()) {
-            $dataArray['disable_mempool'] = $data->getDisableMempool();
+        if (array_key_exists('disableMempool', get_object_vars($data)) && null !== ($data->disableMempool ?? null)) {
+            $dataArray['disable_mempool'] = $data->disableMempool;
         }
-        if ($data->isInitialized('enableTestchain') && null !== $data->getEnableTestchain()) {
-            $dataArray['enable_testchain'] = $data->getEnableTestchain();
+        if (array_key_exists('enableTestchain', get_object_vars($data)) && null !== ($data->enableTestchain ?? null)) {
+            $dataArray['enable_testchain'] = $data->enableTestchain;
         }
-        if ($data->isInitialized('greylistingConfig') && null !== $data->getGreylistingConfig()) {
-            $dataArray['greylisting_config'] = $this->normalizer->normalize($data->getGreylistingConfig(), 'json', $context);
+        if (array_key_exists('greylistingConfig', get_object_vars($data)) && null !== ($data->greylistingConfig ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->greylistingConfig, 'json', $context);
+            $dataArray['greylisting_config'] = \is_iterable($normalized_4) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('disablePeerDiscovery') && null !== $data->getDisablePeerDiscovery()) {
-            $dataArray['disable_peer_discovery'] = $data->getDisablePeerDiscovery();
+        if (array_key_exists('disablePeerDiscovery', get_object_vars($data)) && null !== ($data->disablePeerDiscovery ?? null)) {
+            $dataArray['disable_peer_discovery'] = $data->disablePeerDiscovery;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_4;
             }
         }
 

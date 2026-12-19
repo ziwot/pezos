@@ -41,29 +41,38 @@ class VersionGetResponse200NetworkVersionNormalizer implements DenormalizerInter
     {
         $object = new \Pezos\Generated\Dal\Model\VersionGetResponse200NetworkVersion();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\VersionGetResponse200NetworkVersion::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('chain_name', $data)) {
-            $object->setChainName($data['chain_name']);
+            $value = $data['chain_name'];
+            if (is_string($data['chain_name'])) {
+                $value = $data['chain_name'];
+            } elseif (is_array($data['chain_name']) and \array_key_exists('invalid_utf8_string', $data['chain_name'])) {
+                $value = $this->denormalizer->denormalize($data['chain_name'], \Pezos\Generated\Dal\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->chainName = $value;
             unset($data['chain_name']);
         }
         if (\array_key_exists('gossipsub', $data)) {
-            $object->setGossipsub($data['gossipsub']);
+            $object->gossipsub = $data['gossipsub'];
             unset($data['gossipsub']);
         }
         if (\array_key_exists('p2p_version', $data)) {
-            $object->setP2pVersion($data['p2p_version']);
+            $object->p2pVersion = $data['p2p_version'];
             unset($data['p2p_version']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -73,12 +82,25 @@ class VersionGetResponse200NetworkVersionNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['chain_name'] = $data->getChainName();
-        $dataArray['gossipsub'] = $data->getGossipsub();
-        $dataArray['p2p_version'] = $data->getP2pVersion();
-        foreach ($data as $key => $value) {
+        $value = $data->chainName;
+        if (is_string($data->chainName)) {
+            $value = $data->chainName;
+        } elseif (is_object($data->chainName)) {
+            $normalized = $this->normalizer->normalize($data->chainName, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['chain_name'] = $value;
+        if (!array_key_exists('gossipsub', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\VersionGetResponse200NetworkVersion::class, 'gossipsub');
+        }
+        $dataArray['gossipsub'] = $data->gossipsub;
+        if (!array_key_exists('p2pVersion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\VersionGetResponse200NetworkVersion::class, 'p2pVersion');
+        }
+        $dataArray['p2p_version'] = $data->p2pVersion;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

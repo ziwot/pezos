@@ -10,60 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhDenunciationsGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextDelegatesPkhDenunciationsGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $operationHash;
-    protected $rewarded;
+    public $operationHash;
     /**
-     * @var ContextDelegatesPkhDenunciationsGetResponse200ItemMisbehaviour
+     * @var string|UnistringOneOf1
      */
-    protected $misbehaviour;
+    public $rewarded;
+    public ContextDelegatesPkhDenunciationsGetResponse200ItemMisbehaviour $misbehaviour;
 
-    public function getOperationHash()
+    public function definedProperties(): array
     {
-        return $this->operationHash;
-    }
-
-    public function setOperationHash($operationHash): self
-    {
-        $this->initialized['operationHash'] = true;
-        $this->operationHash = $operationHash;
-
-        return $this;
-    }
-
-    public function getRewarded()
-    {
-        return $this->rewarded;
-    }
-
-    public function setRewarded($rewarded): self
-    {
-        $this->initialized['rewarded'] = true;
-        $this->rewarded = $rewarded;
-
-        return $this;
-    }
-
-    public function getMisbehaviour(): ContextDelegatesPkhDenunciationsGetResponse200ItemMisbehaviour
-    {
-        return $this->misbehaviour;
-    }
-
-    public function setMisbehaviour(ContextDelegatesPkhDenunciationsGetResponse200ItemMisbehaviour $misbehaviour): self
-    {
-        $this->initialized['misbehaviour'] = true;
-        $this->misbehaviour = $misbehaviour;
-
-        return $this;
+        return ['operationHash' => 'operation_hash', 'rewarded' => 'rewarded', 'misbehaviour' => 'misbehaviour'];
     }
 }

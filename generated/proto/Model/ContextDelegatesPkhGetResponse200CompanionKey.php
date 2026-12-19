@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextDelegatesPkhGetResponse200CompanionKey extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var mixed|null
-     */
-    protected $active;
+class ContextDelegatesPkhGetResponse200CompanionKey implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public ?ContextDelegatesPkhGetResponse200CompanionKeyActiveOneOf0 $active;
     /**
      * @var list<ContextDelegatesPkhGetResponse200CompanionKeyPendingsItem>
      */
-    protected $pendings;
+    public array $pendings;
 
-    public function getActive()
+    public function definedProperties(): array
     {
-        return $this->active;
-    }
-
-    public function setActive($active): self
-    {
-        $this->initialized['active'] = true;
-        $this->active = $active;
-
-        return $this;
-    }
-
-    /**
-     * @return list<ContextDelegatesPkhGetResponse200CompanionKeyPendingsItem>
-     */
-    public function getPendings(): array
-    {
-        return $this->pendings;
-    }
-
-    /**
-     * @param list<ContextDelegatesPkhGetResponse200CompanionKeyPendingsItem> $pendings
-     */
-    public function setPendings(array $pendings): self
-    {
-        $this->initialized['pendings'] = true;
-        $this->pendings = $pendings;
-
-        return $this;
+        return ['active' => 'active', 'pendings' => 'pendings'];
     }
 }

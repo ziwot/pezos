@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class BlockHeaderMetadataMaxOperationListLengthItem extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class BlockHeaderMetadataMaxOperationListLengthItem implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $maxSize;
+    public int $maxOp;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $maxSize;
-    /**
-     * @var int
-     */
-    protected $maxOp;
-
-    public function getMaxSize(): int
-    {
-        return $this->maxSize;
-    }
-
-    public function setMaxSize(int $maxSize): self
-    {
-        $this->initialized['maxSize'] = true;
-        $this->maxSize = $maxSize;
-
-        return $this;
-    }
-
-    public function getMaxOp(): int
-    {
-        return $this->maxOp;
-    }
-
-    public function setMaxOp(int $maxOp): self
-    {
-        $this->initialized['maxOp'] = true;
-        $this->maxOp = $maxOp;
-
-        return $this;
+        return ['maxSize' => 'max_size', 'maxOp' => 'max_op'];
     }
 }

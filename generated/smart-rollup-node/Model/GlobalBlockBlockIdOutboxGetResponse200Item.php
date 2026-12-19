@@ -10,71 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class GlobalBlockBlockIdOutboxGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class GlobalBlockBlockIdOutboxGetResponse200Item implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $outboxLevel;
-    /**
-     * Decimal representation of a positive big number.
-     *
-     * @var string
-     */
-    protected $messageIndex;
-    protected $message;
-
-    public function getOutboxLevel(): int
-    {
-        return $this->outboxLevel;
-    }
-
-    public function setOutboxLevel(int $outboxLevel): self
-    {
-        $this->initialized['outboxLevel'] = true;
-        $this->outboxLevel = $outboxLevel;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public int $outboxLevel;
     /**
      * Decimal representation of a positive big number.
      */
-    public function getMessageIndex(): string
-    {
-        return $this->messageIndex;
-    }
-
+    public string $messageIndex;
     /**
-     * Decimal representation of a positive big number.
+     * @var GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf0|GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf1|GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf2|GlobalBlockBlockIdOutboxGetResponse200ItemMessageOneOf3
      */
-    public function setMessageIndex(string $messageIndex): self
+    public $message;
+
+    public function definedProperties(): array
     {
-        $this->initialized['messageIndex'] = true;
-        $this->messageIndex = $messageIndex;
-
-        return $this;
-    }
-
-    public function getMessage()
-    {
-        return $this->message;
-    }
-
-    public function setMessage($message): self
-    {
-        $this->initialized['message'] = true;
-        $this->message = $message;
-
-        return $this;
+        return ['outboxLevel' => 'outbox_level', 'messageIndex' => 'message_index', 'message' => 'message'];
     }
 }

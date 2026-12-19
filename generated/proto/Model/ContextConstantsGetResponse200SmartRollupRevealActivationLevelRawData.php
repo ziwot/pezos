@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextConstantsGetResponse200SmartRollupRevealActivationLevelRawData extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextConstantsGetResponse200SmartRollupRevealActivationLevelRawData implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public int $blake2B;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $blake2B;
-
-    public function getBlake2B(): int
-    {
-        return $this->blake2B;
-    }
-
-    public function setBlake2B(int $blake2B): self
-    {
-        $this->initialized['blake2B'] = true;
-        $this->blake2B = $blake2B;
-
-        return $this;
+        return ['blake2B' => 'Blake2B'];
     }
 }

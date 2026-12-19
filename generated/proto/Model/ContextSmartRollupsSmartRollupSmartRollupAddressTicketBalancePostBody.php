@@ -10,66 +10,29 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextSmartRollupsSmartRollupSmartRollupAddressTicketBalancePostBody extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextSmartRollupsSmartRollupSmartRollupAddressTicketBalancePostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash or a base58 originated contract hash.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $ticketer;
-    protected $contentType;
-    protected $content;
-
+    public $ticketer;
     /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash or a base58 originated contract hash.
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    public function getTicketer()
-    {
-        return $this->ticketer;
-    }
-
+    public $contentType;
     /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash or a base58 originated contract hash.
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    public function setTicketer($ticketer): self
+    public $content;
+
+    public function definedProperties(): array
     {
-        $this->initialized['ticketer'] = true;
-        $this->ticketer = $ticketer;
-
-        return $this;
-    }
-
-    public function getContentType()
-    {
-        return $this->contentType;
-    }
-
-    public function setContentType($contentType): self
-    {
-        $this->initialized['contentType'] = true;
-        $this->contentType = $contentType;
-
-        return $this;
-    }
-
-    public function getContent()
-    {
-        return $this->content;
-    }
-
-    public function setContent($content): self
-    {
-        $this->initialized['content'] = true;
-        $this->content = $content;
-
-        return $this;
+        return ['ticketer' => 'ticketer', 'contentType' => 'content_type', 'content' => 'content'];
     }
 }

@@ -41,12 +41,15 @@ class ContextDelegatesPkhGetResponse200DalParticipationNormalizer implements Den
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DalParticipation();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DalParticipation::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('sufficient_dal_participation', $data) && \is_int($data['sufficient_dal_participation'])) {
@@ -56,27 +59,27 @@ class ContextDelegatesPkhGetResponse200DalParticipationNormalizer implements Den
             $data['denounced'] = (bool) $data['denounced'];
         }
         if (\array_key_exists('expected_assigned_shards_per_slot', $data)) {
-            $object->setExpectedAssignedShardsPerSlot($data['expected_assigned_shards_per_slot']);
+            $object->expectedAssignedShardsPerSlot = $data['expected_assigned_shards_per_slot'];
             unset($data['expected_assigned_shards_per_slot']);
         }
         if (\array_key_exists('delegate_attested_dal_slots', $data)) {
-            $object->setDelegateAttestedDalSlots($data['delegate_attested_dal_slots']);
+            $object->delegateAttestedDalSlots = $data['delegate_attested_dal_slots'];
             unset($data['delegate_attested_dal_slots']);
         }
         if (\array_key_exists('delegate_attestable_dal_slots', $data)) {
-            $object->setDelegateAttestableDalSlots($data['delegate_attestable_dal_slots']);
+            $object->delegateAttestableDalSlots = $data['delegate_attestable_dal_slots'];
             unset($data['delegate_attestable_dal_slots']);
         }
         if (\array_key_exists('expected_dal_rewards', $data)) {
-            $object->setExpectedDalRewards($data['expected_dal_rewards']);
+            $object->expectedDalRewards = $data['expected_dal_rewards'];
             unset($data['expected_dal_rewards']);
         }
         if (\array_key_exists('sufficient_dal_participation', $data)) {
-            $object->setSufficientDalParticipation($data['sufficient_dal_participation']);
+            $object->sufficientDalParticipation = $data['sufficient_dal_participation'];
             unset($data['sufficient_dal_participation']);
         }
         if (\array_key_exists('denounced', $data)) {
-            $object->setDenounced($data['denounced']);
+            $object->denounced = $data['denounced'];
             unset($data['denounced']);
         }
         foreach ($data as $key => $value) {
@@ -91,13 +94,31 @@ class ContextDelegatesPkhGetResponse200DalParticipationNormalizer implements Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['expected_assigned_shards_per_slot'] = $data->getExpectedAssignedShardsPerSlot();
-        $dataArray['delegate_attested_dal_slots'] = $data->getDelegateAttestedDalSlots();
-        $dataArray['delegate_attestable_dal_slots'] = $data->getDelegateAttestableDalSlots();
-        $dataArray['expected_dal_rewards'] = $data->getExpectedDalRewards();
-        $dataArray['sufficient_dal_participation'] = $data->getSufficientDalParticipation();
-        $dataArray['denounced'] = $data->getDenounced();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('expectedAssignedShardsPerSlot', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DalParticipation::class, 'expectedAssignedShardsPerSlot');
+        }
+        $dataArray['expected_assigned_shards_per_slot'] = $data->expectedAssignedShardsPerSlot;
+        if (!array_key_exists('delegateAttestedDalSlots', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DalParticipation::class, 'delegateAttestedDalSlots');
+        }
+        $dataArray['delegate_attested_dal_slots'] = $data->delegateAttestedDalSlots;
+        if (!array_key_exists('delegateAttestableDalSlots', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DalParticipation::class, 'delegateAttestableDalSlots');
+        }
+        $dataArray['delegate_attestable_dal_slots'] = $data->delegateAttestableDalSlots;
+        if (!array_key_exists('expectedDalRewards', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DalParticipation::class, 'expectedDalRewards');
+        }
+        $dataArray['expected_dal_rewards'] = $data->expectedDalRewards;
+        if (!array_key_exists('sufficientDalParticipation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DalParticipation::class, 'sufficientDalParticipation');
+        }
+        $dataArray['sufficient_dal_participation'] = $data->sufficientDalParticipation;
+        if (!array_key_exists('denounced', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200DalParticipation::class, 'denounced');
+        }
+        $dataArray['denounced'] = $data->denounced;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

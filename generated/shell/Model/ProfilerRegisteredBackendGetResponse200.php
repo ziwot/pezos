@@ -10,67 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ProfilerRegisteredBackendGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ProfilerRegisteredBackendGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var list<string>
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var list<mixed>
-     */
-    protected $registeredBackends;
+    public array $registeredBackends;
     /**
      * Backends encoding.
      *
-     * @var list<list<mixed>>
+     * @var list<list<string|UnistringOneOf1>>
      */
-    protected $backends;
+    public array $backends;
 
-    /**
-     * @return list<mixed>
-     */
-    public function getRegisteredBackends(): array
+    public function definedProperties(): array
     {
-        return $this->registeredBackends;
-    }
-
-    /**
-     * @param list<mixed> $registeredBackends
-     */
-    public function setRegisteredBackends(array $registeredBackends): self
-    {
-        $this->initialized['registeredBackends'] = true;
-        $this->registeredBackends = $registeredBackends;
-
-        return $this;
-    }
-
-    /**
-     * Backends encoding.
-     *
-     * @return list<list<mixed>>
-     */
-    public function getBackends(): array
-    {
-        return $this->backends;
-    }
-
-    /**
-     * Backends encoding.
-     *
-     * @param list<list<mixed>> $backends
-     */
-    public function setBackends(array $backends): self
-    {
-        $this->initialized['backends'] = true;
-        $this->backends = $backends;
-
-        return $this;
+        return ['registeredBackends' => 'registered_backends', 'backends' => 'backends'];
     }
 }

@@ -41,16 +41,19 @@ class P2pGossipsubFanoutGetResponse200ItemNormalizer implements DenormalizerInte
     {
         $object = new \Pezos\Generated\Dal\Model\P2pGossipsubFanoutGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\P2pGossipsubFanoutGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('topic', $data)) {
-            $object->setTopic($this->denormalizer->denormalize($data['topic'], \Pezos\Generated\Dal\Model\P2pGossipsubFanoutGetResponse200ItemTopic::class, 'json', $context));
+            $object->topic = $this->denormalizer->denormalize($data['topic'], \Pezos\Generated\Dal\Model\P2pGossipsubFanoutGetResponse200ItemTopic::class, 'json', $context);
             unset($data['topic']);
         }
         if (\array_key_exists('peers', $data)) {
@@ -58,16 +61,24 @@ class P2pGossipsubFanoutGetResponse200ItemNormalizer implements DenormalizerInte
             foreach ($data['peers'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Dal\Model\P2pGossipsubFanoutGetResponse200ItemPeersItem::class, 'json', $context);
             }
-            $object->setPeers($values);
+            $object->peers = $values;
             unset($data['peers']);
         }
         if (\array_key_exists('last_publication_time', $data)) {
-            $object->setLastPublicationTime($data['last_publication_time']);
+            $value_1 = $data['last_publication_time'];
+            if (is_string($data['last_publication_time'])) {
+                $value_1 = $data['last_publication_time'];
+            } elseif (is_array($data['last_publication_time']) and \array_key_exists('invalid_utf8_string', $data['last_publication_time'])) {
+                $value_1 = $this->denormalizer->denormalize($data['last_publication_time'], \Pezos\Generated\Dal\Model\UnistringOneOf1::class, 'json', $context);
+            } elseif (is_string($data['last_publication_time'])) {
+                $value_1 = $data['last_publication_time'];
+            }
+            $object->lastPublicationTime = $value_1;
             unset($data['last_publication_time']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_2;
             }
         }
 
@@ -77,16 +88,36 @@ class P2pGossipsubFanoutGetResponse200ItemNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['topic'] = $this->normalizer->normalize($data->getTopic(), 'json', $context);
-        $values = [];
-        foreach ($data->getPeers() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        if (!array_key_exists('topic', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pGossipsubFanoutGetResponse200Item::class, 'topic');
+        }
+        $normalized = $data->topic === null ? null : $this->normalizer->normalize($data->topic, 'json', $context);
+        $dataArray['topic'] = \is_iterable($normalized) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('peers', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pGossipsubFanoutGetResponse200Item::class, 'peers');
+        }
+        $values = null;
+        if (null !== $data->peers) {
+            $values = [];
+            foreach ($data->peers as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
         }
         $dataArray['peers'] = $values;
-        $dataArray['last_publication_time'] = $data->getLastPublicationTime();
-        foreach ($data as $key => $value_1) {
+        $value_1 = $data->lastPublicationTime;
+        if (is_string($data->lastPublicationTime)) {
+            $value_1 = $data->lastPublicationTime;
+        } elseif (is_object($data->lastPublicationTime)) {
+            $normalized_2 = $this->normalizer->normalize($data->lastPublicationTime, 'json', $context);
+            $value_1 = \is_iterable($normalized_2) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized_2) : $normalized_2;
+        } elseif (is_string($data->lastPublicationTime)) {
+            $value_1 = $data->lastPublicationTime;
+        }
+        $dataArray['last_publication_time'] = $value_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_2;
             }
         }
 

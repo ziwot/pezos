@@ -41,21 +41,40 @@ class HelpersScriptsNormalizeDataPostResponse200Normalizer implements Denormaliz
     {
         $object = new \Pezos\Generated\Proto\Model\HelpersScriptsNormalizeDataPostResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\HelpersScriptsNormalizeDataPostResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('normalized', $data)) {
-            $object->setNormalized($data['normalized']);
+            $value = $data['normalized'];
+            if (is_array($data['normalized']) && $this->isOnlyNumericKeys($data['normalized'])) {
+                $values = [];
+                foreach ($data['normalized'] as $value_1) {
+                    $values[] = $value_1;
+                }
+                $value = $values;
+            } elseif ((is_array($data['normalized']) and \array_key_exists('int', $data['normalized'])) && ([] !== \array_intersect_key($data['normalized'], ['int' => true]) && [] === \array_intersect_key($data['normalized'], ['string' => true, 'bytes' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value = $this->denormalizer->denormalize($data['normalized'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['normalized']) and \array_key_exists('string', $data['normalized'])) && ([] !== \array_intersect_key($data['normalized'], ['string' => true]) && [] === \array_intersect_key($data['normalized'], ['int' => true, 'bytes' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value = $this->denormalizer->denormalize($data['normalized'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['normalized']) and \array_key_exists('bytes', $data['normalized'])) && ([] !== \array_intersect_key($data['normalized'], ['bytes' => true]) && [] === \array_intersect_key($data['normalized'], ['int' => true, 'string' => true, 'prim' => true, 'args' => true, 'annots' => true]))) {
+                $value = $this->denormalizer->denormalize($data['normalized'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2::class, 'json', $context);
+            } elseif ((is_array($data['normalized']) and (\array_key_exists('prim', $data['normalized']) and ($data['normalized']['prim'] == 'SHA256' or $data['normalized']['prim'] == 'PUSH' or $data['normalized']['prim'] == 'GET_AND_UPDATE' or $data['normalized']['prim'] == 'RENAME' or $data['normalized']['prim'] == 'False' or $data['normalized']['prim'] == 'CAST' or $data['normalized']['prim'] == 'ISNAT' or $data['normalized']['prim'] == 'unit' or $data['normalized']['prim'] == 'PACK' or $data['normalized']['prim'] == 'EMIT' or $data['normalized']['prim'] == 'string' or $data['normalized']['prim'] == 'chain_id' or $data['normalized']['prim'] == 'Pair' or $data['normalized']['prim'] == 'constant' or $data['normalized']['prim'] == 'IF_CONS' or $data['normalized']['prim'] == 'INDEX_ADDRESS' or $data['normalized']['prim'] == 'signature' or $data['normalized']['prim'] == 'storage' or $data['normalized']['prim'] == 'OR' or $data['normalized']['prim'] == 'chest' or $data['normalized']['prim'] == 'view' or $data['normalized']['prim'] == 'UNPACK' or $data['normalized']['prim'] == 'ADD' or $data['normalized']['prim'] == 'DIP' or $data['normalized']['prim'] == 'lambda' or $data['normalized']['prim'] == 'MEM' or $data['normalized']['prim'] == 'BYTES' or $data['normalized']['prim'] == 'SENDER' or $data['normalized']['prim'] == 'ADDRESS' or $data['normalized']['prim'] == 'CDR' or $data['normalized']['prim'] == 'SAPLING_EMPTY_STATE' or $data['normalized']['prim'] == 'nat' or $data['normalized']['prim'] == 'LOOP' or $data['normalized']['prim'] == 'GET_ADDRESS_INDEX' or $data['normalized']['prim'] == 'mutez' or $data['normalized']['prim'] == 'SHA512' or $data['normalized']['prim'] == 'CREATE_ACCOUNT' or $data['normalized']['prim'] == 'BLAKE2B' or $data['normalized']['prim'] == 'READ_TICKET' or $data['normalized']['prim'] == 'LE' or $data['normalized']['prim'] == 'sapling_transaction_deprecated' or $data['normalized']['prim'] == 'bytes' or $data['normalized']['prim'] == 'timestamp' or $data['normalized']['prim'] == 'or' or $data['normalized']['prim'] == 'CHAIN_ID' or $data['normalized']['prim'] == 'ticket' or $data['normalized']['prim'] == 'SELF_ADDRESS' or $data['normalized']['prim'] == 'SOURCE' or $data['normalized']['prim'] == 'IMPLICIT_ACCOUNT' or $data['normalized']['prim'] == 'contract' or $data['normalized']['prim'] == 'AMOUNT' or $data['normalized']['prim'] == 'CHECK_SIGNATURE' or $data['normalized']['prim'] == 'tx_rollup_l2_address' or $data['normalized']['prim'] == 'LSR' or $data['normalized']['prim'] == 'EQ' or $data['normalized']['prim'] == 'Elt' or $data['normalized']['prim'] == 'OPEN_CHEST' or $data['normalized']['prim'] == 'NIL' or $data['normalized']['prim'] == 'CREATE_CONTRACT' or $data['normalized']['prim'] == 'LSL' or $data['normalized']['prim'] == 'TRANSFER_TOKENS' or $data['normalized']['prim'] == 'JOIN_TICKETS' or $data['normalized']['prim'] == 'SWAP' or $data['normalized']['prim'] == 'Some' or $data['normalized']['prim'] == 'parameter' or $data['normalized']['prim'] == 'option' or $data['normalized']['prim'] == 'never' or $data['normalized']['prim'] == 'VIEW' or $data['normalized']['prim'] == 'None' or $data['normalized']['prim'] == 'SLICE' or $data['normalized']['prim'] == 'bool' or $data['normalized']['prim'] == 'ABS' or $data['normalized']['prim'] == 'key' or $data['normalized']['prim'] == 'DUG' or $data['normalized']['prim'] == 'key_hash' or $data['normalized']['prim'] == 'CAR' or $data['normalized']['prim'] == 'GET' or $data['normalized']['prim'] == 'HASH_KEY' or $data['normalized']['prim'] == 'CONCAT' or $data['normalized']['prim'] == 'LEVEL' or $data['normalized']['prim'] == 'SAPLING_VERIFY_UPDATE' or $data['normalized']['prim'] == 'TOTAL_VOTING_POWER' or $data['normalized']['prim'] == 'Lambda_rec' or $data['normalized']['prim'] == 'SIZE' or $data['normalized']['prim'] == 'map' or $data['normalized']['prim'] == 'STEPS_TO_QUOTA' or $data['normalized']['prim'] == 'IF_NONE' or $data['normalized']['prim'] == 'UNPAIR' or $data['normalized']['prim'] == 'CONS' or $data['normalized']['prim'] == 'Unit' or $data['normalized']['prim'] == 'CONTRACT' or $data['normalized']['prim'] == 'MUL' or $data['normalized']['prim'] == 'UPDATE' or $data['normalized']['prim'] == 'EXEC' or $data['normalized']['prim'] == 'PAIR' or $data['normalized']['prim'] == 'SPLIT_TICKET' or $data['normalized']['prim'] == 'RIGHT' or $data['normalized']['prim'] == 'int' or $data['normalized']['prim'] == 'AND' or $data['normalized']['prim'] == 'NEG' or $data['normalized']['prim'] == 'big_map' or $data['normalized']['prim'] == 'BALANCE' or $data['normalized']['prim'] == 'SET_DELEGATE' or $data['normalized']['prim'] == 'NEVER' or $data['normalized']['prim'] == 'MIN_BLOCK_TIME' or $data['normalized']['prim'] == 'INT' or $data['normalized']['prim'] == 'bls12_381_fr' or $data['normalized']['prim'] == 'ITER' or $data['normalized']['prim'] == 'True' or $data['normalized']['prim'] == 'Right' or $data['normalized']['prim'] == 'Ticket' or $data['normalized']['prim'] == 'GT' or $data['normalized']['prim'] == 'DIG' or $data['normalized']['prim'] == 'operation' or $data['normalized']['prim'] == 'SUB' or $data['normalized']['prim'] == 'EDIV' or $data['normalized']['prim'] == 'MAP' or $data['normalized']['prim'] == 'IF_LEFT' or $data['normalized']['prim'] == 'list' or $data['normalized']['prim'] == 'VOTING_POWER' or $data['normalized']['prim'] == 'LAMBDA_REC' or $data['normalized']['prim'] == 'Left' or $data['normalized']['prim'] == 'bls12_381_g2' or $data['normalized']['prim'] == 'TICKET_DEPRECATED' or $data['normalized']['prim'] == 'bls12_381_g1' or $data['normalized']['prim'] == 'sapling_state' or $data['normalized']['prim'] == 'DUP' or $data['normalized']['prim'] == 'LEFT' or $data['normalized']['prim'] == 'chest_key' or $data['normalized']['prim'] == 'pair' or $data['normalized']['prim'] == 'SHA3' or $data['normalized']['prim'] == 'LAMBDA' or $data['normalized']['prim'] == 'NOT' or $data['normalized']['prim'] == 'KECCAK' or $data['normalized']['prim'] == 'NOW' or $data['normalized']['prim'] == 'NAT' or $data['normalized']['prim'] == 'GE' or $data['normalized']['prim'] == 'set' or $data['normalized']['prim'] == 'address' or $data['normalized']['prim'] == 'NEQ' or $data['normalized']['prim'] == 'IF' or $data['normalized']['prim'] == 'FAILWITH' or $data['normalized']['prim'] == 'NONE' or $data['normalized']['prim'] == 'SUB_MUTEZ' or $data['normalized']['prim'] == 'XOR' or $data['normalized']['prim'] == 'LOOP_LEFT' or $data['normalized']['prim'] == 'PAIRING_CHECK' or $data['normalized']['prim'] == 'DROP' or $data['normalized']['prim'] == 'EMPTY_BIG_MAP' or $data['normalized']['prim'] == 'UNIT' or $data['normalized']['prim'] == 'sapling_transaction' or $data['normalized']['prim'] == 'TICKET' or $data['normalized']['prim'] == 'EMPTY_MAP' or $data['normalized']['prim'] == 'APPLY' or $data['normalized']['prim'] == 'LT' or $data['normalized']['prim'] == 'SOME' or $data['normalized']['prim'] == 'IS_IMPLICIT_ACCOUNT' or $data['normalized']['prim'] == 'COMPARE' or $data['normalized']['prim'] == 'EMPTY_SET' or $data['normalized']['prim'] == 'SELF' or $data['normalized']['prim'] == 'code'))) && ([] !== \array_intersect_key($data['normalized'], ['prim' => true, 'args' => true, 'annots' => true]) && [] === \array_intersect_key($data['normalized'], ['int' => true, 'string' => true, 'bytes' => true]))) {
+                $value = $this->denormalizer->denormalize($data['normalized'], \Pezos\Generated\Proto\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4::class, 'json', $context);
+            }
+            $object->normalized = $value;
             unset($data['normalized']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -65,10 +84,30 @@ class HelpersScriptsNormalizeDataPostResponse200Normalizer implements Denormaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['normalized'] = $data->getNormalized();
-        foreach ($data as $key => $value) {
+        $value = $data->normalized;
+        if (is_array($data->normalized)) {
+            $values = [];
+            foreach ($data->normalized as $value_1) {
+                $values[] = $value_1;
+            }
+            $value = $values;
+        } elseif (is_object($data->normalized)) {
+            $normalized = $this->normalizer->normalize($data->normalized, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        } elseif (is_object($data->normalized)) {
+            $normalized_1 = $this->normalizer->normalize($data->normalized, 'json', $context);
+            $value = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        } elseif (is_object($data->normalized)) {
+            $normalized_2 = $this->normalizer->normalize($data->normalized, 'json', $context);
+            $value = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        } elseif (is_object($data->normalized)) {
+            $normalized_3 = $this->normalizer->normalize($data->normalized, 'json', $context);
+            $value = \is_iterable($normalized_3) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        $dataArray['normalized'] = $value;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

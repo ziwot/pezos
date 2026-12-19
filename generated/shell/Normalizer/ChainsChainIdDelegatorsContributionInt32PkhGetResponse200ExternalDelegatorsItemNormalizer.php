@@ -41,25 +41,34 @@ class ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegator
     {
         $object = new \Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegatorsItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegatorsItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('delegator_contract_hash', $data)) {
-            $object->setDelegatorContractHash($data['delegator_contract_hash']);
+            $value = $data['delegator_contract_hash'];
+            if (is_string($data['delegator_contract_hash'])) {
+                $value = $data['delegator_contract_hash'];
+            } elseif (is_array($data['delegator_contract_hash']) and \array_key_exists('invalid_utf8_string', $data['delegator_contract_hash'])) {
+                $value = $this->denormalizer->denormalize($data['delegator_contract_hash'], \Pezos\Generated\Shell\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->delegatorContractHash = $value;
             unset($data['delegator_contract_hash']);
         }
         if (\array_key_exists('contribution', $data)) {
-            $object->setContribution($data['contribution']);
+            $object->contribution = $data['contribution'];
             unset($data['contribution']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
 
@@ -69,11 +78,21 @@ class ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegator
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['delegator_contract_hash'] = $data->getDelegatorContractHash();
-        $dataArray['contribution'] = $data->getContribution();
-        foreach ($data as $key => $value) {
+        $value = $data->delegatorContractHash;
+        if (is_string($data->delegatorContractHash)) {
+            $value = $data->delegatorContractHash;
+        } elseif (is_object($data->delegatorContractHash)) {
+            $normalized = $this->normalizer->normalize($data->delegatorContractHash, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['delegator_contract_hash'] = $value;
+        if (!array_key_exists('contribution', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegatorsItem::class, 'contribution');
+        }
+        $dataArray['contribution'] = $data->contribution;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
 

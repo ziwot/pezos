@@ -41,12 +41,15 @@ class ConfigGetResponse200Normalizer implements DenormalizerInterface, Normalize
     {
         $object = new \Pezos\Generated\Rollup\Model\ConfigGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('reconnection_delay', $data) && \is_int($data['reconnection_delay'])) {
@@ -79,178 +82,292 @@ class ConfigGetResponse200Normalizer implements DenormalizerInterface, Normalize
         if (\array_key_exists('no-degraded', $data) && \is_int($data['no-degraded'])) {
             $data['no-degraded'] = (bool) $data['no-degraded'];
         }
+        if (\array_key_exists('slow-vm-fallback', $data) && \is_int($data['slow-vm-fallback'])) {
+            $data['slow-vm-fallback'] = (bool) $data['slow-vm-fallback'];
+        }
         if (\array_key_exists('bail-on-disagree', $data) && \is_int($data['bail-on-disagree'])) {
             $data['bail-on-disagree'] = (bool) $data['bail-on-disagree'];
         }
         if (\array_key_exists('smart-rollup-address', $data)) {
-            $object->setSmartRollupAddress($data['smart-rollup-address']);
+            $value = $data['smart-rollup-address'];
+            if (is_string($data['smart-rollup-address'])) {
+                $value = $data['smart-rollup-address'];
+            } elseif (is_array($data['smart-rollup-address']) and \array_key_exists('invalid_utf8_string', $data['smart-rollup-address'])) {
+                $value = $this->denormalizer->denormalize($data['smart-rollup-address'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->smartRollupAddress = $value;
             unset($data['smart-rollup-address']);
         }
         if (\array_key_exists('etherlink', $data)) {
-            $object->setEtherlink($data['etherlink']);
+            $object->etherlink = $data['etherlink'];
             unset($data['etherlink']);
         }
         if (\array_key_exists('boot-sector', $data)) {
-            $object->setBootSector($data['boot-sector']);
+            $value_1 = $data['boot-sector'];
+            if (is_string($data['boot-sector'])) {
+                $value_1 = $data['boot-sector'];
+            } elseif (is_array($data['boot-sector']) and \array_key_exists('invalid_utf8_string', $data['boot-sector'])) {
+                $value_1 = $this->denormalizer->denormalize($data['boot-sector'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->bootSector = $value_1;
             unset($data['boot-sector']);
         }
         if (\array_key_exists('smart-rollup-node-operator', $data)) {
-            $object->setSmartRollupNodeOperator($this->denormalizer->denormalize($data['smart-rollup-node-operator'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200SmartRollupNodeOperator::class, 'json', $context));
+            $object->smartRollupNodeOperator = $this->denormalizer->denormalize($data['smart-rollup-node-operator'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200SmartRollupNodeOperator::class, 'json', $context);
             unset($data['smart-rollup-node-operator']);
         }
         if (\array_key_exists('rpc-addr', $data)) {
-            $object->setRpcAddr($data['rpc-addr']);
+            $value_2 = $data['rpc-addr'];
+            if (is_string($data['rpc-addr'])) {
+                $value_2 = $data['rpc-addr'];
+            } elseif (is_array($data['rpc-addr']) and \array_key_exists('invalid_utf8_string', $data['rpc-addr'])) {
+                $value_2 = $this->denormalizer->denormalize($data['rpc-addr'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->rpcAddr = $value_2;
             unset($data['rpc-addr']);
         }
         if (\array_key_exists('rpc-port', $data)) {
-            $object->setRpcPort($data['rpc-port']);
+            $object->rpcPort = $data['rpc-port'];
             unset($data['rpc-port']);
         }
         if (\array_key_exists('acl', $data)) {
             $values = [];
-            foreach ($data['acl'] as $value) {
-                $values[] = $value;
+            foreach ($data['acl'] as $value_3) {
+                $value_4 = $value_3;
+                if ((is_array($value_3) and \array_key_exists('address', $value_3) and \array_key_exists('whitelist', $value_3)) && ([] !== \array_intersect_key($value_3, ['whitelist' => true]) && [] === \array_intersect_key($value_3, ['blacklist' => true]))) {
+                    $value_4 = $this->denormalizer->denormalize($value_3, \Pezos\Generated\Rollup\Model\ConfigGetResponse200AclItemOneOf0::class, 'json', $context);
+                } elseif ((is_array($value_3) and \array_key_exists('address', $value_3) and \array_key_exists('blacklist', $value_3)) && ([] !== \array_intersect_key($value_3, ['blacklist' => true]) && [] === \array_intersect_key($value_3, ['whitelist' => true]))) {
+                    $value_4 = $this->denormalizer->denormalize($value_3, \Pezos\Generated\Rollup\Model\ConfigGetResponse200AclItemOneOf1::class, 'json', $context);
+                }
+                $values[] = $value_4;
             }
-            $object->setAcl($values);
+            $object->acl = $values;
             unset($data['acl']);
         }
         if (\array_key_exists('metrics-addr', $data)) {
-            $object->setMetricsAddr($data['metrics-addr']);
+            $value_5 = $data['metrics-addr'];
+            if (is_string($data['metrics-addr'])) {
+                $value_5 = $data['metrics-addr'];
+            } elseif (is_array($data['metrics-addr']) and \array_key_exists('invalid_utf8_string', $data['metrics-addr'])) {
+                $value_5 = $this->denormalizer->denormalize($data['metrics-addr'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->metricsAddr = $value_5;
             unset($data['metrics-addr']);
         }
         if (\array_key_exists('performance-metrics', $data)) {
-            $object->setPerformanceMetrics($data['performance-metrics']);
+            $object->performanceMetrics = $data['performance-metrics'];
             unset($data['performance-metrics']);
         }
         if (\array_key_exists('reconnection_delay', $data)) {
-            $object->setReconnectionDelay($data['reconnection_delay']);
+            $object->reconnectionDelay = $data['reconnection_delay'];
             unset($data['reconnection_delay']);
         }
         if (\array_key_exists('fee-parameters', $data)) {
-            $object->setFeeParameters($this->denormalizer->denormalize($data['fee-parameters'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParameters::class, 'json', $context));
+            $object->feeParameters = $this->denormalizer->denormalize($data['fee-parameters'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200FeeParameters::class, 'json', $context);
             unset($data['fee-parameters']);
         }
         if (\array_key_exists('mode', $data)) {
-            $object->setMode($data['mode']);
+            $value_6 = $data['mode'];
+            if (is_array($data['mode']) and \array_key_exists('custom', $data['mode'])) {
+                $value_6 = $this->denormalizer->denormalize($data['mode'], \Pezos\Generated\Rollup\Model\ScRollupNodeModeOneOf0::class, 'json', $context);
+            } elseif (is_string($data['mode'])) {
+                $value_6 = $data['mode'];
+            } elseif (is_string($data['mode'])) {
+                $value_6 = $data['mode'];
+            } elseif (is_string($data['mode'])) {
+                $value_6 = $data['mode'];
+            } elseif (is_string($data['mode'])) {
+                $value_6 = $data['mode'];
+            } elseif (is_string($data['mode'])) {
+                $value_6 = $data['mode'];
+            } elseif (is_string($data['mode'])) {
+                $value_6 = $data['mode'];
+            }
+            $object->mode = $value_6;
             unset($data['mode']);
         }
         if (\array_key_exists('loser-mode', $data)) {
-            $object->setLoserMode($data['loser-mode']);
+            $value_7 = $data['loser-mode'];
+            if (is_array($data['loser-mode']) && $this->isOnlyNumericKeys($data['loser-mode'])) {
+                $values_1 = [];
+                foreach ($data['loser-mode'] as $value_8) {
+                    $values_1[] = $value_8;
+                }
+                $value_7 = $values_1;
+            } elseif ((is_array($data['loser-mode']) and \array_key_exists('number_of_slots', $data['loser-mode']) and \array_key_exists('attestation_lag', $data['loser-mode']) and \array_key_exists('slot_size', $data['loser-mode']) and \array_key_exists('page_size', $data['loser-mode'])) && ([] !== \array_intersect_key($data['loser-mode'], ['number_of_slots' => true, 'attestation_lag' => true, 'slot_size' => true, 'page_size' => true]) && [] === \array_intersect_key($data['loser-mode'], ['inbox_level' => true, 'published_level' => true, 'slot_index' => true, 'page_index' => true, 'page_payload_strategy' => true]))) {
+                $value_7 = $this->denormalizer->denormalize($data['loser-mode'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200LoserModeOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['loser-mode']) and \array_key_exists('page_payload_strategy', $data['loser-mode'])) && ([] !== \array_intersect_key($data['loser-mode'], ['inbox_level' => true, 'published_level' => true, 'slot_index' => true, 'page_index' => true, 'page_payload_strategy' => true]) && [] === \array_intersect_key($data['loser-mode'], ['number_of_slots' => true, 'attestation_lag' => true, 'slot_size' => true, 'page_size' => true]))) {
+                $value_7 = $this->denormalizer->denormalize($data['loser-mode'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200LoserModeOneOf2::class, 'json', $context);
+            }
+            $object->loserMode = $value_7;
             unset($data['loser-mode']);
         }
         if (\array_key_exists('apply-unsafe-patches', $data)) {
-            $object->setApplyUnsafePatches($data['apply-unsafe-patches']);
+            $object->applyUnsafePatches = $data['apply-unsafe-patches'];
             unset($data['apply-unsafe-patches']);
         }
         if (\array_key_exists('unsafe-pvm-patches', $data)) {
-            $values_1 = [];
-            foreach ($data['unsafe-pvm-patches'] as $value_1) {
-                $values_1[] = $value_1;
+            $values_2 = [];
+            foreach ($data['unsafe-pvm-patches'] as $value_9) {
+                $value_10 = $value_9;
+                if ((is_array($value_9) and \array_key_exists('increase_max_nb_tick', $value_9)) && ([] !== \array_intersect_key($value_9, ['increase_max_nb_tick' => true]) && [] === \array_intersect_key($value_9, ['patch_durable_storage' => true]))) {
+                    $value_10 = $this->denormalizer->denormalize($value_9, \Pezos\Generated\Rollup\Model\ConfigGetResponse200UnsafePvmPatchesItemOneOf0::class, 'json', $context);
+                } elseif ((is_array($value_9) and \array_key_exists('patch_durable_storage', $value_9)) && ([] !== \array_intersect_key($value_9, ['patch_durable_storage' => true]) && [] === \array_intersect_key($value_9, ['increase_max_nb_tick' => true]))) {
+                    $value_10 = $this->denormalizer->denormalize($value_9, \Pezos\Generated\Rollup\Model\ConfigGetResponse200UnsafePvmPatchesItemOneOf1::class, 'json', $context);
+                }
+                $values_2[] = $value_10;
             }
-            $object->setUnsafePvmPatches($values_1);
+            $object->unsafePvmPatches = $values_2;
             unset($data['unsafe-pvm-patches']);
         }
         if (\array_key_exists('execute-outbox-messages-filter', $data)) {
-            $values_2 = [];
-            foreach ($data['execute-outbox-messages-filter'] as $value_2) {
-                $values_2[] = $this->denormalizer->denormalize($value_2, \Pezos\Generated\Rollup\Model\ConfigGetResponse200ExecuteOutboxMessagesFilterItem::class, 'json', $context);
+            $values_3 = [];
+            foreach ($data['execute-outbox-messages-filter'] as $value_11) {
+                $values_3[] = $this->denormalizer->denormalize($value_11, \Pezos\Generated\Rollup\Model\ConfigGetResponse200ExecuteOutboxMessagesFilterItem::class, 'json', $context);
             }
-            $object->setExecuteOutboxMessagesFilter($values_2);
+            $object->executeOutboxMessagesFilter = $values_3;
             unset($data['execute-outbox-messages-filter']);
         }
         if (\array_key_exists('DAL node endpoint', $data)) {
-            $object->setDALNodeEndpoint($data['DAL node endpoint']);
+            $value_12 = $data['DAL node endpoint'];
+            if (is_string($data['DAL node endpoint'])) {
+                $value_12 = $data['DAL node endpoint'];
+            } elseif (is_array($data['DAL node endpoint']) and \array_key_exists('invalid_utf8_string', $data['DAL node endpoint'])) {
+                $value_12 = $this->denormalizer->denormalize($data['DAL node endpoint'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->dALNodeEndpoint = $value_12;
             unset($data['DAL node endpoint']);
         }
         if (\array_key_exists('pre-images-endpoint', $data)) {
-            $object->setPreImagesEndpoint($data['pre-images-endpoint']);
+            $value_13 = $data['pre-images-endpoint'];
+            if (is_string($data['pre-images-endpoint'])) {
+                $value_13 = $data['pre-images-endpoint'];
+            } elseif (is_array($data['pre-images-endpoint']) and \array_key_exists('invalid_utf8_string', $data['pre-images-endpoint'])) {
+                $value_13 = $this->denormalizer->denormalize($data['pre-images-endpoint'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->preImagesEndpoint = $value_13;
             unset($data['pre-images-endpoint']);
         }
         if (\array_key_exists('batcher', $data)) {
-            $object->setBatcher($this->denormalizer->denormalize($data['batcher'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200Batcher::class, 'json', $context));
+            $object->batcher = $this->denormalizer->denormalize($data['batcher'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200Batcher::class, 'json', $context);
             unset($data['batcher']);
         }
         if (\array_key_exists('injector', $data)) {
-            $object->setInjector($this->denormalizer->denormalize($data['injector'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200Injector::class, 'json', $context));
+            $object->injector = $this->denormalizer->denormalize($data['injector'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200Injector::class, 'json', $context);
             unset($data['injector']);
         }
         if (\array_key_exists('l1_blocks_cache_size', $data)) {
-            $object->setL1BlocksCacheSize($data['l1_blocks_cache_size']);
+            $object->l1BlocksCacheSize = $data['l1_blocks_cache_size'];
             unset($data['l1_blocks_cache_size']);
         }
         if (\array_key_exists('l2_blocks_cache_size', $data)) {
-            $object->setL2BlocksCacheSize($data['l2_blocks_cache_size']);
+            $object->l2BlocksCacheSize = $data['l2_blocks_cache_size'];
             unset($data['l2_blocks_cache_size']);
         }
         if (\array_key_exists('prefetch_blocks', $data)) {
-            $object->setPrefetchBlocks($data['prefetch_blocks']);
+            $object->prefetchBlocks = $data['prefetch_blocks'];
             unset($data['prefetch_blocks']);
         }
         if (\array_key_exists('l1_monitor_finalized', $data)) {
-            $object->setL1MonitorFinalized($data['l1_monitor_finalized']);
+            $object->l1MonitorFinalized = $data['l1_monitor_finalized'];
             unset($data['l1_monitor_finalized']);
         }
         if (\array_key_exists('l1_rpc_timeout', $data)) {
-            $object->setL1RpcTimeout($data['l1_rpc_timeout']);
+            $object->l1RpcTimeout = $data['l1_rpc_timeout'];
             unset($data['l1_rpc_timeout']);
         }
         if (\array_key_exists('loop_retry_delay', $data)) {
-            $object->setLoopRetryDelay($data['loop_retry_delay']);
+            $object->loopRetryDelay = $data['loop_retry_delay'];
             unset($data['loop_retry_delay']);
         }
         if (\array_key_exists('index_buffer_size', $data)) {
-            $object->setIndexBufferSize($data['index_buffer_size']);
+            $object->indexBufferSize = $data['index_buffer_size'];
             unset($data['index_buffer_size']);
         }
         if (\array_key_exists('irmin_cache_size', $data)) {
-            $object->setIrminCacheSize($data['irmin_cache_size']);
+            $object->irminCacheSize = $data['irmin_cache_size'];
             unset($data['irmin_cache_size']);
         }
         if (\array_key_exists('log-kernel-debug', $data)) {
-            $object->setLogKernelDebug($data['log-kernel-debug']);
+            $object->logKernelDebug = $data['log-kernel-debug'];
             unset($data['log-kernel-debug']);
         }
         if (\array_key_exists('log-kernel-debug-file', $data)) {
-            $object->setLogKernelDebugFile($data['log-kernel-debug-file']);
+            $value_14 = $data['log-kernel-debug-file'];
+            if (is_string($data['log-kernel-debug-file'])) {
+                $value_14 = $data['log-kernel-debug-file'];
+            } elseif (is_array($data['log-kernel-debug-file']) and \array_key_exists('invalid_utf8_string', $data['log-kernel-debug-file'])) {
+                $value_14 = $this->denormalizer->denormalize($data['log-kernel-debug-file'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->logKernelDebugFile = $value_14;
             unset($data['log-kernel-debug-file']);
         }
         if (\array_key_exists('unsafe-disable-wasm-kernel-checks', $data)) {
-            $object->setUnsafeDisableWasmKernelChecks($data['unsafe-disable-wasm-kernel-checks']);
+            $object->unsafeDisableWasmKernelChecks = $data['unsafe-disable-wasm-kernel-checks'];
             unset($data['unsafe-disable-wasm-kernel-checks']);
         }
         if (\array_key_exists('no-degraded', $data)) {
-            $object->setNoDegraded($data['no-degraded']);
+            $object->noDegraded = $data['no-degraded'];
             unset($data['no-degraded']);
         }
+        if (\array_key_exists('slow-vm-fallback', $data)) {
+            $object->slowVmFallback = $data['slow-vm-fallback'];
+            unset($data['slow-vm-fallback']);
+        }
         if (\array_key_exists('gc-parameters', $data)) {
-            $object->setGcParameters($this->denormalizer->denormalize($data['gc-parameters'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200GcParameters::class, 'json', $context));
+            $object->gcParameters = $this->denormalizer->denormalize($data['gc-parameters'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200GcParameters::class, 'json', $context);
             unset($data['gc-parameters']);
         }
         if (\array_key_exists('history-mode', $data)) {
-            $object->setHistoryMode($data['history-mode']);
+            $object->historyMode = $data['history-mode'];
             unset($data['history-mode']);
         }
         if (\array_key_exists('cors', $data)) {
-            $object->setCors($this->denormalizer->denormalize($data['cors'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200Cors::class, 'json', $context));
+            $object->cors = $this->denormalizer->denormalize($data['cors'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200Cors::class, 'json', $context);
             unset($data['cors']);
         }
         if (\array_key_exists('bail-on-disagree', $data)) {
-            $object->setBailOnDisagree($data['bail-on-disagree']);
+            $object->bailOnDisagree = $data['bail-on-disagree'];
             unset($data['bail-on-disagree']);
         }
+        if (\array_key_exists('commit-on', $data)) {
+            $value_15 = $data['commit-on'];
+            if (is_string($data['commit-on'])) {
+                $value_15 = $data['commit-on'];
+            } elseif (is_string($data['commit-on'])) {
+                $value_15 = $data['commit-on'];
+            }
+            $object->commitOn = $value_15;
+            unset($data['commit-on']);
+        }
         if (\array_key_exists('opentelemetry', $data) && $data['opentelemetry'] !== null) {
-            $object->setOpentelemetry($data['opentelemetry']);
+            $value_16 = $data['opentelemetry'];
+            if (is_array($data['opentelemetry'])) {
+                $value_16 = $this->denormalizer->denormalize($data['opentelemetry'], \Pezos\Generated\Rollup\Model\ConfigGetResponse200OpentelemetryOneOf0::class, 'json', $context);
+            } elseif (is_bool($data['opentelemetry'])) {
+                $value_16 = $data['opentelemetry'];
+            }
+            $object->opentelemetry = $value_16;
             unset($data['opentelemetry']);
-        } elseif (\array_key_exists('opentelemetry', $data) && $data['opentelemetry'] === null) {
-            $object->setOpentelemetry(null);
+        } elseif (\array_key_exists('opentelemetry', $data)) {
+            $object->opentelemetry = null;
+            unset($data['opentelemetry']);
         }
         if (\array_key_exists('dal_slot_status_max_fetch_attempts', $data)) {
-            $object->setDalSlotStatusMaxFetchAttempts($data['dal_slot_status_max_fetch_attempts']);
+            $object->dalSlotStatusMaxFetchAttempts = $data['dal_slot_status_max_fetch_attempts'];
             unset($data['dal_slot_status_max_fetch_attempts']);
         }
-        foreach ($data as $key => $value_3) {
+        if (\array_key_exists('rpc-max-request-body-size', $data)) {
+            $value_17 = $data['rpc-max-request-body-size'];
+            if (is_string($data['rpc-max-request-body-size'])) {
+                $value_17 = $data['rpc-max-request-body-size'];
+            }
+            $object->rpcMaxRequestBodySize = $value_17;
+            unset($data['rpc-max-request-body-size']);
+        }
+        foreach ($data as $key => $value_18) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_3;
+                $object[$key] = $value_18;
             }
         }
 
@@ -260,79 +377,286 @@ class ConfigGetResponse200Normalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['smart-rollup-address'] = $data->getSmartRollupAddress();
-        if ($data->isInitialized('etherlink') && null !== $data->getEtherlink()) {
-            $dataArray['etherlink'] = $data->getEtherlink();
+        $value = $data->smartRollupAddress;
+        if (is_string($data->smartRollupAddress)) {
+            $value = $data->smartRollupAddress;
+        } elseif (is_object($data->smartRollupAddress)) {
+            $normalized = $this->normalizer->normalize($data->smartRollupAddress, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('bootSector') && null !== $data->getBootSector()) {
-            $dataArray['boot-sector'] = $data->getBootSector();
+        $dataArray['smart-rollup-address'] = $value;
+        if (array_key_exists('etherlink', get_object_vars($data)) && null !== ($data->etherlink ?? null)) {
+            $dataArray['etherlink'] = $data->etherlink;
         }
-        $dataArray['smart-rollup-node-operator'] = $this->normalizer->normalize($data->getSmartRollupNodeOperator(), 'json', $context);
-        $dataArray['rpc-addr'] = $data->getRpcAddr();
-        $dataArray['rpc-port'] = $data->getRpcPort();
-        $values = [];
-        foreach ($data->getAcl() as $value) {
-            $values[] = $value;
+        if (array_key_exists('bootSector', get_object_vars($data)) && null !== ($data->bootSector ?? null)) {
+            $value_1 = $data->bootSector;
+            if (is_string($data->bootSector)) {
+                $value_1 = $data->bootSector;
+            } elseif (is_object($data->bootSector)) {
+                $normalized_1 = $this->normalizer->normalize($data->bootSector, 'json', $context);
+                $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
+            $dataArray['boot-sector'] = $value_1;
+        }
+        if (!array_key_exists('smartRollupNodeOperator', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'smartRollupNodeOperator');
+        }
+        $normalized_2 = $data->smartRollupNodeOperator === null ? null : $this->normalizer->normalize($data->smartRollupNodeOperator, 'json', $context);
+        $dataArray['smart-rollup-node-operator'] = \is_iterable($normalized_2) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_2) : $normalized_2;
+        $value_2 = $data->rpcAddr;
+        if (is_string($data->rpcAddr)) {
+            $value_2 = $data->rpcAddr;
+        } elseif (is_object($data->rpcAddr)) {
+            $normalized_3 = $this->normalizer->normalize($data->rpcAddr, 'json', $context);
+            $value_2 = \is_iterable($normalized_3) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        $dataArray['rpc-addr'] = $value_2;
+        if (!array_key_exists('rpcPort', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'rpcPort');
+        }
+        $dataArray['rpc-port'] = $data->rpcPort;
+        if (!array_key_exists('acl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'acl');
+        }
+        $values = null;
+        if (null !== $data->acl) {
+            $values = [];
+            foreach ($data->acl as $value_3) {
+                $value_4 = $value_3;
+                if (is_object($value_3)) {
+                    $normalized_4 = $this->normalizer->normalize($value_3, 'json', $context);
+                    $value_4 = \is_iterable($normalized_4) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_4) : $normalized_4;
+                } elseif (is_object($value_3)) {
+                    $normalized_5 = $this->normalizer->normalize($value_3, 'json', $context);
+                    $value_4 = \is_iterable($normalized_5) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_5) : $normalized_5;
+                }
+                $values[] = $value_4;
+            }
         }
         $dataArray['acl'] = $values;
-        if ($data->isInitialized('metricsAddr') && null !== $data->getMetricsAddr()) {
-            $dataArray['metrics-addr'] = $data->getMetricsAddr();
+        if (array_key_exists('metricsAddr', get_object_vars($data)) && null !== ($data->metricsAddr ?? null)) {
+            $value_5 = $data->metricsAddr;
+            if (is_string($data->metricsAddr)) {
+                $value_5 = $data->metricsAddr;
+            } elseif (is_object($data->metricsAddr)) {
+                $normalized_6 = $this->normalizer->normalize($data->metricsAddr, 'json', $context);
+                $value_5 = \is_iterable($normalized_6) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_6) : $normalized_6;
+            }
+            $dataArray['metrics-addr'] = $value_5;
         }
-        $dataArray['performance-metrics'] = $data->getPerformanceMetrics();
-        $dataArray['reconnection_delay'] = $data->getReconnectionDelay();
-        $dataArray['fee-parameters'] = $this->normalizer->normalize($data->getFeeParameters(), 'json', $context);
-        $dataArray['mode'] = $data->getMode();
-        $dataArray['loser-mode'] = $data->getLoserMode();
-        $dataArray['apply-unsafe-patches'] = $data->getApplyUnsafePatches();
-        $values_1 = [];
-        foreach ($data->getUnsafePvmPatches() as $value_1) {
-            $values_1[] = $value_1;
+        if (!array_key_exists('performanceMetrics', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'performanceMetrics');
         }
-        $dataArray['unsafe-pvm-patches'] = $values_1;
-        $values_2 = [];
-        foreach ($data->getExecuteOutboxMessagesFilter() as $value_2) {
-            $values_2[] = $this->normalizer->normalize($value_2, 'json', $context);
+        $dataArray['performance-metrics'] = $data->performanceMetrics;
+        if (!array_key_exists('reconnectionDelay', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'reconnectionDelay');
         }
-        $dataArray['execute-outbox-messages-filter'] = $values_2;
-        if ($data->isInitialized('dALNodeEndpoint') && null !== $data->getDALNodeEndpoint()) {
-            $dataArray['DAL node endpoint'] = $data->getDALNodeEndpoint();
+        $dataArray['reconnection_delay'] = $data->reconnectionDelay;
+        if (!array_key_exists('feeParameters', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'feeParameters');
         }
-        if ($data->isInitialized('preImagesEndpoint') && null !== $data->getPreImagesEndpoint()) {
-            $dataArray['pre-images-endpoint'] = $data->getPreImagesEndpoint();
+        $normalized_7 = $data->feeParameters === null ? null : $this->normalizer->normalize($data->feeParameters, 'json', $context);
+        $dataArray['fee-parameters'] = \is_iterable($normalized_7) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_7) : $normalized_7;
+        $value_6 = $data->mode;
+        if (is_object($data->mode)) {
+            $normalized_8 = $this->normalizer->normalize($data->mode, 'json', $context);
+            $value_6 = \is_iterable($normalized_8) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_8) : $normalized_8;
+        } elseif (is_string($data->mode)) {
+            $value_6 = $data->mode;
+        } elseif (is_string($data->mode)) {
+            $value_6 = $data->mode;
+        } elseif (is_string($data->mode)) {
+            $value_6 = $data->mode;
+        } elseif (is_string($data->mode)) {
+            $value_6 = $data->mode;
+        } elseif (is_string($data->mode)) {
+            $value_6 = $data->mode;
+        } elseif (is_string($data->mode)) {
+            $value_6 = $data->mode;
         }
-        $dataArray['batcher'] = $this->normalizer->normalize($data->getBatcher(), 'json', $context);
-        $dataArray['injector'] = $this->normalizer->normalize($data->getInjector(), 'json', $context);
-        $dataArray['l1_blocks_cache_size'] = $data->getL1BlocksCacheSize();
-        $dataArray['l2_blocks_cache_size'] = $data->getL2BlocksCacheSize();
-        if ($data->isInitialized('prefetchBlocks') && null !== $data->getPrefetchBlocks()) {
-            $dataArray['prefetch_blocks'] = $data->getPrefetchBlocks();
+        $dataArray['mode'] = $value_6;
+        $value_7 = $data->loserMode;
+        if (is_array($data->loserMode)) {
+            $values_1 = [];
+            foreach ($data->loserMode as $value_8) {
+                $values_1[] = $value_8;
+            }
+            $value_7 = $values_1;
+        } elseif (is_object($data->loserMode)) {
+            $normalized_9 = $this->normalizer->normalize($data->loserMode, 'json', $context);
+            $value_7 = \is_iterable($normalized_9) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_9) : $normalized_9;
+        } elseif (is_object($data->loserMode)) {
+            $normalized_10 = $this->normalizer->normalize($data->loserMode, 'json', $context);
+            $value_7 = \is_iterable($normalized_10) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_10) : $normalized_10;
         }
-        $dataArray['l1_monitor_finalized'] = $data->getL1MonitorFinalized();
-        $dataArray['l1_rpc_timeout'] = $data->getL1RpcTimeout();
-        $dataArray['loop_retry_delay'] = $data->getLoopRetryDelay();
-        if ($data->isInitialized('indexBufferSize') && null !== $data->getIndexBufferSize()) {
-            $dataArray['index_buffer_size'] = $data->getIndexBufferSize();
+        $dataArray['loser-mode'] = $value_7;
+        if (!array_key_exists('applyUnsafePatches', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'applyUnsafePatches');
         }
-        if ($data->isInitialized('irminCacheSize') && null !== $data->getIrminCacheSize()) {
-            $dataArray['irmin_cache_size'] = $data->getIrminCacheSize();
+        $dataArray['apply-unsafe-patches'] = $data->applyUnsafePatches;
+        if (!array_key_exists('unsafePvmPatches', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'unsafePvmPatches');
         }
-        $dataArray['log-kernel-debug'] = $data->getLogKernelDebug();
-        if ($data->isInitialized('logKernelDebugFile') && null !== $data->getLogKernelDebugFile()) {
-            $dataArray['log-kernel-debug-file'] = $data->getLogKernelDebugFile();
+        $values_2 = null;
+        if (null !== $data->unsafePvmPatches) {
+            $values_2 = [];
+            foreach ($data->unsafePvmPatches as $value_9) {
+                $value_10 = $value_9;
+                if (is_object($value_9)) {
+                    $normalized_11 = $this->normalizer->normalize($value_9, 'json', $context);
+                    $value_10 = \is_iterable($normalized_11) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_11) : $normalized_11;
+                } elseif (is_object($value_9)) {
+                    $normalized_12 = $this->normalizer->normalize($value_9, 'json', $context);
+                    $value_10 = \is_iterable($normalized_12) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_12) : $normalized_12;
+                }
+                $values_2[] = $value_10;
+            }
         }
-        $dataArray['unsafe-disable-wasm-kernel-checks'] = $data->getUnsafeDisableWasmKernelChecks();
-        $dataArray['no-degraded'] = $data->getNoDegraded();
-        $dataArray['gc-parameters'] = $this->normalizer->normalize($data->getGcParameters(), 'json', $context);
-        if ($data->isInitialized('historyMode') && null !== $data->getHistoryMode()) {
-            $dataArray['history-mode'] = $data->getHistoryMode();
+        $dataArray['unsafe-pvm-patches'] = $values_2;
+        if (!array_key_exists('executeOutboxMessagesFilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'executeOutboxMessagesFilter');
         }
-        $dataArray['cors'] = $this->normalizer->normalize($data->getCors(), 'json', $context);
-        $dataArray['bail-on-disagree'] = $data->getBailOnDisagree();
-        $dataArray['opentelemetry'] = $data->getOpentelemetry();
-        $dataArray['dal_slot_status_max_fetch_attempts'] = $data->getDalSlotStatusMaxFetchAttempts();
-        foreach ($data as $key => $value_3) {
+        $values_3 = null;
+        if (null !== $data->executeOutboxMessagesFilter) {
+            $values_3 = [];
+            foreach ($data->executeOutboxMessagesFilter as $value_11) {
+                $normalized_13 = $value_11 === null ? null : $this->normalizer->normalize($value_11, 'json', $context);
+                $values_3[] = \is_iterable($normalized_13) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_13) : $normalized_13;
+            }
+        }
+        $dataArray['execute-outbox-messages-filter'] = $values_3;
+        if (array_key_exists('dALNodeEndpoint', get_object_vars($data)) && null !== ($data->dALNodeEndpoint ?? null)) {
+            $value_12 = $data->dALNodeEndpoint;
+            if (is_string($data->dALNodeEndpoint)) {
+                $value_12 = $data->dALNodeEndpoint;
+            } elseif (is_object($data->dALNodeEndpoint)) {
+                $normalized_14 = $this->normalizer->normalize($data->dALNodeEndpoint, 'json', $context);
+                $value_12 = \is_iterable($normalized_14) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_14) : $normalized_14;
+            }
+            $dataArray['DAL node endpoint'] = $value_12;
+        }
+        if (array_key_exists('preImagesEndpoint', get_object_vars($data)) && null !== ($data->preImagesEndpoint ?? null)) {
+            $value_13 = $data->preImagesEndpoint;
+            if (is_string($data->preImagesEndpoint)) {
+                $value_13 = $data->preImagesEndpoint;
+            } elseif (is_object($data->preImagesEndpoint)) {
+                $normalized_15 = $this->normalizer->normalize($data->preImagesEndpoint, 'json', $context);
+                $value_13 = \is_iterable($normalized_15) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_15) : $normalized_15;
+            }
+            $dataArray['pre-images-endpoint'] = $value_13;
+        }
+        if (!array_key_exists('batcher', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'batcher');
+        }
+        $normalized_16 = $data->batcher === null ? null : $this->normalizer->normalize($data->batcher, 'json', $context);
+        $dataArray['batcher'] = \is_iterable($normalized_16) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_16) : $normalized_16;
+        if (!array_key_exists('injector', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'injector');
+        }
+        $normalized_17 = $data->injector === null ? null : $this->normalizer->normalize($data->injector, 'json', $context);
+        $dataArray['injector'] = \is_iterable($normalized_17) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_17) : $normalized_17;
+        if (!array_key_exists('l1BlocksCacheSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'l1BlocksCacheSize');
+        }
+        $dataArray['l1_blocks_cache_size'] = $data->l1BlocksCacheSize;
+        if (!array_key_exists('l2BlocksCacheSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'l2BlocksCacheSize');
+        }
+        $dataArray['l2_blocks_cache_size'] = $data->l2BlocksCacheSize;
+        if (array_key_exists('prefetchBlocks', get_object_vars($data)) && null !== ($data->prefetchBlocks ?? null)) {
+            $dataArray['prefetch_blocks'] = $data->prefetchBlocks;
+        }
+        if (!array_key_exists('l1MonitorFinalized', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'l1MonitorFinalized');
+        }
+        $dataArray['l1_monitor_finalized'] = $data->l1MonitorFinalized;
+        if (!array_key_exists('l1RpcTimeout', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'l1RpcTimeout');
+        }
+        $dataArray['l1_rpc_timeout'] = $data->l1RpcTimeout;
+        if (!array_key_exists('loopRetryDelay', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'loopRetryDelay');
+        }
+        $dataArray['loop_retry_delay'] = $data->loopRetryDelay;
+        if (array_key_exists('indexBufferSize', get_object_vars($data)) && null !== ($data->indexBufferSize ?? null)) {
+            $dataArray['index_buffer_size'] = $data->indexBufferSize;
+        }
+        if (array_key_exists('irminCacheSize', get_object_vars($data)) && null !== ($data->irminCacheSize ?? null)) {
+            $dataArray['irmin_cache_size'] = $data->irminCacheSize;
+        }
+        if (!array_key_exists('logKernelDebug', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'logKernelDebug');
+        }
+        $dataArray['log-kernel-debug'] = $data->logKernelDebug;
+        if (array_key_exists('logKernelDebugFile', get_object_vars($data)) && null !== ($data->logKernelDebugFile ?? null)) {
+            $value_14 = $data->logKernelDebugFile;
+            if (is_string($data->logKernelDebugFile)) {
+                $value_14 = $data->logKernelDebugFile;
+            } elseif (is_object($data->logKernelDebugFile)) {
+                $normalized_18 = $this->normalizer->normalize($data->logKernelDebugFile, 'json', $context);
+                $value_14 = \is_iterable($normalized_18) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_18) : $normalized_18;
+            }
+            $dataArray['log-kernel-debug-file'] = $value_14;
+        }
+        if (!array_key_exists('unsafeDisableWasmKernelChecks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'unsafeDisableWasmKernelChecks');
+        }
+        $dataArray['unsafe-disable-wasm-kernel-checks'] = $data->unsafeDisableWasmKernelChecks;
+        if (!array_key_exists('noDegraded', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'noDegraded');
+        }
+        $dataArray['no-degraded'] = $data->noDegraded;
+        if (!array_key_exists('slowVmFallback', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'slowVmFallback');
+        }
+        $dataArray['slow-vm-fallback'] = $data->slowVmFallback;
+        if (!array_key_exists('gcParameters', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'gcParameters');
+        }
+        $normalized_19 = $data->gcParameters === null ? null : $this->normalizer->normalize($data->gcParameters, 'json', $context);
+        $dataArray['gc-parameters'] = \is_iterable($normalized_19) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_19) : $normalized_19;
+        if (array_key_exists('historyMode', get_object_vars($data)) && null !== ($data->historyMode ?? null)) {
+            $dataArray['history-mode'] = $data->historyMode;
+        }
+        if (!array_key_exists('cors', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'cors');
+        }
+        $normalized_20 = $data->cors === null ? null : $this->normalizer->normalize($data->cors, 'json', $context);
+        $dataArray['cors'] = \is_iterable($normalized_20) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_20) : $normalized_20;
+        if (!array_key_exists('bailOnDisagree', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'bailOnDisagree');
+        }
+        $dataArray['bail-on-disagree'] = $data->bailOnDisagree;
+        $value_15 = $data->commitOn;
+        if (is_string($data->commitOn)) {
+            $value_15 = $data->commitOn;
+        } elseif (is_string($data->commitOn)) {
+            $value_15 = $data->commitOn;
+        }
+        $dataArray['commit-on'] = $value_15;
+        $value_16 = $data->opentelemetry;
+        if (is_object($data->opentelemetry)) {
+            $normalized_21 = $this->normalizer->normalize($data->opentelemetry, 'json', $context);
+            $value_16 = \is_iterable($normalized_21) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_21) : $normalized_21;
+        } elseif (is_bool($data->opentelemetry)) {
+            $value_16 = $data->opentelemetry;
+        }
+        $dataArray['opentelemetry'] = $value_16;
+        if (!array_key_exists('dalSlotStatusMaxFetchAttempts', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'dalSlotStatusMaxFetchAttempts');
+        }
+        $dataArray['dal_slot_status_max_fetch_attempts'] = $data->dalSlotStatusMaxFetchAttempts;
+        if (!array_key_exists('rpcMaxRequestBodySize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Rollup\Model\ConfigGetResponse200::class, 'rpcMaxRequestBodySize');
+        }
+        $value_17 = $data->rpcMaxRequestBodySize;
+        if (is_string($data->rpcMaxRequestBodySize)) {
+            $value_17 = $data->rpcMaxRequestBodySize;
+        }
+        $dataArray['rpc-max-request-body-size'] = $value_17;
+        foreach ($data->additionalPropertyEntries() as $key => $value_18) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_3;
+                $dataArray[$key] = $value_18;
             }
         }
 

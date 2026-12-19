@@ -10,69 +10,26 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class HealthGetResponse200L1LastSeenHead extends \ArrayObject
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
+
+class HealthGetResponse200L1LastSeenHead implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $hash;
-    /**
-     * @var int
-     */
-    protected $level;
+    public $hash;
+    public int $level;
     /**
      * A timestamp as seen by the protocol: second-level precision, epoch based.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $timestamp;
+    public $timestamp;
 
-    public function getHash()
+    public function definedProperties(): array
     {
-        return $this->hash;
-    }
-
-    public function setHash($hash): self
-    {
-        $this->initialized['hash'] = true;
-        $this->hash = $hash;
-
-        return $this;
-    }
-
-    public function getLevel(): int
-    {
-        return $this->level;
-    }
-
-    public function setLevel(int $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    /**
-     * A timestamp as seen by the protocol: second-level precision, epoch based.
-     */
-    public function getTimestamp()
-    {
-        return $this->timestamp;
-    }
-
-    /**
-     * A timestamp as seen by the protocol: second-level precision, epoch based.
-     */
-    public function setTimestamp($timestamp): self
-    {
-        $this->initialized['timestamp'] = true;
-        $this->timestamp = $timestamp;
-
-        return $this;
+        return ['hash' => 'hash', 'level' => 'level', 'timestamp' => 'timestamp'];
     }
 }

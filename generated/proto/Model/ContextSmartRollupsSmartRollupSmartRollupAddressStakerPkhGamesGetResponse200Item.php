@@ -10,60 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGame $game;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    public $alice;
     /**
-     * @var ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGame
+     * @var string|UnistringOneOf1
      */
-    protected $game;
-    protected $alice;
-    protected $bob;
+    public $bob;
 
-    public function getGame(): ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGame
+    public function definedProperties(): array
     {
-        return $this->game;
-    }
-
-    public function setGame(ContextSmartRollupsSmartRollupSmartRollupAddressStakerPkhGamesGetResponse200ItemGame $game): self
-    {
-        $this->initialized['game'] = true;
-        $this->game = $game;
-
-        return $this;
-    }
-
-    public function getAlice()
-    {
-        return $this->alice;
-    }
-
-    public function setAlice($alice): self
-    {
-        $this->initialized['alice'] = true;
-        $this->alice = $alice;
-
-        return $this;
-    }
-
-    public function getBob()
-    {
-        return $this->bob;
-    }
-
-    public function setBob($bob): self
-    {
-        $this->initialized['bob'] = true;
-        $this->bob = $bob;
-
-        return $this;
+        return ['game' => 'game', 'alice' => 'alice', 'bob' => 'bob'];
     }
 }

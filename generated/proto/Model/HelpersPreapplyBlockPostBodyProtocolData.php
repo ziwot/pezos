@@ -10,122 +10,34 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersPreapplyBlockPostBodyProtocolData extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersPreapplyBlockPostBodyProtocolData implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public string $protocol;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    public $payloadHash;
+    public int $payloadRound;
+    public string $proofOfWorkNonce;
     /**
-     * @var string
+     * @var string|UnistringOneOf1
      */
-    protected $protocol;
-    protected $payloadHash;
-    /**
-     * @var int
-     */
-    protected $payloadRound;
+    public $seedNonceHash;
     /**
      * @var string
      */
-    protected $proofOfWorkNonce;
-    protected $seedNonceHash;
-    protected $liquidityBakingToggleVote;
-    protected $signature;
+    public $liquidityBakingToggleVote;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $signature;
 
-    public function getProtocol(): string
+    public function definedProperties(): array
     {
-        return $this->protocol;
-    }
-
-    public function setProtocol(string $protocol): self
-    {
-        $this->initialized['protocol'] = true;
-        $this->protocol = $protocol;
-
-        return $this;
-    }
-
-    public function getPayloadHash()
-    {
-        return $this->payloadHash;
-    }
-
-    public function setPayloadHash($payloadHash): self
-    {
-        $this->initialized['payloadHash'] = true;
-        $this->payloadHash = $payloadHash;
-
-        return $this;
-    }
-
-    public function getPayloadRound(): int
-    {
-        return $this->payloadRound;
-    }
-
-    public function setPayloadRound(int $payloadRound): self
-    {
-        $this->initialized['payloadRound'] = true;
-        $this->payloadRound = $payloadRound;
-
-        return $this;
-    }
-
-    public function getProofOfWorkNonce(): string
-    {
-        return $this->proofOfWorkNonce;
-    }
-
-    public function setProofOfWorkNonce(string $proofOfWorkNonce): self
-    {
-        $this->initialized['proofOfWorkNonce'] = true;
-        $this->proofOfWorkNonce = $proofOfWorkNonce;
-
-        return $this;
-    }
-
-    public function getSeedNonceHash()
-    {
-        return $this->seedNonceHash;
-    }
-
-    public function setSeedNonceHash($seedNonceHash): self
-    {
-        $this->initialized['seedNonceHash'] = true;
-        $this->seedNonceHash = $seedNonceHash;
-
-        return $this;
-    }
-
-    public function getLiquidityBakingToggleVote()
-    {
-        return $this->liquidityBakingToggleVote;
-    }
-
-    public function setLiquidityBakingToggleVote($liquidityBakingToggleVote): self
-    {
-        $this->initialized['liquidityBakingToggleVote'] = true;
-        $this->liquidityBakingToggleVote = $liquidityBakingToggleVote;
-
-        return $this;
-    }
-
-    public function getSignature()
-    {
-        return $this->signature;
-    }
-
-    public function setSignature($signature): self
-    {
-        $this->initialized['signature'] = true;
-        $this->signature = $signature;
-
-        return $this;
+        return ['protocol' => 'protocol', 'payloadHash' => 'payload_hash', 'payloadRound' => 'payload_round', 'proofOfWorkNonce' => 'proof_of_work_nonce', 'seedNonceHash' => 'seed_nonce_hash', 'liquidityBakingToggleVote' => 'liquidity_baking_toggle_vote', 'signature' => 'signature'];
     }
 }

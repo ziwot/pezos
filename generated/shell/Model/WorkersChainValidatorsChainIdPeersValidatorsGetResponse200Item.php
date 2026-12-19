@@ -10,77 +10,25 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class WorkersChainValidatorsChainIdPeersValidatorsGetResponse200Item extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class WorkersChainValidatorsChainIdPeersValidatorsGetResponse200Item implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $peerId;
-    protected $status;
+    public $peerId;
     /**
-     * @var WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformation
+     * @var WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf0|WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf1|WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf2|WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf3|WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemStatusOneOf4
      */
-    protected $information;
-    /**
-     * @var WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelines
-     */
-    protected $pipelines;
+    public $status;
+    public WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformation $information;
+    public WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelines $pipelines;
 
-    public function getPeerId()
+    public function definedProperties(): array
     {
-        return $this->peerId;
-    }
-
-    public function setPeerId($peerId): self
-    {
-        $this->initialized['peerId'] = true;
-        $this->peerId = $peerId;
-
-        return $this;
-    }
-
-    public function getStatus()
-    {
-        return $this->status;
-    }
-
-    public function setStatus($status): self
-    {
-        $this->initialized['status'] = true;
-        $this->status = $status;
-
-        return $this;
-    }
-
-    public function getInformation(): WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformation
-    {
-        return $this->information;
-    }
-
-    public function setInformation(WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemInformation $information): self
-    {
-        $this->initialized['information'] = true;
-        $this->information = $information;
-
-        return $this;
-    }
-
-    public function getPipelines(): WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelines
-    {
-        return $this->pipelines;
-    }
-
-    public function setPipelines(WorkersChainValidatorsChainIdPeersValidatorsGetResponse200ItemPipelines $pipelines): self
-    {
-        $this->initialized['pipelines'] = true;
-        $this->pipelines = $pipelines;
-
-        return $this;
+        return ['peerId' => 'peer_id', 'status' => 'status', 'information' => 'information', 'pipelines' => 'pipelines'];
     }
 }

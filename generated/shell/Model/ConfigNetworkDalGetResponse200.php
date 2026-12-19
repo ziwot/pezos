@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class ConfigNetworkDalGetResponse200 extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class ConfigNetworkDalGetResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public bool $activated;
     /**
-     * @var array
+     * @var list<string|UnistringOneOf1>
      */
-    protected $initialized = [];
+    public array $bootstrapPeers;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $activated;
-    /**
-     * @var list<mixed>
-     */
-    protected $bootstrapPeers;
-
-    public function getActivated(): bool
-    {
-        return $this->activated;
-    }
-
-    public function setActivated(bool $activated): self
-    {
-        $this->initialized['activated'] = true;
-        $this->activated = $activated;
-
-        return $this;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    public function getBootstrapPeers(): array
-    {
-        return $this->bootstrapPeers;
-    }
-
-    /**
-     * @param list<mixed> $bootstrapPeers
-     */
-    public function setBootstrapPeers(array $bootstrapPeers): self
-    {
-        $this->initialized['bootstrapPeers'] = true;
-        $this->bootstrapPeers = $bootstrapPeers;
-
-        return $this;
+        return ['activated' => 'activated', 'bootstrapPeers' => 'bootstrap_peers'];
     }
 }

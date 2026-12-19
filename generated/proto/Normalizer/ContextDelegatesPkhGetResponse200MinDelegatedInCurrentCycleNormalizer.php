@@ -41,20 +41,23 @@ class ContextDelegatesPkhGetResponse200MinDelegatedInCurrentCycleNormalizer impl
     {
         $object = new \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200MinDelegatedInCurrentCycle();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200MinDelegatedInCurrentCycle::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('amount', $data)) {
-            $object->setAmount($data['amount']);
+            $object->amount = $data['amount'];
             unset($data['amount']);
         }
         if (\array_key_exists('level', $data)) {
-            $object->setLevel($this->denormalizer->denormalize($data['level'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200MinDelegatedInCurrentCycleLevel::class, 'json', $context));
+            $object->level = $this->denormalizer->denormalize($data['level'], \Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200MinDelegatedInCurrentCycleLevel::class, 'json', $context);
             unset($data['level']);
         }
         foreach ($data as $key => $value) {
@@ -69,11 +72,15 @@ class ContextDelegatesPkhGetResponse200MinDelegatedInCurrentCycleNormalizer impl
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['amount'] = $data->getAmount();
-        if ($data->isInitialized('level') && null !== $data->getLevel()) {
-            $dataArray['level'] = $this->normalizer->normalize($data->getLevel(), 'json', $context);
+        if (!array_key_exists('amount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextDelegatesPkhGetResponse200MinDelegatedInCurrentCycle::class, 'amount');
         }
-        foreach ($data as $key => $value) {
+        $dataArray['amount'] = $data->amount;
+        if (array_key_exists('level', get_object_vars($data)) && null !== ($data->level ?? null)) {
+            $normalized = $this->normalizer->normalize($data->level, 'json', $context);
+            $dataArray['level'] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

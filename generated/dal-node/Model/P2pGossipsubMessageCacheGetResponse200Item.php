@@ -10,63 +10,23 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pGossipsubMessageCacheGetResponse200Item extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class P2pGossipsubMessageCacheGetResponse200Item implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * Decimal representation of 64 bit integers.
-     *
-     * @var string
      */
-    protected $tick;
+    public string $tick;
     /**
      * @var list<P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItem>
      */
-    protected $perTopicCacheSize;
+    public array $perTopicCacheSize;
 
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function getTick(): string
+    public function definedProperties(): array
     {
-        return $this->tick;
-    }
-
-    /**
-     * Decimal representation of 64 bit integers.
-     */
-    public function setTick(string $tick): self
-    {
-        $this->initialized['tick'] = true;
-        $this->tick = $tick;
-
-        return $this;
-    }
-
-    /**
-     * @return list<P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItem>
-     */
-    public function getPerTopicCacheSize(): array
-    {
-        return $this->perTopicCacheSize;
-    }
-
-    /**
-     * @param list<P2pGossipsubMessageCacheGetResponse200ItemPerTopicCacheSizeItem> $perTopicCacheSize
-     */
-    public function setPerTopicCacheSize(array $perTopicCacheSize): self
-    {
-        $this->initialized['perTopicCacheSize'] = true;
-        $this->perTopicCacheSize = $perTopicCacheSize;
-
-        return $this;
+        return ['tick' => 'tick', 'perTopicCacheSize' => 'per_topic_cache_size'];
     }
 }

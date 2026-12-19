@@ -10,94 +10,26 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersForgeProtocolDataPostBody extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class HelpersForgeProtocolDataPostBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string|UnistringOneOf1
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $payloadHash;
+    public $payloadHash;
+    public int $payloadRound;
     /**
-     * @var int
+     * @var string|UnistringOneOf1
      */
-    protected $payloadRound;
-    protected $nonceHash;
-    /**
-     * @var string
-     */
-    protected $proofOfWorkNonce;
-    /**
-     * @var _024PtTALLiNPerBlockVotes
-     */
-    protected $perBlockVotes;
+    public $nonceHash;
+    public string $proofOfWorkNonce;
+    public _026PtUSHuaiPerBlockVotes $perBlockVotes;
 
-    public function getPayloadHash()
+    public function definedProperties(): array
     {
-        return $this->payloadHash;
-    }
-
-    public function setPayloadHash($payloadHash): self
-    {
-        $this->initialized['payloadHash'] = true;
-        $this->payloadHash = $payloadHash;
-
-        return $this;
-    }
-
-    public function getPayloadRound(): int
-    {
-        return $this->payloadRound;
-    }
-
-    public function setPayloadRound(int $payloadRound): self
-    {
-        $this->initialized['payloadRound'] = true;
-        $this->payloadRound = $payloadRound;
-
-        return $this;
-    }
-
-    public function getNonceHash()
-    {
-        return $this->nonceHash;
-    }
-
-    public function setNonceHash($nonceHash): self
-    {
-        $this->initialized['nonceHash'] = true;
-        $this->nonceHash = $nonceHash;
-
-        return $this;
-    }
-
-    public function getProofOfWorkNonce(): string
-    {
-        return $this->proofOfWorkNonce;
-    }
-
-    public function setProofOfWorkNonce(string $proofOfWorkNonce): self
-    {
-        $this->initialized['proofOfWorkNonce'] = true;
-        $this->proofOfWorkNonce = $proofOfWorkNonce;
-
-        return $this;
-    }
-
-    public function getPerBlockVotes(): _024PtTALLiNPerBlockVotes
-    {
-        return $this->perBlockVotes;
-    }
-
-    public function setPerBlockVotes(_024PtTALLiNPerBlockVotes $perBlockVotes): self
-    {
-        $this->initialized['perBlockVotes'] = true;
-        $this->perBlockVotes = $perBlockVotes;
-
-        return $this;
+        return ['payloadHash' => 'payload_hash', 'payloadRound' => 'payload_round', 'nonceHash' => 'nonce_hash', 'proofOfWorkNonce' => 'proof_of_work_nonce', 'perBlockVotes' => 'per_block_votes'];
     }
 }

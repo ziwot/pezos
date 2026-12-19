@@ -41,16 +41,19 @@ class ChainsChainIdDelegatorsContributionInt32PkhGetResponse200Normalizer implem
     {
         $object = new \Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('own_delegated', $data)) {
-            $object->setOwnDelegated($data['own_delegated']);
+            $object->ownDelegated = $data['own_delegated'];
             unset($data['own_delegated']);
         }
         if (\array_key_exists('external_delegators', $data)) {
@@ -58,27 +61,27 @@ class ChainsChainIdDelegatorsContributionInt32PkhGetResponse200Normalizer implem
             foreach ($data['external_delegators'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200ExternalDelegatorsItem::class, 'json', $context);
             }
-            $object->setExternalDelegators($values);
+            $object->externalDelegators = $values;
             unset($data['external_delegators']);
         }
         if (\array_key_exists('former_delegators_unstake_requests', $data)) {
-            $object->setFormerDelegatorsUnstakeRequests($data['former_delegators_unstake_requests']);
+            $object->formerDelegatorsUnstakeRequests = $data['former_delegators_unstake_requests'];
             unset($data['former_delegators_unstake_requests']);
         }
         if (\array_key_exists('overstaked', $data)) {
-            $object->setOverstaked($data['overstaked']);
+            $object->overstaked = $data['overstaked'];
             unset($data['overstaked']);
         }
         if (\array_key_exists('total_delegated_including_overdelegated', $data)) {
-            $object->setTotalDelegatedIncludingOverdelegated($data['total_delegated_including_overdelegated']);
+            $object->totalDelegatedIncludingOverdelegated = $data['total_delegated_including_overdelegated'];
             unset($data['total_delegated_including_overdelegated']);
         }
         if (\array_key_exists('total_delegated_after_limits', $data)) {
-            $object->setTotalDelegatedAfterLimits($data['total_delegated_after_limits']);
+            $object->totalDelegatedAfterLimits = $data['total_delegated_after_limits'];
             unset($data['total_delegated_after_limits']);
         }
         if (\array_key_exists('overdelegated', $data)) {
-            $object->setOverdelegated($data['overdelegated']);
+            $object->overdelegated = $data['overdelegated'];
             unset($data['overdelegated']);
         }
         foreach ($data as $key => $value_1) {
@@ -93,18 +96,43 @@ class ChainsChainIdDelegatorsContributionInt32PkhGetResponse200Normalizer implem
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['own_delegated'] = $data->getOwnDelegated();
-        $values = [];
-        foreach ($data->getExternalDelegators() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        if (!array_key_exists('ownDelegated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200::class, 'ownDelegated');
+        }
+        $dataArray['own_delegated'] = $data->ownDelegated;
+        if (!array_key_exists('externalDelegators', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200::class, 'externalDelegators');
+        }
+        $values = null;
+        if (null !== $data->externalDelegators) {
+            $values = [];
+            foreach ($data->externalDelegators as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['external_delegators'] = $values;
-        $dataArray['former_delegators_unstake_requests'] = $data->getFormerDelegatorsUnstakeRequests();
-        $dataArray['overstaked'] = $data->getOverstaked();
-        $dataArray['total_delegated_including_overdelegated'] = $data->getTotalDelegatedIncludingOverdelegated();
-        $dataArray['total_delegated_after_limits'] = $data->getTotalDelegatedAfterLimits();
-        $dataArray['overdelegated'] = $data->getOverdelegated();
-        foreach ($data as $key => $value_1) {
+        if (!array_key_exists('formerDelegatorsUnstakeRequests', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200::class, 'formerDelegatorsUnstakeRequests');
+        }
+        $dataArray['former_delegators_unstake_requests'] = $data->formerDelegatorsUnstakeRequests;
+        if (!array_key_exists('overstaked', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200::class, 'overstaked');
+        }
+        $dataArray['overstaked'] = $data->overstaked;
+        if (!array_key_exists('totalDelegatedIncludingOverdelegated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200::class, 'totalDelegatedIncludingOverdelegated');
+        }
+        $dataArray['total_delegated_including_overdelegated'] = $data->totalDelegatedIncludingOverdelegated;
+        if (!array_key_exists('totalDelegatedAfterLimits', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200::class, 'totalDelegatedAfterLimits');
+        }
+        $dataArray['total_delegated_after_limits'] = $data->totalDelegatedAfterLimits;
+        if (!array_key_exists('overdelegated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\ChainsChainIdDelegatorsContributionInt32PkhGetResponse200::class, 'overdelegated');
+        }
+        $dataArray['overdelegated'] = $data->overdelegated;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

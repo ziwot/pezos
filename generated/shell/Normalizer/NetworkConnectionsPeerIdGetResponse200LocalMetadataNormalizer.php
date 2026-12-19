@@ -41,12 +41,15 @@ class NetworkConnectionsPeerIdGetResponse200LocalMetadataNormalizer implements D
     {
         $object = new \Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200LocalMetadata();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200LocalMetadata::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('disable_mempool', $data) && \is_int($data['disable_mempool'])) {
@@ -56,11 +59,11 @@ class NetworkConnectionsPeerIdGetResponse200LocalMetadataNormalizer implements D
             $data['private_node'] = (bool) $data['private_node'];
         }
         if (\array_key_exists('disable_mempool', $data)) {
-            $object->setDisableMempool($data['disable_mempool']);
+            $object->disableMempool = $data['disable_mempool'];
             unset($data['disable_mempool']);
         }
         if (\array_key_exists('private_node', $data)) {
-            $object->setPrivateNode($data['private_node']);
+            $object->privateNode = $data['private_node'];
             unset($data['private_node']);
         }
         foreach ($data as $key => $value) {
@@ -75,9 +78,15 @@ class NetworkConnectionsPeerIdGetResponse200LocalMetadataNormalizer implements D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['disable_mempool'] = $data->getDisableMempool();
-        $dataArray['private_node'] = $data->getPrivateNode();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('disableMempool', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200LocalMetadata::class, 'disableMempool');
+        }
+        $dataArray['disable_mempool'] = $data->disableMempool;
+        if (!array_key_exists('privateNode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Shell\Model\NetworkConnectionsPeerIdGetResponse200LocalMetadata::class, 'privateNode');
+        }
+        $dataArray['private_node'] = $data->privateNode;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

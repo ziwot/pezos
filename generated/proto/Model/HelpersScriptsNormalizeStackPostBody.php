@@ -10,115 +10,32 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsNormalizeStackPostBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class HelpersScriptsNormalizeStackPostBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<HelpersScriptsNormalizeStackPostBodyInputItem>
      */
-    protected $input;
-    protected $unparsingMode;
+    public array $input;
     /**
-     * @var bool
+     * @var string
      */
-    protected $legacy;
+    public $unparsingMode;
+    public bool $legacy;
     /**
      * @var list<HelpersScriptsNormalizeStackPostBodyOtherContractsItem>
      */
-    protected $otherContracts;
+    public array $otherContracts;
     /**
      * @var list<HelpersScriptsNormalizeStackPostBodyExtraBigMapsItem>
      */
-    protected $extraBigMaps;
+    public array $extraBigMaps;
 
-    /**
-     * @return list<HelpersScriptsNormalizeStackPostBodyInputItem>
-     */
-    public function getInput(): array
+    public function definedProperties(): array
     {
-        return $this->input;
-    }
-
-    /**
-     * @param list<HelpersScriptsNormalizeStackPostBodyInputItem> $input
-     */
-    public function setInput(array $input): self
-    {
-        $this->initialized['input'] = true;
-        $this->input = $input;
-
-        return $this;
-    }
-
-    public function getUnparsingMode()
-    {
-        return $this->unparsingMode;
-    }
-
-    public function setUnparsingMode($unparsingMode): self
-    {
-        $this->initialized['unparsingMode'] = true;
-        $this->unparsingMode = $unparsingMode;
-
-        return $this;
-    }
-
-    public function getLegacy(): bool
-    {
-        return $this->legacy;
-    }
-
-    public function setLegacy(bool $legacy): self
-    {
-        $this->initialized['legacy'] = true;
-        $this->legacy = $legacy;
-
-        return $this;
-    }
-
-    /**
-     * @return list<HelpersScriptsNormalizeStackPostBodyOtherContractsItem>
-     */
-    public function getOtherContracts(): array
-    {
-        return $this->otherContracts;
-    }
-
-    /**
-     * @param list<HelpersScriptsNormalizeStackPostBodyOtherContractsItem> $otherContracts
-     */
-    public function setOtherContracts(array $otherContracts): self
-    {
-        $this->initialized['otherContracts'] = true;
-        $this->otherContracts = $otherContracts;
-
-        return $this;
-    }
-
-    /**
-     * @return list<HelpersScriptsNormalizeStackPostBodyExtraBigMapsItem>
-     */
-    public function getExtraBigMaps(): array
-    {
-        return $this->extraBigMaps;
-    }
-
-    /**
-     * @param list<HelpersScriptsNormalizeStackPostBodyExtraBigMapsItem> $extraBigMaps
-     */
-    public function setExtraBigMaps(array $extraBigMaps): self
-    {
-        $this->initialized['extraBigMaps'] = true;
-        $this->extraBigMaps = $extraBigMaps;
-
-        return $this;
+        return ['input' => 'input', 'unparsingMode' => 'unparsing_mode', 'legacy' => 'legacy', 'otherContracts' => 'other_contracts', 'extraBigMaps' => 'extra_big_maps'];
     }
 }

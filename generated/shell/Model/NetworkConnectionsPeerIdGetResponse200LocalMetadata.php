@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class NetworkConnectionsPeerIdGetResponse200LocalMetadata extends \ArrayObject
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
+
+class NetworkConnectionsPeerIdGetResponse200LocalMetadata implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public bool $disableMempool;
+    public bool $privateNode;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $disableMempool;
-    /**
-     * @var bool
-     */
-    protected $privateNode;
-
-    public function getDisableMempool(): bool
-    {
-        return $this->disableMempool;
-    }
-
-    public function setDisableMempool(bool $disableMempool): self
-    {
-        $this->initialized['disableMempool'] = true;
-        $this->disableMempool = $disableMempool;
-
-        return $this;
-    }
-
-    public function getPrivateNode(): bool
-    {
-        return $this->privateNode;
-    }
-
-    public function setPrivateNode(bool $privateNode): self
-    {
-        $this->initialized['privateNode'] = true;
-        $this->privateNode = $privateNode;
-
-        return $this;
+        return ['disableMempool' => 'disable_mempool', 'privateNode' => 'private_node'];
     }
 }

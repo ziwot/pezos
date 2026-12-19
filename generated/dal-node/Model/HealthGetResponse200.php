@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class HealthGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $status;
+class HealthGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $status;
     /**
      * @var list<HealthGetResponse200ChecksItem>
      */
-    protected $checks;
+    public array $checks;
 
-    public function getStatus(): string
+    public function definedProperties(): array
     {
-        return $this->status;
-    }
-
-    public function setStatus(string $status): self
-    {
-        $this->initialized['status'] = true;
-        $this->status = $status;
-
-        return $this;
-    }
-
-    /**
-     * @return list<HealthGetResponse200ChecksItem>
-     */
-    public function getChecks(): array
-    {
-        return $this->checks;
-    }
-
-    /**
-     * @param list<HealthGetResponse200ChecksItem> $checks
-     */
-    public function setChecks(array $checks): self
-    {
-        $this->initialized['checks'] = true;
-        $this->checks = $checks;
-
-        return $this;
+        return ['status' => 'status', 'checks' => 'checks'];
     }
 }

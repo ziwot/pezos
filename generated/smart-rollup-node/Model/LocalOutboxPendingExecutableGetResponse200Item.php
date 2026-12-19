@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Rollup\Model;
 
-class LocalOutboxPendingExecutableGetResponse200Item extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Rollup\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Rollup\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int
-     */
-    protected $outboxLevel;
+class LocalOutboxPendingExecutableGetResponse200Item implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public int $outboxLevel;
     /**
      * @var list<LocalOutboxPendingExecutableGetResponse200ItemMessagesItem>
      */
-    protected $messages;
+    public array $messages;
 
-    public function getOutboxLevel(): int
+    public function definedProperties(): array
     {
-        return $this->outboxLevel;
-    }
-
-    public function setOutboxLevel(int $outboxLevel): self
-    {
-        $this->initialized['outboxLevel'] = true;
-        $this->outboxLevel = $outboxLevel;
-
-        return $this;
-    }
-
-    /**
-     * @return list<LocalOutboxPendingExecutableGetResponse200ItemMessagesItem>
-     */
-    public function getMessages(): array
-    {
-        return $this->messages;
-    }
-
-    /**
-     * @param list<LocalOutboxPendingExecutableGetResponse200ItemMessagesItem> $messages
-     */
-    public function setMessages(array $messages): self
-    {
-        $this->initialized['messages'] = true;
-        $this->messages = $messages;
-
-        return $this;
+        return ['outboxLevel' => 'outbox_level', 'messages' => 'messages'];
     }
 }

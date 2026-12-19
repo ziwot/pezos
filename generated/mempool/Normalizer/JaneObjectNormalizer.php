@@ -26,11 +26,161 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     use CheckArray;
     use ValidatorTrait;
     protected $normalizers = [
-        \Pezos\Generated\Mempool\Model\_024PtTALLiNBlockHeaderAlphaFullHeader::class => _024PtTALLiNBlockHeaderAlphaFullHeaderNormalizer::class,
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiBlockHeaderAlphaFullHeader::class => _026PtUSHuaiBlockHeaderAlphaFullHeaderNormalizer::class,
 
-        \Pezos\Generated\Mempool\Model\_024PtTALLiNInlinedConsensusOperation::class => _024PtTALLiNInlinedConsensusOperationNormalizer::class,
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiInlinedConsensusOperation::class => _026PtUSHuaiInlinedConsensusOperationNormalizer::class,
 
-        \Pezos\Generated\Mempool\Model\_024PtTALLiNScriptedContracts::class => _024PtTALLiNScriptedContractsNormalizer::class,
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiInlinedConsensusOperationContentsOneOf0::class => _026PtUSHuaiInlinedConsensusOperationContentsOneOf0Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiInlinedConsensusOperationContentsOneOf1::class => _026PtUSHuaiInlinedConsensusOperationContentsOneOf1Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiInlinedConsensusOperationContentsOneOf2::class => _026PtUSHuaiInlinedConsensusOperationContentsOneOf2Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiInlinedConsensusOperationContentsOneOf3::class => _026PtUSHuaiInlinedConsensusOperationContentsOneOf3Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiInlinedConsensusOperationContentsOneOf3ConsensusContent::class => _026PtUSHuaiInlinedConsensusOperationContentsOneOf3ConsensusContentNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiInlinedConsensusOperationContentsOneOf4::class => _026PtUSHuaiInlinedConsensusOperationContentsOneOf4Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiInlinedConsensusOperationContentsOneOf4ConsensusContent::class => _026PtUSHuaiInlinedConsensusOperationContentsOneOf4ConsensusContentNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiInlinedConsensusOperationContentsOneOf4CommitteeItem::class => _026PtUSHuaiInlinedConsensusOperationContentsOneOf4CommitteeItemNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf0::class => _026PtUSHuaiOperationAlphaContentsOneOf0Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf1::class => _026PtUSHuaiOperationAlphaContentsOneOf1Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf2::class => _026PtUSHuaiOperationAlphaContentsOneOf2Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf3::class => _026PtUSHuaiOperationAlphaContentsOneOf3Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf3ConsensusContent::class => _026PtUSHuaiOperationAlphaContentsOneOf3ConsensusContentNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf3CommitteeItem::class => _026PtUSHuaiOperationAlphaContentsOneOf3CommitteeItemNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf4::class => _026PtUSHuaiOperationAlphaContentsOneOf4Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf4ConsensusContent::class => _026PtUSHuaiOperationAlphaContentsOneOf4ConsensusContentNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf5::class => _026PtUSHuaiOperationAlphaContentsOneOf5Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf6::class => _026PtUSHuaiOperationAlphaContentsOneOf6Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf7::class => _026PtUSHuaiOperationAlphaContentsOneOf7Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf8::class => _026PtUSHuaiOperationAlphaContentsOneOf8Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf9::class => _026PtUSHuaiOperationAlphaContentsOneOf9Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf9ShardWithProof::class => _026PtUSHuaiOperationAlphaContentsOneOf9ShardWithProofNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf10::class => _026PtUSHuaiOperationAlphaContentsOneOf10Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf11::class => _026PtUSHuaiOperationAlphaContentsOneOf11Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf12::class => _026PtUSHuaiOperationAlphaContentsOneOf12Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf13::class => _026PtUSHuaiOperationAlphaContentsOneOf13Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf14::class => _026PtUSHuaiOperationAlphaContentsOneOf14Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf14Parameters::class => _026PtUSHuaiOperationAlphaContentsOneOf14ParametersNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf15::class => _026PtUSHuaiOperationAlphaContentsOneOf15Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf16::class => _026PtUSHuaiOperationAlphaContentsOneOf16Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf17::class => _026PtUSHuaiOperationAlphaContentsOneOf17Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf18::class => _026PtUSHuaiOperationAlphaContentsOneOf18Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf19::class => _026PtUSHuaiOperationAlphaContentsOneOf19Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf20::class => _026PtUSHuaiOperationAlphaContentsOneOf20Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf21::class => _026PtUSHuaiOperationAlphaContentsOneOf21Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf22::class => _026PtUSHuaiOperationAlphaContentsOneOf22Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf23::class => _026PtUSHuaiOperationAlphaContentsOneOf23Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf24::class => _026PtUSHuaiOperationAlphaContentsOneOf24Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf25::class => _026PtUSHuaiOperationAlphaContentsOneOf25Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf25SlotHeader::class => _026PtUSHuaiOperationAlphaContentsOneOf25SlotHeaderNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf26::class => _026PtUSHuaiOperationAlphaContentsOneOf26Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf27::class => _026PtUSHuaiOperationAlphaContentsOneOf27Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf28::class => _026PtUSHuaiOperationAlphaContentsOneOf28Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf29::class => _026PtUSHuaiOperationAlphaContentsOneOf29Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf29Commitment::class => _026PtUSHuaiOperationAlphaContentsOneOf29CommitmentNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30::class => _026PtUSHuaiOperationAlphaContentsOneOf30Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf0::class => _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf0Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1::class => _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1::class => _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf0::class => _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf0Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1::class => _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf0::class => _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf0Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf1::class => _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf1Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf2::class => _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf2Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf2DalPageId::class => _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf2DalPageIdNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf3::class => _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf3Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf2::class => _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf2Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf31::class => _026PtUSHuaiOperationAlphaContentsOneOf31Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf31Stakers::class => _026PtUSHuaiOperationAlphaContentsOneOf31StakersNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf32::class => _026PtUSHuaiOperationAlphaContentsOneOf32Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf33::class => _026PtUSHuaiOperationAlphaContentsOneOf33Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf34::class => _026PtUSHuaiOperationAlphaContentsOneOf34Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf35::class => _026PtUSHuaiOperationAlphaContentsOneOf35Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf35OpItemItemOneOf0::class => _026PtUSHuaiOperationAlphaContentsOneOf35OpItemItemOneOf0Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf35OpItemItemOneOf0Price::class => _026PtUSHuaiOperationAlphaContentsOneOf35OpItemItemOneOf0PriceNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf36::class => _026PtUSHuaiOperationAlphaContentsOneOf36Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf36Update::class => _026PtUSHuaiOperationAlphaContentsOneOf36UpdateNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf36UpdatePendingPisItemItemOneOf1::class => _026PtUSHuaiOperationAlphaContentsOneOf36UpdatePendingPisItemItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf36UpdatePrivatePisItemItemOneOf1::class => _026PtUSHuaiOperationAlphaContentsOneOf36UpdatePrivatePisItemItemOneOf1Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiOperationAlphaContentsOneOf36UpdateFeePi::class => _026PtUSHuaiOperationAlphaContentsOneOf36UpdateFeePiNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\_026PtUSHuaiScriptedContracts::class => _026PtUSHuaiScriptedContractsNormalizer::class,
+
+        \Pezos\Generated\Mempool\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0::class => Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1::class => Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2::class => Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4::class => Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4Normalizer::class,
+
+        \Pezos\Generated\Mempool\Model\UnistringOneOf1::class => UnistringOneOf1Normalizer::class,
 
         \Pezos\Generated\Mempool\Model\MonitorOperationsGetResponse200Item::class => MonitorOperationsGetResponse200ItemNormalizer::class,
 
@@ -57,6 +207,18 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Pezos\Generated\Mempool\Runtime\Normalizer\ReferenceNormalizer::class,
     ];
     protected $normalizersCache = [];
+
+    public function setNormalizer(NormalizerInterface $normalizer): void
+    {
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
+    }
+
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
+    {
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
 
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
@@ -91,9 +253,105 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
     private function initNormalizer(string $normalizerClass)
     {
-        $normalizer = new $normalizerClass();
-        $normalizer->setNormalizer($this->normalizer);
-        $normalizer->setDenormalizer($this->denormalizer);
+        $normalizer = match ($normalizerClass) {
+            _026PtUSHuaiBlockHeaderAlphaFullHeaderNormalizer::class => new _026PtUSHuaiBlockHeaderAlphaFullHeaderNormalizer(),
+            _026PtUSHuaiInlinedConsensusOperationNormalizer::class => new _026PtUSHuaiInlinedConsensusOperationNormalizer(),
+            _026PtUSHuaiInlinedConsensusOperationContentsOneOf0Normalizer::class => new _026PtUSHuaiInlinedConsensusOperationContentsOneOf0Normalizer(),
+            _026PtUSHuaiInlinedConsensusOperationContentsOneOf1Normalizer::class => new _026PtUSHuaiInlinedConsensusOperationContentsOneOf1Normalizer(),
+            _026PtUSHuaiInlinedConsensusOperationContentsOneOf2Normalizer::class => new _026PtUSHuaiInlinedConsensusOperationContentsOneOf2Normalizer(),
+            _026PtUSHuaiInlinedConsensusOperationContentsOneOf3Normalizer::class => new _026PtUSHuaiInlinedConsensusOperationContentsOneOf3Normalizer(),
+            _026PtUSHuaiInlinedConsensusOperationContentsOneOf3ConsensusContentNormalizer::class => new _026PtUSHuaiInlinedConsensusOperationContentsOneOf3ConsensusContentNormalizer(),
+            _026PtUSHuaiInlinedConsensusOperationContentsOneOf4Normalizer::class => new _026PtUSHuaiInlinedConsensusOperationContentsOneOf4Normalizer(),
+            _026PtUSHuaiInlinedConsensusOperationContentsOneOf4ConsensusContentNormalizer::class => new _026PtUSHuaiInlinedConsensusOperationContentsOneOf4ConsensusContentNormalizer(),
+            _026PtUSHuaiInlinedConsensusOperationContentsOneOf4CommitteeItemNormalizer::class => new _026PtUSHuaiInlinedConsensusOperationContentsOneOf4CommitteeItemNormalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf0Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf0Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf1Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf1Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf2Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf2Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf3Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf3Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf3ConsensusContentNormalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf3ConsensusContentNormalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf3CommitteeItemNormalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf3CommitteeItemNormalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf4Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf4Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf4ConsensusContentNormalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf4ConsensusContentNormalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf5Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf5Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf6Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf6Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf7Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf7Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf8Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf8Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf9Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf9Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf9ShardWithProofNormalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf9ShardWithProofNormalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf10Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf10Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf11Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf11Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf12Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf12Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf13Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf13Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf14Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf14Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf14ParametersNormalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf14ParametersNormalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf15Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf15Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf16Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf16Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf17Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf17Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf18Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf18Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf19Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf19Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf20Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf20Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf21Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf21Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf22Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf22Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf23Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf23Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf24Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf24Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf25Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf25Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf25SlotHeaderNormalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf25SlotHeaderNormalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf26Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf26Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf27Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf27Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf28Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf28Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf29Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf29Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf29CommitmentNormalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf29CommitmentNormalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf30Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf30Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf0Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf0Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf0Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf0Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf0Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf0Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf1Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf1Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf2Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf2Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf2DalPageIdNormalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf2DalPageIdNormalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf3Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf1RevealProofOneOf3Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf2Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf30RefutationOneOf1StepOneOf1InputProofOneOf2Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf31Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf31Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf31StakersNormalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf31StakersNormalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf32Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf32Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf33Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf33Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf34Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf34Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf35Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf35Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf35OpItemItemOneOf0Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf35OpItemItemOneOf0Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf35OpItemItemOneOf0PriceNormalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf35OpItemItemOneOf0PriceNormalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf36Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf36Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf36UpdateNormalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf36UpdateNormalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf36UpdatePendingPisItemItemOneOf1Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf36UpdatePendingPisItemItemOneOf1Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf36UpdatePrivatePisItemItemOneOf1Normalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf36UpdatePrivatePisItemItemOneOf1Normalizer(),
+            _026PtUSHuaiOperationAlphaContentsOneOf36UpdateFeePiNormalizer::class => new _026PtUSHuaiOperationAlphaContentsOneOf36UpdateFeePiNormalizer(),
+            _026PtUSHuaiScriptedContractsNormalizer::class => new _026PtUSHuaiScriptedContractsNormalizer(),
+            Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0Normalizer::class => new Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0Normalizer(),
+            Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1Normalizer::class => new Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1Normalizer(),
+            Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2Normalizer::class => new Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2Normalizer(),
+            Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4Normalizer::class => new Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4Normalizer(),
+            UnistringOneOf1Normalizer::class => new UnistringOneOf1Normalizer(),
+            MonitorOperationsGetResponse200ItemNormalizer::class => new MonitorOperationsGetResponse200ItemNormalizer(),
+            PendingOperationsGetResponse200Normalizer::class => new PendingOperationsGetResponse200Normalizer(),
+            PendingOperationsGetResponse200ValidatedItemNormalizer::class => new PendingOperationsGetResponse200ValidatedItemNormalizer(),
+            PendingOperationsGetResponse200RefusedItemNormalizer::class => new PendingOperationsGetResponse200RefusedItemNormalizer(),
+            PendingOperationsGetResponse200OutdatedItemNormalizer::class => new PendingOperationsGetResponse200OutdatedItemNormalizer(),
+            PendingOperationsGetResponse200BranchRefusedItemNormalizer::class => new PendingOperationsGetResponse200BranchRefusedItemNormalizer(),
+            PendingOperationsGetResponse200BranchDelayedItemNormalizer::class => new PendingOperationsGetResponse200BranchDelayedItemNormalizer(),
+            PendingOperationsGetResponse200UnprocessedItemNormalizer::class => new PendingOperationsGetResponse200UnprocessedItemNormalizer(),
+            RequestOperationsPostBodyNormalizer::class => new RequestOperationsPostBodyNormalizer(),
+            RequestOperationsPostResponse200Normalizer::class => new RequestOperationsPostResponse200Normalizer(),
+            UnbanAllOperationsPostBodyNormalizer::class => new UnbanAllOperationsPostBodyNormalizer(),
+            \Pezos\Generated\Mempool\Runtime\Normalizer\ReferenceNormalizer::class => new \Pezos\Generated\Mempool\Runtime\Normalizer\ReferenceNormalizer(),
+            default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),
+        };
+        if ($normalizer instanceof NormalizerAwareInterface) {
+            $normalizer->setNormalizer($this->normalizer);
+        }
+        if ($normalizer instanceof DenormalizerAwareInterface) {
+            $normalizer->setDenormalizer($this->denormalizer);
+        }
         $this->normalizersCache[$normalizerClass] = $normalizer;
 
         return $normalizer;
@@ -101,22 +359,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
     public function getSupportedTypes(?string $format = null): array
     {
-        return [
-            \Pezos\Generated\Mempool\Model\_024PtTALLiNBlockHeaderAlphaFullHeader::class => false,
-            \Pezos\Generated\Mempool\Model\_024PtTALLiNInlinedConsensusOperation::class => false,
-            \Pezos\Generated\Mempool\Model\_024PtTALLiNScriptedContracts::class => false,
-            \Pezos\Generated\Mempool\Model\MonitorOperationsGetResponse200Item::class => false,
-            \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200::class => false,
-            \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200ValidatedItem::class => false,
-            \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200RefusedItem::class => false,
-            \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200OutdatedItem::class => false,
-            \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200BranchRefusedItem::class => false,
-            \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200BranchDelayedItem::class => false,
-            \Pezos\Generated\Mempool\Model\PendingOperationsGetResponse200UnprocessedItem::class => false,
-            \Pezos\Generated\Mempool\Model\RequestOperationsPostBody::class => false,
-            \Pezos\Generated\Mempool\Model\RequestOperationsPostResponse200::class => false,
-            \Pezos\Generated\Mempool\Model\UnbanAllOperationsPostBody::class => false,
-            \Jane\Component\JsonSchemaRuntime\Reference::class => false,
-        ];
+        return array_combine(array_keys($this->normalizers), array_fill(0, count($this->normalizers), false));
     }
 }

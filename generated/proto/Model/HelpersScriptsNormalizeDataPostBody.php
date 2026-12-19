@@ -10,120 +10,36 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsNormalizeDataPostBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $data;
-    protected $type;
-    protected $unparsingMode;
+class HelpersScriptsNormalizeDataPostBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
-     * @var bool
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    protected $legacy;
+    public $data;
+    /**
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
+     */
+    public $type;
+    /**
+     * @var string
+     */
+    public $unparsingMode;
+    public bool $legacy;
     /**
      * @var list<HelpersScriptsNormalizeDataPostBodyOtherContractsItem>
      */
-    protected $otherContracts;
+    public array $otherContracts;
     /**
      * @var list<HelpersScriptsNormalizeDataPostBodyExtraBigMapsItem>
      */
-    protected $extraBigMaps;
+    public array $extraBigMaps;
 
-    public function getData()
+    public function definedProperties(): array
     {
-        return $this->data;
-    }
-
-    public function setData($data): self
-    {
-        $this->initialized['data'] = true;
-        $this->data = $data;
-
-        return $this;
-    }
-
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    public function setType($type): self
-    {
-        $this->initialized['type'] = true;
-        $this->type = $type;
-
-        return $this;
-    }
-
-    public function getUnparsingMode()
-    {
-        return $this->unparsingMode;
-    }
-
-    public function setUnparsingMode($unparsingMode): self
-    {
-        $this->initialized['unparsingMode'] = true;
-        $this->unparsingMode = $unparsingMode;
-
-        return $this;
-    }
-
-    public function getLegacy(): bool
-    {
-        return $this->legacy;
-    }
-
-    public function setLegacy(bool $legacy): self
-    {
-        $this->initialized['legacy'] = true;
-        $this->legacy = $legacy;
-
-        return $this;
-    }
-
-    /**
-     * @return list<HelpersScriptsNormalizeDataPostBodyOtherContractsItem>
-     */
-    public function getOtherContracts(): array
-    {
-        return $this->otherContracts;
-    }
-
-    /**
-     * @param list<HelpersScriptsNormalizeDataPostBodyOtherContractsItem> $otherContracts
-     */
-    public function setOtherContracts(array $otherContracts): self
-    {
-        $this->initialized['otherContracts'] = true;
-        $this->otherContracts = $otherContracts;
-
-        return $this;
-    }
-
-    /**
-     * @return list<HelpersScriptsNormalizeDataPostBodyExtraBigMapsItem>
-     */
-    public function getExtraBigMaps(): array
-    {
-        return $this->extraBigMaps;
-    }
-
-    /**
-     * @param list<HelpersScriptsNormalizeDataPostBodyExtraBigMapsItem> $extraBigMaps
-     */
-    public function setExtraBigMaps(array $extraBigMaps): self
-    {
-        $this->initialized['extraBigMaps'] = true;
-        $this->extraBigMaps = $extraBigMaps;
-
-        return $this;
+        return ['data' => 'data', 'type' => 'type', 'unparsingMode' => 'unparsing_mode', 'legacy' => 'legacy', 'otherContracts' => 'other_contracts', 'extraBigMaps' => 'extra_big_maps'];
     }
 }

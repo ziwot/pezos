@@ -10,69 +10,24 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Shell\Model;
 
-class WorkersBlockValidatorGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Shell\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Shell\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $status;
+class WorkersBlockValidatorGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    /**
+     * @var WorkersBlockValidatorGetResponse200StatusOneOf0|WorkersBlockValidatorGetResponse200StatusOneOf1|WorkersBlockValidatorGetResponse200StatusOneOf2|WorkersBlockValidatorGetResponse200StatusOneOf3|WorkersBlockValidatorGetResponse200StatusOneOf4
+     */
+    public $status;
     /**
      * @var list<WorkersBlockValidatorGetResponse200PendingRequestsItem>
      */
-    protected $pendingRequests;
-    /**
-     * @var WorkersBlockValidatorGetResponse200CurrentRequest
-     */
-    protected $currentRequest;
+    public array $pendingRequests;
+    public WorkersBlockValidatorGetResponse200CurrentRequest $currentRequest;
 
-    public function getStatus()
+    public function definedProperties(): array
     {
-        return $this->status;
-    }
-
-    public function setStatus($status): self
-    {
-        $this->initialized['status'] = true;
-        $this->status = $status;
-
-        return $this;
-    }
-
-    /**
-     * @return list<WorkersBlockValidatorGetResponse200PendingRequestsItem>
-     */
-    public function getPendingRequests(): array
-    {
-        return $this->pendingRequests;
-    }
-
-    /**
-     * @param list<WorkersBlockValidatorGetResponse200PendingRequestsItem> $pendingRequests
-     */
-    public function setPendingRequests(array $pendingRequests): self
-    {
-        $this->initialized['pendingRequests'] = true;
-        $this->pendingRequests = $pendingRequests;
-
-        return $this;
-    }
-
-    public function getCurrentRequest(): WorkersBlockValidatorGetResponse200CurrentRequest
-    {
-        return $this->currentRequest;
-    }
-
-    public function setCurrentRequest(WorkersBlockValidatorGetResponse200CurrentRequest $currentRequest): self
-    {
-        $this->initialized['currentRequest'] = true;
-        $this->currentRequest = $currentRequest;
-
-        return $this;
+        return ['status' => 'status', 'pendingRequests' => 'pending_requests', 'currentRequest' => 'current_request'];
     }
 }

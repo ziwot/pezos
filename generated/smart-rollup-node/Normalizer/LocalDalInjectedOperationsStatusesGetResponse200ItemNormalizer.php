@@ -41,25 +41,48 @@ class LocalDalInjectedOperationsStatusesGetResponse200ItemNormalizer implements 
     {
         $object = new \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200Item::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $value = $data['id'];
+            if (is_string($data['id'])) {
+                $value = $data['id'];
+            } elseif (is_array($data['id']) and \array_key_exists('invalid_utf8_string', $data['id'])) {
+                $value = $this->denormalizer->denormalize($data['id'], \Pezos\Generated\Rollup\Model\UnistringOneOf1::class, 'json', $context);
+            }
+            $object->id = $value;
             unset($data['id']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $value_1 = $data['status'];
+            if ((is_array($data['status']) and (\array_key_exists('status', $data['status']) and $data['status']['status'] == 'unknown')) && ($data['status']['status'] ?? null) === 'unknown') {
+                $value_1 = $this->denormalizer->denormalize($data['status'], \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['status']) and (\array_key_exists('status', $data['status']) and $data['status']['status'] == 'pending_batch')) && ($data['status']['status'] ?? null) === 'pending_batch') {
+                $value_1 = $this->denormalizer->denormalize($data['status'], \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf1::class, 'json', $context);
+            } elseif ((is_array($data['status']) and (\array_key_exists('status', $data['status']) and $data['status']['status'] == 'pending_injection') and \array_key_exists('operation', $data['status'])) && ($data['status']['status'] ?? null) === 'pending_injection') {
+                $value_1 = $this->denormalizer->denormalize($data['status'], \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf2::class, 'json', $context);
+            } elseif ((is_array($data['status']) and (\array_key_exists('status', $data['status']) and $data['status']['status'] == 'injected') and \array_key_exists('operation', $data['status']) and \array_key_exists('layer1', $data['status'])) && ($data['status']['status'] ?? null) === 'injected') {
+                $value_1 = $this->denormalizer->denormalize($data['status'], \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf3::class, 'json', $context);
+            } elseif ((is_array($data['status']) and (\array_key_exists('status', $data['status']) and $data['status']['status'] == 'included') and \array_key_exists('operation', $data['status']) and \array_key_exists('layer1', $data['status']) and \array_key_exists('finalized', $data['status']) and \array_key_exists('cemented', $data['status'])) && ($data['status']['status'] ?? null) === 'included') {
+                $value_1 = $this->denormalizer->denormalize($data['status'], \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf4::class, 'json', $context);
+            } elseif ((is_array($data['status']) and (\array_key_exists('status', $data['status']) and $data['status']['status'] == 'committed') and \array_key_exists('operation', $data['status']) and \array_key_exists('layer1', $data['status']) and \array_key_exists('finalized', $data['status']) and \array_key_exists('cemented', $data['status']) and \array_key_exists('commitment', $data['status']) and \array_key_exists('hash', $data['status']) and \array_key_exists('first_published_at_level', $data['status']) and \array_key_exists('published_at_level', $data['status'])) && ($data['status']['status'] ?? null) === 'committed') {
+                $value_1 = $this->denormalizer->denormalize($data['status'], \Pezos\Generated\Rollup\Model\LocalDalInjectedOperationsStatusesGetResponse200ItemStatusOneOf5::class, 'json', $context);
+            }
+            $object->status = $value_1;
             unset($data['status']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
 
@@ -69,11 +92,38 @@ class LocalDalInjectedOperationsStatusesGetResponse200ItemNormalizer implements 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['status'] = $data->getStatus();
-        foreach ($data as $key => $value) {
+        $value = $data->id;
+        if (is_string($data->id)) {
+            $value = $data->id;
+        } elseif (is_object($data->id)) {
+            $normalized = $this->normalizer->normalize($data->id, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized) : $normalized;
+        }
+        $dataArray['id'] = $value;
+        $value_1 = $data->status;
+        if (is_object($data->status)) {
+            $normalized_1 = $this->normalizer->normalize($data->status, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_1) : $normalized_1;
+        } elseif (is_object($data->status)) {
+            $normalized_2 = $this->normalizer->normalize($data->status, 'json', $context);
+            $value_1 = \is_iterable($normalized_2) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_2) : $normalized_2;
+        } elseif (is_object($data->status)) {
+            $normalized_3 = $this->normalizer->normalize($data->status, 'json', $context);
+            $value_1 = \is_iterable($normalized_3) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_3) : $normalized_3;
+        } elseif (is_object($data->status)) {
+            $normalized_4 = $this->normalizer->normalize($data->status, 'json', $context);
+            $value_1 = \is_iterable($normalized_4) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_4) : $normalized_4;
+        } elseif (is_object($data->status)) {
+            $normalized_5 = $this->normalizer->normalize($data->status, 'json', $context);
+            $value_1 = \is_iterable($normalized_5) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_5) : $normalized_5;
+        } elseif (is_object($data->status)) {
+            $normalized_6 = $this->normalizer->normalize($data->status, 'json', $context);
+            $value_1 = \is_iterable($normalized_6) ? new \Pezos\Generated\Rollup\Runtime\JsonObject($normalized_6) : $normalized_6;
+        }
+        $dataArray['status'] = $value_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
 

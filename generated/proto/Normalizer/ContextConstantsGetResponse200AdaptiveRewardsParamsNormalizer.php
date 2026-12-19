@@ -41,52 +41,55 @@ class ContextConstantsGetResponse200AdaptiveRewardsParamsNormalizer implements D
     {
         $object = new \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParams();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParams::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('issuance_ratio_final_min', $data)) {
-            $object->setIssuanceRatioFinalMin($this->denormalizer->denormalize($data['issuance_ratio_final_min'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsIssuanceRatioFinalMin::class, 'json', $context));
+            $object->issuanceRatioFinalMin = $this->denormalizer->denormalize($data['issuance_ratio_final_min'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsIssuanceRatioFinalMin::class, 'json', $context);
             unset($data['issuance_ratio_final_min']);
         }
         if (\array_key_exists('issuance_ratio_final_max', $data)) {
-            $object->setIssuanceRatioFinalMax($this->denormalizer->denormalize($data['issuance_ratio_final_max'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsIssuanceRatioFinalMax::class, 'json', $context));
+            $object->issuanceRatioFinalMax = $this->denormalizer->denormalize($data['issuance_ratio_final_max'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsIssuanceRatioFinalMax::class, 'json', $context);
             unset($data['issuance_ratio_final_max']);
         }
         if (\array_key_exists('issuance_ratio_initial_min', $data)) {
-            $object->setIssuanceRatioInitialMin($this->denormalizer->denormalize($data['issuance_ratio_initial_min'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsIssuanceRatioInitialMin::class, 'json', $context));
+            $object->issuanceRatioInitialMin = $this->denormalizer->denormalize($data['issuance_ratio_initial_min'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsIssuanceRatioInitialMin::class, 'json', $context);
             unset($data['issuance_ratio_initial_min']);
         }
         if (\array_key_exists('issuance_ratio_initial_max', $data)) {
-            $object->setIssuanceRatioInitialMax($this->denormalizer->denormalize($data['issuance_ratio_initial_max'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsIssuanceRatioInitialMax::class, 'json', $context));
+            $object->issuanceRatioInitialMax = $this->denormalizer->denormalize($data['issuance_ratio_initial_max'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsIssuanceRatioInitialMax::class, 'json', $context);
             unset($data['issuance_ratio_initial_max']);
         }
         if (\array_key_exists('initial_period', $data)) {
-            $object->setInitialPeriod($data['initial_period']);
+            $object->initialPeriod = $data['initial_period'];
             unset($data['initial_period']);
         }
         if (\array_key_exists('transition_period', $data)) {
-            $object->setTransitionPeriod($data['transition_period']);
+            $object->transitionPeriod = $data['transition_period'];
             unset($data['transition_period']);
         }
         if (\array_key_exists('max_bonus', $data)) {
-            $object->setMaxBonus($data['max_bonus']);
+            $object->maxBonus = $data['max_bonus'];
             unset($data['max_bonus']);
         }
         if (\array_key_exists('growth_rate', $data)) {
-            $object->setGrowthRate($this->denormalizer->denormalize($data['growth_rate'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsGrowthRate::class, 'json', $context));
+            $object->growthRate = $this->denormalizer->denormalize($data['growth_rate'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsGrowthRate::class, 'json', $context);
             unset($data['growth_rate']);
         }
         if (\array_key_exists('center_dz', $data)) {
-            $object->setCenterDz($this->denormalizer->denormalize($data['center_dz'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsCenterDz::class, 'json', $context));
+            $object->centerDz = $this->denormalizer->denormalize($data['center_dz'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsCenterDz::class, 'json', $context);
             unset($data['center_dz']);
         }
         if (\array_key_exists('radius_dz', $data)) {
-            $object->setRadiusDz($this->denormalizer->denormalize($data['radius_dz'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsRadiusDz::class, 'json', $context));
+            $object->radiusDz = $this->denormalizer->denormalize($data['radius_dz'], \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParamsRadiusDz::class, 'json', $context);
             unset($data['radius_dz']);
         }
         foreach ($data as $key => $value) {
@@ -101,17 +104,54 @@ class ContextConstantsGetResponse200AdaptiveRewardsParamsNormalizer implements D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['issuance_ratio_final_min'] = $this->normalizer->normalize($data->getIssuanceRatioFinalMin(), 'json', $context);
-        $dataArray['issuance_ratio_final_max'] = $this->normalizer->normalize($data->getIssuanceRatioFinalMax(), 'json', $context);
-        $dataArray['issuance_ratio_initial_min'] = $this->normalizer->normalize($data->getIssuanceRatioInitialMin(), 'json', $context);
-        $dataArray['issuance_ratio_initial_max'] = $this->normalizer->normalize($data->getIssuanceRatioInitialMax(), 'json', $context);
-        $dataArray['initial_period'] = $data->getInitialPeriod();
-        $dataArray['transition_period'] = $data->getTransitionPeriod();
-        $dataArray['max_bonus'] = $data->getMaxBonus();
-        $dataArray['growth_rate'] = $this->normalizer->normalize($data->getGrowthRate(), 'json', $context);
-        $dataArray['center_dz'] = $this->normalizer->normalize($data->getCenterDz(), 'json', $context);
-        $dataArray['radius_dz'] = $this->normalizer->normalize($data->getRadiusDz(), 'json', $context);
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('issuanceRatioFinalMin', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParams::class, 'issuanceRatioFinalMin');
+        }
+        $normalized = $data->issuanceRatioFinalMin === null ? null : $this->normalizer->normalize($data->issuanceRatioFinalMin, 'json', $context);
+        $dataArray['issuance_ratio_final_min'] = \is_iterable($normalized) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('issuanceRatioFinalMax', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParams::class, 'issuanceRatioFinalMax');
+        }
+        $normalized_1 = $data->issuanceRatioFinalMax === null ? null : $this->normalizer->normalize($data->issuanceRatioFinalMax, 'json', $context);
+        $dataArray['issuance_ratio_final_max'] = \is_iterable($normalized_1) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (!array_key_exists('issuanceRatioInitialMin', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParams::class, 'issuanceRatioInitialMin');
+        }
+        $normalized_2 = $data->issuanceRatioInitialMin === null ? null : $this->normalizer->normalize($data->issuanceRatioInitialMin, 'json', $context);
+        $dataArray['issuance_ratio_initial_min'] = \is_iterable($normalized_2) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (!array_key_exists('issuanceRatioInitialMax', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParams::class, 'issuanceRatioInitialMax');
+        }
+        $normalized_3 = $data->issuanceRatioInitialMax === null ? null : $this->normalizer->normalize($data->issuanceRatioInitialMax, 'json', $context);
+        $dataArray['issuance_ratio_initial_max'] = \is_iterable($normalized_3) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_3) : $normalized_3;
+        if (!array_key_exists('initialPeriod', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParams::class, 'initialPeriod');
+        }
+        $dataArray['initial_period'] = $data->initialPeriod;
+        if (!array_key_exists('transitionPeriod', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParams::class, 'transitionPeriod');
+        }
+        $dataArray['transition_period'] = $data->transitionPeriod;
+        if (!array_key_exists('maxBonus', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParams::class, 'maxBonus');
+        }
+        $dataArray['max_bonus'] = $data->maxBonus;
+        if (!array_key_exists('growthRate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParams::class, 'growthRate');
+        }
+        $normalized_4 = $data->growthRate === null ? null : $this->normalizer->normalize($data->growthRate, 'json', $context);
+        $dataArray['growth_rate'] = \is_iterable($normalized_4) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_4) : $normalized_4;
+        if (!array_key_exists('centerDz', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParams::class, 'centerDz');
+        }
+        $normalized_5 = $data->centerDz === null ? null : $this->normalizer->normalize($data->centerDz, 'json', $context);
+        $dataArray['center_dz'] = \is_iterable($normalized_5) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_5) : $normalized_5;
+        if (!array_key_exists('radiusDz', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200AdaptiveRewardsParams::class, 'radiusDz');
+        }
+        $normalized_6 = $data->radiusDz === null ? null : $this->normalizer->normalize($data->radiusDz, 'json', $context);
+        $dataArray['radius_dz'] = \is_iterable($normalized_6) ? new \Pezos\Generated\Proto\Runtime\JsonObject($normalized_6) : $normalized_6;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

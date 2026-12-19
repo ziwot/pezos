@@ -41,33 +41,60 @@ class NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsNormalizer implement
     {
         $object = new \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequests();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequests::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('sent', $data)) {
-            $object->setSent($data['sent']);
+            $value = $data['sent'];
+            if ((is_array($data['sent']) and \array_key_exists('branch', $data['sent']) and \array_key_exists('head', $data['sent']) and \array_key_exists('block_header', $data['sent']) and \array_key_exists('operations', $data['sent']) and \array_key_exists('protocols', $data['sent']) and \array_key_exists('operation_hashes_for_block', $data['sent']) and \array_key_exists('operations_for_block', $data['sent']) and \array_key_exists('checkpoint', $data['sent']) and \array_key_exists('protocol_branch', $data['sent']) and \array_key_exists('predecessor_header', $data['sent']) and \array_key_exists('other', $data['sent'])) && [] !== \array_intersect_key($data['sent'], ['checkpoint' => true, 'protocol_branch' => true, 'predecessor_header' => true])) {
+                $value = $this->denormalizer->denormalize($data['sent'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsSentOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['sent']) and \array_key_exists('branch', $data['sent']) and \array_key_exists('head', $data['sent']) and \array_key_exists('block_header', $data['sent']) and \array_key_exists('operations', $data['sent']) and \array_key_exists('protocols', $data['sent']) and \array_key_exists('operation_hashes_for_block', $data['sent']) and \array_key_exists('operations_for_block', $data['sent']) and \array_key_exists('other', $data['sent'])) && [] === \array_intersect_key($data['sent'], ['checkpoint' => true, 'protocol_branch' => true, 'predecessor_header' => true])) {
+                $value = $this->denormalizer->denormalize($data['sent'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsSentOneOf1::class, 'json', $context);
+            }
+            $object->sent = $value;
             unset($data['sent']);
         }
         if (\array_key_exists('received', $data)) {
-            $object->setReceived($data['received']);
+            $value_1 = $data['received'];
+            if ((is_array($data['received']) and \array_key_exists('branch', $data['received']) and \array_key_exists('head', $data['received']) and \array_key_exists('block_header', $data['received']) and \array_key_exists('operations', $data['received']) and \array_key_exists('protocols', $data['received']) and \array_key_exists('operation_hashes_for_block', $data['received']) and \array_key_exists('operations_for_block', $data['received']) and \array_key_exists('checkpoint', $data['received']) and \array_key_exists('protocol_branch', $data['received']) and \array_key_exists('predecessor_header', $data['received']) and \array_key_exists('other', $data['received'])) && [] !== \array_intersect_key($data['received'], ['checkpoint' => true, 'protocol_branch' => true, 'predecessor_header' => true])) {
+                $value_1 = $this->denormalizer->denormalize($data['received'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsReceivedOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['received']) and \array_key_exists('branch', $data['received']) and \array_key_exists('head', $data['received']) and \array_key_exists('block_header', $data['received']) and \array_key_exists('operations', $data['received']) and \array_key_exists('protocols', $data['received']) and \array_key_exists('operation_hashes_for_block', $data['received']) and \array_key_exists('operations_for_block', $data['received']) and \array_key_exists('other', $data['received'])) && [] === \array_intersect_key($data['received'], ['checkpoint' => true, 'protocol_branch' => true, 'predecessor_header' => true])) {
+                $value_1 = $this->denormalizer->denormalize($data['received'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsReceivedOneOf1::class, 'json', $context);
+            }
+            $object->received = $value_1;
             unset($data['received']);
         }
         if (\array_key_exists('failed', $data)) {
-            $object->setFailed($data['failed']);
+            $value_2 = $data['failed'];
+            if ((is_array($data['failed']) and \array_key_exists('branch', $data['failed']) and \array_key_exists('head', $data['failed']) and \array_key_exists('block_header', $data['failed']) and \array_key_exists('operations', $data['failed']) and \array_key_exists('protocols', $data['failed']) and \array_key_exists('operation_hashes_for_block', $data['failed']) and \array_key_exists('operations_for_block', $data['failed']) and \array_key_exists('checkpoint', $data['failed']) and \array_key_exists('protocol_branch', $data['failed']) and \array_key_exists('predecessor_header', $data['failed']) and \array_key_exists('other', $data['failed'])) && [] !== \array_intersect_key($data['failed'], ['checkpoint' => true, 'protocol_branch' => true, 'predecessor_header' => true])) {
+                $value_2 = $this->denormalizer->denormalize($data['failed'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsFailedOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['failed']) and \array_key_exists('branch', $data['failed']) and \array_key_exists('head', $data['failed']) and \array_key_exists('block_header', $data['failed']) and \array_key_exists('operations', $data['failed']) and \array_key_exists('protocols', $data['failed']) and \array_key_exists('operation_hashes_for_block', $data['failed']) and \array_key_exists('operations_for_block', $data['failed']) and \array_key_exists('other', $data['failed'])) && [] === \array_intersect_key($data['failed'], ['checkpoint' => true, 'protocol_branch' => true, 'predecessor_header' => true])) {
+                $value_2 = $this->denormalizer->denormalize($data['failed'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsFailedOneOf1::class, 'json', $context);
+            }
+            $object->failed = $value_2;
             unset($data['failed']);
         }
         if (\array_key_exists('scheduled', $data)) {
-            $object->setScheduled($data['scheduled']);
+            $value_3 = $data['scheduled'];
+            if ((is_array($data['scheduled']) and \array_key_exists('branch', $data['scheduled']) and \array_key_exists('head', $data['scheduled']) and \array_key_exists('block_header', $data['scheduled']) and \array_key_exists('operations', $data['scheduled']) and \array_key_exists('protocols', $data['scheduled']) and \array_key_exists('operation_hashes_for_block', $data['scheduled']) and \array_key_exists('operations_for_block', $data['scheduled']) and \array_key_exists('checkpoint', $data['scheduled']) and \array_key_exists('protocol_branch', $data['scheduled']) and \array_key_exists('predecessor_header', $data['scheduled']) and \array_key_exists('other', $data['scheduled'])) && [] !== \array_intersect_key($data['scheduled'], ['checkpoint' => true, 'protocol_branch' => true, 'predecessor_header' => true])) {
+                $value_3 = $this->denormalizer->denormalize($data['scheduled'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsScheduledOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['scheduled']) and \array_key_exists('branch', $data['scheduled']) and \array_key_exists('head', $data['scheduled']) and \array_key_exists('block_header', $data['scheduled']) and \array_key_exists('operations', $data['scheduled']) and \array_key_exists('protocols', $data['scheduled']) and \array_key_exists('operation_hashes_for_block', $data['scheduled']) and \array_key_exists('operations_for_block', $data['scheduled']) and \array_key_exists('other', $data['scheduled'])) && [] === \array_intersect_key($data['scheduled'], ['checkpoint' => true, 'protocol_branch' => true, 'predecessor_header' => true])) {
+                $value_3 = $this->denormalizer->denormalize($data['scheduled'], \Pezos\Generated\Shell\Model\NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsScheduledOneOf1::class, 'json', $context);
+            }
+            $object->scheduled = $value_3;
             unset($data['scheduled']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_4;
             }
         }
 
@@ -77,13 +104,45 @@ class NetworkPeersPeerIdPatchResponse200PeerMetadataRequestsNormalizer implement
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['sent'] = $data->getSent();
-        $dataArray['received'] = $data->getReceived();
-        $dataArray['failed'] = $data->getFailed();
-        $dataArray['scheduled'] = $data->getScheduled();
-        foreach ($data as $key => $value) {
+        $value = $data->sent;
+        if (is_object($data->sent)) {
+            $normalized = $this->normalizer->normalize($data->sent, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized) : $normalized;
+        } elseif (is_object($data->sent)) {
+            $normalized_1 = $this->normalizer->normalize($data->sent, 'json', $context);
+            $value = \is_iterable($normalized_1) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        $dataArray['sent'] = $value;
+        $value_1 = $data->received;
+        if (is_object($data->received)) {
+            $normalized_2 = $this->normalizer->normalize($data->received, 'json', $context);
+            $value_1 = \is_iterable($normalized_2) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_2) : $normalized_2;
+        } elseif (is_object($data->received)) {
+            $normalized_3 = $this->normalizer->normalize($data->received, 'json', $context);
+            $value_1 = \is_iterable($normalized_3) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        $dataArray['received'] = $value_1;
+        $value_2 = $data->failed;
+        if (is_object($data->failed)) {
+            $normalized_4 = $this->normalizer->normalize($data->failed, 'json', $context);
+            $value_2 = \is_iterable($normalized_4) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_4) : $normalized_4;
+        } elseif (is_object($data->failed)) {
+            $normalized_5 = $this->normalizer->normalize($data->failed, 'json', $context);
+            $value_2 = \is_iterable($normalized_5) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
+        $dataArray['failed'] = $value_2;
+        $value_3 = $data->scheduled;
+        if (is_object($data->scheduled)) {
+            $normalized_6 = $this->normalizer->normalize($data->scheduled, 'json', $context);
+            $value_3 = \is_iterable($normalized_6) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_6) : $normalized_6;
+        } elseif (is_object($data->scheduled)) {
+            $normalized_7 = $this->normalizer->normalize($data->scheduled, 'json', $context);
+            $value_3 = \is_iterable($normalized_7) ? new \Pezos\Generated\Shell\Runtime\JsonObject($normalized_7) : $normalized_7;
+        }
+        $dataArray['scheduled'] = $value_3;
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_4;
             }
         }
 

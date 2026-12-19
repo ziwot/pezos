@@ -41,40 +41,43 @@ class ContextConstantsGetResponse200IssuanceWeightsNormalizer implements Denorma
     {
         $object = new \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200IssuanceWeights();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Proto\Model\ContextConstantsGetResponse200IssuanceWeights::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('base_total_issued_per_minute', $data)) {
-            $object->setBaseTotalIssuedPerMinute($data['base_total_issued_per_minute']);
+            $object->baseTotalIssuedPerMinute = $data['base_total_issued_per_minute'];
             unset($data['base_total_issued_per_minute']);
         }
         if (\array_key_exists('baking_reward_fixed_portion_weight', $data)) {
-            $object->setBakingRewardFixedPortionWeight($data['baking_reward_fixed_portion_weight']);
+            $object->bakingRewardFixedPortionWeight = $data['baking_reward_fixed_portion_weight'];
             unset($data['baking_reward_fixed_portion_weight']);
         }
         if (\array_key_exists('baking_reward_bonus_weight', $data)) {
-            $object->setBakingRewardBonusWeight($data['baking_reward_bonus_weight']);
+            $object->bakingRewardBonusWeight = $data['baking_reward_bonus_weight'];
             unset($data['baking_reward_bonus_weight']);
         }
         if (\array_key_exists('attesting_reward_weight', $data)) {
-            $object->setAttestingRewardWeight($data['attesting_reward_weight']);
+            $object->attestingRewardWeight = $data['attesting_reward_weight'];
             unset($data['attesting_reward_weight']);
         }
         if (\array_key_exists('seed_nonce_revelation_tip_weight', $data)) {
-            $object->setSeedNonceRevelationTipWeight($data['seed_nonce_revelation_tip_weight']);
+            $object->seedNonceRevelationTipWeight = $data['seed_nonce_revelation_tip_weight'];
             unset($data['seed_nonce_revelation_tip_weight']);
         }
         if (\array_key_exists('vdf_revelation_tip_weight', $data)) {
-            $object->setVdfRevelationTipWeight($data['vdf_revelation_tip_weight']);
+            $object->vdfRevelationTipWeight = $data['vdf_revelation_tip_weight'];
             unset($data['vdf_revelation_tip_weight']);
         }
         if (\array_key_exists('dal_rewards_weight', $data)) {
-            $object->setDalRewardsWeight($data['dal_rewards_weight']);
+            $object->dalRewardsWeight = $data['dal_rewards_weight'];
             unset($data['dal_rewards_weight']);
         }
         foreach ($data as $key => $value) {
@@ -89,14 +92,35 @@ class ContextConstantsGetResponse200IssuanceWeightsNormalizer implements Denorma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['base_total_issued_per_minute'] = $data->getBaseTotalIssuedPerMinute();
-        $dataArray['baking_reward_fixed_portion_weight'] = $data->getBakingRewardFixedPortionWeight();
-        $dataArray['baking_reward_bonus_weight'] = $data->getBakingRewardBonusWeight();
-        $dataArray['attesting_reward_weight'] = $data->getAttestingRewardWeight();
-        $dataArray['seed_nonce_revelation_tip_weight'] = $data->getSeedNonceRevelationTipWeight();
-        $dataArray['vdf_revelation_tip_weight'] = $data->getVdfRevelationTipWeight();
-        $dataArray['dal_rewards_weight'] = $data->getDalRewardsWeight();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('baseTotalIssuedPerMinute', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200IssuanceWeights::class, 'baseTotalIssuedPerMinute');
+        }
+        $dataArray['base_total_issued_per_minute'] = $data->baseTotalIssuedPerMinute;
+        if (!array_key_exists('bakingRewardFixedPortionWeight', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200IssuanceWeights::class, 'bakingRewardFixedPortionWeight');
+        }
+        $dataArray['baking_reward_fixed_portion_weight'] = $data->bakingRewardFixedPortionWeight;
+        if (!array_key_exists('bakingRewardBonusWeight', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200IssuanceWeights::class, 'bakingRewardBonusWeight');
+        }
+        $dataArray['baking_reward_bonus_weight'] = $data->bakingRewardBonusWeight;
+        if (!array_key_exists('attestingRewardWeight', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200IssuanceWeights::class, 'attestingRewardWeight');
+        }
+        $dataArray['attesting_reward_weight'] = $data->attestingRewardWeight;
+        if (!array_key_exists('seedNonceRevelationTipWeight', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200IssuanceWeights::class, 'seedNonceRevelationTipWeight');
+        }
+        $dataArray['seed_nonce_revelation_tip_weight'] = $data->seedNonceRevelationTipWeight;
+        if (!array_key_exists('vdfRevelationTipWeight', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200IssuanceWeights::class, 'vdfRevelationTipWeight');
+        }
+        $dataArray['vdf_revelation_tip_weight'] = $data->vdfRevelationTipWeight;
+        if (!array_key_exists('dalRewardsWeight', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Proto\Model\ContextConstantsGetResponse200IssuanceWeights::class, 'dalRewardsWeight');
+        }
+        $dataArray['dal_rewards_weight'] = $data->dalRewardsWeight;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

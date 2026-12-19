@@ -41,16 +41,19 @@ class P2pPeersByIdPeerIdPatchBodyNormalizer implements DenormalizerInterface, No
     {
         $object = new \Pezos\Generated\Dal\Model\P2pPeersByIdPeerIdPatchBody();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\P2pPeersByIdPeerIdPatchBody::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('acl', $data)) {
-            $object->setAcl($data['acl']);
+            $object->acl = $data['acl'];
             unset($data['acl']);
         }
         foreach ($data as $key => $value) {
@@ -65,10 +68,10 @@ class P2pPeersByIdPeerIdPatchBodyNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('acl') && null !== $data->getAcl()) {
-            $dataArray['acl'] = $data->getAcl();
+        if (array_key_exists('acl', get_object_vars($data)) && null !== ($data->acl ?? null)) {
+            $dataArray['acl'] = $data->acl;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

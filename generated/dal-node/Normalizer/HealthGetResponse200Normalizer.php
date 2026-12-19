@@ -41,16 +41,19 @@ class HealthGetResponse200Normalizer implements DenormalizerInterface, Normalize
     {
         $object = new \Pezos\Generated\Dal\Model\HealthGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\HealthGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
             unset($data['status']);
         }
         if (\array_key_exists('checks', $data)) {
@@ -58,7 +61,7 @@ class HealthGetResponse200Normalizer implements DenormalizerInterface, Normalize
             foreach ($data['checks'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Pezos\Generated\Dal\Model\HealthGetResponse200ChecksItem::class, 'json', $context);
             }
-            $object->setChecks($values);
+            $object->checks = $values;
             unset($data['checks']);
         }
         foreach ($data as $key => $value_1) {
@@ -73,13 +76,23 @@ class HealthGetResponse200Normalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['status'] = $data->getStatus();
-        $values = [];
-        foreach ($data->getChecks() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\HealthGetResponse200::class, 'status');
+        }
+        $dataArray['status'] = $data->status;
+        if (!array_key_exists('checks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\HealthGetResponse200::class, 'checks');
+        }
+        $values = null;
+        if (null !== $data->checks) {
+            $values = [];
+            foreach ($data->checks as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Pezos\Generated\Dal\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['checks'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

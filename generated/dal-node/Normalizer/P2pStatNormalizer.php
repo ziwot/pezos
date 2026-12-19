@@ -41,28 +41,31 @@ class P2pStatNormalizer implements DenormalizerInterface, NormalizerInterface, D
     {
         $object = new \Pezos\Generated\Dal\Model\P2pStat();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Pezos\Generated\Dal\Model\P2pStat::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('total_sent', $data)) {
-            $object->setTotalSent($data['total_sent']);
+            $object->totalSent = $data['total_sent'];
             unset($data['total_sent']);
         }
         if (\array_key_exists('total_recv', $data)) {
-            $object->setTotalRecv($data['total_recv']);
+            $object->totalRecv = $data['total_recv'];
             unset($data['total_recv']);
         }
         if (\array_key_exists('current_inflow', $data)) {
-            $object->setCurrentInflow($data['current_inflow']);
+            $object->currentInflow = $data['current_inflow'];
             unset($data['current_inflow']);
         }
         if (\array_key_exists('current_outflow', $data)) {
-            $object->setCurrentOutflow($data['current_outflow']);
+            $object->currentOutflow = $data['current_outflow'];
             unset($data['current_outflow']);
         }
         foreach ($data as $key => $value) {
@@ -77,11 +80,23 @@ class P2pStatNormalizer implements DenormalizerInterface, NormalizerInterface, D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['total_sent'] = $data->getTotalSent();
-        $dataArray['total_recv'] = $data->getTotalRecv();
-        $dataArray['current_inflow'] = $data->getCurrentInflow();
-        $dataArray['current_outflow'] = $data->getCurrentOutflow();
-        foreach ($data as $key => $value) {
+        if (!array_key_exists('totalSent', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pStat::class, 'totalSent');
+        }
+        $dataArray['total_sent'] = $data->totalSent;
+        if (!array_key_exists('totalRecv', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pStat::class, 'totalRecv');
+        }
+        $dataArray['total_recv'] = $data->totalRecv;
+        if (!array_key_exists('currentInflow', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pStat::class, 'currentInflow');
+        }
+        $dataArray['current_inflow'] = $data->currentInflow;
+        if (!array_key_exists('currentOutflow', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Pezos\Generated\Dal\Model\P2pStat::class, 'currentOutflow');
+        }
+        $dataArray['current_outflow'] = $data->currentOutflow;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

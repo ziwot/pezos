@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Dal\Model;
 
-class P2pGossipsubBackoffsGetResponse200Item extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Dal\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Dal\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var P2pGossipsubBackoffsGetResponse200ItemTopic
-     */
-    protected $topic;
+class P2pGossipsubBackoffsGetResponse200Item implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public P2pGossipsubBackoffsGetResponse200ItemTopic $topic;
     /**
      * @var list<P2pGossipsubBackoffsGetResponse200ItemBackoffsItem>
      */
-    protected $backoffs;
+    public array $backoffs;
 
-    public function getTopic(): P2pGossipsubBackoffsGetResponse200ItemTopic
+    public function definedProperties(): array
     {
-        return $this->topic;
-    }
-
-    public function setTopic(P2pGossipsubBackoffsGetResponse200ItemTopic $topic): self
-    {
-        $this->initialized['topic'] = true;
-        $this->topic = $topic;
-
-        return $this;
-    }
-
-    /**
-     * @return list<P2pGossipsubBackoffsGetResponse200ItemBackoffsItem>
-     */
-    public function getBackoffs(): array
-    {
-        return $this->backoffs;
-    }
-
-    /**
-     * @param list<P2pGossipsubBackoffsGetResponse200ItemBackoffsItem> $backoffs
-     */
-    public function setBackoffs(array $backoffs): self
-    {
-        $this->initialized['backoffs'] = true;
-        $this->backoffs = $backoffs;
-
-        return $this;
+        return ['topic' => 'topic', 'backoffs' => 'backoffs'];
     }
 }

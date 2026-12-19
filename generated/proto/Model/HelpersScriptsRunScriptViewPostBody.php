@@ -10,287 +10,72 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsRunScriptViewPostBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class HelpersScriptsRunScriptViewPostBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * A contract notation as given to an RPC or inside scripts. Can be a base58 originated contract hash.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $contract;
+    public $contract;
     /**
      * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $view;
-    protected $input;
+    public $view;
     /**
-     * @var bool
+     * @var Micheline026PtUSHuaiMichelsonV1ExpressionOneOf0|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf1|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf2|list<mixed>|Micheline026PtUSHuaiMichelsonV1ExpressionOneOf4
      */
-    protected $unlimitedGas;
-    protected $chainId;
+    public $input;
+    public bool $unlimitedGas;
+    /**
+     * @var string|UnistringOneOf1
+     */
+    public $chainId;
     /**
      * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash or a base58 originated contract hash.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $source;
+    public $source;
     /**
      * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash.
+     *
+     * @var string|UnistringOneOf1
      */
-    protected $payer;
+    public $payer;
     /**
      * Decimal representation of a big number.
-     *
+     */
+    public string $gas;
+    /**
      * @var string
      */
-    protected $gas;
-    protected $unparsingMode;
+    public $unparsingMode;
     /**
      * Decimal representation of a big number.
-     *
-     * @var string
      */
-    protected $now;
+    public string $now;
     /**
      * Decimal representation of a positive big number.
-     *
-     * @var string
      */
-    protected $level;
+    public string $level;
     /**
      * @var list<HelpersScriptsRunScriptViewPostBodyOtherContractsItem>
      */
-    protected $otherContracts;
+    public array $otherContracts;
     /**
      * @var list<HelpersScriptsRunScriptViewPostBodyExtraBigMapsItem>
      */
-    protected $extraBigMaps;
+    public array $extraBigMaps;
 
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 originated contract hash.
-     */
-    public function getContract()
+    public function definedProperties(): array
     {
-        return $this->contract;
-    }
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 originated contract hash.
-     */
-    public function setContract($contract): self
-    {
-        $this->initialized['contract'] = true;
-        $this->contract = $contract;
-
-        return $this;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function getView()
-    {
-        return $this->view;
-    }
-
-    /**
-     * Either a plain UTF8 string, or a sequence of bytes for strings that contain invalid byte sequences.
-     */
-    public function setView($view): self
-    {
-        $this->initialized['view'] = true;
-        $this->view = $view;
-
-        return $this;
-    }
-
-    public function getInput()
-    {
-        return $this->input;
-    }
-
-    public function setInput($input): self
-    {
-        $this->initialized['input'] = true;
-        $this->input = $input;
-
-        return $this;
-    }
-
-    public function getUnlimitedGas(): bool
-    {
-        return $this->unlimitedGas;
-    }
-
-    public function setUnlimitedGas(bool $unlimitedGas): self
-    {
-        $this->initialized['unlimitedGas'] = true;
-        $this->unlimitedGas = $unlimitedGas;
-
-        return $this;
-    }
-
-    public function getChainId()
-    {
-        return $this->chainId;
-    }
-
-    public function setChainId($chainId): self
-    {
-        $this->initialized['chainId'] = true;
-        $this->chainId = $chainId;
-
-        return $this;
-    }
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash or a base58 originated contract hash.
-     */
-    public function getSource()
-    {
-        return $this->source;
-    }
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash or a base58 originated contract hash.
-     */
-    public function setSource($source): self
-    {
-        $this->initialized['source'] = true;
-        $this->source = $source;
-
-        return $this;
-    }
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash.
-     */
-    public function getPayer()
-    {
-        return $this->payer;
-    }
-
-    /**
-     * A contract notation as given to an RPC or inside scripts. Can be a base58 implicit contract hash.
-     */
-    public function setPayer($payer): self
-    {
-        $this->initialized['payer'] = true;
-        $this->payer = $payer;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getGas(): string
-    {
-        return $this->gas;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setGas(string $gas): self
-    {
-        $this->initialized['gas'] = true;
-        $this->gas = $gas;
-
-        return $this;
-    }
-
-    public function getUnparsingMode()
-    {
-        return $this->unparsingMode;
-    }
-
-    public function setUnparsingMode($unparsingMode): self
-    {
-        $this->initialized['unparsingMode'] = true;
-        $this->unparsingMode = $unparsingMode;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function getNow(): string
-    {
-        return $this->now;
-    }
-
-    /**
-     * Decimal representation of a big number.
-     */
-    public function setNow(string $now): self
-    {
-        $this->initialized['now'] = true;
-        $this->now = $now;
-
-        return $this;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function getLevel(): string
-    {
-        return $this->level;
-    }
-
-    /**
-     * Decimal representation of a positive big number.
-     */
-    public function setLevel(string $level): self
-    {
-        $this->initialized['level'] = true;
-        $this->level = $level;
-
-        return $this;
-    }
-
-    /**
-     * @return list<HelpersScriptsRunScriptViewPostBodyOtherContractsItem>
-     */
-    public function getOtherContracts(): array
-    {
-        return $this->otherContracts;
-    }
-
-    /**
-     * @param list<HelpersScriptsRunScriptViewPostBodyOtherContractsItem> $otherContracts
-     */
-    public function setOtherContracts(array $otherContracts): self
-    {
-        $this->initialized['otherContracts'] = true;
-        $this->otherContracts = $otherContracts;
-
-        return $this;
-    }
-
-    /**
-     * @return list<HelpersScriptsRunScriptViewPostBodyExtraBigMapsItem>
-     */
-    public function getExtraBigMaps(): array
-    {
-        return $this->extraBigMaps;
-    }
-
-    /**
-     * @param list<HelpersScriptsRunScriptViewPostBodyExtraBigMapsItem> $extraBigMaps
-     */
-    public function setExtraBigMaps(array $extraBigMaps): self
-    {
-        $this->initialized['extraBigMaps'] = true;
-        $this->extraBigMaps = $extraBigMaps;
-
-        return $this;
+        return ['contract' => 'contract', 'view' => 'view', 'input' => 'input', 'unlimitedGas' => 'unlimited_gas', 'chainId' => 'chain_id', 'source' => 'source', 'payer' => 'payer', 'gas' => 'gas', 'unparsingMode' => 'unparsing_mode', 'now' => 'now', 'level' => 'level', 'otherContracts' => 'other_contracts', 'extraBigMaps' => 'extra_big_maps'];
     }
 }

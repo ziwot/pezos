@@ -10,88 +10,29 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class VotesSuccessorPeriodGetResponse200VotingPeriod extends \ArrayObject
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
+
+class VotesSuccessorPeriodGetResponse200VotingPeriod implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The voting period's index. Starts at 0 with the first block of the Alpha family of protocols.
+     */
+    public int $index;
+    /**
+     * One of the several kinds of periods in the voting procedure.
      *
-     * @var int
+     * @var string
      */
-    protected $index;
-    /**
-     * One of the several kinds of periods in the voting procedure.
-     */
-    protected $kind;
-    /**
-     * The relative position of the first level of the period with respect to the first level of the Alpha family of protocols.
-     *
-     * @var int
-     */
-    protected $startPosition;
-
-    /**
-     * The voting period's index. Starts at 0 with the first block of the Alpha family of protocols.
-     */
-    public function getIndex(): int
-    {
-        return $this->index;
-    }
-
-    /**
-     * The voting period's index. Starts at 0 with the first block of the Alpha family of protocols.
-     */
-    public function setIndex(int $index): self
-    {
-        $this->initialized['index'] = true;
-        $this->index = $index;
-
-        return $this;
-    }
-
-    /**
-     * One of the several kinds of periods in the voting procedure.
-     */
-    public function getKind()
-    {
-        return $this->kind;
-    }
-
-    /**
-     * One of the several kinds of periods in the voting procedure.
-     */
-    public function setKind($kind): self
-    {
-        $this->initialized['kind'] = true;
-        $this->kind = $kind;
-
-        return $this;
-    }
-
+    public $kind;
     /**
      * The relative position of the first level of the period with respect to the first level of the Alpha family of protocols.
      */
-    public function getStartPosition(): int
-    {
-        return $this->startPosition;
-    }
+    public int $startPosition;
 
-    /**
-     * The relative position of the first level of the period with respect to the first level of the Alpha family of protocols.
-     */
-    public function setStartPosition(int $startPosition): self
+    public function definedProperties(): array
     {
-        $this->initialized['startPosition'] = true;
-        $this->startPosition = $startPosition;
-
-        return $this;
+        return ['index' => 'index', 'kind' => 'kind', 'startPosition' => 'start_position'];
     }
 }

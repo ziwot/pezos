@@ -10,46 +10,20 @@ declare(strict_types=1);
 
 namespace Pezos\Generated\Proto\Model;
 
-class HelpersScriptsPackDataPostResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use Pezos\Generated\Proto\Runtime\AdditionalAndPatternProperties;
+use Pezos\Generated\Proto\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class HelpersScriptsPackDataPostResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $packed;
     /**
      * @var string
      */
-    protected $packed;
-    protected $gas;
+    public $gas;
 
-    public function getPacked(): string
+    public function definedProperties(): array
     {
-        return $this->packed;
-    }
-
-    public function setPacked(string $packed): self
-    {
-        $this->initialized['packed'] = true;
-        $this->packed = $packed;
-
-        return $this;
-    }
-
-    public function getGas()
-    {
-        return $this->gas;
-    }
-
-    public function setGas($gas): self
-    {
-        $this->initialized['gas'] = true;
-        $this->gas = $gas;
-
-        return $this;
+        return ['packed' => 'packed', 'gas' => 'gas'];
     }
 }
