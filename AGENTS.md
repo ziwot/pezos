@@ -18,7 +18,7 @@ Base58Check encoding, and auto-generated RPC clients.
 |---|---|
 | `src/` | Hand-written library code (small, ~500 lines total) |
 | `src/Keys/` | Key classes: `Key`, `PubKey`, `Curve`, `Ed25519`, `Secp256K1`, `Signature` |
-| `src/Http/` | `ClientFactory` for generated RPC clients |
+| `src/Http/` | `ClientFactory` and HTTP client helpers for generated RPC clients |
 | `src/crypto.php` | Functions for Base58Check encode/decode etc. |
 | `src/_bootstrap.php` | Autoload `files` entry — requires `crypto.php` |
 | `src/Prefix.php` | Tezos address/key/sig prefixes (`tz1`, `edsk`, ...) and their byte arrays |
@@ -63,7 +63,7 @@ Integration tests default to `NODE_URL=http://localhost:8732` (see
   invocation with `\` prefix, no useless else/return. Run `make cs-fix` before
   finishing; `make cs-check` must pass.
 - PSR-4 namespaces: `Pezos\` → `src/`, `Pezos\Generated\*\` (never edit).
-- Runtime deps are minimal; heavy dev tooling (Jane, php-http) is require-dev.
+- Runtime deps are minimal; the Jane OpenAPI generator is require-dev.
 - Architecture note: crypto code in `src/` is a PHP port of existing libraries
   (go-tezos, Taquito, ConseilJS, sotez) — when fixing/reimplementing, match
   test vectors from those ecosystems and the tests in `tests/Unit/`.
@@ -74,6 +74,8 @@ Integration tests default to `NODE_URL=http://localhost:8732` (see
 - `generated/` is regenerated wholesale by `make jane-all` (it `rm -rf`s the
   directory first). Never commit manual edits there; change `config/*.php`
   or upstream OpenAPI specs instead.
+- Generated Jane 8 models expose public typed properties instead of
+  getters/setters.
 - The sandbox port `8732` must be free before `make up` (container name:
   `sandbox-pezos`).
 - `php_errors.log`, `.php-cs-fixer.cache`, `.phpunit.cache` are local

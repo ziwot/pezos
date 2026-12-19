@@ -57,7 +57,21 @@ $pubKey->verifySignature(
 
 ### RPC
 
-RPC clients generated with [jane](https://jane.readthedocs.io/en/latest/documentation/OpenAPI.html) are available.
+RPC clients generated with [jane](https://jane.readthedocs.io/en/latest/documentation/OpenAPI.html) are available for Shell, Proto, Mempool, Smart Rollup Node and DAL Node.
+
+```php
+use Pezos\Http\ClientFactory;
+
+$proto = ClientFactory::createProto(
+  'https://rpc.shadownet.teztnets.com',
+  '/chains/main/blocks/head',
+);
+
+$constants = $proto->getContextConstant();
+$constants->blocksPerCycle;
+```
+
+Generated models expose public typed properties (e.g. `$response->bootstrapped`) and support array access / `toArray()` for additional properties.
 
 The open api files are taken from [the official Tezos repo](https://gitlab.com/tezos/tezos/-/tree/master/docs/api).
 

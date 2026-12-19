@@ -58,7 +58,7 @@ jane-all: ##@Tools (re)-generate all clients
 		@if [ -d generated ]; then rm -rf generated; fi
 		find ./config -name '*.php' -exec sh -c 'make jane CONFIG=$$1' _ {} \;
 
-jane: ##@Tools generate a client (make jane CONFIG=config/jane-rpc-openapi.php)
+jane: ##@Tools generate a client (make jane CONFIG=config/jane-shell-openapi.php)
 	vendor/bin/jane-openapi generate --config-file=$(CONFIG)
 	composer dumpautoload
 
