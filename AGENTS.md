@@ -8,7 +8,7 @@ Guidance for AI coding agents working in this repository.
 key handling (Ed25519 / Secp256k1), signing & verification, address validation,
 Base58Check encoding, and auto-generated RPC clients.
 
-- Language: **PHP >= 8.1**, requires `ext-sodium` (and `ext-gmp` in CI).
+- Language: **PHP >= 8.3**, requires `ext-sodium` (and `ext-gmp` in CI).
 - Type: Composer library (`type: library`), PSR-4 autoloaded.
 - License: MIT.
 
@@ -50,7 +50,7 @@ make jane CONFIG=config/jane-dal-openapi.php   # regenerate one client
 ```
 
 CI (`.github/workflows/tests.yml`) runs: `cs-check` → `test-u` → `test-i` with
-`NODE_URL=https://rpc.shadownet.teztnets.com` on PHP 8.1.
+`NODE_URL=https://rpc.shadownet.teztnets.com` on PHP 8.3.
 
 Integration tests default to `NODE_URL=http://localhost:8732` (see
 `phpunit.xml.dist`), matching the `make up` sandbox.
